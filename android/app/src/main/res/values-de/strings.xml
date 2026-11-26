@@ -765,4 +765,30 @@
     <string name="share_offer_not_now_description">Nicht jetzt. Das wird nicht noch einmal angeboten.</string>
     <string name="settings_share_offer">Teilen bei Meilensteinen anbieten</string>
     <string name="settings_share_offer_note">Nach den Nächten 7, 21 und 42, je einmal, bietet eine Karte deinen Himmel zum Teilen an. Sie zeigt Sterne und eine Zahl, nie deine Worte. Nichts wird gesendet, außer du wählst eine App zum Senden.</string>
+
+    <!-- 1.4 themes: Appearance (AppearanceScreen.kt), its Settings row, and the theme names.
+         Only the seven shipped themes have names here; the rest are unreachable. -->
+    <string name="settings_appearance">Darstellung</string>
+    <string name="settings_appearance_description">Darstellung, %1$s</string>
+    <string name="appearance_title">Darstellung</string>
+    <string name="appearance_back">Zurück zu den Einstellungen</string>
+    <string name="appearance_mode_sunset_description">Abendrot: Nacht ab dem echten Sonnenuntergang</string>
+    <string name="appearance_day_only">%1$s ist für das Tageslicht gestaltet. Nachts bleibt es beim Standard-Marineblau, mit eigenem Akzent.</string>
+    <string name="appearance_christmas_season">Weihnachten gibt es hier vom 1. Dezember bis 6. Januar.</string>
+    <string name="appearance_theme_tile">Design %1$s</string>
+    <string name="appearance_preview_description">Vorschau des Startbildschirms in diesem Design</string>
+    <string name="appearance_preview_entry">Sarah hat auf der Heimfahrt angerufen, und ich habe es endlich laut ausgesprochen.</string>
+    <string name="appearance_preview_mood">Gelassen</string>
+    <string name="theme_group_bold">Kräftig</string>
+    <string name="theme_group_calm">Ruhig &amp; beseelt</string>
+    <string name="theme_group_seasons">Jahreszeiten</string>
+    <string name="theme_group_festivals">Feste</string>
+    <string name="theme_name_default">Standard</string>
+    <string name="theme_name_sticker">Sticker</string>
+    <string name="theme_name_high_contrast">Hoher Kontrast</string>
+    <string name="theme_name_mist">Nebel</string>
+    <string name="theme_name_paper_notebook">Notizbuch</string>
+    <string name="theme_name_winter">Winter</string>
+    <string name="theme_name_christmas">Weihnachten</string>
+    <string name="insights_last_30_note_unread">Jeder Stern ist ein Abend, an dem du gesprochen hast. Heute Abend wartet auf dich.</string>
 </resources>

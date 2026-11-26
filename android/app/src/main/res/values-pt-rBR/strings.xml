@@ -818,4 +818,30 @@
     <string name="share_offer_not_now_description">Agora não. Isso não será oferecido de novo.</string>
     <string name="settings_share_offer">Oferecer compartilhar marcos</string>
     <string name="settings_share_offer_note">Depois das noites 7, 21 e 42, uma vez cada, um cartão oferece compartilhar o seu céu. Ele mostra estrelas e um número, nunca as suas palavras. Nada é enviado a menos que você escolha um app para enviar.</string>
+
+    <!-- 1.4 themes: Appearance (AppearanceScreen.kt), its Settings row, and the theme names.
+         Only the seven shipped themes have names here; the rest are unreachable. -->
+    <string name="settings_appearance">Aparência</string>
+    <string name="settings_appearance_description">Aparência, %1$s</string>
+    <string name="appearance_title">Aparência</string>
+    <string name="appearance_back">Voltar para Configurações</string>
+    <string name="appearance_mode_sunset_description">Pôr do sol: noite a partir do pôr do sol de verdade</string>
+    <string name="appearance_day_only">%1$s foi pensado para a luz do dia. À noite, mantém o azul-marinho padrão, com seu próprio destaque.</string>
+    <string name="appearance_christmas_season">O Natal fica aqui de 1º de dezembro a 6 de janeiro.</string>
+    <string name="appearance_theme_tile">Tema %1$s</string>
+    <string name="appearance_preview_description">Prévia da tela inicial com este tema</string>
+    <string name="appearance_preview_entry">A Sarah ligou no caminho de casa e eu finalmente disse isso em voz alta.</string>
+    <string name="appearance_preview_mood">Em calma</string>
+    <string name="theme_group_bold">Marcantes</string>
+    <string name="theme_group_calm">Calmos e serenos</string>
+    <string name="theme_group_seasons">Estações</string>
+    <string name="theme_group_festivals">Festas</string>
+    <string name="theme_name_default">Padrão</string>
+    <string name="theme_name_sticker">Adesivo</string>
+    <string name="theme_name_high_contrast">Alto contraste</string>
+    <string name="theme_name_mist">Névoa</string>
+    <string name="theme_name_paper_notebook">Caderno</string>
+    <string name="theme_name_winter">Inverno</string>
+    <string name="theme_name_christmas">Natal</string>
+    <string name="insights_last_30_note_unread">Cada estrela é uma noite em que você falou. Esta noite está esperando.</string>
 </resources>

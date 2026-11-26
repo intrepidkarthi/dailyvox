@@ -6,6 +6,11 @@ import androidx.compose.ui.graphics.luminance
 import com.dailyvox.app.ui.theme.DvPalette
 import com.dailyvox.app.ui.theme.MoodColors
 import com.dailyvox.app.ui.theme.ThemeId
+import com.dailyvox.app.ui.theme.ThemeRelease
+import com.dailyvox.app.ui.screens.themeNameRes
+import java.time.LocalDate
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotNull
 import com.dailyvox.app.ui.theme.paletteFor
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -93,5 +98,75 @@ class ThemePaletteTest {
         assertEquals(ThemeId.DEFAULT, ThemeId.fromKey(null))
         assertEquals(ThemeId.DEFAULT, ThemeId.fromKey("ivory"))
         assertEquals(19, ThemeId.entries.size)
+    }
+
+    // ── 1.4: the curated release ────────────────────────────────────────────
+
+    private fun d(s: String) = LocalDate.parse(s)
+
+    @Test fun theReleaseIsTheSevenCuratedThemes() {
+        assertEquals(
+            listOf(ThemeId.DEFAULT, ThemeId.STICKER, ThemeId.HIGH_CONTRAST, ThemeId.MIST,
+                   ThemeId.PAPER_NOTEBOOK, ThemeId.WINTER, ThemeId.CHRISTMAS),
+            ThemeRelease.released,
+        )
+    }
+
+    @Test fun christmasWindowEdges() {
+        assertFalse(ThemeRelease.isChristmasSeason(d("2026-11-30")))
+        assertTrue(ThemeRelease.isChristmasSeason(d("2026-12-01")))
+        assertTrue(ThemeRelease.isChristmasSeason(d("2026-12-25")))
+        assertTrue(ThemeRelease.isChristmasSeason(d("2026-12-31")))
+        // across the turn of the year
+        assertTrue(ThemeRelease.isChristmasSeason(d("2027-01-01")))
+        assertTrue(ThemeRelease.isChristmasSeason(d("2027-01-06")))
+        assertFalse(ThemeRelease.isChristmasSeason(d("2027-01-07")))
+        assertFalse(ThemeRelease.isChristmasSeason(d("2028-02-29")))
+        assertFalse(ThemeRelease.isChristmasSeason(d("2027-07-15")))
+        // and every other release theme is always in season
+        ThemeRelease.released.filter { it != ThemeId.CHRISTMAS }.forEach {
+            assertTrue(ThemeRelease.inSeason(it, d("2027-07-15")))
+        }
+    }
+
+    @Test fun pickerOffersChristmasOnlyInSeasonOrWhileInUse() {
+        val year = ThemeRelease.released.filter { it != ThemeId.CHRISTMAS }
+        assertEquals(year, ThemeRelease.available(d("2026-11-30"), ThemeId.DEFAULT))
+        assertEquals(ThemeRelease.released, ThemeRelease.available(d("2026-12-01"), ThemeId.DEFAULT))
+        assertEquals(ThemeRelease.released, ThemeRelease.available(d("2027-01-06"), ThemeId.MIST))
+        // chosen in season, still applied after it: it stays listed...
+        assertEquals(ThemeRelease.released, ThemeRelease.available(d("2027-01-20"), ThemeId.CHRISTMAS))
+        // ...until the user picks something else
+        assertEquals(year, ThemeRelease.available(d("2027-01-20"), ThemeId.WINTER))
+        // an unreleased theme is never offered, whatever is passed as in use
+        assertEquals(year, ThemeRelease.available(d("2027-03-01"), ThemeId.DIWALI))
+    }
+
+    @Test fun storedPreferenceResolvesOnlyToReleasedThemes() {
+        ThemeRelease.released.forEach { assertEquals(it, ThemeRelease.applied(it.key)) }
+        ThemeId.entries.filter { it !in ThemeRelease.released }.forEach {
+            assertEquals("${it.key} must fall back", ThemeId.DEFAULT, ThemeRelease.applied(it.key))
+        }
+        assertEquals(ThemeId.DEFAULT, ThemeRelease.applied(null))
+        assertEquals(ThemeId.DEFAULT, ThemeRelease.applied("ivory"))
+        // Christmas applies after the window too: the date never changes a theme in use
+        assertEquals(ThemeId.CHRISTMAS, ThemeRelease.applied("christmas"))
+    }
+
+    @Test fun everyReleasedThemeHasATranslatableName() {
+        ThemeRelease.released.forEach { assertNotNull("${it.key} has no name string", themeNameRes(it)) }
+    }
+
+    /** The system bars pick dark or light icons from the luminance of what is
+     *  behind them (MainActivity), so every shipped ground has to sit clearly
+     *  on one side of 0.5, and every sky has to be dark. */
+    @Test fun systemBarIconsHaveAClearSideOnEveryShippedTheme() {
+        for (id in ThemeRelease.released) for (dark in listOf(false, true)) {
+            val p = paletteFor(id, dark)
+            val g = p.ground.luminance()
+            if (dark) assertTrue("${id.key} dark ground $g", g < 0.2f)
+            else assertTrue("${id.key} light ground $g", g > 0.6f)
+            assertTrue("${id.key} sky ${p.night.ground.luminance()}", p.night.ground.luminance() < 0.2f)
+        }
     }
 }

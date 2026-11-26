@@ -1366,4 +1366,34 @@
     <string name="settings_share_offer">Offer to share milestones</string>
     <!-- Settings note under the switch. Keep the numbers 7, 21 and 42. About 200 characters. -->
     <string name="settings_share_offer_note">After nights 7, 21 and 42, once each, a card offers your sky to share. It shows stars and a count, never your words. Nothing is sent unless you pick an app to send it.</string>
+
+    <!-- ===================================================================
+         1.4 themes: Appearance (AppearanceScreen.kt) and its Settings row.
+         Theme names appear under small tiles (92dp): keep them under about
+         16 characters. Only the seven shipped themes have names here.
+         =================================================================== -->
+    <string name="settings_appearance">Appearance</string>
+    <string name="settings_appearance_description">Appearance, %1$s</string>
+    <string name="appearance_title">Appearance</string>
+    <string name="appearance_back">Back to Settings</string>
+    <string name="appearance_mode_sunset_description">Sunset: night after the real sunset</string>
+    <string name="appearance_day_only">%1$s is drawn for daylight. At night it keeps the default navy with its own accent.</string>
+    <string name="appearance_christmas_season">Christmas is here from December 1 to January 6.</string>
+    <string name="appearance_theme_tile">%1$s theme</string>
+    <string name="appearance_preview_description">Preview of the home screen in this theme</string>
+    <string name="appearance_preview_entry">Sarah called on the drive home and I finally said it out loud.</string>
+    <string name="appearance_preview_mood">Feeling calm</string>
+    <string name="theme_group_bold">Bold</string>
+    <string name="theme_group_calm">Calm &amp; soulful</string>
+    <string name="theme_group_seasons">Seasons</string>
+    <string name="theme_group_festivals">Festivals</string>
+    <string name="theme_name_default">Default</string>
+    <string name="theme_name_sticker">Sticker</string>
+    <string name="theme_name_high_contrast">High contrast</string>
+    <string name="theme_name_mist">Mist</string>
+    <string name="theme_name_paper_notebook">Paper notebook</string>
+    <string name="theme_name_winter">Winter</string>
+    <string name="theme_name_christmas">Christmas</string>
+    <!-- Insights, under LAST 30 NIGHTS, in place of insights_last_30_note when no entry in the window could be read for mood (mood is read in English only). Makes no mood claim. About 60 characters. -->
+    <string name="insights_last_30_note_unread">Each star is a night you spoke. Tonight is waiting.</string>
 </resources>

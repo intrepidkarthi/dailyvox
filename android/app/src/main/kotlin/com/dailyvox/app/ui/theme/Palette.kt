@@ -128,6 +128,49 @@ enum class ThemeId(val key: String, val label: String, val group: ThemeGroup) {
     }
 }
 
+/**
+ * What this release ships. ONE list drives the picker and what a stored
+ * preference may resolve to; the other twelve palettes stay defined above
+ * (approved designs, for later releases) but nothing can reach them.
+ *
+ * Christmas is seasonal: it is offered from 1 December to 6 January, by the
+ * phone's local date. Chosen in season, it stays applied after the window and
+ * stays listed while it is the theme in use, so nobody's app changes under
+ * them on 7 January; once they pick another theme it leaves the picker until
+ * next December.
+ */
+object ThemeRelease {
+    val released: List<ThemeId> = listOf(
+        ThemeId.DEFAULT, ThemeId.STICKER, ThemeId.HIGH_CONTRAST,
+        ThemeId.MIST, ThemeId.PAPER_NOTEBOOK,
+        ThemeId.WINTER,
+        ThemeId.CHRISTMAS,
+    )
+
+    /** 1 December to 6 January inclusive, across the turn of the year. */
+    fun isChristmasSeason(date: java.time.LocalDate): Boolean =
+        date.monthValue == 12 || (date.monthValue == 1 && date.dayOfMonth <= 6)
+
+    fun inSeason(id: ThemeId, date: java.time.LocalDate): Boolean = when (id) {
+        ThemeId.CHRISTMAS -> isChristmasSeason(date)
+        else -> true
+    }
+
+    /** The picker's themes on [date]. [inUse] (the applied theme, and the one
+     *  the picker opened with) stay listed even out of season. */
+    fun available(date: java.time.LocalDate, vararg inUse: ThemeId): List<ThemeId> =
+        released.filter { inSeason(it, date) || it in inUse }
+
+    /** A stored key as the theme to apply: unknown or unreleased is Default. */
+    fun applied(key: String?): ThemeId =
+        ThemeId.fromKey(key).takeIf { it in released } ?: ThemeId.DEFAULT
+
+    /** Debug builds only (`--es dv_date 2026-12-24`), for screenshots of the season. */
+    @Volatile var debugDate: java.time.LocalDate? = null
+
+    fun today(): java.time.LocalDate = debugDate ?: java.time.LocalDate.now()
+}
+
 val LocalDvPalette = staticCompositionLocalOf { DefaultDay }
 
 fun paletteFor(id: ThemeId, dark: Boolean): DvPalette =

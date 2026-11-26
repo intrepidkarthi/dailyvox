@@ -42,13 +42,43 @@ import com.dailyvox.app.ui.theme.ThemeGroup
 import com.dailyvox.app.ui.theme.ThemeId
 import com.dailyvox.app.ui.theme.paletteFor
 import com.dailyvox.app.ui.theme.drawTile
+import com.dailyvox.app.ui.theme.ThemeRelease
+import com.dailyvox.app.R
+import androidx.annotation.StringRes
+import androidx.compose.ui.res.stringResource
 
 /** Sunset is the automatic mode: night from the real sunset, day from sunrise. */
-fun modeLabel(mode: ThemeChoice) = when (mode) {
-    ThemeChoice.LIGHT -> "Day"
-    ThemeChoice.DARK -> "Night"
-    ThemeChoice.SUNSET -> "Sunset"
+@Composable
+fun modeLabel(mode: ThemeChoice) = stringResource(when (mode) {
+    ThemeChoice.LIGHT -> R.string.settings_theme_day
+    ThemeChoice.DARK -> R.string.settings_theme_night
+    ThemeChoice.SUNSET -> R.string.settings_theme_sunset
+})
+
+/** The shipped themes' names. The unreleased twelve have none on purpose:
+ *  nothing can show them (see [ThemeRelease]); their English label stands in. */
+@StringRes
+fun themeNameRes(id: ThemeId): Int? = when (id) {
+    ThemeId.DEFAULT -> R.string.theme_name_default
+    ThemeId.STICKER -> R.string.theme_name_sticker
+    ThemeId.HIGH_CONTRAST -> R.string.theme_name_high_contrast
+    ThemeId.MIST -> R.string.theme_name_mist
+    ThemeId.PAPER_NOTEBOOK -> R.string.theme_name_paper_notebook
+    ThemeId.WINTER -> R.string.theme_name_winter
+    ThemeId.CHRISTMAS -> R.string.theme_name_christmas
+    else -> null
 }
+
+@Composable
+fun themeName(id: ThemeId): String = themeNameRes(id)?.let { stringResource(it) } ?: id.label
+
+@Composable
+private fun groupName(group: ThemeGroup): String = stringResource(when (group) {
+    ThemeGroup.BOLD -> R.string.theme_group_bold
+    ThemeGroup.CALM -> R.string.theme_group_calm
+    ThemeGroup.SEASONS -> R.string.theme_group_seasons
+    ThemeGroup.FESTIVALS -> R.string.theme_group_festivals
+})
 
 /** Three overlapping dots: the theme's page, its actor, its reward. */
 @Composable
@@ -68,7 +98,7 @@ fun ThemeSwatch(id: ThemeId, size: Dp = 16.dp) {
 
 /**
  * Appearance: a live preview of Today, the Day / Night / Sunset mode, and the
- * nineteen themes as four rows you scroll sideways, so the choice never turns
+ * released themes ([ThemeRelease]) in rows by group, scrolled sideways, so the choice never turns
  * Settings into a wall of colour. A tap applies at once; the whole app is the
  * second preview.
  */
@@ -87,6 +117,14 @@ fun AppearanceScreen(
     // Where each group's heading sits, so the screen can open on the chosen one.
     val groupTop = androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateMapOf<ThemeGroup, Int>() }
     val density = androidx.compose.ui.platform.LocalDensity.current
+    // Judged once per visit: a picker that reshuffled at midnight would move
+    // the tile under the user's thumb.
+    val today = androidx.compose.runtime.remember { ThemeRelease.today() }
+    // The theme in use when the screen opened stays listed even out of season,
+    // so tapping away from Christmas on 7 January does not make it vanish
+    // mid-visit; it is gone the next time Appearance opens.
+    val openedWith = androidx.compose.runtime.remember { themeId }
+    val offered = ThemeRelease.available(today, themeId, openedWith)
     androidx.compose.runtime.LaunchedEffect(groupTop[themeId.group]) {
         val y = groupTop[themeId.group] ?: return@LaunchedEffect
         // Bold sits under the preview already; the rest scroll up just enough
@@ -94,6 +132,7 @@ fun AppearanceScreen(
             scroll.scrollTo((y - with(density) { 220.dp.roundToPx() }).coerceAtLeast(0))
         }
     }
+    val backLabel = stringResource(R.string.appearance_back)
     Column(modifier.fillMaxSize().verticalScroll(scroll)) {
         Spacer(Modifier.height(14.dp))
         Row(
@@ -102,10 +141,10 @@ fun AppearanceScreen(
         ) {
             Text("‹", fontSize = 30.sp, color = scheme.onBackground,
                  modifier = Modifier.clip(RoundedCornerShape(24.dp)).clickable(onClick = onBack)
-                     .semantics { contentDescription = "Back to Settings" }
+                     .semantics { contentDescription = backLabel }
                      .defaultMinSize(48.dp, 48.dp).wrapContentSize())
             Spacer(Modifier.width(4.dp))
-            Text("Appearance", fontFamily = Nunito, fontSize = 30.sp, fontWeight = FontWeight.ExtraBold,
+            Text(stringResource(R.string.appearance_title), fontFamily = Nunito, fontSize = 30.sp, fontWeight = FontWeight.ExtraBold,
                  color = scheme.onBackground, modifier = Modifier.semantics { heading() })
         }
 
@@ -118,19 +157,20 @@ fun AppearanceScreen(
         ModeControl(mode, onMode, Modifier.padding(horizontal = 24.dp))
         if (mode != ThemeChoice.LIGHT && !themeId.hasOwnDark) {
             Text(
-                "${themeId.label} is drawn for daylight. At night it keeps the default navy with its own accent.",
+                stringResource(R.string.appearance_day_only, themeName(themeId)),
                 fontSize = 11.5.sp, lineHeight = 16.sp, color = scheme.onSurfaceVariant,
                 modifier = Modifier.padding(horizontal = 28.dp, vertical = 8.dp),
             )
         }
 
         ThemeGroup.entries.forEach { group ->
+            val ids = offered.filter { it.group == group }
+            if (ids.isEmpty()) return@forEach
             Spacer(Modifier.height(14.dp))
-            Text(group.label, fontSize = 13.sp, fontWeight = FontWeight.Bold, color = scheme.onBackground,
+            Text(groupName(group), fontSize = 13.sp, fontWeight = FontWeight.Bold, color = scheme.onBackground,
                  modifier = Modifier.padding(horizontal = 24.dp).semantics { heading() }
                      .onGloballyPositioned { groupTop[group] = it.positionInParent().y.toInt() })
             Spacer(Modifier.height(8.dp))
-            val ids = ThemeId.entries.filter { it.group == group }
             // Open with the chosen tile in view, not off the edge of its row.
             val rowState = androidx.compose.foundation.lazy.rememberLazyListState(
                 initialFirstVisibleItemIndex = (ids.indexOf(themeId) - 1).coerceAtLeast(0))
@@ -143,8 +183,8 @@ fun AppearanceScreen(
                     ThemeTile(id, selected = id == themeId, onClick = { onThemeId(id) })
                 }
             }
-            if (group == ThemeGroup.FESTIVALS) {
-                Text("Festival themes can be used any time.", fontSize = 11.5.sp,
+            if (ThemeId.CHRISTMAS in ids) {
+                Text(stringResource(R.string.appearance_christmas_season), fontSize = 11.5.sp,
                      color = scheme.onSurfaceVariant,
                      modifier = Modifier.padding(horizontal = 24.dp, vertical = 8.dp))
             }
@@ -157,6 +197,7 @@ fun AppearanceScreen(
 private fun ModeControl(mode: ThemeChoice, onMode: (ThemeChoice) -> Unit, modifier: Modifier) {
     val scheme = MaterialTheme.colorScheme
     val pal = LocalDvPalette.current
+    val sunsetDescription = stringResource(R.string.appearance_mode_sunset_description)
     Row(
         modifier
             .fillMaxWidth()
@@ -167,8 +208,9 @@ private fun ModeControl(mode: ThemeChoice, onMode: (ThemeChoice) -> Unit, modifi
     ) {
         ThemeChoice.entries.forEach { choice ->
             val on = choice == mode
+            val label = modeLabel(choice)
             Text(
-                modeLabel(choice),
+                label,
                 fontSize = 13.sp,
                 fontWeight = if (on) FontWeight.ExtraBold else FontWeight.SemiBold,
                 color = if (on) pal.onTabActive else scheme.onSurfaceVariant,
@@ -182,8 +224,8 @@ private fun ModeControl(mode: ThemeChoice, onMode: (ThemeChoice) -> Unit, modifi
                         role = Role.RadioButton
                         selected = on
                         contentDescription = when (choice) {
-                            ThemeChoice.SUNSET -> "Sunset: night after the real sunset"
-                            else -> modeLabel(choice)
+                            ThemeChoice.SUNSET -> sunsetDescription
+                            else -> label
                         }
                     }
                     .heightIn(min = 48.dp)
@@ -199,6 +241,8 @@ private fun ThemeTile(id: ThemeId, selected: Boolean, onClick: () -> Unit) {
     val scheme = MaterialTheme.colorScheme
     val p = paletteFor(id, dark = false)
     val shape = RoundedCornerShape(16.dp)
+    val name = themeName(id)
+    val tileDescription = stringResource(R.string.appearance_theme_tile, name)
     Column(
         Modifier
             .width(92.dp)
@@ -207,7 +251,7 @@ private fun ThemeTile(id: ThemeId, selected: Boolean, onClick: () -> Unit) {
             .semantics(mergeDescendants = true) {
                 role = Role.RadioButton
                 this.selected = selected
-                contentDescription = "${id.label} theme"
+                contentDescription = tileDescription
             },
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
@@ -235,7 +279,7 @@ private fun ThemeTile(id: ThemeId, selected: Boolean, onClick: () -> Unit) {
             }
         }
         Text(
-            id.label, fontSize = 12.sp, lineHeight = 15.sp,
+            name, fontSize = 12.sp, lineHeight = 15.sp,
             fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
             color = scheme.onBackground, textAlign = TextAlign.Center,
             maxLines = 2, overflow = TextOverflow.Ellipsis,
@@ -252,13 +296,14 @@ private fun ThemeTile(id: ThemeId, selected: Boolean, onClick: () -> Unit) {
 private fun TodayPreview(id: ThemeId, p: DvPalette, modifier: Modifier) {
     val deco = com.dailyvox.app.ui.theme.decorated(id, p)
     val shape = RoundedCornerShape(22.dp)
+    val previewDescription = stringResource(R.string.appearance_preview_description)
     Column(
         modifier
             .fillMaxWidth()
             .clip(shape)
             .background(p.ground)
             .border(1.dp, p.ink.copy(alpha = 0.10f), shape)
-            .semantics(mergeDescendants = true) { contentDescription = "Preview of Today in this theme" }
+            .semantics(mergeDescendants = true) { contentDescription = previewDescription }
             .padding(horizontal = 14.dp, vertical = 11.dp),
     ) {
         // The header carries the theme's band and motif, still (no weather here).
@@ -273,10 +318,12 @@ private fun TodayPreview(id: ThemeId, p: DvPalette, modifier: Modifier) {
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Column(Modifier.weight(1f)) {
-                Text("Good morning", fontSize = 13.sp, fontWeight = FontWeight.Bold, color = onBand ?: p.ink)
-                Text("Friday, November 6", fontSize = 10.5.sp, color = onBand?.copy(alpha = .82f) ?: p.inkSoft)
+                Text(stringResource(R.string.speak_greeting_morning), fontSize = 13.sp, fontWeight = FontWeight.Bold, color = onBand ?: p.ink)
+                Text(androidx.compose.runtime.remember {
+                    com.dailyvox.app.system.LocaleFormat.dateFormat("EEEE, MMMM d", "EEEEMMMMd").format(java.util.Date())
+                }, fontSize = 10.5.sp, color = onBand?.copy(alpha = .82f) ?: p.inkSoft)
             }
-            Text("✦ 33 days", fontSize = 11.sp, fontWeight = FontWeight.Bold, color = onBand ?: p.rewardText)
+            Text(androidx.compose.ui.res.pluralStringResource(R.plurals.streak_header, 33, 33), fontSize = 11.sp, fontWeight = FontWeight.Bold, color = onBand ?: p.rewardText)
         }
         if (p.band != null && deco) Spacer(Modifier.height(6.dp))
         Spacer(Modifier.height(8.dp))
@@ -291,11 +338,11 @@ private fun TodayPreview(id: ThemeId, p: DvPalette, modifier: Modifier) {
                 .then(p.cardBorder?.let { Modifier.border(p.cardBorderWidth.coerceAtMost(1.5.dp), it, card) } ?: Modifier)
                 .padding(10.dp),
         ) {
-            Text("Sarah called on the drive home and I finally said it out loud.",
+            Text(stringResource(R.string.appearance_preview_entry),
                  fontSize = 11.5.sp, lineHeight = 15.sp, color = p.ink, maxLines = 2)
             Spacer(Modifier.height(8.dp))
             Text(
-                "Feeling calm", fontSize = 10.5.sp, fontWeight = FontWeight.SemiBold,
+                stringResource(R.string.appearance_preview_mood), fontSize = 10.5.sp, fontWeight = FontWeight.SemiBold,
                 color = p.ink,
                 modifier = Modifier.clip(RoundedCornerShape(10.dp))
                     .background(MoodColors.Warm.copy(alpha = 0.22f))
@@ -317,7 +364,7 @@ private fun TodayPreview(id: ThemeId, p: DvPalette, modifier: Modifier) {
             horizontalArrangement = Arrangement.SpaceEvenly,
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            listOf("Speak", "Journal", "Twin", "Ask").forEachIndexed { i, t ->
+            listOf(R.string.nav_speak, R.string.nav_journal, R.string.nav_twin, R.string.nav_ask).map { stringResource(it) }.forEachIndexed { i, t ->
                 Text(
                     t, fontSize = 10.5.sp, fontWeight = FontWeight.Bold,
                     color = if (i == 0) p.onTabActive else p.inkSoft,

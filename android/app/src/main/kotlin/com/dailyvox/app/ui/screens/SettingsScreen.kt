@@ -674,7 +674,9 @@ private fun AppearanceRow(
     onClick: () -> Unit,
 ) {
     val scheme = MaterialTheme.colorScheme
-    val summary = "${themeId.label} \u00B7 ${modeLabel(mode)}"
+    val summary = "${themeName(themeId)} \u00B7 ${modeLabel(mode)}"
+    val rowDescription = stringResource(R.string.settings_appearance_description, summary)
+    val title = stringResource(R.string.settings_appearance)
     Row(
         Modifier
             .fillMaxWidth()
@@ -682,7 +684,7 @@ private fun AppearanceRow(
             .clickable(onClick = onClick)
             .semantics(mergeDescendants = true) {
                 role = Role.Button
-                contentDescription = "Appearance, $summary"
+                contentDescription = rowDescription
             }
             .heightIn(min = 48.dp)
             .padding(vertical = 4.dp),
@@ -691,7 +693,7 @@ private fun AppearanceRow(
         ThemeSwatch(themeId, size = 18.dp)
         Spacer(Modifier.width(12.dp))
         Column(Modifier.weight(1f)) {
-            Text("Appearance", fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = scheme.onSurface)
+            Text(title, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = scheme.onSurface)
             Text(summary, fontSize = 12.5.sp, color = scheme.onSurfaceVariant)
         }
         Text("\u203A", fontSize = 20.sp, color = scheme.onSurfaceVariant)

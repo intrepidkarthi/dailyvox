@@ -812,4 +812,30 @@
     <string name="share_offer_not_now_description">Non ora. Non verrà proposto di nuovo.</string>
     <string name="settings_share_offer">Proponi di condividere i traguardi</string>
     <string name="settings_share_offer_note">Dopo le notti 7, 21 e 42, una volta ciascuna, una scheda ti propone di condividere il tuo cielo. Mostra stelle e un numero, mai le tue parole. Non viene inviato nulla finché non scegli un\'app per inviarlo.</string>
+
+    <!-- 1.4 themes: Appearance (AppearanceScreen.kt), its Settings row, and the theme names.
+         Only the seven shipped themes have names here; the rest are unreachable. -->
+    <string name="settings_appearance">Aspetto</string>
+    <string name="settings_appearance_description">Aspetto, %1$s</string>
+    <string name="appearance_title">Aspetto</string>
+    <string name="appearance_back">Torna alle Impostazioni</string>
+    <string name="appearance_mode_sunset_description">Tramonto: notte dal vero tramonto</string>
+    <string name="appearance_day_only">%1$s è pensato per la luce del giorno. Di notte mantiene il blu notte predefinito, con il proprio accento.</string>
+    <string name="appearance_christmas_season">Natale è qui dal 1° dicembre al 6 gennaio.</string>
+    <string name="appearance_theme_tile">Tema %1$s</string>
+    <string name="appearance_preview_description">Anteprima della schermata principale con questo tema</string>
+    <string name="appearance_preview_entry">Sarah mi ha chiamato mentre tornavo a casa e finalmente l\'ho detto ad alta voce.</string>
+    <string name="appearance_preview_mood">Tranquillità</string>
+    <string name="theme_group_bold">Decisi</string>
+    <string name="theme_group_calm">Calmi e profondi</string>
+    <string name="theme_group_seasons">Stagioni</string>
+    <string name="theme_group_festivals">Feste</string>
+    <string name="theme_name_default">Predefinito</string>
+    <string name="theme_name_sticker">Adesivo</string>
+    <string name="theme_name_high_contrast">Contrasto elevato</string>
+    <string name="theme_name_mist">Nebbia</string>
+    <string name="theme_name_paper_notebook">Quaderno</string>
+    <string name="theme_name_winter">Inverno</string>
+    <string name="theme_name_christmas">Natale</string>
+    <string name="insights_last_30_note_unread">Ogni stella è una sera in cui hai parlato. Stasera ti aspetta.</string>
 </resources>
