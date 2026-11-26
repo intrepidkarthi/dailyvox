@@ -169,6 +169,9 @@ fun InsightsScreen(
             Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                 (6 downTo 0).forEach { back ->
                     val e = byDay[today.minusDays(back.toLong())]?.firstOrNull()
+            // Through the gate, as the curve reads it: a valence the sentiment
+            // lexicon took from another language is not a mood, it is grey.
+            val v = e?.let { com.dailyvox.app.system.ReadingLanguage.valence(it) }
                     Box(
                         Modifier
                             .weight(1f)
@@ -266,7 +269,16 @@ fun InsightsScreen(
         Spacer(Modifier.height(20.dp))
         MonoLabel(stringResource(R.string.insights_last_30))
         Spacer(Modifier.height(4.dp))
-        Text(stringResource(R.string.insights_last_30_note),
+        // "Brighter stars were better days" is a mood claim, and mood is read
+        // only where the sentiment gate reads the entry's language (English
+        // today). With no read entry in the window the stars carry no mood,
+        // so the note says only what they do show: the nights spoken. Same
+        // rule as the strip below and the mood curve: quiet, never a guess.
+        val moodRead = remember(entries) {
+            val since = System.currentTimeMillis() - 30L * 86_400_000
+            entries.any { it.createdAt >= since && com.dailyvox.app.system.ReadingLanguage.valence(it) != null }
+        }
+        Text(stringResource(if (moodRead) R.string.insights_last_30_note else R.string.insights_last_30_note_unread),
              fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
         Spacer(Modifier.height(10.dp))
         NightStrip(entries)
@@ -385,6 +397,9 @@ private fun NightStrip(entries: List<Entry>) {
     ) {
         (29 downTo 0).forEach { back ->
             val e = byDay[today.minusDays(back.toLong())]?.firstOrNull()
+            // Through the gate, as the curve reads it: a valence the sentiment
+            // lexicon took from another language is not a mood, it is grey.
+            val v = e?.let { com.dailyvox.app.system.ReadingLanguage.valence(it) }
             Box(
                 Modifier
                     .weight(1f)
@@ -393,7 +408,7 @@ private fun NightStrip(entries: List<Entry>) {
                     .background(
                         when {
                             e == null -> MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.16f)
-                            else -> valenceColor(e.valence).copy(alpha = 0.45f + ((e.valence ?: 0f) + 1f) / 2f * 0.55f)
+                            else -> valenceColor(v).copy(alpha = 0.45f + ((v ?: 0f) + 1f) / 2f * 0.55f)
                         }
                     )
             )
