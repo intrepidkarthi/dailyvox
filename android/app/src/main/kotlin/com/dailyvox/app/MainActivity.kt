@@ -3,6 +3,7 @@ package com.dailyvox.app
 import kotlinx.coroutines.launch
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.toArgb
 import android.content.Context
 import android.os.Bundle
@@ -50,7 +51,12 @@ class MainActivity : FragmentActivity() {
         val prefs = getSharedPreferences("dailyvox", MODE_PRIVATE)
         val theme = prefs.getString("theme", "SUNSET")
         val night = theme == "DARK" || (theme == "SUNSET" && com.dailyvox.app.system.SolarClock.isAfterSunset())
-        val themeId = com.dailyvox.app.ui.theme.ThemeId.fromKey(prefs.getString("themeId", null))
+        // Debug builds only: `--es dv_date 2026-12-24` sets the date the theme
+        // season is judged by, so Christmas can be screenshotted in any month.
+        if (com.dailyvox.app.BuildConfig.DEBUG) intent?.getStringExtra("dv_date")?.let {
+            com.dailyvox.app.ui.theme.ThemeRelease.debugDate = runCatching { java.time.LocalDate.parse(it) }.getOrNull()
+        }
+        val themeId = com.dailyvox.app.ui.theme.ThemeRelease.applied(prefs.getString("themeId", null))
         window.setBackgroundDrawable(android.graphics.drawable.ColorDrawable(
             com.dailyvox.app.ui.theme.paletteFor(themeId, night).ground.toArgb()))
         setContent { DailyVoxApp(vm, this) }
@@ -131,7 +137,9 @@ private fun DailyVoxApp(vm: AppViewModel, activity: FragmentActivity) {
     // The palette is a separate choice from the Day/Night/Sunset mode, stored
     // under its own key, so every install from before themes reads as Default.
     var themeId by rememberSaveable {
-        mutableStateOf(com.dailyvox.app.ui.theme.ThemeId.fromKey(prefs.getString("themeId", null)))
+        // Through the release list: a key for a theme this build does not ship
+        // (written by a test build, or a later version restored) is Default.
+        mutableStateOf(com.dailyvox.app.ui.theme.ThemeRelease.applied(prefs.getString("themeId", null)))
     }
     /** Set by B4's "Ask about this"; consumed by the Ask screen on arrival. */
     var askSeed by rememberSaveable { mutableStateOf<String?>(null) }
@@ -435,11 +443,19 @@ private fun DailyVoxApp(vm: AppViewModel, activity: FragmentActivity) {
         // and only the real theme drives the system bars.
         val view = androidx.compose.ui.platform.LocalView.current
         val palette = com.dailyvox.app.ui.theme.LocalDvPalette.current
-        val darkTheme = palette.isNight
         // The Twin tab is navy under BOTH themes (§8.4), so the surface behind
         // the status bar is dark there even in daylight. Driving the icons off
         // the theme alone painted dark glyphs on the night sky.
-        val nightSurface = darkTheme || current == com.dailyvox.app.ui.nav.Destination.TWIN
+        //
+        // But only while the sky is what is ON screen. Insights, Settings and
+        // an entry open over the Twin tab on the page ground, and keying off
+        // the tab alone left white icons on a light page (Insights' invisible
+        // status bar in 1.3). Judge the colour actually behind the bars, so
+        // every theme's ground gets the icons it needs.
+        val skyShowing = current == com.dailyvox.app.ui.nav.Destination.TWIN &&
+            overlay == Overlay.NONE && openEntry == null
+        val behindBars = if (skyShowing) palette.night.ground else palette.ground
+        val nightSurface = behindBars.luminance() < 0.5f
         androidx.compose.runtime.SideEffect {
             val window = (view.context as android.app.Activity).window
             androidx.core.view.WindowCompat.getInsetsController(window, view).apply {
