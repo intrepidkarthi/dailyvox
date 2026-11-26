@@ -2,6 +2,40 @@
 
 All notable changes to DailyVox are documented here.
 
+## [Android 1.4] — themes
+
+versionCode 10. Colour themes, curated: Settings now has one Appearance row that
+opens a screen with a live preview, the Day / Night / Sunset mode, and seven
+themes. Twelve more palettes are designed and in the code, and unreachable until
+a later release. Nothing changes for anyone who does not open Appearance.
+
+### Added
+- **Settings › Appearance.** Default, Sticker, High contrast, Mist, Paper
+  notebook and Winter, plus Christmas. Each theme is a palette (page, actor,
+  reward, recording disc, and its own night for the sky and the dial) with
+  small flat decorations on Today's header, the dial, the entry, the sky and the
+  streak. Mood colours never change with the theme.
+- **Christmas is seasonal.** It is in the picker from 1 December to 6 January,
+  by the phone's date. Chosen in season, it stays applied afterwards and stays
+  listed while it is in use; once another theme is picked it leaves the picker
+  until next December.
+- One list, `ThemeRelease.released`, decides what the picker shows and what a
+  stored preference can resolve to; a stored key for an unreleased theme opens
+  on Default.
+- Appearance, the theme names and every label and description on it are in all
+  six languages (the five translations are machine drafts).
+
+### Fixed
+- **Insights no longer implies mood where it cannot read it.** "Brighter stars
+  were better days" shows only when an entry in the last 30 nights was read for
+  mood; otherwise the note says only that each star is a night you spoke. The
+  30-night strip now reads valence through the language gate, like the mood
+  curve, so a non-English entry's star is grey rather than a guessed mood.
+- **Insights' status bar icons were invisible in daylight** when it was opened
+  from the Twin tab: the icons followed the tab (night sky) rather than the
+  page on screen. The system bar icons now follow the luminance of whatever is
+  behind them, on every theme.
+
 ## [Android 1.3] — languages, and share your sky
 
 versionCode 9. The app is now available in German, Spanish, French, Italian and
