@@ -125,7 +125,7 @@ in earlier years and a weekly recap. One rest day a week won't break your streak
 WHAT ELSE IS IN IT
 
 • Search your journal by typing or by voice
-• Seven color themes, and Christmas for the holidays
+• Six color themes, and Christmas for the holidays
 • Play back the original recording of any entry
 • See exactly what the Twin filed from each entry, and correct it
 • Tell it how the day actually felt — your word, not its guess
