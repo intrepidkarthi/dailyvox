@@ -16,7 +16,7 @@ Counts measured by script (Python `len`), not by eye. Paste only what is inside 
 
 | Play language | Count |
 |---|---|
-| en-US | 435 / 500 |
+| en-US | 434 / 500 |
 | de-DE | 469 / 500 |
 | es-ES | 475 / 500 |
 | fr-FR | 468 / 500 |
@@ -26,7 +26,7 @@ Counts measured by script (Python `len`), not by eye. Paste only what is inside 
 ## Release notes — en-US (English (United States)), max 500 characters
 
 ```
-Colour themes for your journal.
+Color themes for your journal.
 • Settings › Appearance: six themes, from calm Mist and Paper notebook to bold Sticker and High contrast
 • Christmas is a seasonal theme, in the picker from December 1 to January 6. Keep it on as long as you like
 • Every theme works by day, by night and with Sunset
@@ -34,7 +34,7 @@ Colour themes for your journal.
 • Status bar icons on Insights no longer vanish on a light screen
 ```
 
-*(435 of 500 characters.)*
+*(434 of 500 characters.)*
 
 ## Release notes — de-DE (German), max 500 characters
 
@@ -106,7 +106,7 @@ if you prefer:
 
 ```
 <en-US>
-Colour themes for your journal.
+Color themes for your journal.
 • Settings › Appearance: six themes, from calm Mist and Paper notebook to bold Sticker and High contrast
 • Christmas is a seasonal theme, in the picker from December 1 to January 6. Keep it on as long as you like
 • Every theme works by day, by night and with Sunset

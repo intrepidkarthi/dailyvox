@@ -1,6 +1,30 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "CFBundleDisplayName" : {
+      "comment" : "Bundle display name",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "DailyVox Diary"
+          }
+        }
+      }
+    },
+    "CFBundleName" : {
+      "comment" : "Bundle name",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "solyn"
+          }
+        }
+      }
+    },
     "NSAppleMusicUsageDescription" : {
       "comment" : "Permission alert for media library access, asked only when the user turns on Music mood in Settings. The quoted phrase is an example of the note DailyVox writes: translate it as an example and use the target language's quotation marks. Shown by iOS in the permission alert, under the app name. No placeholders. Keep it about as long as the English: iOS alerts scroll, but long text buries the Allow button. Wherever the English says the data stays on this iPhone, the translation must say so too.",
       "extractionState" : "extracted_with_value",
