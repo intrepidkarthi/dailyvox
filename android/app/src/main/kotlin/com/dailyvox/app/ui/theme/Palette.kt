@@ -171,6 +171,16 @@ object ThemeRelease {
     fun today(): java.time.LocalDate = debugDate ?: java.time.LocalDate.now()
 }
 
+/** White or the night navy, whichever reads better on [fill]: the glyph ink
+ *  for a disc whose colour has no paired "on" colour (the recording disc). */
+fun inkOn(fill: Color): Color {
+    fun contrast(a: Color, b: Color): Float {
+        val x = a.luminance() + 0.05f; val y = b.luminance() + 0.05f
+        return maxOf(x, y) / minOf(x, y)
+    }
+    return if (contrast(Color.White, fill) >= contrast(NightBackground, fill)) Color.White else NightBackground
+}
+
 val LocalDvPalette = staticCompositionLocalOf { DefaultDay }
 
 fun paletteFor(id: ThemeId, dark: Boolean): DvPalette =

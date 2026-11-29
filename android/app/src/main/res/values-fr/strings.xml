@@ -844,4 +844,8 @@
     <string name="theme_name_winter">Hiver</string>
     <string name="theme_name_christmas">Noël</string>
     <string name="insights_last_30_note_unread">Chaque étoile est un soir où tu as parlé. Ce soir t\'attend.</string>
+    <string-array name="daily_questions_daytime">
+        <item>Qu\'as-tu en tête en ce moment ?</item>
+        <item>Qu\'aimerais-tu déposer aujourd\'hui ?</item>
+    </string-array>
 </resources>

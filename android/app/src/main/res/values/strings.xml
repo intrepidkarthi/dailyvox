@@ -1396,4 +1396,9 @@
     <string name="theme_name_christmas">Christmas</string>
     <!-- Insights, under LAST 30 NIGHTS, in place of insights_last_30_note when no entry in the window could be read for mood (mood is read in English only). Makes no mood claim. About 60 characters. -->
     <string name="insights_last_30_note_unread">Each star is a night you spoke. Tonight is waiting.</string>
+    <!-- Daytime wordings of daily_questions items 6 and 15 (the two that say "tonight"), asked instead of them from 5:00 to 16:59, the hours the greeting says Good morning or Good afternoon. Same order. -->
+    <string-array name="daily_questions_daytime">
+        <item>What\'s on your mind right now?</item>
+        <item>What would you like to set down today?</item>
+    </string-array>
 </resources>

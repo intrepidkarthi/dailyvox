@@ -160,6 +160,8 @@ private fun DailyVoxApp(vm: AppViewModel, activity: FragmentActivity) {
     // Recording takes the whole screen (B2b) — the tab bar would offer an exit
     // that silently discards what is being said.
     var isRecording by remember { mutableStateOf(false) }
+    /** The recording dial (night sky) is on screen: the bars follow it. */
+    var dialShowing by remember { mutableStateOf(false) }
     // Reminder defaults ON. Retention is the measured binding constraint and the
     // iOS reminder shipped OFF, so this is the lever that was never pulled. It
     // stays a switch the user can find in two taps, and the permission ask below
@@ -452,7 +454,8 @@ private fun DailyVoxApp(vm: AppViewModel, activity: FragmentActivity) {
         // the tab alone left white icons on a light page (Insights' invisible
         // status bar in 1.3). Judge the colour actually behind the bars, so
         // every theme's ground gets the icons it needs.
-        val skyShowing = current == com.dailyvox.app.ui.nav.Destination.TWIN &&
+        // The recording dial is night sky too, on every theme and mode.
+        val skyShowing = (current == com.dailyvox.app.ui.nav.Destination.TWIN || dialShowing) &&
             overlay == Overlay.NONE && openEntry == null
         val behindBars = if (skyShowing) palette.night.ground else palette.ground
         val nightSurface = behindBars.luminance() < 0.5f
@@ -618,6 +621,7 @@ private fun DailyVoxApp(vm: AppViewModel, activity: FragmentActivity) {
                         onDismissShareOffer = vm::dismissShareOffer,
                         onReflectionMood = vm::setReflectionMood,
                         onRecordingChanged = { isRecording = it },
+                        onDialShowing = { dialShowing = it },
                         onInsights = { overlay = Overlay.INSIGHTS },
                         onSettings = { overlay = Overlay.SETTINGS },
                         weekAgo = weekAgo,

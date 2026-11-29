@@ -21,7 +21,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import com.dailyvox.app.ui.theme.LocalDvPalette
 import androidx.compose.ui.graphics.StrokeCap
@@ -134,13 +133,11 @@ fun RecordingDial(
                 // The theme's dial: a die-cut ring, ripples, a bud, a rangoli.
                 if (dialDecor) { drawDialDecor(themeId, dialPal, c, r, if (com.dailyvox.app.ui.theme.hasAnimatedDial(themeId)) ripple else 0f) }
 
-                // Breathing radial glow behind everything. Sticker is flat.
+                // A breathing flat disc behind everything (no blurred glow:
+                // the product is flat). Sticker has its own ring instead.
                 val gScale = 1f + 0.18f * glow
                 if (!(dialDecor && themeId == com.dailyvox.app.ui.theme.ThemeId.STICKER)) drawCircle(
-                    brush = Brush.radialGradient(
-                        listOf(sky.reward.copy(alpha = 0.55f - 0.40f * glow), Color.Transparent),
-                        center = c, radius = r * 0.92f * gScale,
-                    ),
+                    color = sky.reward.copy(alpha = 0.16f - 0.08f * glow),
                     radius = r * 0.92f * gScale, center = c,
                 )
 

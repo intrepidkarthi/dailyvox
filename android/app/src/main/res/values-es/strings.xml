@@ -838,4 +838,8 @@
     <string name="theme_name_winter">Invierno</string>
     <string name="theme_name_christmas">Navidad</string>
     <string name="insights_last_30_note_unread">Cada estrella es una noche en la que hablaste. Esta noche te espera.</string>
+    <string-array name="daily_questions_daytime">
+        <item>¿Qué tienes en mente ahora mismo?</item>
+        <item>¿Qué te gustaría soltar hoy?</item>
+    </string-array>
 </resources>

@@ -20,7 +20,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import com.dailyvox.app.ui.theme.LocalDvPalette
 import androidx.compose.ui.graphics.Path
@@ -468,13 +467,8 @@ private fun VoiceStar(level: Float, phase: Phase) {
         val c = center
         val r = size.minDimension / 2f
 
-        drawCircle(
-            brush = Brush.radialGradient(
-                listOf(starGold.copy(alpha = 0.18f + flare * 0.22f), Color.Transparent),
-                center = c, radius = r,
-            ),
-            radius = r, center = c,
-        )
+        // Flat tint disc, no gradient.
+        drawCircle(starGold.copy(alpha = 0.08f + flare * 0.10f), radius = r * 0.72f, center = c)
 
         if (phase == Phase.RECORDING) {
             repeat(3) { i ->

@@ -21,7 +21,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.DrawScope
@@ -495,14 +494,9 @@ private fun DrawScope.drawSky(
     val cx = core.x
     val cy = core.y
 
-    // Centre glow, breathing at 5s.
-    drawCircle(
-        brush = Brush.radialGradient(
-            listOf(palette.core.copy(alpha = 0.22f * coreGlow), Color.Transparent),
-            center = core, radius = size.minDimension * 0.62f,
-        ),
-        radius = size.minDimension * 0.62f, center = core,
-    )
+    // Centre wash, breathing at 5s: two flat tinted discs, no gradient.
+    drawCircle(palette.core.copy(alpha = 0.05f * coreGlow), radius = size.minDimension * 0.42f, center = core)
+    drawCircle(palette.core.copy(alpha = 0.06f * coreGlow), radius = size.minDimension * 0.24f, center = core)
 
     // Two dashed orbit rings, counter-rotating. The dash PHASE carries the
     // rotation — spinning a circle is a no-op, so a rotation transform would

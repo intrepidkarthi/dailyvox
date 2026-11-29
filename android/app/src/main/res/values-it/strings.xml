@@ -838,4 +838,8 @@
     <string name="theme_name_winter">Inverno</string>
     <string name="theme_name_christmas">Natale</string>
     <string name="insights_last_30_note_unread">Ogni stella è una sera in cui hai parlato. Stasera ti aspetta.</string>
+    <string-array name="daily_questions_daytime">
+        <item>Cosa hai in mente in questo momento?</item>
+        <item>Cosa vorresti posare oggi?</item>
+    </string-array>
 </resources>

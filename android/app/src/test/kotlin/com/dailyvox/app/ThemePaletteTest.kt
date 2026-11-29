@@ -7,6 +7,7 @@ import com.dailyvox.app.ui.theme.DvPalette
 import com.dailyvox.app.ui.theme.MoodColors
 import com.dailyvox.app.ui.theme.ThemeId
 import com.dailyvox.app.ui.theme.ThemeRelease
+import com.dailyvox.app.ui.theme.inkOn
 import com.dailyvox.app.ui.screens.themeNameRes
 import java.time.LocalDate
 import org.junit.Assert.assertFalse
@@ -168,5 +169,20 @@ class ThemePaletteTest {
             else assertTrue("${id.key} light ground $g", g > 0.6f)
             assertTrue("${id.key} sky ${p.night.ground.luminance()}", p.night.ground.luminance() < 0.2f)
         }
+    }
+
+    /** The mic glyph on Today's record button: 3:1 at least (WCAG 1.4.11,
+     *  non-text graphics), on the action disc at rest and the recording disc. */
+    @Test fun micGlyphClearsThreeToOne() {
+        val failures = mutableListOf<String>()
+        for (id in ThemeRelease.released) for (dark in listOf(false, true)) {
+            val p = paletteFor(id, dark)
+            val mode = if (dark) "night" else "day"
+            val rest = ratio(p.onAction, p.action)
+            val rec = ratio(inkOn(p.record), p.record)
+            if (rest < 3.0) failures += "${id.key}/$mode rest ${"%.2f".format(rest)}"
+            if (rec < 3.0) failures += "${id.key}/$mode recording ${"%.2f".format(rec)}"
+        }
+        assertTrue(failures.joinToString("\n"), failures.isEmpty())
     }
 }

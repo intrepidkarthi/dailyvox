@@ -791,4 +791,8 @@
     <string name="theme_name_winter">Winter</string>
     <string name="theme_name_christmas">Weihnachten</string>
     <string name="insights_last_30_note_unread">Jeder Stern ist ein Abend, an dem du gesprochen hast. Heute Abend wartet auf dich.</string>
+    <string-array name="daily_questions_daytime">
+        <item>Was beschäftigt dich gerade?</item>
+        <item>Was möchtest du heute ablegen?</item>
+    </string-array>
 </resources>

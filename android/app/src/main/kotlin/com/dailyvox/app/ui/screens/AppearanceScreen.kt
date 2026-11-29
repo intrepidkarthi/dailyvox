@@ -270,12 +270,18 @@ private fun ThemeTile(id: ThemeId, selected: Boolean, onClick: () -> Unit) {
             androidx.compose.foundation.Canvas(Modifier.matchParentSize()) {
                 drawTile(id, p, density)
             }
+            // The selected badge: page ink, ringed in the page ground, so it
+            // stands off any tile (Christmas's green band and lights, Winter's
+            // blue, High contrast's white) rather than matching it, as the
+            // theme's own action colour did on Christmas.
             if (selected) Box(
-                Modifier.align(Alignment.TopEnd).padding(5.dp).size(20.dp)
-                    .clip(CircleShape).background(scheme.primary),
+                Modifier.align(Alignment.TopEnd).padding(4.dp).size(24.dp)
+                    .clip(CircleShape).background(scheme.background)
+                    .padding(2.5.dp)
+                    .clip(CircleShape).background(scheme.onBackground),
                 contentAlignment = Alignment.Center,
             ) {
-                Text("✓", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = scheme.onPrimary)
+                Text("✓", fontSize = 12.sp, fontWeight = FontWeight.ExtraBold, color = scheme.background)
             }
         }
         Text(

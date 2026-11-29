@@ -19,7 +19,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.unit.dp
@@ -448,7 +447,7 @@ private fun MoodCurve(entries: List<Entry>) {
         val fill = Path().apply {
             addPath(line); lineTo(px(ys.size - 1), h); lineTo(0f, h); close()
         }
-        drawPath(fill, Brush.verticalGradient(listOf(accent.copy(alpha = 0.22f), Color.Transparent)))
+        drawPath(fill, accent.copy(alpha = 0.12f))   // flat wash, no gradient
         drawPath(line, accent, style = androidx.compose.ui.graphics.drawscope.Stroke(2.5f))
         drawLine(MaterialTheme.run { accent.copy(alpha = 0.18f) },
                  Offset(0f, py(0f)), Offset(w, py(0f)), strokeWidth = 1f)
