@@ -26,8 +26,20 @@ Spanish, French, Italian and Portuguese (Brazil) are machine drafts.
   stored theme outside it reads as Default.
 
 ### Fixed
-- High contrast by night: the mic on the yellow record button is black, not
-  white (1.4:1 before, 14.9:1 now).
+- **The record button's glyph reads at 3:1 or better in every theme.** By night
+  the mic on gold is now the theme's dark: navy on Default (white was 2.2:1),
+  black on High contrast's yellow (white was 1.4:1).
+- **Today's cards are never cut in half.** The cards above the question end at
+  a card's edge; on a small phone the weekly recap shows its short form and
+  today's entry two lines, and the rest is a scroll away.
+- **The question agrees with the greeting.** Before 17:00 the two questions
+  about tonight and tomorrow give way to neutral ones.
+
+### Changed (design)
+- **Flat colour everywhere on Today, the record dial, Twin and Insights.** The
+  record button's blur glow, the status-bar fade, the background blooms, the
+  primary button's gradient and glow, and the gradient bars and rings are flat
+  fills. Mood colours keep their hues.
 
 ## [Android 1.3] — languages, and share your sky
 
