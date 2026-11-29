@@ -2,6 +2,33 @@
 
 All notable changes to DailyVox are documented here.
 
+## [1.15.0] (iOS) — colour themes, and Christmas for the season
+
+Build 50. Unreleased; target submission around 2026-12-12. Default is still the
+default, so nobody's app changes on upgrade. The theme strings in German,
+Spanish, French, Italian and Portuguese (Brazil) are machine drafts.
+
+### Added
+- **Settings > Appearance.** One page with a live preview, the light/dark mode
+  (Auto, which follows the iPhone, Light, Dark and Sunset) and the themes as cards.
+  Choosing one re-colours the app at once, behind the sheet.
+- **Six colour themes:** Default, Sticker, High contrast, Mist, Paper notebook and
+  Winter. Flat colour only. Mood colours, share cards and PDF exports keep the
+  original look.
+- **Christmas, a seasonal theme**, offered in the picker from December 1 to
+  January 6 by local date. Chosen after the season, it stays until another theme
+  is picked, then leaves the picker until next December.
+
+### Changed
+- Twelve more themes are designed and in the code (Lotus, Sandalwood, Hush,
+  Spring, Summer, Monsoon, Autumn, Diwali, Holi, Pongal / Sankranti, Ramadan,
+  Eid) but not offered. One list (`ThemeID.released`) decides what ships; a
+  stored theme outside it reads as Default.
+
+### Fixed
+- High contrast by night: the mic on the yellow record button is black, not
+  white (1.4:1 before, 14.9:1 now).
+
 ## [Android 1.3] — languages, and share your sky
 
 versionCode 9. The app is now available in German, Spanish, French, Italian and
