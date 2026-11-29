@@ -1257,12 +1257,12 @@ struct TodayView: View {
                             .transition(.scale.combined(with: .opacity))
                     } else if recordingState == .processing {
                         ProgressView()
-                            .tint(.white)
+                            .tint(glyphOnGold)
                     } else {
                         // Mic icon
                         Image(systemName: "mic.fill")
                             .font(.dv(size: isIPad ? 34 : 28))
-                            .foregroundColor(.white)
+                            .foregroundColor(recordingState == .idle ? glyphOnGold : .white)
                             .transition(.scale.combined(with: .opacity))
                     }
                 }
@@ -1274,6 +1274,15 @@ struct TodayView: View {
         .onChange(of: recordingState) { _, newValue in
             recordingRingPulse = (newValue == .recording)
         }
+    }
+
+    /// The mic glyph on the button when it is gold (idle by night, and while
+    /// processing). White everywhere it always was, except High contrast by
+    /// night: its gold is #FFD60A, and white on that is 1.4:1. Black is 14:1.
+    private var glyphOnGold: Color {
+        let manager = ThemeManager.shared
+        let goldButton = recordingState == .processing || (recordingState == .idle && manager.isNight)
+        return goldButton && manager.appliedThemeID == .highContrast ? .black : .white
     }
 
     private var buttonColor: Color {
