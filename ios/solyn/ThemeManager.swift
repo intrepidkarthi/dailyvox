@@ -359,42 +359,9 @@ struct WarmBackground: View {
         ZStack {
             themeManager.backgroundColor
 
-            // High contrast is flat by definition: no tinted wash under text.
-            if ThemeManager.shared.appliedThemeID != .highContrast {
-                blooms
-            }
-        }
-        .ignoresSafeArea()
-    }
-
-    @ViewBuilder
-    private var blooms: some View {
-        Group {
-            // One warm bloom, placed where the light would come from. Night gets
-            // gold at low alpha (the sky glowing), day gets a paper warmth.
-            RadialGradient(
-                colors: [
-                    (themeManager.isNight ? DS.Palette.gold : DS.Palette.terracotta)
-                        .opacity(themeManager.isNight ? 0.10 : 0.16),
-                    Color.clear,
-                ],
-                center: UnitPoint(x: 0.85, y: 0.05),
-                startRadius: 20,
-                endRadius: 420
-            )
-
-            RadialGradient(
-                colors: [
-                    (themeManager.isNight ? DS.Palette.starBlue : DS.Palette.sage)
-                        .opacity(themeManager.isNight ? 0.06 : 0.04),
-                    Color.clear,
-                ],
-                center: UnitPoint(x: 0.1, y: 0.95),
-                startRadius: 10,
-                endRadius: 320
-            )
+            // Flat colour only: the warm radial blooms that sat here were
+            // gradients, and no screen has gradients any more.
         }
         .ignoresSafeArea()
     }
 }
-

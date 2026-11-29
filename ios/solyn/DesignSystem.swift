@@ -156,9 +156,10 @@ extension View {
     func dsShadowMedium() -> some View {
         shadow(color: Color(red: 0.357, green: 0.298, blue: 0.227).opacity(0.12), radius: 22, x: 0, y: 10)
     }
-    /// Accent glow (e.g., the record button).
+    /// Was a blurred coloured glow. Flat design has no glows: a hard offset
+    /// in the colour, no blur. `radius` is kept for call sites and ignored.
     func dsGlow(_ color: Color, radius: CGFloat = 18) -> some View {
-        shadow(color: color.opacity(0.45), radius: radius, x: 0, y: 8)
+        shadow(color: color.opacity(0.35), radius: 0, x: 0, y: 4)
     }
 }
 
@@ -251,12 +252,8 @@ struct DSPrimaryButtonStyle: ButtonStyle {
             .padding(.horizontal, DS.Space.xl)
             .frame(maxWidth: .infinity)
             .background(
-                Capsule().fill(
-                    LinearGradient(colors: [DS.Palette.sage, DS.Palette.sageDeep],
-                                   startPoint: .top, endPoint: .bottom)
-                )
+                Capsule().fill(configuration.isPressed ? DS.Palette.sageDeep : DS.Palette.sage)
             )
-            .dsGlow(DS.Palette.sage, radius: configuration.isPressed ? 6 : 16)
             .scaleEffect(configuration.isPressed ? 0.97 : 1)
             .animation(.spring(response: 0.3, dampingFraction: 0.7), value: configuration.isPressed)
     }

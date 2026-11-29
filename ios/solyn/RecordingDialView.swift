@@ -194,15 +194,14 @@ struct RecordingDialView: View {
         let c = CGPoint(x: size.width / 2, y: size.height / 2)
         let r = min(size.width, size.height) * 0.452      // 104/230, off the design
 
-        // Breathing glow, 2.4s.
+        // Breathing, 2.4s: a flat gold disc whose size and tint breathe. No
+        // radial fade (no gradients); the edge is hard.
         let glow = 0.5 + 0.5 * sin(t * Double.pi / 1.2)
-        let gRadius = r * 0.92 * CGFloat(1 + 0.18 * glow)
+        let gRadius = r * 0.80 * CGFloat(1 + 0.10 * glow)
         ctx.fill(
             Path(ellipseIn: CGRect(x: c.x - gRadius, y: c.y - gRadius,
                                    width: gRadius * 2, height: gRadius * 2)),
-            with: .radialGradient(
-                Gradient(colors: [DS.Palette.gold.opacity(0.55 - 0.40 * glow), .clear]),
-                center: c, startRadius: 0, endRadius: gRadius)
+            with: .color(DS.Palette.gold.opacity(0.10 + 0.06 * glow))
         )
 
         // 42 ticks, gold for each second earned.

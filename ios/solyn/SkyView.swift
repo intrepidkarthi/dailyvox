@@ -142,13 +142,12 @@ struct SkyView: View {
         // Never larger than the distance to the nearest edge, so the gradient
         // always reaches transparent before it reaches a boundary.
         let fits = min(centre.x, size.width - centre.x, centre.y, size.height - centre.y)
-        let glowR = min(minDim * 0.62, fits * 0.98)
+        let glowR = min(minDim * 0.30, fits * 0.98)
         context.fill(
             Circle().path(in: CGRect(x: centre.x - glowR, y: centre.y - glowR,
                                      width: glowR * 2, height: glowR * 2)),
-            with: .radialGradient(
-                Gradient(colors: [p.core.opacity(0.22 * coreGlow), .clear]),
-                center: centre, startRadius: 0, endRadius: glowR))
+            // Flat: one faint disc with a hard edge, no radial fade.
+            with: .color(p.core.opacity(0.08 * coreGlow)))
 
         // Two dashed orbit rings, counter-rotating. The dash PHASE carries the
         // rotation: rotating a circle is a no-op, so a rotation transform would

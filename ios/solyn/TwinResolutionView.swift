@@ -73,8 +73,7 @@ struct TwinResolutionCard: View {
             Circle().stroke(TR.sage.opacity(0.15), lineWidth: 6).frame(width: 58, height: 58)
             if let r = manager.resolution {
                 Circle().trim(from: 0, to: CGFloat(r))
-                    .stroke(LinearGradient(colors: [TR.sage, TR.gold], startPoint: .top, endPoint: .bottom),
-                            style: StrokeStyle(lineWidth: 6, lineCap: .round))
+                    .stroke(TR.sage, style: StrokeStyle(lineWidth: 6, lineCap: .round))
                     .rotationEffect(.degrees(-90))
                     .frame(width: 58, height: 58)
                 Text("\(Int((r * 100).rounded()))%")
@@ -163,8 +162,7 @@ struct TwinResolutionSheet: View {
                     .foregroundColor(.white)
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 16)
-                    .background(LinearGradient(colors: [TR.sage, TR.sage.opacity(0.85)],
-                                               startPoint: .leading, endPoint: .trailing))
+                    .background(TR.sage)
                     .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
             }
             .padding(.horizontal, 16).padding(.vertical, 8)
@@ -180,8 +178,7 @@ struct TwinResolutionSheet: View {
                 ZStack {
                     Circle().stroke(TR.sage.opacity(0.15), lineWidth: 12).frame(width: 150, height: 150)
                     Circle().trim(from: 0, to: CGFloat(r))
-                        .stroke(LinearGradient(colors: [TR.sage, TR.gold], startPoint: .top, endPoint: .bottom),
-                                style: StrokeStyle(lineWidth: 12, lineCap: .round))
+                        .stroke(TR.sage, style: StrokeStyle(lineWidth: 12, lineCap: .round))
                         .rotationEffect(.degrees(-90)).frame(width: 150, height: 150)
                     VStack(spacing: 2) {
                         Text("\(Int((r * 100).rounded()))%")

@@ -210,16 +210,7 @@ struct DigitalTwinView: View {
             ZStack {
                 // Dark celestial background
                 RoundedRectangle(cornerRadius: 24, style: .continuous)
-                    .fill(
-                        LinearGradient(
-                            colors: [
-                                DS.Palette.navy,
-                                DS.Palette.navy
-                            ],
-                            startPoint: .top,
-                            endPoint: .bottom
-                        )
-                    )
+                    .fill(DS.Palette.navy)
                     .frame(height: isIPad ? 260 : 200)
 
                 // Scattered dim stars
@@ -693,17 +684,7 @@ struct DigitalTwinView: View {
             HStack(spacing: 12) {
                 ZStack {
                     Circle()
-                        .fill(
-                            RadialGradient(
-                                colors: [
-                                    themeManager.accentColor.opacity(0.7),
-                                    themeManager.accentColor.opacity(0.3)
-                                ],
-                                center: .center,
-                                startRadius: 2,
-                                endRadius: 16
-                            )
-                        )
+                        .fill(themeManager.accentColor.opacity(0.55))
                         .frame(width: 32, height: 32)
 
                     Image(systemName: "bubble.left.and.bubble.right.fill")
@@ -754,13 +735,7 @@ struct DigitalTwinView: View {
                         .frame(height: 8)
 
                     RoundedRectangle(cornerRadius: 4)
-                        .fill(
-                            LinearGradient(
-                                colors: [themeManager.accentColor, DS.Palette.gold, themeManager.accentColor.opacity(0.6)],
-                                startPoint: .leading,
-                                endPoint: .trailing
-                            )
-                        )
+                        .fill(themeManager.accentColor)
                         .frame(width: geo.size.width * twin.summary.maturityLevel.progress, height: 8)
                 }
             }
@@ -998,13 +973,7 @@ struct DigitalTwinView: View {
             .padding(16)
             .background(
                 RoundedRectangle(cornerRadius: 16, style: .continuous)
-                    .fill(
-                        LinearGradient(
-                            colors: [DS.Palette.sage.opacity(0.4), DS.Palette.terracotta.opacity(0.3)],
-                            startPoint: .leading,
-                            endPoint: .trailing
-                        )
-                    )
+                    .fill(DS.Palette.sage.opacity(0.4))
                     .overlay(
                         RoundedRectangle(cornerRadius: 16, style: .continuous)
                             .stroke(DS.Palette.sage.opacity(0.3), lineWidth: 1)
@@ -1323,13 +1292,7 @@ struct DigitalTwinView: View {
                         .fill(DS.Palette.inkMute.opacity(0.2))
 
                     RoundedRectangle(cornerRadius: 4)
-                        .fill(
-                            LinearGradient(
-                                colors: [themeManager.accentColor, DS.Palette.gold],
-                                startPoint: .leading,
-                                endPoint: .trailing
-                            )
-                        )
+                        .fill(themeManager.accentColor)
                         .frame(width: geo.size.width * max(0.05, min(1, value)))
                 }
             }

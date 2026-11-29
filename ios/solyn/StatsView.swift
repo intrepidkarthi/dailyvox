@@ -492,12 +492,8 @@ struct StatsView: View {
                         Color.clear.frame(height: maxH)
                         if let mood = item.mood {
                             RoundedRectangle(cornerRadius: 4, style: .continuous)
-                                .fill(
-                                    LinearGradient(
-                                        colors: [mood.color, mood.color.opacity(0.75)],
-                                        startPoint: .top, endPoint: .bottom
-                                    )
-                                )
+                                // Flat: the mood's own hue, no fade.
+                                .fill(mood.color)
                                 // A suggested mood is drawn lighter: it counts,
                                 // but it is the words' reading, not the user's.
                                 .opacity(item.suggested ? 0.45 : 1)
