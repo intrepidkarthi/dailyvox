@@ -293,7 +293,7 @@ fun Modifier.themeHeader(bleed: Dp, bottomExtra: Dp = 10.dp): Modifier {
     if (!decorated(id, p) || id in setOf(ThemeId.DEFAULT, ThemeId.HIGH_CONTRAST)) return this
     if (id == ThemeId.STICKER) return this.drawBehind {
         // The streak column sits on a sunflower sticker: die-cut, hard shadow, a tilt.
-        val w = 116.dp.toPx(); val h = 62.dp.toPx()
+        val w = 116.dp.toPx(); val h = 70.dp.toPx()
         val tl = Offset(size.width - 44.dp.toPx() - w + 8.dp.toPx(), 7.dp.toPx())
         rotate(-3f, tl + Offset(w / 2, h / 2)) {
             val cr = CornerRadius(14.dp.toPx())
