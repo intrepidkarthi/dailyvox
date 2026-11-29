@@ -188,4 +188,54 @@ final class ThemePaletteTests: XCTestCase {
         XCTAssertEqual(AppTheme.decode("Sunset"), .sunset)
         XCTAssertEqual(AppTheme.decode("system"), .sunset)
     }
+
+    // MARK: - Record button
+
+    /// The glyph on the record button (mic, stop square, spinner) reads at
+    /// 3:1 or better (WCAG 1.4.11) on every shipped theme, light and dark, in
+    /// every state. Computed from the same palette data the button paints.
+    func testRecordButtonGlyphIsLegibleInEveryShippedTheme() {
+        for theme in ThemeID.released {
+            for isNight in [false, true] {
+                let p = theme.palette(isNight: isNight)
+                for state in RecordButtonState.allCases {
+                    let fill = p.recordFill(state, isNight: isNight)
+                    let glyph = p.glyph(on: fill)
+                    let r = ContrastMath.ratio(glyph, fill)
+                    XCTAssertGreaterThanOrEqual(r, 3,
+                        "\(theme.rawValue) \(isNight ? "dark" : "light") \(state): glyph \(String(glyph, radix: 16)) on \(String(fill, radix: 16)) is \(String(format: "%.2f", r)):1")
+                }
+            }
+        }
+    }
+
+    /// White stays white wherever it already read, so the day look of every
+    /// theme is unchanged; only gold (by night, and while processing) moves.
+    func testGlyphIsWhiteOnTheActionColourByDay() {
+        for theme in ThemeID.released {
+            let p = theme.palette
+            XCTAssertEqual(p.glyph(on: p.recordFill(.idle, isNight: false)), 0xFFFFFF, theme.rawValue)
+        }
+        let d = ThemeID.standard.palette
+        XCTAssertLessThan(ContrastMath.ratio(0xFFFFFF, d.gold), 3, "the case this exists for")
+        XCTAssertEqual(d.glyph(on: d.gold), d.navy)
+    }
+
+    // MARK: - Today's card window
+
+    func testCardWindowEndsAtACardEdge() {
+        // 150 + 12 + 300 = 462 > 400: only the first card shows whole.
+        XCTAssertEqual(TodayCardFit.windowHeight(available: 400, heights: [150, 300], spacing: 12), 151)
+        // Both fit.
+        XCTAssertEqual(TodayCardFit.windowHeight(available: 500, heights: [150, 300], spacing: 12), 463)
+        // A later small card that would fit is not skipped to: the window stops
+        // at the first card that does not fit, so order is kept.
+        XCTAssertEqual(TodayCardFit.windowHeight(available: 400, heights: [150, 300, 20], spacing: 12), 151)
+    }
+
+    func testCardWindowWithNothingOrAHugeFirstCard() {
+        XCTAssertEqual(TodayCardFit.windowHeight(available: 300, heights: [], spacing: 12), 300)
+        XCTAssertEqual(TodayCardFit.windowHeight(available: 300, heights: [480], spacing: 12), 300)
+        XCTAssertEqual(TodayCardFit.windowHeight(available: 0, heights: [100], spacing: 12), 0)
+    }
 }

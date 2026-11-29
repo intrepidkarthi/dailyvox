@@ -439,6 +439,35 @@ struct ThemePalette: Equatable {
     ]
 }
 
+// MARK: - The record button
+
+/// What the record button is doing, for its colours.
+enum RecordButtonState: CaseIterable {
+    case idle, recording, processing
+}
+
+extension ThemePalette {
+    /// The record button's flat fill: the action colour by day, gold by night
+    /// (green acts, gold by night — `DVTheme`), coral while recording, gold
+    /// while the words are being written down.
+    func recordFill(_ state: RecordButtonState, isNight: Bool) -> UInt32 {
+        switch state {
+        case .idle: return isNight ? gold : sage
+        case .recording: return coral
+        case .processing: return gold
+        }
+    }
+
+    /// The glyph on a filled control (the mic, the stop square, the spinner):
+    /// white wherever white reads at 3:1 or better (WCAG 1.4.11, non-text),
+    /// otherwise whichever of the theme's sky or ink reads better on it. Gold
+    /// is where white fails: on the default gold it is 2.2:1.
+    func glyph(on fill: UInt32) -> UInt32 {
+        if ContrastMath.ratio(0xFFFFFF, fill) >= 3 { return 0xFFFFFF }
+        return ContrastMath.ratio(navy, fill) >= ContrastMath.ratio(ink, fill) ? navy : ink
+    }
+}
+
 // MARK: - The palette in force
 
 /// What `DS.Palette` reads. The theme in force changes only when Settings
