@@ -85,7 +85,20 @@ struct AppearanceView: View {
     @ObservedObject private var themeManager = ThemeManager.shared
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
+    /// The theme chosen when this page opened. It stays on the page for the
+    /// visit even if it is out of season, so a card does not vanish from under
+    /// the finger that just tapped its neighbour; next visit it is gone.
+    @State private var keptOnOpen: ThemeID = ThemeManager.shared.themeID
+
     private var isNight: Bool { themeManager.isNight }
+
+    /// Released, in season, plus whatever is chosen now or was on opening.
+    private var offered: [ThemeID] {
+        let now = ThemeClock.now
+        let base = ThemeID.offered(on: now, keeping: themeManager.themeID)
+        let kept = ThemeID.offered(on: now, keeping: keptOnOpen)
+        return ThemeID.released.filter { base.contains($0) || kept.contains($0) }
+    }
     private var palette: ThemePalette { themeManager.themeID.palette(isNight: isNight) }
     private var c: ResolvedPalette { ResolvedPalette(palette, isNight: isNight) }
 
@@ -96,11 +109,11 @@ struct AppearanceView: View {
                 MiniTodayPreview(palette: palette, isNight: isNight, decor: themeManager.themeID.decor)
                     .frame(maxWidth: .infinity)
                     .accessibilityElement(children: .ignore)
-                    .accessibilityLabel("Preview of Today in the \(themeManager.themeID.displayName) theme")
+                    .accessibilityLabel(String(localized: "Preview of Today in the \(themeManager.themeID.displayName) theme", comment: "Settings > Appearance: VoiceOver label for the small picture of the Today screen at the top of the page. The placeholder is a theme name, e.g. 'Winter'."))
 
                 modePicker
 
-                ForEach(ThemeGroup.allCases) { group in
+                ForEach(ThemeGroup.allCases.filter { !$0.themes(in: offered).isEmpty }) { group in
                     themeRow(group)
                         .id(group)
                 }
@@ -125,8 +138,8 @@ struct AppearanceView: View {
 
     private var modePicker: some View {
         VStack(alignment: .leading, spacing: DS.Space.xs) {
-            sectionTitle("Mode")
-            Picker("Mode", selection: Binding(
+            sectionTitle(String(localized: "appearance.mode.title", defaultValue: "Mode", comment: "Settings > Appearance: heading over the Auto / Light / Dark / Sunset control. One word."))
+            Picker(String(localized: "appearance.mode.title", defaultValue: "Mode", comment: "Settings > Appearance: heading over the Auto / Light / Dark / Sunset control. One word."), selection: Binding(
                 get: { themeManager.selectedTheme },
                 set: { new in
                     withAnimation(.easeInOut(duration: 0.25)) { themeManager.selectedTheme = new }
@@ -150,11 +163,11 @@ struct AppearanceView: View {
 
     private func themeRow(_ group: ThemeGroup) -> some View {
         VStack(alignment: .leading, spacing: DS.Space.xs) {
-            sectionTitle(group.rawValue)
+            sectionTitle(group.title)
             ScrollViewReader { row in
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(alignment: .top, spacing: DS.Space.sm) {
-                    ForEach(group.themes) { theme in
+                    ForEach(group.themes(in: offered)) { theme in
                         ThemeCard(theme: theme,
                                   isSelected: themeManager.themeID == theme,
                                   labelColor: c.ink,
@@ -174,13 +187,27 @@ struct AppearanceView: View {
                 }
             }
             }
-            if group == .festivals {
-                Text("Festival themes can be used any time.")
+            if let note = seasonNote(group) {
+                Text(note)
                     .font(.dsCaption)
                     .foregroundColor(c.inkSoft)
                     .padding(.horizontal, DS.Space.md)
+                    .fixedSize(horizontal: false, vertical: true)
             }
         }
+    }
+
+    /// Under a row with a seasonal theme in it: when it is here, or, when it is
+    /// out of season and still chosen, that it stays until another is picked.
+    private func seasonNote(_ group: ThemeGroup) -> String? {
+        guard let theme = group.themes(in: offered).first(where: { $0.seasonalWindow != nil }),
+              let window = theme.seasonalWindow else { return nil }
+        let day = Date.FormatStyle().month(.wide).day()
+        let start = window.startDate.formatted(day), end = window.endDate.formatted(day)
+        if window.contains(ThemeClock.now) {
+            return String(localized: "\(theme.displayName) is here for the season, \(start) to \(end).", comment: "Settings > Appearance: note under the Festivals row while a seasonal theme is offered. First placeholder: theme name ('Christmas'). Second and third: the first and last days it is offered, already formatted as day and month ('1 December', '6 January').")
+        }
+        return String(localized: "\(theme.displayName) stays until you choose another theme. It comes back on \(start).", comment: "Settings > Appearance: note under the Festivals row when a seasonal theme is still chosen after its season. First placeholder: theme name ('Christmas'). Second: the day it is offered again, already formatted as day and month ('1 December').")
     }
 
     private func sectionTitle(_ s: String) -> some View {
@@ -244,8 +271,8 @@ struct ThemeCard: View {
         }
         .buttonStyle(.plain)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("\(theme.displayName) theme")
-        .accessibilityValue(isSelected ? "selected" : "")
+        .accessibilityLabel(String(localized: "\(theme.displayName) theme", comment: "Settings > Appearance: VoiceOver label for a theme card. The placeholder is the theme's name, e.g. 'Winter'."))
+        .accessibilityValue(isSelected ? String(localized: "appearance.card.selected.a11y", defaultValue: "Selected", comment: "Settings > Appearance: VoiceOver value read after a theme card's name when it is the chosen theme. One word.") : "")
         .accessibilityAddTraits(.isButton)
     }
 }
@@ -308,6 +335,10 @@ struct ThemeCardArt: View {
 /// A small, faithful sketch of the Today screen in a given palette: header,
 /// the latest entry, the mood chip, the question, the mic and the tab bar.
 struct MiniTodayPreview: View {
+    /// A Friday morning, 8:54, for the sketch's date line.
+    static let sampleDate: Date = Calendar(identifier: .gregorian)
+        .date(from: DateComponents(year: 2026, month: 11, day: 6, hour: 8, minute: 54)) ?? Date()
+
     let palette: ThemePalette
     let isNight: Bool
     var decor: ThemeDecor = ThemeDecor()
@@ -321,7 +352,7 @@ struct MiniTodayPreview: View {
                 VStack(alignment: .leading, spacing: 1) {
                     Text("Good morning").font(.dv(size: 11, weight: .bold, design: .rounded))
                         .foregroundColor(banded ? headInk : c.action)
-                    Text("Friday").font(.dv(size: 9))
+                    Text(MiniTodayPreview.sampleDate.formatted(.dateTime.weekday(.wide))).font(.dv(size: 9))
                         .foregroundColor(banded ? Color(hex: decor.bandInkSoft) : c.inkSoft)
                 }
                 Spacer()
@@ -330,7 +361,7 @@ struct MiniTodayPreview: View {
                         StreakMark(mark: decor.streak, colors: decor.motifColors.map { Color(hex: $0) })
                             .scaleEffect(0.55).frame(width: 15, height: 15)
                     }
-                    Text("33-day streak").font(.dv(size: 9, weight: .bold)).foregroundColor(headInk)
+                    Text("\(33)-day streak").font(.dv(size: 9, weight: .bold)).foregroundColor(headInk)
                 }
             }
             .padding(.horizontal, 12)
@@ -349,8 +380,8 @@ struct MiniTodayPreview: View {
             .padding(.top, -12)
 
             VStack(alignment: .leading, spacing: 3) {
-                Text("TODAY · 8:54 AM").font(.dv(size: 7, design: .monospaced)).foregroundColor(c.inkSoft)
-                Text("Sarah called on the drive home and I said it out loud.")
+                Text(verbatim: "\(String(localized: "TODAY")) · \(MiniTodayPreview.sampleDate.formatted(date: .omitted, time: .shortened))").font(.dv(size: 7, design: .monospaced)).foregroundColor(c.inkSoft)
+                Text("Sarah called on the drive home and I said it out loud.", comment: "Settings > Appearance: a made-up journal entry in the small picture of the Today screen. Keep the name Sarah. About 55 characters, two short lines.")
                     .font(.dv(size: 9)).foregroundColor(c.ink).lineLimit(2)
             }
             .padding(8)
@@ -363,14 +394,14 @@ struct MiniTodayPreview: View {
 
             HStack(spacing: 5) {
                 Circle().fill(DS.Brand.forest).frame(width: 7, height: 7)
-                Text("Feeling calm").font(.dv(size: 9, weight: .semibold)).foregroundColor(c.ink)
+                Text("Feeling \(Mood.calm.displayName.lowercased())").font(.dv(size: 9, weight: .semibold)).foregroundColor(c.ink)
                 Spacer()
             }
             .padding(.horizontal, 8).padding(.vertical, 6)
             .background(RoundedRectangle(cornerRadius: 8, style: .continuous)
                 .fill(isNight ? c.card : Color(hex: palette.tintSage)))
 
-            Text("How are things with Sarah?")
+            Text("How are things with Sarah?", comment: "Settings > Appearance: a sample question in the small picture of the Today screen, as the app would ask it. Keep the name Sarah. About 28 characters.")
                 .font(.dv(size: 12, weight: .bold, design: .rounded)).foregroundColor(c.ink)
                 .frame(maxWidth: .infinity)
                 .multilineTextAlignment(.center)
@@ -389,7 +420,7 @@ struct MiniTodayPreview: View {
                     .lineLimit(1).fixedSize()
                     .padding(.horizontal, 9).padding(.vertical, 5)
                     .background(Capsule().fill(c.action))
-                ForEach(["Journal", "Twin", "Ask"], id: \.self) { t in
+                ForEach([String(localized: "Journal"), String(localized: "Twin"), String(localized: "Ask")], id: \.self) { t in
                     Text(t).font(.dv(size: 8, weight: .medium)).foregroundColor(c.ink)
                         .frame(maxWidth: .infinity)
                 }

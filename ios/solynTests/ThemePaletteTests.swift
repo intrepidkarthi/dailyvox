@@ -23,6 +23,8 @@ final class ThemePaletteTests: XCTestCase {
     }
 
     func testEveryThemeIsReadable() {
+        // Every DEFINED theme, released or not: the unreleased ones are
+        // approved designs and must still be ready when they ship.
         var sets: [(String, ThemePalette, Double)] = ThemeID.allCases.map {
             ($0.displayName, $0.palette, $0 == .highContrast ? 7 : 4.5)
         }
@@ -57,6 +59,118 @@ final class ThemePaletteTests: XCTestCase {
         XCTAssertEqual(ThemeID(rawValue: "monsoon"), .monsoon)
         XCTAssertEqual(ThemeID.allCases.count, 19)
         XCTAssertEqual(ThemeGroup.allCases.flatMap(\.themes).count, ThemeID.allCases.count)
+    }
+
+    // MARK: - What 1.15 ships
+
+    private var gregorian: Calendar {
+        var c = Calendar(identifier: .gregorian)
+        c.timeZone = TimeZone(identifier: "Asia/Kolkata")!
+        return c
+    }
+
+    private func day(_ y: Int, _ m: Int, _ d: Int, hour: Int = 12) -> Date {
+        gregorian.date(from: DateComponents(year: y, month: m, day: d, hour: hour))!
+    }
+
+    /// The curated seven, in picker order. The other twelve stay defined.
+    func testReleasedListIsTheCuratedSeven() {
+        XCTAssertEqual(ThemeID.released, [.standard, .sticker, .highContrast,
+                                          .mist, .paperNotebook, .winter, .christmas])
+        XCTAssertEqual(ThemeID.allCases.filter { !$0.isReleased }.count, 12)
+        XCTAssertFalse(ThemeID.diwali.isReleased)
+        XCTAssertFalse(ThemeID.monsoon.isReleased)
+    }
+
+    func testOnlyChristmasIsSeasonal() {
+        XCTAssertEqual(ThemeID.released.filter { $0.seasonalWindow != nil }, [.christmas])
+        XCTAssertEqual(ThemeID.christmas.seasonalWindow, .christmas)
+    }
+
+    /// 1 December to 6 January, both ends included, across New Year.
+    func testChristmasWindowEdges() {
+        let w = SeasonalWindow.christmas
+        XCTAssertFalse(w.contains(day(2026, 11, 30, hour: 23), calendar: gregorian))
+        XCTAssertTrue(w.contains(day(2026, 12, 1, hour: 0), calendar: gregorian))
+        XCTAssertTrue(w.contains(day(2026, 12, 25), calendar: gregorian))
+        XCTAssertTrue(w.contains(day(2026, 12, 31, hour: 23), calendar: gregorian))
+        XCTAssertTrue(w.contains(day(2027, 1, 1, hour: 0), calendar: gregorian))
+        XCTAssertTrue(w.contains(day(2027, 1, 6, hour: 23), calendar: gregorian))
+        XCTAssertFalse(w.contains(day(2027, 1, 7, hour: 0), calendar: gregorian))
+        XCTAssertFalse(w.contains(day(2027, 7, 15), calendar: gregorian))
+    }
+
+    /// The window is a local date: the same instant can be in it in one
+    /// time zone and out of it in another.
+    func testWindowFollowsTheLocalDate() {
+        var utc = Calendar(identifier: .gregorian)
+        utc.timeZone = TimeZone(identifier: "UTC")!
+        var tokyo = Calendar(identifier: .gregorian)
+        tokyo.timeZone = TimeZone(identifier: "Asia/Tokyo")!
+        // 30 November 20:00 UTC is 1 December 05:00 in Tokyo.
+        let instant = utc.date(from: DateComponents(year: 2026, month: 11, day: 30, hour: 20))!
+        XCTAssertFalse(SeasonalWindow.christmas.contains(instant, calendar: utc))
+        XCTAssertTrue(SeasonalWindow.christmas.contains(instant, calendar: tokyo))
+    }
+
+    /// A window that does not wrap behaves as a plain range.
+    func testNonWrappingWindow() {
+        let w = SeasonalWindow(startMonth: 3, startDay: 10, endMonth: 3, endDay: 20)
+        XCTAssertFalse(w.contains(day(2027, 3, 9), calendar: gregorian))
+        XCTAssertTrue(w.contains(day(2027, 3, 10), calendar: gregorian))
+        XCTAssertTrue(w.contains(day(2027, 3, 20), calendar: gregorian))
+        XCTAssertFalse(w.contains(day(2027, 3, 21), calendar: gregorian))
+    }
+
+    func testPickerShowsChristmasOnlyInSeason() {
+        let six: [ThemeID] = [.standard, .sticker, .highContrast, .mist, .paperNotebook, .winter]
+        XCTAssertEqual(ThemeID.offered(on: day(2026, 11, 30), calendar: gregorian), six)
+        XCTAssertEqual(ThemeID.offered(on: day(2026, 12, 1), calendar: gregorian), six + [.christmas])
+        XCTAssertEqual(ThemeID.offered(on: day(2027, 1, 6), calendar: gregorian), six + [.christmas])
+        XCTAssertEqual(ThemeID.offered(on: day(2027, 1, 7), calendar: gregorian), six)
+    }
+
+    /// Still in Christmas after the season: it stays on offer while chosen,
+    /// and goes once something else is.
+    func testChristmasStaysWhileChosenAfterTheSeason() {
+        let jan7 = day(2027, 1, 7)
+        XCTAssertTrue(ThemeID.offered(on: jan7, calendar: gregorian, keeping: .christmas).contains(.christmas))
+        XCTAssertFalse(ThemeID.offered(on: jan7, calendar: gregorian, keeping: .winter).contains(.christmas))
+    }
+
+    /// Keeping an unreleased theme never puts it in the picker.
+    func testKeepingCannotSurfaceAnUnreleasedTheme() {
+        XCTAssertFalse(ThemeID.offered(on: day(2026, 12, 10), calendar: gregorian, keeping: .diwali).contains(.diwali))
+    }
+
+    func testStoredPreferenceFallsBackToDefault() {
+        XCTAssertEqual(ThemeID.fromStored(nil), .standard)
+        XCTAssertEqual(ThemeID.fromStored(""), .standard)
+        XCTAssertEqual(ThemeID.fromStored("nonsense"), .standard)
+        XCTAssertEqual(ThemeID.fromStored("diwali"), .standard)
+        XCTAssertEqual(ThemeID.fromStored("monsoon"), .standard)
+        XCTAssertEqual(ThemeID.fromStored("winter"), .winter)
+        XCTAssertEqual(ThemeID.fromStored("paperNotebook"), .paperNotebook)
+        // Out of season, but chosen: not taken away.
+        XCTAssertEqual(ThemeID.fromStored("christmas"), .christmas)
+    }
+
+    /// Every released theme name, group title and mode label is in the
+    /// catalog in all five shipped languages.
+    func testReleasedThemeStringsAreTranslated() throws {
+        let keys = ThemeID.released.map { "theme.name.\($0.rawValue == "default" ? "standard" : $0.rawValue)" }
+            + ["theme.group.bold", "theme.group.calm", "theme.group.seasons", "theme.group.festivals",
+               "appearance.mode.auto", "appearance.mode.light", "appearance.mode.dark",
+               "appearance.mode.sunset", "appearance.mode.title", "appearance.card.selected.a11y"]
+        for lang in ["de", "es", "fr", "it", "pt-BR"] {
+            let bundle = try XCTUnwrap(Bundle.main.path(forResource: lang, ofType: "lproj").flatMap(Bundle.init(path:)),
+                                       "no \(lang).lproj in the app")
+            for key in keys {
+                let v = bundle.localizedString(forKey: key, value: "<missing>", table: nil)
+                XCTAssertNotEqual(v, "<missing>", "\(lang): \(key)")
+                XCTAssertNotEqual(v, key, "\(lang): \(key)")
+            }
+        }
     }
 
     /// Mood colours are a record, not decoration: they do not follow the theme.

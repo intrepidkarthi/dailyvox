@@ -28,7 +28,21 @@ enum ThemeGroup: String, CaseIterable, Identifiable {
 
     var id: String { rawValue }
 
+    /// Every theme DEFINED in this group, released or not.
     var themes: [ThemeID] { ThemeID.allCases.filter { $0.group == self } }
+
+    /// The group's themes that are in `offered`, in `offered`'s order.
+    func themes(in offered: [ThemeID]) -> [ThemeID] { offered.filter { $0.group == self } }
+
+    /// The row heading on the Appearance page.
+    var title: String {
+        switch self {
+        case .bold: return String(localized: "theme.group.bold", defaultValue: "Bold", comment: "Settings > Appearance: heading over a row of theme cards (Default, Sticker, High contrast). One or two words.")
+        case .calm: return String(localized: "theme.group.calm", defaultValue: "Calm & soulful", comment: "Settings > Appearance: heading over a row of quiet, soft theme cards (Mist, Paper notebook). A few words.")
+        case .seasons: return String(localized: "theme.group.seasons", defaultValue: "Seasons", comment: "Settings > Appearance: heading over a row of theme cards named after seasons of the year (Winter). One word.")
+        case .festivals: return String(localized: "theme.group.festivals", defaultValue: "Festivals", comment: "Settings > Appearance: heading over a row of theme cards named after festivals (Christmas). One word.")
+        }
+    }
 }
 
 /// Stored by raw value, so the strings are part of the save format: add cases,
@@ -58,25 +72,25 @@ enum ThemeID: String, CaseIterable, Identifiable {
 
     var displayName: String {
         switch self {
-        case .standard: return "Default"
-        case .sticker: return "Sticker"
-        case .highContrast: return "High contrast"
-        case .mist: return "Mist"
-        case .lotus: return "Lotus"
-        case .sandalwood: return "Sandalwood"
-        case .hush: return "Hush"
-        case .paperNotebook: return "Paper notebook"
-        case .spring: return "Spring"
-        case .summer: return "Summer"
-        case .monsoon: return "Monsoon"
-        case .autumn: return "Autumn"
-        case .winter: return "Winter"
-        case .christmas: return "Christmas"
-        case .diwali: return "Diwali"
-        case .holi: return "Holi"
-        case .pongal: return "Pongal / Sankranti"
-        case .ramadan: return "Ramadan"
-        case .eid: return "Eid"
+        case .standard: return String(localized: "theme.name.standard", defaultValue: "Default", comment: "Settings > Appearance: name of a colour theme (the original DailyVox look), under its card. Short; the card is about 11 characters wide and wraps to two lines.")
+        case .sticker: return String(localized: "theme.name.sticker", defaultValue: "Sticker", comment: "Settings > Appearance: name of a colour theme (bold, playful, with outlined cards like die-cut stickers), under its card. Short; the card is about 11 characters wide and wraps to two lines.")
+        case .highContrast: return String(localized: "theme.name.highContrast", defaultValue: "High contrast", comment: "Settings > Appearance: name of a colour theme (black and white, for legibility), under its card. Short; the card is about 11 characters wide and wraps to two lines.")
+        case .mist: return String(localized: "theme.name.mist", defaultValue: "Mist", comment: "Settings > Appearance: name of a colour theme (soft blue-grey, like morning mist), under its card. Short; the card is about 11 characters wide and wraps to two lines.")
+        case .lotus: return "Lotus"  // i18n-ignore: not released yet; localize when it ships
+        case .sandalwood: return "Sandalwood"  // i18n-ignore: not released yet; localize when it ships
+        case .hush: return "Hush"  // i18n-ignore: not released yet; localize when it ships
+        case .paperNotebook: return String(localized: "theme.name.paperNotebook", defaultValue: "Paper notebook", comment: "Settings > Appearance: name of a colour theme (cream paper with ruled lines and a navy ink, like a school exercise book), under its card. Short; the card is about 11 characters wide and wraps to two lines.")
+        case .spring: return "Spring"  // i18n-ignore: not released yet; localize when it ships
+        case .summer: return "Summer"  // i18n-ignore: not released yet; localize when it ships
+        case .monsoon: return "Monsoon"  // i18n-ignore: not released yet; localize when it ships
+        case .autumn: return "Autumn"  // i18n-ignore: not released yet; localize when it ships
+        case .winter: return String(localized: "theme.name.winter", defaultValue: "Winter", comment: "Settings > Appearance: name of a colour theme (the season; cool blues with snow), under its card. Short; the card is about 11 characters wide and wraps to two lines.")
+        case .christmas: return String(localized: "theme.name.christmas", defaultValue: "Christmas", comment: "Settings > Appearance: name of a colour theme (the winter holiday, shown only in December and early January), under its card. Short; the card is about 11 characters wide and wraps to two lines.")
+        case .diwali: return "Diwali"  // i18n-ignore: not released yet; localize when it ships
+        case .holi: return "Holi"  // i18n-ignore: not released yet; localize when it ships
+        case .pongal: return "Pongal / Sankranti"  // i18n-ignore: not released yet; localize when it ships
+        case .ramadan: return "Ramadan"  // i18n-ignore: not released yet; localize when it ships
+        case .eid: return "Eid"  // i18n-ignore: not released yet; localize when it ships
         }
     }
 
@@ -97,6 +111,85 @@ enum ThemeID: String, CaseIterable, Identifiable {
         if self == .highContrast && isNight { return .highContrastNight }
         return palette
     }
+}
+
+// MARK: - What ships
+
+/// Part of the year, by LOCAL calendar date (month and day, both ends
+/// included). A window whose end comes before its start runs over New Year.
+struct SeasonalWindow: Equatable {
+    let startMonth: Int, startDay: Int
+    let endMonth: Int, endDay: Int
+
+    /// 1 December to 6 January.
+    static let christmas = SeasonalWindow(startMonth: 12, startDay: 1, endMonth: 1, endDay: 6)
+
+    func contains(_ date: Date, calendar: Calendar = .current) -> Bool {
+        let c = calendar.dateComponents([.month, .day], from: date)
+        guard let m = c.month, let d = c.day else { return false }
+        let today = m * 100 + d
+        let start = startMonth * 100 + startDay
+        let end = endMonth * 100 + endDay
+        return start <= end ? (today >= start && today <= end)
+                            : (today >= start || today <= end)
+    }
+
+    /// The first and last days as dates in a leap year, for showing them as
+    /// "1 December" in the reader's own format. The year is never shown.
+    var startDate: Date { Self.date(startMonth, startDay) }
+    var endDate: Date { Self.date(endMonth, endDay) }
+
+    private static func date(_ month: Int, _ day: Int) -> Date {
+        Calendar(identifier: .gregorian).date(from: DateComponents(year: 2000, month: month, day: day, hour: 12)) ?? Date()
+    }
+}
+
+extension ThemeID {
+    /// THE list of themes this release ships, in picker order. The picker,
+    /// the stored-preference check and anything else that offers a theme read
+    /// this and nothing else; the other cases above are approved designs kept
+    /// for later releases and cannot be reached.
+    static let released: [ThemeID] = [
+        .standard, .sticker, .highContrast,
+        .mist, .paperNotebook,
+        .winter,
+        .christmas,
+    ]
+
+    var isReleased: Bool { Self.released.contains(self) }
+
+    /// A theme offered only for part of the year; nil means all year.
+    var seasonalWindow: SeasonalWindow? {
+        switch self {
+        case .christmas: return .christmas
+        default: return nil
+        }
+    }
+
+    /// What the picker shows on `date`: every released theme that is in
+    /// season, plus `keeping` if it is released — so someone still in
+    /// Christmas on 7 January keeps seeing (and keeps) their theme, and it
+    /// goes from the picker once they have chosen another.
+    static func offered(on date: Date, calendar: Calendar = .current, keeping: ThemeID? = nil) -> [ThemeID] {
+        released.filter { theme in
+            theme == keeping || (theme.seasonalWindow?.contains(date, calendar: calendar) ?? true)
+        }
+    }
+
+    /// A stored theme, read back. Anything this release does not ship (a
+    /// later release's theme after a downgrade, a hand-edited value, junk)
+    /// is Default. A seasonal theme out of season is kept: it is not taken
+    /// away from someone who chose it.
+    static func fromStored(_ raw: String?) -> ThemeID {
+        guard let raw, let theme = ThemeID(rawValue: raw), theme.isReleased else { return .standard }
+        return theme
+    }
+}
+
+/// Today's date for the theme picker. Screenshot runs can pin it
+/// (`-ScreenshotDate`) so the Christmas frames can be taken in any month.
+enum ThemeClock {
+    static var now: Date { ScreenshotScene.pinnedDate ?? Date() }
 }
 
 // MARK: - Palette

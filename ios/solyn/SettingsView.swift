@@ -351,7 +351,7 @@ struct SettingsView: View {
                     VStack(alignment: .leading, spacing: 2) {
                         Text("Appearance")
                             .foregroundColor(theme.textColor)
-                        Text("\(themeManager.themeID.displayName) · \(themeManager.selectedTheme.label)")
+                        Text(verbatim: "\(themeManager.themeID.displayName) · \(themeManager.selectedTheme.label)")
                             .font(.dsCaption)
                             .foregroundColor(theme.secondaryTextColor)
                     }
@@ -362,7 +362,7 @@ struct SettingsView: View {
             }
             .accessibilityElement(children: .ignore)
             .accessibilityLabel("Appearance")
-            .accessibilityValue("\(themeManager.themeID.displayName) theme, \(themeManager.selectedTheme.label) mode")
+            .accessibilityValue(String(localized: "\(themeManager.themeID.displayName) theme, \(themeManager.selectedTheme.label) mode", comment: "Settings: VoiceOver value of the Appearance row. First placeholder: the colour theme's name ('Winter'). Second: the light/dark mode's name ('Auto', 'Light', 'Dark' or 'Sunset')."))
             .accessibilityAddTraits(.isButton)
         }
     }

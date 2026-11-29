@@ -30,7 +30,7 @@ enum AppTheme: String, CaseIterable, Identifiable {
     /// and must never be localized.
     var displayName: String {
         switch self {
-        case .auto: return String(localized: "Auto", comment: "Settings > Appearance: name of the mode that follows the phone's own light/dark setting. One word, about 8 characters.")
+        case .auto: return String(localized: "appearance.mode.auto", defaultValue: "Auto", comment: "Settings > Appearance: name of the mode that follows the phone's own light/dark setting. One short word; it shares a segmented control with Light, Dark and Sunset.")
         case .day: return String(localized: "Day", comment: "Settings > Appearance: name of the light theme, under its swatch. One word, about 8 characters.")
         case .night: return String(localized: "Night", comment: "Settings > Appearance: name of the dark theme, under its swatch. One word, about 8 characters.")
         case .sunset: return String(localized: "Sunset", comment: "Settings > Appearance: name of the warm theme, under its swatch. One word, about 8 characters.")
@@ -51,10 +51,10 @@ enum AppTheme: String, CaseIterable, Identifiable {
     /// What the mode control says. Stored values stay Day/Night.
     var label: String {
         switch self {
-        case .auto: return String(localized: "Auto", comment: "Settings > Appearance: name of the mode that follows the phone's own light/dark setting. One word, about 8 characters.")
-        case .day: return String(localized: "Light", comment: "Settings > Appearance: segmented control, the always-light mode. One short word.")
-        case .night: return String(localized: "Dark", comment: "Settings > Appearance: segmented control, the always-dark mode. One short word.")
-        case .sunset: return String(localized: "Sunset", comment: "Settings > Appearance: name of the warm theme, under its swatch. One word, about 8 characters.")
+        case .auto: return String(localized: "appearance.mode.auto", defaultValue: "Auto", comment: "Settings > Appearance: name of the mode that follows the phone's own light/dark setting. One short word; it shares a segmented control with Light, Dark and Sunset.")
+        case .day: return String(localized: "appearance.mode.light", defaultValue: "Light", comment: "Settings > Appearance: segmented control, the always-light mode. One short word; it shares the control with Auto, Dark and Sunset.")
+        case .night: return String(localized: "appearance.mode.dark", defaultValue: "Dark", comment: "Settings > Appearance: segmented control, the always-dark mode. One short word; it shares the control with Auto, Light and Sunset.")
+        case .sunset: return String(localized: "appearance.mode.sunset", defaultValue: "Sunset", comment: "Settings > Appearance: segmented control, the mode that is light by day and dark after sunset. One short word; it shares the control with Auto, Light and Dark.")
         }
     }
 
@@ -291,7 +291,8 @@ final class ThemeManager: ObservableObject {
     private init() {
         let saved = defaults.string(forKey: themeKey) ?? AppTheme.sunset.rawValue
         self.selectedTheme = AppTheme.decode(saved)
-        let colour = ThemeID(rawValue: defaults.string(forKey: colourThemeKey) ?? "") ?? .standard
+        // Only a theme this release ships; anything else is Default.
+        let colour = ThemeID.fromStored(defaults.string(forKey: colourThemeKey))
         self.themeID = colour
         self.appliedThemeID = colour
         DVFont.nunitoWeightBoost = colour == .sticker ? 100 : 0
