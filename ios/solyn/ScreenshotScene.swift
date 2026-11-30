@@ -31,6 +31,14 @@ enum ScreenshotScene: String {
     /// Today with the typed composer open and a line already written: the
     /// "I can't talk right now" frame (1.12).
     case typing
+    /// 1.16: the Your year calendar over Today.
+    case yourYear
+    /// 1.16: Settings opened on the Privacy check page.
+    case privacyCheck
+    /// 1.16: the typed composer with the Seal sheet open.
+    case seal
+    /// 1.16: Today with an opened time capsule first (no entry today).
+    case capsule
 
     /// A canned query, so the search and Ask frames show a real answer rather
     /// than an empty field. Deliberately a sentence — the semantic index ranks
