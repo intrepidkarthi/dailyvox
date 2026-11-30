@@ -38,6 +38,9 @@ struct RecordingDialView: View {
     let onDiscard: () -> Void
     let onPause: () -> Void
     let onResume: () -> Void
+    /// 1.16: stop, and save this recording as a sealed time capsule (the
+    /// Seal sheet follows). Nil hides the control.
+    var onSeal: (() -> Void)? = nil
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
@@ -275,7 +278,7 @@ struct RecordingDialView: View {
     // MARK: - Controls
 
     private var controls: some View {
-        HStack(alignment: .top, spacing: 20) {
+        HStack(alignment: .top, spacing: onSeal == nil ? 20 : 14) {
             dialAction(label: String(localized: "Discard", comment: "Recording dial (full screen while speaking): label under the small button that throws the recording away. One word, about 10 characters."), action: onDiscard) {
                 Text("\u{2715}")
                     .font(.dv(size: 15))
@@ -328,6 +331,17 @@ struct RecordingDialView: View {
                         }
                     }
                 }
+            }
+
+            if let onSeal {
+                dialAction(label: String(localized: "Seal it", comment: "Typed-entry sheet and recording dial: control that saves the entry as a time capsule, opened on a later date. Two short words."),
+                           action: onSeal) {
+                    Image(systemName: "lock.fill")
+                        .font(.dv(size: 15, weight: .semibold))
+                        .foregroundColor(DS.Palette.navyText.opacity(0.8))
+                }
+                .accessibilityHint(Text("Stops recording and saves it sealed until a date you choose."))
+                .accessibilityIdentifier("dialSeal")
             }
         }
         .frame(maxWidth: .infinity)

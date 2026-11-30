@@ -67,7 +67,9 @@ extension QuestionSource {
     /// app must not ask after a name from words someone threw away.
     static func snapshots<S: Sequence>(of entries: S) -> [QuestionSource] where S.Element == DiaryEntry {
         entries.compactMap { entry in
+            // A sealed time capsule grounds no question until it opens.
             guard !entry.isDeleted, entry.managedObjectContext != nil,
+                  entry.isReadable(),
                   let id = entry.id, let date = entry.date,
                   let text = entry.text, !text.isEmpty
             else { return nil }

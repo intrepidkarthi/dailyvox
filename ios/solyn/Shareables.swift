@@ -145,7 +145,8 @@ enum Shareables {
             .topNodes(ofType: .person, limit: 40)
             .map(\.label)
 
-        return entries.map { entry -> Fact in
+        // A sealed time capsule is on no card until it opens.
+        return entries.readable().map { entry -> Fact in
             let body = entry.text ?? ""
             let when = entry.date ?? Date()
             return Fact(

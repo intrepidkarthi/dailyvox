@@ -347,11 +347,15 @@ struct TimelineView: View {
                                     } label: { EmptyView() }
                                         .opacity(0)
 
-                                    EntryRowView(
-                                        entry: entry,
-                                        searchText: searchText,
-                                        dateString: entryDateString(entry)
-                                    )
+                                    if entry.isSealed {
+                                        SealedEntryRow(entry: entry)
+                                    } else {
+                                        EntryRowView(
+                                            entry: entry,
+                                            searchText: searchText,
+                                            dateString: entryDateString(entry)
+                                        )
+                                    }
                                 }
                                 .listRowSeparator(.hidden)
                             }
@@ -410,7 +414,7 @@ struct TimelineView: View {
                 // demonstrating nothing.
                 let known = DigitalTwinEngine.shared.knowledgeGraph
                     .topNodes(ofType: .person, limit: 40).map(\.label)
-                screenshotEntry = entries.max {
+                screenshotEntry = entries.readable().max {
                     EntityMatch.present(known, in: $0.text ?? "").count
                         < EntityMatch.present(known, in: $1.text ?? "").count
                 } ?? entries.first
@@ -895,6 +899,14 @@ struct TimelineView: View {
     private var filteredEntries: [DiaryEntry] {
         entries.filter { entry in
             guard let entryDate = entry.date else { return false }
+
+            // A sealed time capsule is a locked card in the plain list and
+            // nothing more: no search, filter or star ever reads it.
+            if entry.isSealed {
+                return searchText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+                    && journalFilter == .all && !showStarredOnly && selectedMoodFilter == nil
+                    && startDate == nil && endDate == nil
+            }
             
             // B3's chips first — they are the coarse cut.
             if !matchesJournalFilter(entry) { return false }

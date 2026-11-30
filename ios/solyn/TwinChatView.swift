@@ -630,7 +630,8 @@ struct TwinChatView: View {
     private func entry(for idString: String) -> DiaryEntry? {
         guard let uuid = UUID(uuidString: idString) else { return nil }
         let request = NSFetchRequest<DiaryEntry>(entityName: "DiaryEntry")
-        request.predicate = NSPredicate(format: "id == %@", uuid as CVarArg)
+        // Never a sealed time capsule, even if an index still knew it.
+        request.predicate = SealedFilter.readable(NSPredicate(format: "id == %@", uuid as CVarArg))
         request.fetchLimit = 1
         return (try? viewContext.fetch(request))?.first
     }

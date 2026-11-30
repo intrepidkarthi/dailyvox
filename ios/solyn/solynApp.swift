@@ -107,6 +107,12 @@ struct DailyVoxApp: App {
                     // widget, an import) gets its reminder withdrawn.
                     ReminderManager.shared.refresh(
                         in: persistenceController.container.viewContext)
+                    // 1.16 time capsules: hand any that opened to the Twin,
+                    // and re-arm their notifications (a reboot or a restore
+                    // can lose them; the capsule itself opens regardless).
+                    TimeCapsule.releaseOpened(in: persistenceController.container.viewContext)
+                    ReminderManager.shared.rearmCapsules(
+                        in: persistenceController.container.viewContext)
                     // Check if launched from Siri shortcut to record
                     checkForSiriRecordingIntent()
                     // Refresh the persistent streak Live Activity (if opted in)

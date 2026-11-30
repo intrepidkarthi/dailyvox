@@ -48,7 +48,17 @@ struct EntryDetailView: View {
         _selectedMood = State(initialValue: Mood(rawValue: moodString) ?? .none)
     }
 
+    /// A sealed time capsule shows only its locked page, whichever way it
+    /// was reached: the words are not drawn until it opens (`SealedFilter`).
     var body: some View {
+        if entry.isSealed {
+            SealedEntryView(entry: entry)
+        } else {
+            detailBody
+        }
+    }
+
+    private var detailBody: some View {
         ZStack {
             WarmBackground()
 

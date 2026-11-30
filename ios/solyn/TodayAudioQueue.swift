@@ -54,7 +54,8 @@ final class TodayAudioQueue: NSObject, ObservableObject, AVAudioPlayerDelegate {
         let cal = Calendar.current
         let start = cal.startOfDay(for: Date())
         let request = NSFetchRequest<DiaryEntry>(entityName: "DiaryEntry")
-        request.predicate = NSPredicate(format: "date >= %@", start as NSDate)
+        // A sealed time capsule's audio does not play until it opens.
+        request.predicate = SealedFilter.readable(NSPredicate(format: "date >= %@", start as NSDate))
         request.sortDescriptors = [NSSortDescriptor(key: "date", ascending: true)]
 
         let base = FileManager.default

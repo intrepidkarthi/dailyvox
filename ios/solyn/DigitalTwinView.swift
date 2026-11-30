@@ -39,6 +39,8 @@ struct DigitalTwinView: View {
 
     @FetchRequest(
         sortDescriptors: [NSSortDescriptor(keyPath: \DiaryEntry.date, ascending: false)],
+        // Sealed time capsules are not read here until they open.
+        predicate: SealedFilter.readablePredicate(),
         animation: .default)
     private var entries: FetchedResults<DiaryEntry>
 
