@@ -129,6 +129,27 @@ struct PersistenceController {
             // Refresh the view context when remote changes arrive
             viewContext.refreshAllObjects()
         }
+
+        // 1.16 Privacy check: the last time a sync with iCloud actually
+        // finished, so the page can state it instead of implying it.
+        NotificationCenter.default.addObserver(
+            forName: NSPersistentCloudKitContainer.eventChangedNotification,
+            object: container,
+            queue: .main
+        ) { note in
+            guard let event = note.userInfo?[NSPersistentCloudKitContainer.eventNotificationUserInfoKey]
+                    as? NSPersistentCloudKitContainer.Event,
+                  event.type != .setup, event.succeeded, let end = event.endDate
+            else { return }
+            UserDefaults.standard.set(end, forKey: PersistenceController.lastCloudSyncKey)
+        }
+    }
+
+    /// When a CloudKit import or export last finished successfully.
+    static let lastCloudSyncKey = "lastCloudSyncAt"
+
+    static var lastCloudSync: Date? {
+        UserDefaults.standard.object(forKey: lastCloudSyncKey) as? Date
     }
 
     /// Check if CloudKit should be enabled (requires both iCloud availability and user preference)
