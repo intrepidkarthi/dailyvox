@@ -133,7 +133,6 @@ WHAT ELSE IS IN IT
 • Optional evening reminder
 • App lock with your fingerprint, face, or device PIN
 • Export as PDF or readable JSON, and an encrypted backup you control
-• Your backup opens on an iPhone too — the format is identical on both
 
 FREE, AND OPEN
 
