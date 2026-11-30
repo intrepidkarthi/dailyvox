@@ -32,7 +32,7 @@ Play shows above the fold.
 **Paste this:**
 
 ```
-Private on-device audio diary. No internet permission: check it in app info.
+Private on-device audio diary. No internet permission, so your words stay put.
 ```
 
 *Why:* Play shows this above the fold, before anyone taps *Read more*, so it
@@ -61,16 +61,16 @@ Speak English, German, Spanish, French, Italian or Brazilian Portuguese.
 
 WHY YOU CAN BELIEVE THAT
 
-Most journal apps promise privacy. This one can be checked in ten seconds,
-without trusting a word of this page:
+Most journal apps promise privacy. This one can be checked without trusting a
+word of this page:
 
-• Open Android Settings → Apps → DailyVox → Permissions.
-• There is no internet permission there. Not "unused" — absent.
+• The app's permission list is public: its manifest is on GitHub. Internet is
+  not on it. Not "unused" — absent.
 • An app cannot use a permission it does not hold. Not through a bug, not
   through an update, not if someone forks it.
 
-Then turn on airplane mode and record an entry. Everything still works, because
-there is no server to be cut off from.
+Or skip the code: turn on airplane mode and record an entry. Everything still
+works, because there is no server to be cut off from.
 
 The complete list of what DailyVox asks for:
 • Microphone — to hear you
@@ -133,7 +133,6 @@ WHAT ELSE IS IN IT
 • Optional evening reminder
 • App lock with your fingerprint, face, or device PIN
 • Export as PDF or readable JSON, and an encrypted backup you control
-• Your backup opens on an iPhone too — the format is identical on both
 
 FREE, AND OPEN
 
