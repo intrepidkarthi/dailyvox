@@ -2,6 +2,59 @@
 
 All notable changes to DailyVox are documented here.
 
+## [1.16.0] (iOS) — mood check-in and Your year, Privacy check, time capsules
+
+Build 51. Unreleased; build in December, submit in January. Cut from the 1.15.0
+branch (themes included). New strings in German, Spanish, French, Italian and
+Portuguese (Brazil) are machine drafts, marked for review. **CloudKit: the record
+type `CD_MoodCheckIn` and the field `CD_opensOn` must be deployed to Production
+before release.**
+
+### Added
+- **Mood check-in on the Speak screen.** One tap records today's mood, without
+  recording or typing; at most one per local day, and another tap replaces it
+  (tapping the chosen mood takes it back). A check-in is its own record, never an
+  empty entry, and it does not count toward the streak.
+- **Your year.** One cell per day of the year, swipe for earlier years, coloured
+  by the mood the person chose: the day's check-in, otherwise the mood on that
+  day's latest entry (or their self-label). Never a suggested mood. Mood colours
+  are fixed; everything around them follows the theme. Tap a day for its
+  check-in and entries.
+- **Settings > Privacy check.** Facts read from the iPhone when the page opens:
+  on-device speech (and whether the model for your language is installed), iCloud
+  Sync off or on with the last finished sync, where entries live, Health data
+  never in iCloud, the privacy manifest read from the app bundle, the current
+  microphone, speech and notification permissions, and a plain statement that
+  iOS has no internet permission to show. Links to export and delete everything.
+- **Seal it (time capsules).** From the typed composer or the recording dial, an
+  entry can be sealed for 1 month, 6 months, 1 year or a picked day. Until then it
+  is a locked card in the Journal ("Sealed until …": no words, mood, audio or
+  preview) and nothing reads it: search, Ask, the Twin, mood trends and insights,
+  the weekly recap, "A week ago", "On this day", the question of the day, share
+  cards, Siri, widgets, Play today and Your year all skip it (`SealedFilter`).
+  On the day it opens it comes back on the Speak screen, with a local
+  notification at 09:00 if notifications are already allowed (re-armed at every
+  launch). "Open early" is behind a confirmation. It is hidden, not encrypted.
+- **Backups carry both.** `opensOn` on each entry and a top-level `moodCheckIns`
+  array, ISO 8601 dates as before; both optional, so older backups decode
+  unchanged and older builds ignore them. Import also reads DailyVox for Android's
+  file (epoch-millisecond dates, no ids), so check-ins restore across platforms.
+
+### Changed
+- Core Data: new entity `MoodCheckIn` and optional `DiaryEntry.opensOn`
+  (lightweight migration, CloudKit-compatible). An older build syncing the same
+  data shows a sealed entry unsealed.
+- Readable exports (text, Markdown, CSV, PDF) print a sealed entry as
+  "Sealed until …" instead of its words; the JSON and encrypted backups keep it
+  in full. The research export leaves it out until it opens.
+- Delete everything now also deletes check-ins.
+
+### Fixed
+- **iCloud wording.** The iCloud Sync footer said the data was something "only
+  you can access", and the Privacy footer said "encrypted with your Apple ID".
+  Without Advanced Data Protection neither is true; both now say "Encrypted by
+  Apple; end-to-end only with Advanced Data Protection."
+
 ## [1.15.0] (iOS) — colour themes, and Christmas for the season
 
 Build 50. Unreleased; target submission around 2026-12-12. Default is still the

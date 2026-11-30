@@ -1,0 +1,35 @@
+DailyVox 1.16.0 (build 51) — notes for review
+
+WHAT CHANGED IN THIS BUILD
+
+1. MOOD CHECK-IN AND "YOUR YEAR". The Speak screen has a row of mood icons: one tap records today's mood without recording or typing. One check-in per day; tapping another mood replaces it, tapping the same one removes it. "Your year" (link on that card) is a calendar with one cell per day, coloured by the mood the user chose: the day's check-in, otherwise the mood they picked on that day's latest entry. Suggested moods are never shown. It is the user's own label, not mood analysis. A check-in does not count toward the speaking streak.
+
+2. PRIVACY CHECK. Settings (the "..." button on the Speak screen) > Privacy check: a page of facts read from the device when it opens. Speech recognition is on-device only (and whether the on-device model for the chosen language is installed); iCloud Sync off, or on with the last time a sync finished; where entries live; Health data never in iCloud; the privacy manifest's tracking flag and counts, read from the app bundle; the current microphone, speech and notification permission states. It says plainly that iOS has no internet permission to show. It links to Export and to Delete everything (with a confirmation).
+
+3. TIME CAPSULE ("Seal it"). In the typed composer ("I can't talk right now" > Seal it) or on the recording screen (Seal it button), an entry can be saved sealed for 1 month, 6 months, 1 year or a picked date. A sealed entry is HIDDEN, NOT ENCRYPTED UNTIL THE DATE: the text is stored like any other entry, and the Journal shows a locked card ("Sealed until <date>") with an "Open early" button behind a confirmation. Until it opens, search, Ask, the Twin, mood trends, the weekly recap, "A week ago", "On this day", share cards, widgets and Your year all skip it. On the date it appears on the Speak screen, and a local notification is shown only if notifications are already allowed (sealing never asks). Quickest test: Seal it > Pick a date > tomorrow, then open the locked card and Open early.
+
+ICLOUD WORDING FIX. The iCloud Sync footer said the data was something "only you can access". Without Advanced Data Protection that is not true, so it now reads "Encrypted by Apple; end-to-end only with Advanced Data Protection," as the sync details already did.
+
+DATA AND CLOUDKIT. The Core Data model adds a MoodCheckIn entity (CloudKit record type CD_MoodCheckIn) and an optional opensOn date on DiaryEntry (CloudKit field CD_opensOn). Both are deployed to the Production schema. Lightweight migration; existing entries are unchanged. A device still on 1.15 syncing the same iCloud data would show a sealed entry unsealed; the backup file carries the new fields as optional keys, and older builds ignore them.
+
+Everything from 1.15.0 is unchanged: colour themes (Settings > Appearance; Christmas only from December 1 to January 6), six languages, Settings > "Language you speak". New text is in all six languages.
+
+SPEECH IS TRANSCRIBED ON THE DEVICE, ALWAYS
+
+requiresOnDeviceRecognition everywhere. Without an on-device model the recording is kept without a transcript; the user can type instead. Intended.
+
+ICLOUD SYNC
+
+Off by default for new installs. When on, data syncs through the user's own private iCloud database; DailyVox has no server. No analytics, no advertising identifiers, no third-party SDKs, no accounts. PrivacyInfo.xcprivacy declares no tracking and no collected data.
+
+HEALTH (UNCHANGED)
+
+HealthKit data is read only with permission, reviewed before it is kept, and never leaves the device.
+
+PERMISSIONS (ALL OPTIONAL EXCEPT MICROPHONE AND SPEECH)
+
+Microphone, Speech recognition (on-device), Notifications (daily reminder; time-capsule note if already allowed), Face ID (app lock), HealthKit, Motion, Photo library and Apple Music (optional "Your Day" labels). No new permissions or entitlements in this build.
+
+TEST ACCOUNT
+
+None required. No accounts, no server. Launch and record.
