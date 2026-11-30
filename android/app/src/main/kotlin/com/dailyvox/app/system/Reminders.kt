@@ -217,7 +217,7 @@ object Reminders {
                     // Read at fire time from the live table, so an entry
                     // deleted since the alarm was set is never quoted.
                     val quote = if (kind == ReminderPlan.Kind.DAILY && prefs.getBoolean(PREF_QUOTE_PAST, false))
-                        runCatching { Resurface.weekAgo(all, now, zone)?.excerpt }.getOrNull()
+                        runCatching { Resurface.weekAgo(Sealed.readable(all, now), now, zone)?.excerpt }.getOrNull()
                     else null
                     if (!spokenToday) notify(context, kind, quote)
                     // The chain: one alarm at a time, so the next one is set

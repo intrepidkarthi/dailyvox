@@ -39,13 +39,27 @@ fun JournalScreen(
     onOpen: (Entry) -> Unit,
     onSpeak: () -> Unit = {},
     onAsk: () -> Unit = {},
+    /** "Open early" on a sealed card, after its confirmation (1.5). */
+    onOpenEarly: (Entry) -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
     val context = androidx.compose.ui.platform.LocalContext.current
+    // Sealed entries show here as locked cards and nowhere else. Everything
+    // that reads words, moods or audio on this screen reads [readable].
+    val now = System.currentTimeMillis()
+    val readable = remember(entries, now / 60_000) { com.dailyvox.app.system.Sealed.readable(entries, now) }
+    var confirmOpen by remember { mutableStateOf<Entry?>(null) }
+    confirmOpen?.let { e ->
+        OpenEarlyDialog(
+            opensOn = e.opensOn ?: 0L,
+            onOpen = { confirmOpen = null; onOpenEarly(e) },
+            onDismiss = { confirmOpen = null },
+        )
+    }
     // The strongest finding the Twin has, computed from the same code Insights
     // uses rather than a second copy of the thresholds. Null until the data
     // carries one, which is the point of the gates in Patterns.
-    val noticed = remember(entries) { noticedPatterns(entries).firstOrNull() }
+    val noticed = remember(readable) { noticedPatterns(readable).firstOrNull() }
     val queue = remember { com.dailyvox.app.audio.AudioQueue() }
     var playingToday by remember { mutableStateOf(false) }
     DisposableEffect(Unit) { onDispose { queue.stop() } }
@@ -77,13 +91,13 @@ fun JournalScreen(
     // Same construction as SpeakScreen: one instance per screen, remembered.
     val haptics = remember { com.dailyvox.app.system.Haptics(context) }
 
-    val shown = remember(entries, filter) {
+    val shown = remember(entries, readable, filter) {
         when (filter) {
             // Only entries whose names the gate can read (B-5): a German row
             // saved before 1.3 can still carry capitalised nouns as people.
-            "People" -> entries.filter { com.dailyvox.app.system.ReadingLanguage.people(it).isNotEmpty() }
-            "Mood" -> entries.filter { v -> com.dailyvox.app.system.ReadingLanguage.valence(v)?.let { kotlin.math.abs(it) > 0.25f } == true }
-            "Body" -> entries.filter { it.sleepHours != null }
+            "People" -> readable.filter { com.dailyvox.app.system.ReadingLanguage.people(it).isNotEmpty() }
+            "Mood" -> readable.filter { v -> com.dailyvox.app.system.ReadingLanguage.valence(v)?.let { kotlin.math.abs(it) > 0.25f } == true }
+            "Body" -> readable.filter { it.sleepHours != null }
             else -> entries
         }
     }
@@ -103,7 +117,7 @@ fun JournalScreen(
             // none, and a "Play today · 0:00" pill for them played nothing.
             // Local day, not UTC day: in India the UTC boundary falls at 05:30.
             val today = java.time.LocalDate.now()
-            val todays = entries.filter {
+            val todays = readable.filter {
                 !it.audioPath.isNullOrBlank() && java.time.Instant.ofEpochMilli(it.createdAt)
                     .atZone(java.time.ZoneId.systemDefault()).toLocalDate() == today
             }
@@ -278,7 +292,8 @@ fun JournalScreen(
                 }
                 items(monthEntries, key = { it.id }, contentType = { "entry" }) { e ->
                     Column(Modifier.animateItem()) {
-                        EntryCard(e) { onOpen(e) }
+                        if (com.dailyvox.app.system.Sealed.isSealed(e, now)) SealedCard(e) { confirmOpen = e }
+                        else EntryCard(e) { onOpen(e) }
                         // Sits under the newest entry rather than at the top: it is a
                         // remark about the timeline, and above it, it reads as chrome.
                         if (e.id == newestId) noticed?.let { n ->

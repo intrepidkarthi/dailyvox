@@ -51,6 +51,12 @@ class MicPermission internal constructor(
      * cannot satisfy is worse than a journal with no microphone.
      */
     val permanentlyDenied: Boolean,
+    /**
+     * Refused at least once (and not granted since), permanently or not.
+     * "Never asked" is not a refusal. Speak's text-first rule reads this
+     * ([TextFirst.decide]).
+     */
+    val denied: Boolean = false,
     private val onRequest: () -> Unit,
 ) {
     /** Ask, or send the user where asking is still possible. */
@@ -85,7 +91,7 @@ fun rememberMicPermission(onResult: (Boolean) -> Unit = {}): MicPermission {
     val canPrompt = activity != null && ActivityCompat
         .shouldShowRequestPermissionRationale(activity, Manifest.permission.RECORD_AUDIO)
 
-    return MicPermission(granted, permanentlyDenied = !granted && asked && !canPrompt) {
+    return MicPermission(granted, permanentlyDenied = !granted && asked && !canPrompt, denied = !granted && asked) {
         if (!asked || canPrompt) {
             context.prefs().edit().putBoolean(ASKED, true).apply()
             ask.launch(Manifest.permission.RECORD_AUDIO)

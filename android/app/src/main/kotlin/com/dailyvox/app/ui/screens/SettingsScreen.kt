@@ -73,6 +73,8 @@ fun SettingsScreen(
     reminderHour: Int = 21,
     onReminder: (Boolean, Int) -> Unit = { _, _ -> },
     onShareReceipt: () -> Unit = {},
+    /** Settings › Privacy check (1.5). */
+    onPrivacyCheck: () -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
     var appearance by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(startInAppearance) }
@@ -123,6 +125,8 @@ fun SettingsScreen(
                     colors = dvSwitchColors(),
                 )
             }
+            // The live version of this card: every fact read from the phone.
+            ChevronRow(stringResource(R.string.privacy_check_title), stringResource(R.string.privacy_check_hint), onPrivacyCheck)
             // No Health Connect row in v1.0: the app declares no health
             // permission, and a ledger row for something it cannot touch would
             // be decoration. It returns with a real Body signals opt-in.
@@ -431,6 +435,25 @@ fun SettingsScreen(
             )
             Spacer(Modifier.height(6.dp))
             com.dailyvox.app.ui.components.SpeakingLanguagePicker()
+            Spacer(Modifier.height(6.dp))
+            // 1.5: Speak opens on the typing box for people who prefer it. The
+            // mic stays one tap away, and voice-can't-work cases do this on
+            // their own (TextFirst).
+            var startTyping by remember { mutableStateOf(com.dailyvox.app.system.TextFirst.prefersTyping(context)) }
+            LedgerRow(stringResource(R.string.settings_start_typing)) {
+                Switch(
+                    checked = startTyping,
+                    onCheckedChange = {
+                        startTyping = it
+                        com.dailyvox.app.system.TextFirst.setPrefersTyping(context, it)
+                    },
+                    colors = dvSwitchColors(),
+                )
+            }
+            Text(
+                stringResource(R.string.settings_start_typing_note),
+                fontSize = 11.sp, lineHeight = 17.sp, color = scheme.onSurfaceVariant,
+            )
         }
 
         SettingsCard {

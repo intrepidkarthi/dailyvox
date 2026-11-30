@@ -1401,4 +1401,150 @@
         <item>What\'s on your mind right now?</item>
         <item>What would you like to set down today?</item>
     </string-array>
+    <!-- ===== 1.5: mood check-in, Your year, privacy check, time capsule, text first ===== -->
+    <!-- Speak: heading of the one-tap mood check-in card. About 20 characters. -->
+    <string name="checkin_title">How\'s today?</string>
+    <!-- Speak: the check-in heading once a mood is chosen. %1$s is the mood word (Joy, Sadness…). -->
+    <string name="checkin_today_is">Today: %1$s</string>
+    <!-- Speak: small line under the check-in chips. Must not nag. -->
+    <string name="checkin_note">One tap saves today. Tap another to change it.</string>
+    <!-- Link to the Your year calendar, and its title elsewhere. Short. -->
+    <string name="checkin_your_year">Your year</string>
+    <!-- TalkBack description of the Your year link. -->
+    <string name="checkin_your_year_description">Open Your year, a calendar of the moods you chose</string>
+    <!-- Your year screen title. -->
+    <string name="year_title">Your year</string>
+    <!-- TalkBack label of a back arrow. -->
+    <string name="year_back_description">Back</string>
+    <!-- Your year: one line under the title. It is the user's own label, never an analysis; do not call it one. -->
+    <string name="year_explainer">Each day shows the mood you chose: your check-in, or the mood you picked on an entry that day. Days with neither stay blank.</string>
+    <string name="year_swipe_hint">Swipe for earlier years</string>
+    <!-- TalkBack label of an empty calendar day. %1$s is the date. -->
+    <string name="year_day_blank">%1$s, no mood chosen</string>
+    <string name="year_tap_a_day">Tap a day to see its check-in and entries.</string>
+    <string name="year_day_empty">Nothing chosen or written on this day.</string>
+    <!-- Your year day panel: the day's check-in. %1$s is the mood word. -->
+    <string name="year_day_checkin">Check-in: %1$s</string>
+    <!-- Your year day panel: how many entries that day. -->
+    <plurals name="year_day_entries">
+        <item quantity="one">%d entry</item>
+        <item quantity="other">%d entries</item>
+    </plurals>
+    <!-- Settings row and screen title. About 20 characters. -->
+    <string name="privacy_check_title">Privacy check</string>
+    <!-- Settings: grey hint after 'Privacy check'. Short. -->
+    <string name="privacy_check_hint">live, from this phone</string>
+    <string name="privacy_check_intro">Every line here is read from this phone as the page opens, not written in advance.</string>
+    <!-- Section label, mono capitals. -->
+    <string name="privacy_permissions_label">PERMISSIONS THIS APP HOLDS</string>
+    <string name="privacy_permissions_note">Read from Android\'s package manager just now. Android\'s own app info shows the same list.</string>
+    <!-- Permission state, mono capitals. -->
+    <string name="privacy_perm_allowed">ALLOWED</string>
+    <!-- Permission state, mono capitals. -->
+    <string name="privacy_perm_not_allowed">NOT ALLOWED</string>
+    <string name="privacy_perm_microphone">Microphone</string>
+    <string name="privacy_perm_notifications">Notifications</string>
+    <string name="privacy_perm_vibration">Vibration</string>
+    <string name="privacy_perm_biometric">Fingerprint or face unlock</string>
+    <string name="privacy_perm_internet">Internet</string>
+    <!-- Name of androidx's DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION, an app-private signature permission. -->
+    <string name="privacy_perm_internal">Internal: lets the app\'s own parts signal each other</string>
+    <!-- Section label, mono capitals. -->
+    <string name="privacy_network_label">NETWORK</string>
+    <string name="privacy_network_none">No internet permission</string>
+    <!-- INTERNET is Android's permission name; keep it as is. -->
+    <string name="privacy_network_none_body">Android lets an app use the internet only if it holds the INTERNET permission. It is not in the list above, so the app cannot send anything off this phone.</string>
+    <string name="privacy_network_present">Internet permission present</string>
+    <string name="privacy_network_present_body">This build holds the INTERNET permission, which DailyVox should never have. Please report it.</string>
+    <!-- Section label, mono capitals. -->
+    <string name="privacy_backup_label">ANDROID CLOUD BACKUP</string>
+    <string name="privacy_backup_row">Copied to your Google backup</string>
+    <!-- Value of the backup row, mono capitals. -->
+    <string name="privacy_backup_off">OFF</string>
+    <!-- Value of the backup row, mono capitals. -->
+    <string name="privacy_backup_on">ON</string>
+    <string name="privacy_backup_off_body">The app tells Android to leave it out of backup, so your entries are not copied to your Google account. Read from the installed app just now.</string>
+    <string name="privacy_backup_on_body">Android may copy this app\'s data to your Google account backup.</string>
+    <!-- Section label, mono capitals. -->
+    <string name="privacy_speech_label">SPEECH RECOGNITION</string>
+    <string name="privacy_speech_row">Where your voice becomes words</string>
+    <!-- Value, mono capitals. -->
+    <string name="privacy_speech_on_device">THIS PHONE ONLY</string>
+    <!-- Value, mono capitals. -->
+    <string name="privacy_speech_unavailable">NOT ON THIS PHONE</string>
+    <!-- %1$s is the speaking language's name (English, Deutsch…). -->
+    <string name="privacy_pack_row">Offline pack for %1$s</string>
+    <!-- Value, mono capitals. -->
+    <string name="privacy_pack_checking">CHECKING</string>
+    <!-- Value, mono capitals. -->
+    <string name="privacy_pack_installed">INSTALLED</string>
+    <!-- Value, mono capitals. -->
+    <string name="privacy_pack_missing">MISSING</string>
+    <!-- Value when the recogniser does not say. Mono capitals. -->
+    <string name="privacy_pack_not_reported">NOT REPORTED</string>
+    <string name="privacy_speech_body">Recording uses Android\'s on-device recogniser only. If it is missing, the app does not fall back to an online one.</string>
+    <!-- Section label, mono capitals. -->
+    <string name="privacy_storage_label">YOUR ENTRIES</string>
+    <plurals name="privacy_storage_count">
+        <item quantity="one">%d entry on this phone</item>
+        <item quantity="other">%d entries on this phone</item>
+    </plurals>
+    <string name="privacy_storage_body">Kept in this app\'s private storage on this phone, which other apps cannot read.</string>
+    <string name="privacy_export">Export everything</string>
+    <string name="privacy_export_hint">An encrypted backup file you keep</string>
+    <string name="privacy_delete">Delete everything</string>
+    <string name="privacy_delete_hint">In Android\'s app info</string>
+    <string name="privacy_delete_body">Clear storage in app info, or uninstalling, deletes every entry and setting. DailyVox keeps no other copy anywhere.</string>
+    <!-- Button: seal this entry as a time capsule. Short. -->
+    <string name="seal_action">Seal it</string>
+    <string name="seal_action_description">Seal this entry until a later date</string>
+    <string name="seal_title">Seal it until…</string>
+    <!-- Seal dialog body. Must never claim the entry cannot be opened. -->
+    <string name="seal_body">Until then it stays out of search, Ask, your Twin, Insights and the cards on Today. It is hidden, not locked: you can open it early.</string>
+    <string name="seal_one_month">1 month</string>
+    <string name="seal_six_months">6 months</string>
+    <string name="seal_one_year">1 year</string>
+    <string name="seal_pick_date">Pick a date</string>
+    <string name="seal_cancel">Cancel</string>
+    <string name="seal_date_confirm">Seal</string>
+    <string name="seal_clear">Don\'t seal</string>
+    <!-- %1$s is a date. -->
+    <string name="sealed_until">Sealed until %1$s</string>
+    <!-- %1$s is a date. -->
+    <string name="sealed_card_meta">Recorded %1$s</string>
+    <string name="sealed_card_hint">Hidden until then. Tap to open it early.</string>
+    <!-- TalkBack. %1$s recorded date, %2$s opening date. -->
+    <string name="sealed_card_description">Sealed entry, recorded %1$s, opens %2$s. Double-tap to open it early.</string>
+    <string name="open_early_title">Open it early?</string>
+    <string name="open_early_body">You sealed this entry until %1$s. Opening it now brings it back into your journal, search and Insights.</string>
+    <string name="open_early_confirm">Open now</string>
+    <string name="open_early_cancel">Keep it sealed</string>
+    <string name="just_sealed_body">It comes back on Today on that date, with a notification if notifications are on.</string>
+    <string name="just_sealed_done">Done</string>
+    <!-- %1$s is a date. -->
+    <string name="capsule_card_label">A message from you, recorded %1$s</string>
+    <string name="capsule_card_wordless">No words were caught in this one. Open it to listen.</string>
+    <!-- TalkBack: label, then the quote. -->
+    <string name="capsule_card_description">%1$s. %2$s Double-tap to open the entry.</string>
+    <string name="capsule_channel_name">Time capsules</string>
+    <string name="capsule_channel_description">When an entry you sealed opens.</string>
+    <!-- Notification title. Never quotes the entry: it can be read on a locked phone. -->
+    <string name="capsule_notification_title">A message from you, recorded %1$s</string>
+    <plurals name="capsule_notification_text">
+        <item quantity="one">It\'s open in your journal now.</item>
+        <item quantity="other">%d sealed entries are open in your journal now.</item>
+    </plurals>
+    <!-- Speak, text-first mode: the secondary microphone button. -->
+    <string name="textfirst_speak_instead">Speak instead</string>
+    <string name="textfirst_speak_instead_description">Record by voice instead of typing</string>
+    <string name="textfirst_reason_mic">The microphone is off for DailyVox, so typing comes first.</string>
+    <string name="textfirst_fix_mic">Turn on the microphone</string>
+    <string name="textfirst_reason_recogniser">This phone has no on-device speech recognition, so typing comes first.</string>
+    <string name="textfirst_fix_recogniser">Open speech settings</string>
+    <string name="textfirst_reason_pack">The offline speech pack for your language isn\'t on this phone, so typing comes first.</string>
+    <string name="textfirst_fix_pack">Download the pack</string>
+    <string name="textfirst_reason_failed">Voice didn\'t catch any words earlier today, so typing comes first until tomorrow.</string>
+    <string name="settings_start_typing">Start with typing</string>
+    <string name="settings_start_typing_note">Speak opens on the typing box. The microphone stays one tap away, and typed entries count just like spoken ones.</string>
+    <!-- ===== end 1.5 ===== -->
 </resources>
