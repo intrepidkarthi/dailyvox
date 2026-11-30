@@ -18,6 +18,8 @@ import SwiftUI
 
 enum SettingsRoute: Hashable {
     case appearance
+    /// 1.16: Settings > Privacy check.
+    case privacyCheck
 }
 
 /// Settings is presented from the app root, above the view that a new theme
@@ -32,8 +34,10 @@ final class SettingsPresenter: ObservableObject {
         // Screenshot mode can open Settings, and optionally the Appearance page.
         let args = ProcessInfo.processInfo.arguments
         let screenshot = ScreenshotScene.current == .settings
-        isPresented = screenshot
-        path = screenshot && args.contains("-ScreenshotAppearance") ? [.appearance] : []
+        let privacy = ScreenshotScene.current == .privacyCheck
+        isPresented = screenshot || privacy
+        path = privacy ? [.privacyCheck]
+            : screenshot && args.contains("-ScreenshotAppearance") ? [.appearance] : []
     }
 
     func open() { isPresented = true }
@@ -53,6 +57,7 @@ struct SettingsSheet: View {
                 .navigationDestination(for: SettingsRoute.self) { route in
                     switch route {
                     case .appearance: AppearanceView()
+                    case .privacyCheck: PrivacyCheckView()
                     }
                 }
         }
