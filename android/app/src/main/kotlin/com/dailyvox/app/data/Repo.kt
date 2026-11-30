@@ -48,7 +48,10 @@ class Repo private constructor(private val db: DailyVoxDb, private val appContex
      * missed "nervous" for a query of "anxious about Sarah" while matching any
      * entry containing the letters in sequence.
      */
-    fun search(q: String): Flow<List<Entry>> = db.entries().observeAll().map { all -> searchResults(q, all) }
+    fun search(q: String): Flow<List<Entry>> = db.entries().observeAll().map { all ->
+        // Sealed entries are not searchable until they open (1.5).
+        searchResults(q, com.dailyvox.app.system.Sealed.readable(all, System.currentTimeMillis()))
+    }
     fun allBlocking(): List<Entry> = db.entries().allBlocking()
     suspend fun byId(id: String) = db.entries().byId(id)
 
@@ -86,6 +89,30 @@ class Repo private constructor(private val db: DailyVoxDb, private val appContex
         db.entries().byId(id)?.let { db.entries().upsert(withLabel(it, label)) }
     }
 
+    /**
+     * Seal an entry until [opensOn], or open it now with null (1.5's "Open
+     * early"). Only the column changes: nothing about the entry is rewritten.
+     */
+    suspend fun setOpensOn(id: String, opensOn: Long?) {
+        db.entries().byId(id)?.let { db.entries().upsert(it.copy(opensOn = opensOn)) }
+    }
+
+    fun observeCheckIns(): Flow<List<MoodCheckIn>> = db.checkIns().observeAll()
+    suspend fun checkInsOnce(): List<MoodCheckIn> = db.checkIns().allOnce()
+
+    /**
+     * Today's mood check-in: one per local day ([com.dailyvox.app.system.MoodYear.checkIn]),
+     * a second tap replacing the first, null removing it.
+     */
+    suspend fun checkIn(day: java.time.LocalDate, mood: String?) = withContext(Dispatchers.IO) {
+        val key = com.dailyvox.app.system.MoodYear.dayKey(day)
+        if (mood == null) { db.checkIns().deleteDay(key); return@withContext }
+        db.checkIns().upsert(
+            com.dailyvox.app.system.MoodYear.checkIn(
+                db.checkIns().byDay(key), mood, day, System.currentTimeMillis()) { UUID.randomUUID().toString() }
+        )
+    }
+
     suspend fun attachPhoto(id: String, path: String?) {
         db.entries().byId(id)?.let { db.entries().upsert(it.copy(photoPath = path)) }
     }
@@ -100,35 +127,42 @@ class Repo private constructor(private val db: DailyVoxDb, private val appContex
      * UUIDs this database has never seen.
      */
     suspend fun importJson(json: String): Int = withContext(Dispatchers.IO) {
-        val arr = org.json.JSONObject(json).optJSONArray("entries") ?: return@withContext 0
-        val existing = db.entries().allOnce().map { it.createdAt to it.text }.toSet()
+        // Either platform's dates (epoch millis here, ISO-8601 from iOS): see Backup.
+        val parsed = com.dailyvox.app.system.Backup.parse(json, java.time.ZoneId.systemDefault())
+        val existing = db.entries().allOnce().map { it.createdAt to it.text }.toMutableSet()
         var added = 0
-        for (i in 0 until arr.length()) {
-            val o = arr.getJSONObject(i)
-            val text = o.optString("text")
-            val language = com.dailyvox.app.system.TextLanguage.validTag(o.optString("language", ""))
-            val at = o.optLong("date", 0L)
+        for (o in parsed.entries) {
+            val text = o.text
+            val at = o.createdAt
             if (text.isBlank() || at == 0L || (at to text) in existing) continue
+            existing += at to text
             // The file's own tag when it has one (this app's export, or iOS's
-            // once it writes one); otherwise classify the text.
-            val lang = language ?: detectLanguage(text)
+            // transcriptLocale); otherwise classify the text.
+            val lang = o.language ?: detectLanguage(text)
             db.entries().upsert(
                 Entry(
                     id = UUID.randomUUID().toString(),
                     text = text,
                     createdAt = at,
-                    durationSec = o.optInt("seconds", 0),
+                    durationSec = o.seconds,
                     // Recompute rather than trust the file: a valence written by
                     // iOS came from a different lexicon, and mixing two scales in
                     // one mood curve would make the chart quietly meaningless.
                     // Read in the entry's language, like a new entry (B-5).
                     valence = com.dailyvox.app.system.Valence.of(text, Lexicon.table, lang),
-                    entities = o.optString("entities", ""),
+                    entities = o.entities,
                     language = lang,
+                    // The user's own word for it travels; a guess never does.
+                    selfLabel = o.selfLabel,
+                    // A capsule stays a capsule across a restore (1.5).
+                    opensOn = o.opensOn,
                 )
             )
             added++
         }
+        com.dailyvox.app.system.Backup.mergeCheckIns(db.checkIns().allOnce(), parsed.checkIns) {
+            UUID.randomUUID().toString()
+        }.forEach { db.checkIns().upsert(it) }
         added
     }
     suspend fun delete(id: String) = db.entries().delete(id)
@@ -140,6 +174,8 @@ class Repo private constructor(private val db: DailyVoxDb, private val appContex
         body: com.dailyvox.app.body.BodySignals.Snapshot? = null,
         /** The tag the recogniser was asked for, for a spoken entry. Ignored for typed text. */
         spokenLanguage: String? = null,
+        /** Seal it until then (1.5); null for an ordinary entry. */
+        opensOn: Long? = null,
     ) = withContext(Dispatchers.IO) {
         val language = entryLanguage(audioPath, durationSec, spokenLanguage) { detectLanguage(text) }
         val derived = derive(text, language, corpus = db.entries().allOnce().map { it.text })
@@ -189,6 +225,7 @@ class Repo private constructor(private val db: DailyVoxDb, private val appContex
             // A suggestion only, in its own column. selfLabel stays null until
             // the user picks one; nothing at save time can choose for them.
             suggestedMood = derived.suggestion,
+            opensOn = opensOn,
         )
         db.entries().upsert(entry)
         // Returned so the Speak screen can reflect on exactly what was saved.
@@ -466,6 +503,24 @@ class Repo private constructor(private val db: DailyVoxDb, private val appContex
             }
         }
 
+        /**
+         * 1.5: the time-capsule column and the mood check-in table. The column
+         * is nullable and never backfilled (no existing entry is sealed). The
+         * table's SQL is exactly what Room generates for [MoodCheckIn]
+         * (schemas/7.json), or Room refuses to open the database.
+         */
+        val MIGRATION_6_7 = object : androidx.room.migration.Migration(6, 7) {
+            override fun migrate(db: androidx.sqlite.db.SupportSQLiteDatabase) {
+                addColumnIfMissing(db, "opensOn INTEGER")
+                db.execSQL(
+                    "CREATE TABLE IF NOT EXISTS `mood_checkins` (`id` TEXT NOT NULL, `day` TEXT NOT NULL, " +
+                        "`mood` TEXT NOT NULL, `createdAt` INTEGER NOT NULL, `updatedAt` INTEGER NOT NULL, " +
+                        "PRIMARY KEY(`id`))"
+                )
+                db.execSQL("CREATE UNIQUE INDEX IF NOT EXISTS `index_mood_checkins_day` ON `mood_checkins` (`day`)")
+            }
+        }
+
         /** Body context. Nullable, so pre-Health-Connect entries stay honest
          *  about having none rather than reporting zero steps and no pulse. */
         val MIGRATION_2_3 = object : androidx.room.migration.Migration(2, 3) {
@@ -493,13 +548,17 @@ class Repo private constructor(private val db: DailyVoxDb, private val appContex
             if (!present) db.execSQL("ALTER TABLE entries ADD COLUMN $definition")
         }
 
+        /** Every migration, in order. The migration test opens through these. */
+        val ALL_MIGRATIONS: Array<androidx.room.migration.Migration>
+            get() = arrayOf(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6, MIGRATION_6_7)
+
         @Volatile private var INSTANCE: Repo? = null
         fun get(context: Context): Repo = INSTANCE ?: synchronized(this) {
             // Before any write can score a valence.
             Lexicon.ensureLoaded(context)
             INSTANCE ?: Repo(
                 Room.databaseBuilder(context.applicationContext, DailyVoxDb::class.java, "dailyvox.db")
-                    .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6)
+                    .addMigrations(*ALL_MIGRATIONS)
                     // NO fallbackToDestructiveMigration. On a journal app that
                     // reads as "if the schema confuses us, delete their diary".
                     // Every future schema change needs a real migration here;

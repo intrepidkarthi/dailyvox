@@ -1,0 +1,48 @@
+{
+  "bodyTwin" : null,
+  "deviceName" : "Karthik's iPhone",
+  "entries" : [
+    {
+      "audioFileName" : "rec-1.m4a",
+      "createdAt" : "2026-11-28T15:42:10Z",
+      "date" : "2026-11-28T15:42:10Z",
+      "id" : "6F1C2B8E-2C1D-4E52-9F3A-0B6E3A1D7C11",
+      "isStarred" : false,
+      "mood" : "happy",
+      "selfLabelEmotion" : "joy",
+      "selfLabelIntensity" : 2,
+      "suggestedMood" : "joy",
+      "text" : "Long walk with Priya after dinner. We finally talked about the move.",
+      "transcriptLocale" : "en-IN",
+      "updatedAt" : "2026-11-28T15:45:00Z"
+    },
+    {
+      "createdAt" : "2026-11-29T16:05:00Z",
+      "date" : "2026-11-29T16:05:00Z",
+      "id" : "A0D7E0D4-8B44-4C3B-9E43-2F6D1E5B9A22",
+      "isStarred" : true,
+      "opensOn" : "2027-11-28T18:30:00Z",
+      "text" : "Dear future me: did you take the job?",
+      "updatedAt" : "2026-11-29T16:05:00Z"
+    }
+  ],
+  "entryCount" : 2,
+  "exportDate" : "2026-11-30T04:00:00Z",
+  "moodCheckIns" : [
+    {
+      "createdAt" : "2026-11-29T03:10:00Z",
+      "day" : "2026-11-28T18:30:00Z",
+      "id" : "5B0B9C7A-1111-4C1A-8D2E-7C1D2E3F4A55",
+      "mood" : "sadness",
+      "updatedAt" : "2026-11-29T09:00:00Z"
+    },
+    {
+      "createdAt" : "2026-11-30T02:00:00Z",
+      "day" : "2026-11-29T18:30:00Z",
+      "id" : "5B0B9C7A-2222-4C1A-8D2E-7C1D2E3F4A55",
+      "mood" : "joy",
+      "updatedAt" : "2026-11-30T02:00:00Z"
+    }
+  ],
+  "version" : "1.0"
+}

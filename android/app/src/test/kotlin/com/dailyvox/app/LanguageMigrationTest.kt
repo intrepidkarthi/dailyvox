@@ -65,8 +65,9 @@ class LanguageMigrationTest {
 
     private fun openWithRoom(name: String): DailyVoxDb =
         Room.databaseBuilder(ctx, DailyVoxDb::class.java, name)
-            .addMigrations(Repo.MIGRATION_1_2, Repo.MIGRATION_2_3, Repo.MIGRATION_3_4,
-                           Repo.MIGRATION_4_5, Repo.MIGRATION_5_6)
+            // The app's own list, so an older journal is opened the way a
+            // phone opens it: up through every migration to the current schema.
+            .addMigrations(*Repo.ALL_MIGRATIONS)
             .allowMainThreadQueries()
             .build()
 
