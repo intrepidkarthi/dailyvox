@@ -277,7 +277,7 @@ fun CapsuleCard(opened: Resurface.Opened, goldText: Color, onOpen: (Entry) -> Un
             }
             .padding(horizontal = 18.dp, vertical = 16.dp),
     ) {
-        Text("✦ $label", fontSize = 13.sp, fontWeight = FontWeight.Bold, color = goldText)
+        Text("✦ $label", fontSize = 13.sp, lineHeight = 18.sp, fontWeight = FontWeight.Bold, color = goldText)
         Spacer(Modifier.height(8.dp))
         Text(body, fontSize = 15.sp, lineHeight = 22.sp,
              fontStyle = if (opened.excerpt != null) FontStyle.Italic else FontStyle.Normal,

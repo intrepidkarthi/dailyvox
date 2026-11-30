@@ -45,9 +45,13 @@ version 7. The five translations of the new strings are machine drafts.
   `SpeechCapture.kt` is unchanged; text first only reads its outcome.
 
 ### Changed
-- **Backups.** Entries carry an optional `opensOn` and the user's own mood label
-  (`selfLabelEmotion`, the key iOS uses); a new optional top-level `moodCheckIns`
-  array holds check-ins. Android still writes dates as epoch milliseconds. Import
+- **Backups.** Entries now carry their `id`, an optional `opensOn`, and the
+  user's own mood as `mood` (with `suggestedMood` only when it differs, and
+  `selfLabelEmotion` for a canon label), the keys iOS uses; a new optional
+  top-level `moodCheckIns` array holds check-ins. Import keeps a file's ids and
+  skips an entry whose id, or whose moment and words, are already here, so
+  importing the same file twice adds nothing. An iOS `mood` equal to its
+  `suggestedMood` stays a suggestion, as on iOS. Android still writes dates as epoch milliseconds. Import
   now also reads ISO-8601 dates, so a backup made on an iPhone restores on
   Android (before this, every iPhone entry was skipped for want of a numeric
   date). Older backups import unchanged. A build older than 1.5 ignores the new

@@ -34,11 +34,13 @@ class BackupTest {
     @Test fun `an iPhone backup restores entries, capsules and check-ins`() {
         val p = Backup.parse(fixture("ios-1.16.json"), kolkata)
 
-        assertEquals(2, p.entries.size)
+        assertEquals(3, p.entries.size)
         val walk = p.entries[0]
+        assertEquals("6F1C2B8E-2C1D-4E52-9F3A-0B6E3A1D7C11", walk.id)
         assertEquals(Instant.parse("2026-11-28T15:42:10Z").toEpochMilli(), walk.createdAt)
         assertTrue(walk.text.startsWith("Long walk with Priya"))
-        assertEquals("joy", walk.selfLabel)            // the user's own label travels
+        assertEquals("happy", walk.selfLabel)          // iOS's chosen mood is the user's
+        assertEquals("joy", walk.suggestedMood)
         assertEquals("en-IN", walk.language)           // from transcriptLocale
         assertNull(walk.opensOn)
 
@@ -46,6 +48,10 @@ class BackupTest {
         assertEquals(Instant.parse("2027-11-28T18:30:00Z").toEpochMilli(), capsule.opensOn)
         assertEquals(LocalDate.of(2027, 11, 29), MoodYear.nearestLocalDay(capsule.opensOn!!, kolkata))
         assertNull(capsule.selfLabel)
+        // iOS's rule: a mood equal to the suggestion is still only a suggestion.
+        val quiet = p.entries[2]
+        assertNull(quiet.selfLabel)
+        assertEquals("calm", quiet.suggestedMood)
 
         assertEquals(2, p.checkIns.size)
         val first = p.checkIns[0]
@@ -85,6 +91,7 @@ class BackupTest {
         assertEquals("Anna,O'Brien", p.entries[0].entities)
         assertEquals("de-DE", p.entries[0].language)
         assertEquals("joy", p.entries[0].selfLabel)
+        assertEquals("a", p.entries[0].id)
         assertNull(p.entries[0].opensOn)
         assertEquals(1_796_000_000_000L, p.entries[1].opensOn)
         assertEquals(1, p.checkIns.size)

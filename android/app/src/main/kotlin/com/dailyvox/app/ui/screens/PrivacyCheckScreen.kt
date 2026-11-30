@@ -212,9 +212,9 @@ private fun Fact(title: String, value: String?, valueColor: Color, raw: String? 
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(Modifier.weight(1f).padding(end = 12.dp)) {
-            Text(title, fontSize = 15.sp, fontWeight = FontWeight.Medium, color = MaterialTheme.colorScheme.onSurface)
+            Text(title, fontSize = 15.sp, lineHeight = 20.sp, fontWeight = FontWeight.Medium, color = MaterialTheme.colorScheme.onSurface)
             raw?.let {
-                Text(it, fontFamily = com.dailyvox.app.ui.theme.DmMono, fontSize = 10.5.sp,
+                Text(it, fontFamily = com.dailyvox.app.ui.theme.DmMono, fontSize = 10.5.sp, lineHeight = 14.sp,
                      color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }

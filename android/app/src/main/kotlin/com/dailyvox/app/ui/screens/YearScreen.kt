@@ -70,6 +70,9 @@ fun YearScreen(
     val moods = remember(entries, checkIns) { MoodYear.dayMoods(checkIns, entries, zone) }
     val years = remember(moods, entries, today) { MoodYear.years(moods, entries, today, zone).toList() }
     val pager = rememberPagerState(initialPage = years.lastIndex) { years.size }
+    // The journal arrives after the first frame: when earlier years appear,
+    // stay on this year rather than on whichever year is now at the old index.
+    LaunchedEffect(years.first()) { pager.scrollToPage(years.lastIndex) }
     var selectedEpochDay by rememberSaveable { mutableStateOf<Long?>(null) }
     val selected = selectedEpochDay?.let { LocalDate.ofEpochDay(it) }
 
@@ -191,8 +194,10 @@ private fun DayCell(
     val shape = RoundedCornerShape(3.dp)
     val fill = when {
         mood != null -> moodColor(mood)
-        future -> scheme.surfaceVariant.copy(alpha = 0.35f)
-        else -> scheme.surfaceVariant
+        // Neutral, never tinted: a blank day must not read as a mood colour
+        // (Default's surfaceVariant is close to the sage of a calm day).
+        future -> scheme.onSurface.copy(alpha = 0.035f)
+        else -> scheme.onSurface.copy(alpha = 0.08f)
     }
     Box(
         Modifier

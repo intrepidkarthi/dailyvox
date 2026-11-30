@@ -129,19 +129,25 @@ class Repo private constructor(private val db: DailyVoxDb, private val appContex
     suspend fun importJson(json: String): Int = withContext(Dispatchers.IO) {
         // Either platform's dates (epoch millis here, ISO-8601 from iOS): see Backup.
         val parsed = com.dailyvox.app.system.Backup.parse(json, java.time.ZoneId.systemDefault())
-        val existing = db.entries().allOnce().map { it.createdAt to it.text }.toMutableSet()
+        val all = db.entries().allOnce()
+        val existing = all.map { it.createdAt to it.text }.toMutableSet()
+        val ids = all.map { it.id }.toMutableSet()
         var added = 0
         for (o in parsed.entries) {
             val text = o.text
             val at = o.createdAt
-            if (text.isBlank() || at == 0L || (at to text) in existing) continue
+            // Idempotent: the same id, or (for a file with no ids) the same
+            // moment and words, is already here.
+            if (text.isBlank() || at == 0L || (at to text) in existing || (o.id != null && o.id in ids)) continue
             existing += at to text
+            val id = o.id ?: UUID.randomUUID().toString()
+            ids += id
             // The file's own tag when it has one (this app's export, or iOS's
             // transcriptLocale); otherwise classify the text.
             val lang = o.language ?: detectLanguage(text)
             db.entries().upsert(
                 Entry(
-                    id = UUID.randomUUID().toString(),
+                    id = id,
                     text = text,
                     createdAt = at,
                     durationSec = o.seconds,
@@ -154,6 +160,7 @@ class Repo private constructor(private val db: DailyVoxDb, private val appContex
                     language = lang,
                     // The user's own word for it travels; a guess never does.
                     selfLabel = o.selfLabel,
+                    suggestedMood = o.suggestedMood,
                     // A capsule stays a capsule across a restore (1.5).
                     opensOn = o.opensOn,
                 )
@@ -270,7 +277,10 @@ class Repo private constructor(private val db: DailyVoxDb, private val appContex
         clearUnreadValence(context)
         if (!BuildConfig.DEBUG || !BuildConfig.SEED_DEMO_DATA) return
         if (db.entries().count() > 0) return
-        DummyData.entries(BuildConfig.SEED_DEMO_LANG).forEach { db.entries().upsert(it) }
+        val (entries, checkIns) = DummyData.moodsAndCapsules(
+            DummyData.entries(BuildConfig.SEED_DEMO_LANG), java.time.ZoneId.systemDefault())
+        entries.forEach { db.entries().upsert(it) }
+        checkIns.forEach { db.checkIns().upsert(it) }
     }
 
     /**

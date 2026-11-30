@@ -128,4 +128,38 @@ object DummyData {
         }
         return corpus
     }
+
+    /**
+     * 1.5 screenshots: the user's own mood labels on some demo entries, a
+     * season of check-ins for Your year, one entry still sealed and one capsule
+     * that opened today. Same gate as [entries]: debug, -PseedDemo, never a
+     * release build.
+     */
+    fun moodsAndCapsules(seeded: List<Entry>, zone: java.time.ZoneId): Pair<List<Entry>, List<MoodCheckIn>> {
+        val canon = listOf("joy", "neutral", "joy", "sadness", "surprise", "joy", "fear", "neutral", "anger", "joy")
+        val labelled = seeded.mapIndexed { i, e -> if (i % 3 == 0) e.copy(selfLabel = canon[i % canon.size]) else e }
+        val today = java.time.LocalDate.now(zone)
+        val now = System.currentTimeMillis()
+        val checkIns = (0L..150L).filter { it % 4L != 3L && it % 11L != 5L }.map { back ->
+            val day = today.minusDays(back)
+            MoodCheckIn(
+                id = UUID.randomUUID().toString(), day = day.toString(),
+                mood = canon[((back * 7 + back / 9) % canon.size).toInt()],
+                createdAt = now - back * 86_400_000L, updatedAt = now - back * 86_400_000L,
+            )
+        }
+        val sealed = Entry(
+            id = UUID.randomUUID().toString(),
+            text = "Writing this for next summer. I hope the move happened and that you stopped waiting for permission.",
+            createdAt = now - 3 * 86_400_000L, durationSec = 0, valence = null,
+            opensOn = com.dailyvox.app.system.Sealed.opensOn(com.dailyvox.app.system.Sealed.Span.SIX_MONTHS, today, zone),
+        )
+        val opened = Entry(
+            id = UUID.randomUUID().toString(),
+            text = "Dear future me. Did you call Mum more often this year? I hope the ridge trail is still yours on Sunday mornings.",
+            createdAt = now - 366 * 86_400_000L, durationSec = 0, valence = null,
+            opensOn = com.dailyvox.app.system.Sealed.opensOn(today, zone),
+        )
+        return (labelled + sealed + opened) to checkIns
+    }
 }

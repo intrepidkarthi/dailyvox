@@ -76,6 +76,8 @@ fun MoodCheckInCard(current: String?, onPick: (String?) -> Unit, onYear: () -> U
             )
         }
         Spacer(Modifier.height(8.dp))
+        // Unchosen chips are a neutral wash of the ink, not a theme fill: the
+        // mood dots are the colour here, and a blue or pink chip would hide them.
         FlowRow(
             horizontalArrangement = Arrangement.spacedBy(6.dp),
             verticalArrangement = Arrangement.spacedBy(6.dp),
@@ -88,7 +90,7 @@ fun MoodCheckInCard(current: String?, onPick: (String?) -> Unit, onYear: () -> U
                 Row(
                     Modifier
                         .clip(RoundedCornerShape(12.dp))
-                        .background(if (on) scheme.secondary else scheme.surfaceVariant)
+                        .background(if (on) scheme.primary else scheme.onSurface.copy(alpha = 0.07f))
                         .clickable(onClickLabel = action, role = Role.Button) { onPick(if (on) null else key) }
                         .semantics(mergeDescendants = true) {
                             contentDescription = word
@@ -103,7 +105,7 @@ fun MoodCheckInCard(current: String?, onPick: (String?) -> Unit, onYear: () -> U
                             .then(if (on) Modifier.border(1.5.dp, scheme.onPrimary, CircleShape) else Modifier)
                     )
                     Spacer(Modifier.width(6.dp))
-                    Text(word, fontSize = 14.sp, color = if (on) scheme.onPrimary else scheme.onSurfaceVariant)
+                    Text(word, fontSize = 14.sp, color = if (on) scheme.onPrimary else scheme.onSurface)
                 }
             }
         }
