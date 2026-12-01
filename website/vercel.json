@@ -238,6 +238,11 @@
       "source": "/blog/voice-cloning-blind-test",
       "destination": "/blog/what-is-a-good-free-alternative-to-day-one-journal",
       "statusCode": 301
+    },
+    {
+      "source": "/blog/digital-clone-device-future",
+      "destination": "/blog/how-digital-twin-learns-personality",
+      "statusCode": 301
     }
   ],
   "headers": [
