@@ -2,6 +2,45 @@
 
 All notable changes to DailyVox are documented here.
 
+## [1.15.0] (iOS) — colour themes, and Christmas for the season
+
+Build 50. Unreleased; target submission around 2026-12-12. Default is still the
+default, so nobody's app changes on upgrade. The theme strings in German,
+Spanish, French, Italian and Portuguese (Brazil) are machine drafts.
+
+### Added
+- **Settings > Appearance.** One page with a live preview, the light/dark mode
+  (Auto, which follows the iPhone, Light, Dark and Sunset) and the themes as cards.
+  Choosing one re-colours the app at once, behind the sheet.
+- **Six colour themes:** Default, Sticker, High contrast, Mist, Paper notebook and
+  Winter. Flat colour only. Mood colours, share cards and PDF exports keep the
+  original look.
+- **Christmas, a seasonal theme**, offered in the picker from December 1 to
+  January 6 by local date. Chosen after the season, it stays until another theme
+  is picked, then leaves the picker until next December.
+
+### Changed
+- Twelve more themes are designed and in the code (Lotus, Sandalwood, Hush,
+  Spring, Summer, Monsoon, Autumn, Diwali, Holi, Pongal / Sankranti, Ramadan,
+  Eid) but not offered. One list (`ThemeID.released`) decides what ships; a
+  stored theme outside it reads as Default.
+
+### Fixed
+- **The record button's glyph reads at 3:1 or better in every theme.** By night
+  the mic on gold is now the theme's dark: navy on Default (white was 2.2:1),
+  black on High contrast's yellow (white was 1.4:1).
+- **Today's cards are never cut in half.** The cards above the question end at
+  a card's edge; on a small phone the weekly recap shows its short form and
+  today's entry two lines, and the rest is a scroll away.
+- **The question agrees with the greeting.** Before 17:00 the two questions
+  about tonight and tomorrow give way to neutral ones.
+
+### Changed (design)
+- **Flat colour everywhere on Today, the record dial, Twin and Insights.** The
+  record button's blur glow, the status-bar fade, the background blooms, the
+  primary button's gradient and glow, and the gradient bars and rings are flat
+  fills. Mood colours keep their hues.
+
 ## [Android 1.3] — languages, and share your sky
 
 versionCode 9. The app is now available in German, Spanish, French, Italian and

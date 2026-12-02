@@ -315,15 +315,10 @@ struct StatusBarScrim: View {
     var body: some View {
         GeometryReader { geo in
             let inset = geo.safeAreaInsets.top
-            LinearGradient(
-                colors: [
-                    theme.backgroundColor,
-                    theme.backgroundColor,
-                    theme.backgroundColor.opacity(0),
-                ],
-                startPoint: .top, endPoint: .bottom
-            )
-            .frame(height: inset + 10)
+            // Flat: the page's own colour behind the clock, with a hard edge
+            // at the bottom of the status bar. It was a fade (a gradient).
+            theme.backgroundColor
+            .frame(height: inset)
             .frame(maxHeight: .infinity, alignment: .top)
             .ignoresSafeArea(edges: .top)
             .allowsHitTesting(false)
