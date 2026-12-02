@@ -31,6 +31,14 @@ enum ScreenshotScene: String {
     /// Today with the typed composer open and a line already written: the
     /// "I can't talk right now" frame (1.12).
     case typing
+    /// 1.16: the Your year calendar over Today.
+    case yourYear
+    /// 1.16: Settings opened on the Privacy check page.
+    case privacyCheck
+    /// 1.16: the typed composer with the Seal sheet open.
+    case seal
+    /// 1.16: Today with an opened time capsule first (no entry today).
+    case capsule
 
     /// A canned query, so the search and Ask frames show a real answer rather
     /// than an empty field. Deliberately a sentence — the semantic index ranks
@@ -52,6 +60,20 @@ enum ScreenshotScene: String {
     /// with receipts") instead of sounding like any chatbot.
     static var cannedAsk: String {
         ScreenshotSeed.current?.cannedAsk ?? "What do I keep avoiding saying out loud?"
+    }
+
+    /// `-ScreenshotDate 2026-12-15`: the date the theme picker believes it
+    /// is, so seasonal themes can be captured out of season.
+    static var pinnedDate: Date? {
+        let args = ProcessInfo.processInfo.arguments
+        guard args.contains("-ScreenshotMode"),
+              let i = args.firstIndex(of: "-ScreenshotDate"), i + 1 < args.count
+        else { return nil }
+        let f = DateFormatter()
+        f.calendar = Calendar(identifier: .gregorian)
+        f.locale = Locale(identifier: "en_US_POSIX")
+        f.dateFormat = "yyyy-MM-dd"
+        return f.date(from: args[i + 1]).map { $0.addingTimeInterval(12 * 3600) }
     }
 
     static var current: ScreenshotScene? {

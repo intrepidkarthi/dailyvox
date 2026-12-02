@@ -32,7 +32,8 @@ final class TwinChatEvidenceAdapter: TwinChatEvidenceSource, @unchecked Sendable
             return hits.compactMap { hit -> TwinChatEvidence? in
                 guard let uuid = UUID(uuidString: hit.id) else { return nil }
                 let request = NSFetchRequest<DiaryEntry>(entityName: "DiaryEntry")
-                request.predicate = NSPredicate(format: "id == %@", uuid as CVarArg)
+                // Ask never quotes a sealed time capsule.
+                request.predicate = SealedFilter.readable(NSPredicate(format: "id == %@", uuid as CVarArg))
                 request.fetchLimit = 1
                 guard let entry = (try? context.fetch(request))?.first,
                       let text = entry.text, !text.isEmpty else { return nil }
@@ -49,7 +50,7 @@ final class TwinChatEvidenceAdapter: TwinChatEvidenceSource, @unchecked Sendable
             let context = PersistenceController.shared.container.viewContext
             let cutoff = Calendar.current.date(byAdding: .day, value: -days, to: Date()) ?? Date()
             let request = NSFetchRequest<DiaryEntry>(entityName: "DiaryEntry")
-            request.predicate = NSPredicate(format: "date >= %@", cutoff as NSDate)
+            request.predicate = SealedFilter.readable(NSPredicate(format: "date >= %@", cutoff as NSDate))
             request.sortDescriptors = [NSSortDescriptor(key: "date", ascending: true)]
             guard let entries = try? context.fetch(request) else { return [] }
             return entries.map {

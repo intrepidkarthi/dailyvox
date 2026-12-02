@@ -200,7 +200,10 @@ struct ScreenshotDataSeeder {
 
         // A localized run swaps in that language's journal, and listens in it.
         let seed = ScreenshotSeed.current
-        let entries = seed.map { $0.entries.map { ($0.text, $0.mood, $0.daysAgo, $0.starred, $0.duration) } } ?? english
+        var entries = seed.map { $0.entries.map { ($0.text, $0.mood, $0.daysAgo, $0.starred, $0.duration) } } ?? english
+        // 1.16 capsule frame: nothing said yet today, so the opened capsule
+        // is the first card on Today.
+        if ScreenshotScene.current == .capsule { entries.removeAll { $0.2 == 0 } }
         if let seed { SpeakingLanguage.chosenIdentifier = seed.locale }
 
         // Keep the generated ids so the Twin fold below can attach each entry's
@@ -248,6 +251,69 @@ struct ScreenshotDataSeeder {
         }
 
         seedBodyTwinFixtures(entries: entries, calendar: calendar, now: now)
+        seedReleaseOneSixteen(context: context, calendar: calendar, now: now, locale: seed?.locale ?? "en-US")
+    }
+
+    // MARK: - 1.16 fixtures
+
+    /// Check-ins across the year so Your year has something to show, one
+    /// sealed time capsule (a locked card in the Journal) and one that opened
+    /// two days ago (its card on Today). Screenshot-only, like everything here.
+    @MainActor
+    private static func seedReleaseOneSixteen(context: NSManagedObjectContext, calendar: Calendar,
+                                              now: Date, locale: String) {
+        let old = NSFetchRequest<NSManagedObject>(entityName: "MoodCheckIn")
+        for row in (try? context.fetch(old)) ?? [] { context.delete(row) }
+
+        // A plausible year: most days checked in, weekends brighter, a grey
+        // patch in late winter. Deterministic, so every run draws the same grid.
+        let moods: [Mood] = [.calm, .happy, .grateful, .calm, .tired, .excited, .calm, .anxious, .happy, .sad, .grateful, .calm, .angry]
+        let today = calendar.startOfDay(for: now)
+        for back in 0..<330 {
+            guard let day = calendar.date(byAdding: .day, value: -back, to: today) else { continue }
+            let hash = (back &* 2654435761) & 0xFFFF
+            if back > 0 && hash % 10 < 3 { continue }   // ~30% of days left blank
+            var mood = moods[hash % moods.count]
+            let month = calendar.component(.month, from: day)
+            if (month == 2 || month == 3) && hash % 4 == 0 { mood = .tired }
+            if back == 0 { mood = .calm }
+            let c = MoodCheckIn(context: context)
+            c.id = UUID()
+            c.day = day
+            c.mood = mood.rawValue
+            c.createdAt = day.addingTimeInterval(9 * 3600)
+            c.updatedAt = c.createdAt
+        }
+
+        let english = locale.hasPrefix("en")
+        // Sealed: recorded three days ago, opens in six months.
+        let sealedAt = calendar.date(byAdding: .day, value: -3, to: now) ?? now
+        let sealed = DiaryEntry(context: context)
+        sealed.id = UUID()
+        sealed.date = calendar.date(bySettingHour: 22, minute: 10, second: 0, of: sealedAt)
+        sealed.createdAt = sealed.date
+        sealed.updatedAt = sealed.date
+        sealed.text = english ? "Dear future me: did you take the job? Whatever you chose, I hope you stopped apologising for wanting it." : "\u{2026}"
+        sealed.duration = 58
+        sealed.transcriptLocale = locale
+        sealed.opensOn = TimeCapsule.opensOn(.sixMonths, sealedAt: sealedAt, calendar: calendar)
+
+        // Opened: sealed six months ago for today minus two days.
+        let opened = DiaryEntry(context: context)
+        let recorded = calendar.date(byAdding: .month, value: -6, to: calendar.date(byAdding: .day, value: -2, to: now) ?? now) ?? now
+        opened.id = UUID()
+        opened.date = calendar.date(bySettingHour: 21, minute: 40, second: 0, of: recorded)
+        opened.createdAt = opened.date
+        opened.updatedAt = opened.date
+        opened.text = english
+            ? "Hello from six months ago. Right now I am scared the move will not work out. If you are reading this in a flat you like, take a minute to be proud of us."
+            : (ScreenshotSeed.current?.entries.first?.text ?? "")
+        opened.duration = 64
+        opened.transcriptLocale = locale
+        opened.opensOn = calendar.startOfDay(for: calendar.date(byAdding: .day, value: -2, to: now) ?? now)
+        TimeCapsule.readOnToday = []
+
+        try? context.save()
     }
 
     // MARK: - Body Twin Fixtures (v1.5)

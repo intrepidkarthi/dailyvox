@@ -58,7 +58,8 @@ struct ConstellationProvider: TimelineProvider {
         let context = WidgetPersistenceController.shared.container.viewContext
         let request: NSFetchRequest<NSManagedObject> = NSFetchRequest(entityName: "DiaryEntry")
         let cutoff = Calendar.current.date(byAdding: .day, value: -30, to: Date()) ?? Date()
-        request.predicate = NSPredicate(format: "date >= %@", cutoff as NSDate)
+        // A sealed time capsule is no star (and no mood) until it opens.
+        request.predicate = SealedFilter.readable(NSPredicate(format: "date >= %@", cutoff as NSDate))
         request.sortDescriptors = [NSSortDescriptor(key: "date", ascending: true)]
         request.fetchLimit = 60
 

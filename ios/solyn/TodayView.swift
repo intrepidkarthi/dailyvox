@@ -84,7 +84,6 @@ struct TodayView: View {
     /// by recording. This shows the dial without arming the recorder.
     @State private var recordingState: RecordingState =
         ScreenshotScene.current == .recording ? .recording : .idle
-    @State private var showSettings = ScreenshotScene.current == .settings
     @ObservedObject private var theme = ThemeManager.shared
     @State private var errorMessage: String?
     @State private var errorTitle: String?
@@ -101,8 +100,8 @@ struct TodayView: View {
     /// "I can't talk right now" — the typed composer. The draft survives a
     /// Cancel on purpose: someone interrupted mid-sentence by a coworker should
     /// not lose what they had written.
-    @State private var typing = ScreenshotScene.current == .typing
-    @State private var typedText = ScreenshotScene.current == .typing ? ScreenshotScene.cannedTyped : ""
+    @State private var typing = ScreenshotScene.current == .typing || ScreenshotScene.current == .seal
+    @State private var typedText = (ScreenshotScene.current == .typing || ScreenshotScene.current == .seal) ? ScreenshotScene.cannedTyped : ""
 
     // Research pilot: optional post-recording self-label picker (Settings → Research).
     @AppStorage("pilotLabelingEnabled") private var pilotLabelingEnabled = false
@@ -127,6 +126,16 @@ struct TodayView: View {
     /// Today's questions, first one showing. Worked out in a task keyed on
     /// the day and the entries, like resurfacing, never inside `body`.
     @State private var questionLineup: [DailyQuestion] = []
+    /// Measured heights of the Today cards, by slot (see `visibleCardHeights`).
+    @State private var cardHeights: [Int: CGFloat] = [:]
+    @State private var recapFullHeight: CGFloat = 0
+    /// The entry card's height at four lines, recorded only while it shows
+    /// four, so the two-line form never feeds back into the choice.
+    @State private var entryFullHeight: CGFloat = 0
+    @State private var cardWindowAvailable: CGFloat = 0
+    private var entryCardCompact: Bool {
+        entryFullHeight > 0 && cardWindowAvailable > 0 && entryFullHeight > cardWindowAvailable
+    }
     /// How many times today's question has been changed, as "day:turn", so a
     /// relaunch keeps the one you moved to and midnight starts over.
     @AppStorage("dailyQuestionTurn") private var questionTurnStored = ""
@@ -136,6 +145,15 @@ struct TodayView: View {
     @State private var skyOffer: SkyOfferPrompt?
     /// The Story card, written to a temp file, on its way to the share sheet.
     @State private var skyShare: SkyShareItems?
+
+    /// 1.16 time capsule. The typed composer's choice (nil = not sealed).
+    @State private var typedSealUntil: Date?
+    /// A recording stopped from the dial's Seal button, waiting for the Seal
+    /// sheet to say until when (or to be kept unsealed).
+    @State private var pendingSeal: PendingSealedRecording?
+    @State private var showSealSheet = false
+    /// 1.16 Your year calendar.
+    @State private var showYourYear = ScreenshotScene.current == .yourYear
 
     @FetchRequest private var todayEntries: FetchedResults<DiaryEntry>
     @FetchRequest(
@@ -151,7 +169,9 @@ struct TodayView: View {
         let endOfDay = calendar.date(byAdding: .day, value: 1, to: startOfDay) ?? startOfDay
         _todayEntries = FetchRequest<DiaryEntry>(
             sortDescriptors: [NSSortDescriptor(keyPath: \DiaryEntry.date, ascending: false)],
-            predicate: NSPredicate(format: "date >= %@ AND date < %@", startOfDay as NSDate, endOfDay as NSDate),
+            // A capsule sealed today is not today's entry: it is a locked
+            // card in the Journal, and the next thing said starts a new one.
+            predicate: SealedFilter.readable(NSPredicate(format: "date >= %@ AND date < %@", startOfDay as NSDate, endOfDay as NSDate)),
             animation: .default
         )
     }
@@ -191,6 +211,10 @@ struct TodayView: View {
             onResume: {
                 recorder.resumeRecording()
                 isPaused = false
+            },
+            onSeal: {
+                isPaused = false
+                stopRecordingForSeal()
             }
         )
         .transition(.opacity)
@@ -234,9 +258,6 @@ struct TodayView: View {
             },
             onInterrupted: { paused in isPaused = paused }
         ))
-        .sheet(isPresented: $showSettings) {
-            NavigationStack { SettingsView() }
-        }
         .sheet(item: $moodPickerEntry) { entry in
             MoodPickerSheet(selectedMood: $pickedMood,
                             isSuggestion: entry.isMoodSuggested,
@@ -254,7 +275,23 @@ struct TodayView: View {
                                                 comment: "Typed-entry sheet from the Speak tab: footnote under the text field. About 55 characters."),
                                style: .themed,
                                onSave: saveTypedEntry,
-                               onCancel: { typing = false })
+                               onCancel: { typing = false },
+                               sealUntil: $typedSealUntil)
+        }
+        // Dismissed any way but Seal — the button, a swipe — the recording
+        // is kept unsealed, exactly as Stop would have kept it.
+        .sheet(isPresented: $showSealSheet, onDismiss: keepPendingSealUnsealed) {
+            SealSheet(dismissTitle: String(localized: "Keep it unsealed",
+                                           comment: "Seal sheet opened from the recording dial: the way out, which keeps the recording as an ordinary entry. About 20 characters."),
+                      onSeal: { date in
+                          if let pending = pendingSeal { saveSealedRecording(pending, until: date) }
+                          showSealSheet = false
+                      },
+                      onDismiss: { showSealSheet = false })
+                .appThemedSheet()
+        }
+        .sheet(isPresented: $showYourYear) {
+            YourYearView().appThemedSheet()
         }
         // "Saved" fallbacks (offline / failed transcription) aren't errors —
         // don't greet a successfully kept recording with "Recording Error".
@@ -315,7 +352,9 @@ struct TodayView: View {
                     .frame(maxWidth: 300)
                     .background(Color(.systemBackground))
                     .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
-                    .shadow(color: .black.opacity(0.2), radius: 20, y: 10)
+                    // Flat: a hairline edge, no blurred drop shadow.
+                    .overlay(RoundedRectangle(cornerRadius: 20, style: .continuous)
+                        .stroke(Color.primary.opacity(0.12), lineWidth: 1))
                     .transition(.scale.combined(with: .opacity))
                 }
                 .onAppear {
@@ -367,7 +406,7 @@ struct TodayView: View {
             // Shield until they had successfully recorded.
             HStack {
                 Spacer()
-                Button { showSettings = true } label: {
+                Button { SettingsPresenter.shared.open() } label: {
                     Image(systemName: "ellipsis")
                         .font(.dv(size: 16, weight: .semibold))
                         .foregroundColor(theme.secondaryTextColor)
@@ -424,21 +463,16 @@ struct TodayView: View {
                             .animation(.easeOut(duration: 2.0).repeatForever(autoreverses: false), value: firstTimePulse)
 
                         Circle()
-                            .fill(DS.Palette.sage.opacity(0.08))
-                            .frame(width: 120, height: 120)
-                            .blur(radius: 15)
-
-                        Circle()
                             .stroke(DS.Palette.sage.opacity(0.3), lineWidth: 4)
                             .frame(width: 96, height: 96)
 
                         Circle()
-                            .fill(DS.Palette.sage)
+                            .fill(Color(hex: ThemeRuntime.palette.sage))
                             .frame(width: 80, height: 80)
 
                         Image(systemName: "mic.fill")
                             .font(.dv(size: 32))
-                            .foregroundColor(.white)
+                            .foregroundColor(Color(hex: ThemeRuntime.palette.glyph(on: ThemeRuntime.palette.sage)))
                     }
                 }
                 .buttonStyle(.plain)
@@ -492,6 +526,15 @@ struct TodayView: View {
             headerSection
                 .padding(.horizontal)
                 .padding(.top)
+                // A theme's header band (Monsoon's slate, Diwali's indigo…)
+                // sits under the greeting, below the status bar so the clock
+                // stays readable; calm themes put their small mark here
+                // instead, under the text rather than through it.
+                .padding(.bottom, headerDecorated ? 14 : 0)
+                .background(alignment: .top) {
+                    TodayHeaderDecoration()
+                }
+                .padding(.bottom, headerBanded ? 8 : 0)
 
             // Today's card sits directly under the header, where a device
             // actually puts it. Centring it in the band — which is what this
@@ -499,47 +542,65 @@ struct TodayView: View {
             // running app, and made the first thing you wrote today look like
             // it was floating. The slack belongs below it, between what you
             // have said and the button for saying more.
+            // The cards between the header and the docked question scroll, and
+            // the window onto them ENDS AT A CARD'S EDGE. It used to be a
+            // ScrollView filling the gap, which cut whatever card crossed its
+            // bottom edge in half — on a Sunday the weekly recap, sliced under
+            // the question so it looked overlapped. Now the window is as tall as
+            // the cards that fit whole; the rest wait below, a scroll away, and
+            // scrolling lands on card edges. The recap shows its short form
+            // when only that fits.
             GeometryReader { proxy in
-                ScrollView {
-                    VStack(spacing: 0) {
-                        // NO leading Spacer. A Spacer expands, so a pair of them
-                        // — even with minLength 16 and 0 — splits the slack
-                        // evenly and re-centres the card, which is the gap this
-                        // was meant to remove. Only the trailing one remains.
-                        if recordingState == .idle {
-                        // Today's star, once it exists. The canvas surfaces it
-                        // here rather than making you open the Journal for it.
-                        //
-                        // BodyTwinIdleCards is NOT here any more. It added a
-                        // third card under the mic ("7,002 steps already — your
-                        // day is in motion") on a screen the design gives two.
-                        // Body context already appears where it means
-                        // something: the BODY row of an entry's ledger, and the
-                        // Body card on the Twin tab.
-                            entryCardSection
-                            if let offer = skyOffer {
-                                SkyShareOfferCard(
-                                    night: offer.night,
-                                    image: offer.image,
-                                    imageDescription: offer.description,
-                                    onShare: { shareSky(offer) },
-                                    onDismiss: {
-                                        withAnimation(.easeOut(duration: 0.2)) { skyOffer = nil }
-                                    })
-                                .padding(.top, 12)
-                                .transition(.opacity)
+                let available = proxy.size.height
+                VStack(spacing: 0) {
+                    ScrollView {
+                        VStack(spacing: Self.todayCardSpacing) {
+                            if recordingState == .idle {
+                                // Today's star, once it exists. The canvas
+                                // surfaces it here rather than making you open
+                                // the Journal for it. (BodyTwinIdleCards is not
+                                // here: body context lives in an entry's ledger
+                                // and on the Twin tab.)
+                                // Its card and the reflection under it are
+                                // separate cards to the window (slots 0, 10).
+                                entryCardSection
+                                // 1.16: one tap, no recording.
+                                MoodCheckInCard(onOpenYear: { showYourYear = true })
+                                    .measuredTodayCard(11)
+                                if let offer = skyOffer {
+                                    SkyShareOfferCard(
+                                        night: offer.night,
+                                        image: offer.image,
+                                        imageDescription: offer.description,
+                                        onShare: { shareSky(offer) },
+                                        onDismiss: {
+                                            withAnimation(.easeOut(duration: 0.2)) { skyOffer = nil }
+                                        })
+                                    .transition(.opacity)
+                                    .measuredTodayCard(1)
+                                }
+                                pastCards(available: available)
                             }
-                            pastSection
-                                .padding(.top, 12)
                         }
-
-                        Spacer(minLength: 0)
+                        .scrollTargetLayout()
+                        .padding(.horizontal)
+                        .frame(maxWidth: isIPad ? 700 : .infinity)
+                        .frame(maxWidth: .infinity)
                     }
-                    .padding(.horizontal)
-                    .frame(maxWidth: isIPad ? 700 : .infinity)
-                    .frame(maxWidth: .infinity)
-                    .frame(minHeight: proxy.size.height, alignment: .top)
+                    .scrollTargetBehavior(.viewAligned)
+                    .scrollBounceBehavior(.basedOnSize)
+                    .frame(height: TodayCardFit.windowHeight(available: available,
+                                                             heights: visibleCardHeights,
+                                                             spacing: Self.todayCardSpacing))
+                    Spacer(minLength: 0)
                 }
+                .onPreferenceChange(TodayCardHeights.self) { heights in
+                    cardHeights = heights
+                    if !entryCardCompact, let h = heights[0], h > 0 { entryFullHeight = h }
+                }
+                .onAppear { cardWindowAvailable = available }
+                .onChange(of: available) { _, new in cardWindowAvailable = new }
+                .onPreferenceChange(TodayRecapFullHeight.self) { recapFullHeight = $0 }
             }
 
             questionAndMic
@@ -553,7 +614,8 @@ struct TodayView: View {
         }
         .task { await BodyWhisperProvider.shared.refreshIfNeeded() }
         .task(id: resurfaceKey) {
-            resurface = ResurfaceSnapshot.make(from: PastEntry.snapshots(of: allEntries), now: Date())
+            resurface = ResurfaceSnapshot.make(from: PastEntry.snapshots(of: allEntries), now: Date(),
+                                               readCapsules: TimeCapsule.readOnToday)
         }
         .task(id: questionKey) {
             questionLineup = DailyQuestions.lineup(on: Date(),
@@ -575,7 +637,7 @@ struct TodayView: View {
         let day = Calendar.current.startOfDay(for: resurfaceClock).timeIntervalSince1970
         let recapDue = Resurfacing.recapWeekIfDue(now: resurfaceClock) != nil
         let edited = allEntries.lazy.compactMap(\.updatedAt).max()?.timeIntervalSince1970 ?? 0
-        return "\(day)|\(recapDue)|\(allEntries.count)|\(edited)"
+        return "\(day)|\(recapDue)|\(allEntries.count)|\(edited)|\(capsulesRead)"
     }
 
     /// Changes when the day's question could: the day, the pilot setting,
@@ -584,34 +646,88 @@ struct TodayView: View {
         "\(resurfaceKey)|\(pilotLabelingEnabled)"
     }
 
+    static let todayCardSpacing: CGFloat = 12
+
+    /// Bumped when an opened capsule is read from Today, so its card goes.
+    @State private var capsulesRead = 0
+
+    /// Heights of the cards present now, in order, for the window above.
+    private var visibleCardHeights: [CGFloat] {
+        var ids: [Int] = []
+        if recordingState == .idle {
+            ids += [0, 10, 11]
+            if skyOffer != nil { ids.append(1) }
+            ids += resurface.capsules.indices.map { 20 + $0 }
+            if resurface.recap != nil { ids.append(2) }
+            if resurface.weekAgo != nil { ids.append(3) }
+            ids += resurface.onThisDay.indices.map { 4 + $0 }
+        }
+        return ids.compactMap { cardHeights[$0] }.filter { $0 > 0 }
+    }
+
+    /// The recap in full only if it fits whole under the cards above it.
+    private func recapIsCompact(available: CGFloat) -> Bool {
+        guard recapFullHeight > 0 else { return false }
+        let above = ([0, 10, 11, 1] + resurface.capsules.indices.map { 20 + $0 })
+            .compactMap { cardHeights[$0] }.filter { $0 > 0 }
+        let used = above.reduce(0, +) + CGFloat(above.count) * Self.todayCardSpacing
+        return used + recapFullHeight > available
+    }
+
     /// Only what exists: each card is absent, not empty, when there is no
     /// entry behind it. The recap leads on the evening it is due.
     @ViewBuilder
-    private var pastSection: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            if let recap = resurface.recap {
-                WeeklyRecapCard(recap: recap,
-                                title: String(localized: "Your week",
-                                              comment: "Title of the weekly recap card on the Today screen."),
-                                entries: allEntries)
+    private func pastCards(available: CGFloat) -> some View {
+        // Opened time capsules lead: a message you sent yourself months ago
+        // outranks anything the app picked.
+        ForEach(Array(resurface.capsules.enumerated()), id: \.element.entryID) { i, item in
+            ResurfacedEntryLink(entryID: item.entryID, entries: allEntries) {
+                PastLineCard(item: item)
             }
-            if let weekAgo = resurface.weekAgo {
-                ResurfacedEntryLink(entryID: weekAgo.entryID, entries: allEntries) {
-                    PastLineCard(item: weekAgo)
+            .simultaneousGesture(TapGesture().onEnded {
+                TimeCapsule.markRead(item.entryID)
+                // After the push, so the card does not vanish under the tap.
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) { capsulesRead += 1 }
+            })
+            .measuredTodayCard(20 + i)
+        }
+        if let recap = resurface.recap {
+            let title = String(localized: "Your week",
+                               comment: "Title of the weekly recap card on the Today screen.")
+            WeeklyRecapCard(recap: recap, title: title, entries: allEntries,
+                            compact: recapIsCompact(available: available))
+                .measuredTodayCard(2)
+                // The full card's height, measured off screen, decides which
+                // form shows; the shown form never feeds back into it.
+                .background(alignment: .top) {
+                    WeeklyRecapCard(recap: recap, title: title, entries: allEntries)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .hidden()
+                        .accessibilityHidden(true)
+                        .background(GeometryReader { g in
+                            Color.clear.preference(key: TodayRecapFullHeight.self, value: g.size.height)
+                        })
+                }
+        }
+        if let weekAgo = resurface.weekAgo {
+            ResurfacedEntryLink(entryID: weekAgo.entryID, entries: allEntries) {
+                PastLineCard(item: weekAgo)
+            }
+            .measuredTodayCard(3)
+        }
+        ForEach(Array(resurface.onThisDay.enumerated()), id: \.element.entryID) { i, item in
+            VStack(alignment: .leading, spacing: 8) {
+                if i == 0 {
+                    Text("On this day")
+                        .font(.dv(.caption, design: .rounded, weight: .bold))
+                        .foregroundColor(theme.secondaryTextColor)
+                        .accessibilityAddTraits(.isHeader)
+                }
+                ResurfacedEntryLink(entryID: item.entryID, entries: allEntries) {
+                    PastLineCard(item: item)
                 }
             }
-            if !resurface.onThisDay.isEmpty {
-                Text("On this day")
-                    .font(.dv(.caption, design: .rounded, weight: .bold))
-                    .foregroundColor(theme.secondaryTextColor)
-                    .padding(.top, 4)
-                    .accessibilityAddTraits(.isHeader)
-                ForEach(resurface.onThisDay, id: \.entryID) { item in
-                    ResurfacedEntryLink(entryID: item.entryID, entries: allEntries) {
-                        PastLineCard(item: item)
-                    }
-                }
-            }
+            .measuredTodayCard(4 + i)
         }
     }
 
@@ -624,8 +740,15 @@ struct TodayView: View {
     /// their own row below — three stacked bands before the screen said
     /// anything. The date is demoted to a subtitle because you know what day it
     /// is; the question is the only thing on this screen that needs answering.
+    /// The colour theme's decoration, and whether its header band is showing.
+    private var decor: ThemeDecor { theme.appliedThemeID.decor }
+    private var headerBanded: Bool { decor.hasBand && !theme.isNight }
+    private var headerDecorated: Bool { !theme.isNight && (decor.hasBand || decor.motif != .none) }
+
     private var headerSection: some View {
-        VStack(alignment: .leading, spacing: 22) {
+        // On a theme's header band the text takes the band's own inks.
+        let dv = theme.palette
+        return VStack(alignment: .leading, spacing: 22) {
             HStack(alignment: .top) {
                 VStack(alignment: .leading, spacing: 2) {
                     // Green by day, gold by night — the canvas colours the
@@ -633,33 +756,37 @@ struct TodayView: View {
                     // word on the screen before you speak.
                     Text(greeting)
                         .font(.dv(size: 15, weight: .bold, design: .rounded))
-                        .foregroundColor(theme.isNight ? theme.goldText : theme.accentColor)
+                        .foregroundColor(decor.headerInk(dv) ?? (theme.isNight ? theme.goldText : theme.accentColor))
                     Text(formattedToday)
                         .font(.dv(size: 12.5))
-                        .foregroundColor(theme.secondaryTextColor)
+                        .foregroundColor(decor.headerInkSoft(dv) ?? theme.secondaryTextColor)
                 }
                 Spacer()
                 let streak = streakStatus
+                if !theme.isNight && decor.streak != .none {
+                    StreakMark(mark: decor.streak, colors: decor.motifColors.map { Color(hex: $0) })
+                        .padding(.top, 2)
+                }
                 VStack(alignment: .trailing, spacing: 2) {
                     Text(streakLine(streak))
                         .font(.dv(size: 12.5, weight: .bold, design: .rounded))
-                        .foregroundColor(theme.textColor)
+                        .foregroundColor(decor.headerInk(dv) ?? theme.textColor)
                         .multilineTextAlignment(.trailing)
                     // GOLD REWARDS: the year count is a made thing, so it is
                     // the one figure up here allowed to be gold.
                     Text("\u{2726} \(daysRecordedThisYear) this year")
                         .font(.dv(size: 11, weight: .semibold, design: .rounded))
-                        .foregroundColor(theme.goldText)
+                        .foregroundColor(decor.headerGold(dv) ?? theme.goldText)
                 }
                 .accessibilityElement(children: .combine)
                 .accessibilityValue(streak.kind == .returning
                     ? String(localized: "Your sky kept your place. Longest run \(streak.longest) days.",
                              comment: "VoiceOver, read after the Today header for someone whose run has ended. The number is their longest run in days.")
                     : "")
-                Button { showSettings = true } label: {
+                Button { SettingsPresenter.shared.open() } label: {
                     Image(systemName: "ellipsis")
                         .font(.dv(size: 16, weight: .semibold))
-                        .foregroundColor(theme.secondaryTextColor)
+                        .foregroundColor(decor.headerInkSoft(dv) ?? theme.secondaryTextColor)
                         // 34pt against a 44pt floor, on the app's only route to
                         // Settings.
                         .frame(width: 44, height: 44)
@@ -715,8 +842,11 @@ struct TodayView: View {
             ? DailyQuestions.lineup(on: resurfaceClock, entries: [], pilotEnabled: pilotLabelingEnabled,
                                     read: { _ in DailyQuestions.Reading() })
             : questionLineup
-        return DailyQuestions.question(in: lineup,
-                                       turn: DailyQuestions.turn(from: questionTurnStored, on: resurfaceClock))
+        // Agrees with the greeting: no "tonight" under "Good morning".
+        return DailyQuestions.agreeing(
+            DailyQuestions.question(in: lineup,
+                                    turn: DailyQuestions.turn(from: questionTurnStored, on: resurfaceClock)),
+            hour: Calendar.current.component(.hour, from: Date()))
     }
 
     private func nextQuestion() {
@@ -918,7 +1048,9 @@ struct TodayView: View {
     // MARK: - Entry Card Section
 
     private var entryCardSection: some View {
-        VStack(alignment: .leading, spacing: 12) {
+        // A Group, not a VStack: its pieces sit in the card column's own stack
+        // (same 12pt spacing) so the window can stop between them.
+        Group {
             if let entry = latestEntry {
                 // We have an entry for today
                 NavigationLink {
@@ -952,13 +1084,15 @@ struct TodayView: View {
                             // Four lines. One truncated line was a receipt for
                             // something you already knew you'd done; four is
                             // enough to re-read the thought and decide whether
-                            // to open it.
+                            // to open it. Two when four would not fit whole
+                            // between the header and the question (a small
+                            // phone under a theme's band).
                             Text(text)
                                 .font(.dv(size: 13.5))
                                 .lineSpacing(3)
                                 .foregroundColor(theme.textColor.opacity(0.88))
                                 .multilineTextAlignment(.leading)
-                                .lineLimit(4)
+                                .lineLimit(entryCardCompact ? 2 : 4)
                         } else {
                             // Entry exists but no text yet
                             VStack(alignment: .leading, spacing: 8) {
@@ -990,11 +1124,15 @@ struct TodayView: View {
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .background(Color(.secondarySystemGroupedBackground))
                     .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
-                    .dsShadowSoft()
+                    // Soft shadow, or Sticker's die-cut edge, or High
+                    // contrast's outline.
+                    .themedCardEdge(cornerRadius: 20)
                 }
                 .buttonStyle(.plain)
+                .measuredTodayCard(0)
 
                 reflectionSlot(for: entry)
+                    .measuredTodayCard(10)
             } else {
                 // No entry yet - show welcome card for first-time users
                 if allEntries.isEmpty {
@@ -1015,6 +1153,7 @@ struct TodayView: View {
                         .background(DS.Palette.gold.opacity(0.08))
                         .clipShape(Capsule())
                     }
+                    .measuredTodayCard(0)
                 }
                 // No "Add a star to today's sky" card when today is empty.
                 //
@@ -1205,11 +1344,10 @@ struct TodayView: View {
                     }
                 }
 
-                // Warm ambient glow
+                // A flat halo: one tint, a hard edge, no blur (no gradients).
                 Circle()
                     .fill(buttonColor.opacity(recordingState == .idle ? 0.12 : 0.06))
-                    .frame(width: recordButtonOuterSize + 30, height: recordButtonOuterSize + 30)
-                    .blur(radius: 15)
+                    .frame(width: recordButtonOuterSize + 10, height: recordButtonOuterSize + 10)
 
                 // Main circle
                 Circle()
@@ -1234,17 +1372,17 @@ struct TodayView: View {
                     if recordingState == .recording {
                         // Stop square
                         RoundedRectangle(cornerRadius: 6)
-                            .fill(.white)
+                            .fill(glyphColor)
                             .frame(width: isIPad ? 30 : 24, height: isIPad ? 30 : 24)
                             .transition(.scale.combined(with: .opacity))
                     } else if recordingState == .processing {
                         ProgressView()
-                            .tint(.white)
+                            .tint(glyphColor)
                     } else {
                         // Mic icon
                         Image(systemName: "mic.fill")
                             .font(.dv(size: isIPad ? 34 : 28))
-                            .foregroundColor(.white)
+                            .foregroundColor(glyphColor)
                             .transition(.scale.combined(with: .opacity))
                     }
                 }
@@ -1258,13 +1396,26 @@ struct TodayView: View {
         }
     }
 
-    private var buttonColor: Color {
+    /// The button's state for its colours.
+    private var buttonState: RecordButtonState {
         switch recordingState {
-        case .idle: return .accentColor
-        case .recording: return ThemeManager.shared.recordingColor
-        case .processing: return DS.Palette.gold
+        case .idle: return .idle
+        case .recording: return .recording
+        case .processing: return .processing
         }
     }
+
+    /// The flat fill, from the palette data `ThemePaletteTests` checks.
+    private var buttonFill: UInt32 {
+        ThemeRuntime.palette.recordFill(buttonState, isNight: ThemeManager.shared.isNight)
+    }
+
+    /// The mic, stop square or spinner on the button: white where it reads at
+    /// 3:1, otherwise the theme's dark (gold by night: white is 2.2:1 on the
+    /// default gold, 1.4:1 on High contrast's yellow).
+    private var glyphColor: Color { Color(hex: ThemeRuntime.palette.glyph(on: buttonFill)) }
+
+    private var buttonColor: Color { Color(hex: buttonFill) }
 
     private var statusText: String {
         switch recordingState {
@@ -1403,7 +1554,8 @@ struct TodayView: View {
         let endOfDay = calendar.date(byAdding: .day, value: 1, to: startOfDay) ?? now
 
         let fetchRequest: NSFetchRequest<DiaryEntry> = DiaryEntry.fetchRequest()
-        fetchRequest.predicate = NSPredicate(format: "date >= %@ AND date < %@", startOfDay as NSDate, endOfDay as NSDate)
+        // Never into a sealed capsule: that entry is closed until it opens.
+        fetchRequest.predicate = SealedFilter.readable(NSPredicate(format: "date >= %@ AND date < %@", startOfDay as NSDate, endOfDay as NSDate))
         fetchRequest.sortDescriptors = [NSSortDescriptor(key: "date", ascending: false)]
         fetchRequest.fetchLimit = 1
 
@@ -1427,6 +1579,10 @@ struct TodayView: View {
     private func saveTypedEntry() {
         let segment = typedText.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !segment.isEmpty, recordingState == .idle else { return }
+        if let opensOn = typedSealUntil {
+            saveSealedTyped(segment, until: opensOn)
+            return
+        }
         let entry = todayEntryForAppend(at: Date())
         // No speech, so no duration for this segment. Passing the day's total
         // would credit typed words to a recording's length.
@@ -1593,6 +1749,111 @@ struct TodayView: View {
         withAnimation(.easeOut(duration: 0.2)) { skyOffer = nil }
     }
 
+    // MARK: - Time capsule (1.16)
+
+    /// The dial's Seal button: stop, keep the file, and ask until when. The
+    /// recording is not saved anywhere until the sheet answers, so nothing —
+    /// the day's entry, the Twin, the reflection — sees it first.
+    private func stopRecordingForSeal() {
+        HapticManager.shared.recordingStopped()
+        recordingState = .idle
+        guard let result = recorder.stopRecording() else { return }
+        pendingSeal = PendingSealedRecording(url: result.url, duration: result.duration)
+        showSealSheet = true
+    }
+
+    /// The sheet went away without a date: keep the recording, unsealed,
+    /// exactly as Stop would have. Also runs after a seal, when there is
+    /// nothing left pending.
+    private func keepPendingSealUnsealed() {
+        guard let pending = pendingSeal else { return }
+        pendingSeal = nil
+        recordingState = .processing
+        saveEntry(audioURL: pending.url, duration: pending.duration)
+    }
+
+    /// A capsule is always its own entry, never appended to the day's. It
+    /// counts as a spoken day (the streak is about speaking, and the date is
+    /// all the streak reads), but nothing else hears it: no Twin, no
+    /// reflection, no suggested mood, no Live Activity, no sky offer. Search
+    /// and the Twin get it when it opens (`TimeCapsule.release`).
+    private func newSealedEntry(until opensOn: Date) -> DiaryEntry {
+        let now = Date()
+        let entry = DiaryEntry(context: viewContext)
+        entry.id = UUID()
+        entry.date = now
+        entry.createdAt = now
+        entry.updatedAt = now
+        entry.text = ""
+        entry.isStarred = false
+        TimeCapsule.seal(entry, until: opensOn)
+        return entry
+    }
+
+    private func afterSealing(_ entry: DiaryEntry, until opensOn: Date) {
+        if let id = entry.id { TimeCapsule.markPendingRelease(id) }
+        HapticManager.shared.entrySaved()
+        WidgetCenter.shared.reloadAllTimelines()
+        ReminderManager.shared.refresh(in: viewContext)
+        ReminderManager.shared.rearmCapsules(in: viewContext)
+        let date = LocaleFormat.date(opensOn, template: LocaleFormat.monthDayYear)
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) {
+            errorTitle = String(localized: "Sealed", comment: "Time capsule: title of the note after an entry is sealed. One word.")
+            errorMessage = String(localized: "It opens on \(date). Until then it is a locked card in your Journal.",
+                                  comment: "Time capsule: note after an entry is sealed. The placeholder is the date it opens, already written out for the locale.")
+        }
+    }
+
+    private func saveSealedTyped(_ text: String, until opensOn: Date) {
+        let entry = newSealedEntry(until: opensOn)
+        entry.text = text
+        entry.noteLanguage(ofAppended: text, recognizerLocale: nil, entryHadText: false)
+        do {
+            try viewContext.save()
+        } catch {
+            viewContext.delete(entry)
+            logger.error("Failed to save sealed entry: \(error.localizedDescription)")
+            HapticManager.shared.error()
+            return
+        }
+        typedText = ""
+        typedSealUntil = nil
+        typing = false
+        afterSealing(entry, until: opensOn)
+    }
+
+    private func saveSealedRecording(_ pending: PendingSealedRecording, until opensOn: Date) {
+        // Cleared first, so the sheet's onDismiss does not also keep it unsealed.
+        pendingSeal = nil
+        let entry = newSealedEntry(until: opensOn)
+        let name = pending.url.lastPathComponent
+        entry.setValue(AudioFileList.encode([name]), forKey: "audioFileNames")
+        entry.setValue(name, forKey: "audioFileName")
+        entry.setValue(pending.duration, forKey: "duration")
+        do {
+            try viewContext.save()
+        } catch {
+            viewContext.delete(entry)
+            logger.error("Failed to save sealed recording: \(error.localizedDescription)")
+            HapticManager.shared.error()
+            return
+        }
+        afterSealing(entry, until: opensOn)
+
+        #if os(iOS)
+        // The words are written into the capsule and nowhere else.
+        SpeechTranscriber.shared.transcribeDetailed(from: pending.url) { result in
+            DispatchQueue.main.async {
+                guard case .success(let transcription) = result, !transcription.text.isEmpty else { return }
+                entry.text = transcription.text
+                entry.noteLanguage(ofAppended: transcription.text, recognizerLocale: transcription.locale,
+                                   entryHadText: false)
+                try? viewContext.save()
+            }
+        }
+        #endif
+    }
+
     private func saveEntry(audioURL: URL, duration: TimeInterval) {
         let now = Date()
         let entry = todayEntryForAppend(at: now)
@@ -1716,6 +1977,13 @@ struct TodayView: View {
                           comment: "Today header, top right, for someone with entries whose run has ended. Replaces 'no streak yet'. No guilt.")
         }
     }
+}
+
+/// A recording stopped from the dial's Seal button, before the Seal sheet
+/// has said until when.
+struct PendingSealedRecording: Equatable {
+    let url: URL
+    let duration: TimeInterval
 }
 
 // MARK: - Stat Badge Component
@@ -1882,6 +2150,7 @@ struct TodayReflectionCard: View {
             RoundedRectangle(cornerRadius: 20, style: .continuous)
                 .strokeBorder(DS.Palette.gold.opacity(0.28), lineWidth: 1)
         )
+        .themedCardEdge(cornerRadius: 20, softShadow: false)
         .accessibilityElement(children: .combine)
         .accessibilityLabel(accessibilityText)
     }
@@ -2030,3 +2299,49 @@ private struct TickRing: View {
             : DS.Palette.gold.opacity(0.35)
     }
 }
+
+// MARK: - Today's card window
+
+struct TodayCardHeights: PreferenceKey {
+    static var defaultValue: [Int: CGFloat] = [:]
+    static func reduce(value: inout [Int: CGFloat], nextValue: () -> [Int: CGFloat]) {
+        value.merge(nextValue(), uniquingKeysWith: { $1 })
+    }
+}
+
+struct TodayRecapFullHeight: PreferenceKey {
+    static var defaultValue: CGFloat = 0
+    static func reduce(value: inout CGFloat, nextValue: () -> CGFloat) {
+        value = max(value, nextValue())
+    }
+}
+
+extension View {
+    /// Reports this card's height under `slot` to `TodayCardHeights`.
+    func measuredTodayCard(_ slot: Int) -> some View {
+        background(GeometryReader { g in
+            Color.clear.preference(key: TodayCardHeights.self, value: [slot: g.size.height])
+        })
+    }
+}
+
+/// How tall the window onto Today's cards is: the cards that fit whole, so no
+/// card is ever cut by the edge. If not even the first fits, the window is
+/// all the room there is and that card scrolls inside it.
+enum TodayCardFit {
+    static func windowHeight(available: CGFloat, heights: [CGFloat], spacing: CGFloat) -> CGFloat {
+        guard available > 0 else { return 0 }
+        guard let first = heights.first else { return available }
+        if first >= available { return available }
+        var used = first
+        for h in heights.dropFirst() {
+            let next = used + spacing + h
+            if next > available { break }
+            used = next
+        }
+        // Rounding slack so a card that fits to the point is not clipped by a
+        // fraction.
+        return min(available, used.rounded(.up) + 1)
+    }
+}
+

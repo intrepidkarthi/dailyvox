@@ -60,8 +60,13 @@ struct TypedEntryComposer: View {
     var style: TypedEntryComposerStyle
     var onSave: () -> Void
     var onCancel: () -> Void
+    /// 1.16 "Seal it". When given, the composer offers to save the entry as
+    /// a time capsule; nil (onboarding) offers nothing. The value is the
+    /// instant it opens, or nil for an ordinary entry.
+    var sealUntil: Binding<Date?>? = nil
 
     @FocusState private var focused: Bool
+    @State private var choosingSeal = false
 
     private var isEmpty: Bool { text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
 
@@ -107,6 +112,12 @@ struct TypedEntryComposer: View {
                 .focused($focused)
                 .accessibilityLabel(prompt)
 
+            if let sealUntil {
+                sealRow(sealUntil)
+                    .padding(.horizontal)
+                    .padding(.bottom, 8)
+            }
+
             Text(footnote)
                 .font(.dv(.caption, design: .rounded))
                 .foregroundColor(style.inkMute)
@@ -115,6 +126,61 @@ struct TypedEntryComposer: View {
                 .padding(.bottom, 12)
         }
         .background(style.paper.ignoresSafeArea())
-        .onAppear { focused = true }
+        .onAppear {
+            focused = true
+            // Screenshot mode only: the Seal sheet over the composer, once
+            // the composer itself has finished presenting.
+            if ScreenshotScene.current == .seal {
+                DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) { choosingSeal = true }
+            }
+        }
+        .sheet(isPresented: $choosingSeal) {
+            SealSheet(dismissTitle: String(localized: "Cancel"),
+                      onSeal: { date in
+                          sealUntil?.wrappedValue = date
+                          choosingSeal = false
+                      },
+                      onDismiss: { choosingSeal = false })
+                .appThemedSheet()
+        }
+    }
+
+    /// "Seal it", or — once chosen — when it opens, with a way back out.
+    private func sealRow(_ binding: Binding<Date?>) -> some View {
+        HStack(spacing: 10) {
+            Button {
+                focused = false
+                choosingSeal = true
+            } label: {
+                HStack(spacing: 8) {
+                    Image(systemName: binding.wrappedValue == nil ? "lock.open" : "lock.fill")
+                        .font(.dv(.subheadline, weight: .semibold))
+                    if let opens = binding.wrappedValue {
+                        Text("Sealed until \(LocaleFormat.date(opens, template: LocaleFormat.monthDayYear))",
+                             comment: "Time capsule: shown in place of a sealed entry's words, on its locked card and in readable exports. The placeholder is the date it opens, already written out for the locale. About 30 characters.")
+                    } else {
+                        Text("Seal it", comment: "Typed-entry sheet and recording dial: control that saves the entry as a time capsule, opened on a later date. Two short words.")
+                    }
+                }
+                .font(.dv(.subheadline, design: .rounded, weight: .semibold))
+                .foregroundColor(style.accent)
+                .frame(minHeight: 44)
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityIdentifier("sealIt")
+            Spacer(minLength: 0)
+            if binding.wrappedValue != nil {
+                Button {
+                    binding.wrappedValue = nil
+                } label: {
+                    Text("Don\u{2019}t seal")
+                        .font(.dv(.footnote, design: .rounded, weight: .medium))
+                        .foregroundColor(style.inkMute)
+                        .frame(minHeight: 44)
+                }
+                .buttonStyle(.plain)
+            }
+        }
     }
 }
