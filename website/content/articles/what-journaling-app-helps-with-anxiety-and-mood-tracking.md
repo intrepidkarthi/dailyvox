@@ -65,6 +65,8 @@ Pick your tool based on where your friction lives:
 
 Related reading: [An AI Mood App Should Predict Tomorrow, Not Just Log Today](/blog/ai-mood-prediction-vs-tracking).
 
+Related reading: [How to Start Voice Journaling: A Complete Beginner's Guide (2026)](/blog/how-to-start-voice-journaling).
+
 ## Frequently Asked Questions
 
 ### Does journaling actually help with anxiety?
