@@ -248,6 +248,11 @@
       "source": "/blog/voice-journal-for-adhd",
       "destination": "/blog/adhd-voice-journaling-protocol",
       "statusCode": 301
+    },
+    {
+      "source": "/blog/guided-journaling-app",
+      "destination": "/blog/best-ai-journaling-app",
+      "statusCode": 301
     }
   ],
   "headers": [
