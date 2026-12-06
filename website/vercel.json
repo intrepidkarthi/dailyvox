@@ -258,6 +258,11 @@
       "source": "/blog/best-voice-journaling-app-for-a-daily-reflection-habit",
       "destination": "/blog/page/3",
       "statusCode": 301
+    },
+    {
+      "source": "/blog/voice-journal-app-that-finds-patterns-in-your-thoughts",
+      "destination": "/blog/page/3",
+      "statusCode": 301
     }
   ],
   "headers": [
