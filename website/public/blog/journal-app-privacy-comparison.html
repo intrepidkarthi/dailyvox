@@ -11,14 +11,14 @@
 </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Is the Journal App Private? We Tested 10 in Airplane Mode</title>
-  <meta name="description" content="Mostly no. We tested 10 journal apps offline: 8 need accounts and use the cloud. Only Apple Journal and DailyVox keep entries on-device.">
+  <title>Is the Journal App Private? Apple Journal vs 9 Others</title>
+  <meta name="description" content="One table, 10 journal apps: what each collects, if it needs an account, where its AI runs. Only 2 show Apple&#x27;s Data Not Collected label.">
   <meta name="keywords" content="journal app privacy, diary app privacy comparison, which journal app is most private, journal app data collection">
   <meta name="theme-color" content="#FAF8F5">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://getdailyvox.com/blog/journal-app-privacy-comparison">
-  <meta property="og:title" content="Is the Journal App Private? We Tested 10 in Airplane Mode">
-  <meta property="og:description" content="Mostly no. We tested 10 journal apps offline: 8 need accounts and use the cloud. Only Apple Journal and DailyVox keep entries on-device.">
+  <meta property="og:title" content="Is the Journal App Private? Apple Journal vs 9 Others">
+  <meta property="og:description" content="One table, 10 journal apps: what each collects, if it needs an account, where its AI runs. Only 2 show Apple&#x27;s Data Not Collected label.">
   <meta property="og:image" content="https://getdailyvox.com/og-image.png?v=114">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://getdailyvox.com/blog/journal-app-privacy-comparison">
@@ -28,11 +28,11 @@
 {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
-  "headline": "Is the Journal App Private? We Tested 10 in Airplane Mode",
-  "description": "Mostly no. We tested 10 journal apps offline: 8 need accounts and use the cloud. Only Apple Journal and DailyVox keep entries on-device.",
+  "headline": "Is the Journal App Private? Apple Journal vs 9 Others",
+  "description": "One table, 10 journal apps: what each collects, if it needs an account, where its AI runs. Only 2 show Apple's Data Not Collected label.",
   "url": "https://getdailyvox.com/blog/journal-app-privacy-comparison",
   "datePublished": "2026-03-23",
-  "dateModified": "2026-11-29",
+  "dateModified": "2026-11-30",
   "author": {
     "@type": "Person",
     "name": "Karthikeyan NG",
@@ -162,9 +162,27 @@
       </div>
 
       <div class="article-body">
+<p><strong>Short answer:</strong> Apple's Journal app keeps entries on your iPhone, and Apple says its optional iCloud sync is end-to-end encrypted. Of the 10 journal apps in the table below, three keep everything on the phone by default (DailyVox, Obsidian and Diarium), and six make you create an account with the company before you write a word.</p>
+
+<div class="quick-get">
+  <p>DailyVox is one of the three. Free on iPhone and Android, no account.</p>
+  <a href="https://apps.apple.com/app/id6760454642?ct=b-journal-app-privacy-comparison-top&amp;mt=8" class="cta-button">Download on the App Store</a>
+  <a href="https://play.google.com/store/apps/details?id=com.dailyvox.app&amp;referrer=utm_source%3Dgetdailyvox.com%26utm_medium%3Dweb%26utm_campaign%3Db-journal-app-privacy-comparison-top" class="cta-button">Get it on Google Play</a>
+</div>
+
 <p class="disclosure" style="background:var(--paper-2,#F2EDE8);border-left:3px solid var(--uv,#5B7C6B);padding:14px 18px;border-radius:0 10px 10px 0;font-size:15px;margin-bottom:26px">
   <strong>Disclosure:</strong> written by Karthikeyan NG, the developer of DailyVox — one of the apps assessed here. Because that is a conflict of interest, the method below is one you can run yourself: every privacy claim here is testable in about ten seconds with Airplane Mode, or more thoroughly with a network proxy. Do not take my word for any of it — take the test.
 </p>
+
+<aside class="check-it" aria-label="Check it yourself">
+  <strong>Check it yourself</strong>
+  <ul>
+    <li><b>On Android:</b> Settings &rsaquo; Apps &rsaquo; DailyVox &rsaquo; Permissions lists the microphone and notifications, and that is all. The app never asks for Android's internet permission, so the system will not let it open a connection. The <a href="https://github.com/intrepidkarthi/dailyvox/blob/main/android/app/src/main/AndroidManifest.xml">manifest that says so</a> is public.</li>
+    <li><b>On any phone:</b> switch on airplane mode and record an entry. It still transcribes and saves, because none of it needs a server. (On Android, fetch the offline speech pack first if the app offers it; that download needs a connection.)</li>
+  </ul>
+  <p>On iPhone, iCloud sync is optional and off until you turn it on. Apple encrypts it, and it is end-to-end encrypted only if you use Advanced Data Protection.</p>
+</aside>
+
 
         <p>You would not leave your paper diary open on a park bench. But most people have no idea whether their digital journal is effectively doing the same thing — sitting on a server, readable by the company that built the app, its employees, or anyone who breaches their systems.</p>
 

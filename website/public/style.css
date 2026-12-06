@@ -957,6 +957,37 @@ nav .container {
 
 .cta-button::after { content: '→'; font-size: 14px; }
 
+/* Store links on the first screen of a blog post, and the "check it yourself"
+   box on the privacy posts. Flat, no gradients: the brand has none. */
+.quick-get {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 12px;
+  margin: 0 0 26px;
+  padding: 14px 16px;
+  background: var(--panel);
+  border: 1px solid var(--hairline);
+  border-radius: var(--r);
+}
+.quick-get p {
+  flex: 1 1 100%;
+  margin: 0 !important;
+  font-size: 14.5px;
+  color: var(--ink-dim);
+}
+.check-it {
+  margin: 0 0 26px;
+  padding: 14px 18px;
+  border: 1px solid var(--hairline-bright);
+  border-radius: var(--r);
+  font-size: 15px;
+}
+.check-it strong:first-child { display: block; margin-bottom: 6px; }
+.check-it ul { margin: 0; padding-left: 20px; }
+.check-it li { margin: 4px 0; }
+.check-it p { margin: 8px 0 0 !important; font-size: 14px; color: var(--ink-dim); }
+
 /* App Store + Google Play side by side; when they wrap on a phone the
    second one drops below with a gap instead of touching the first. */
 .cta-button + .cta-button { margin: 10px 0 0 8px; }

@@ -78,8 +78,9 @@ What is true about DailyVox for Android 1.3:
   typing or by voice, playback of recordings, home-screen widget and Quick
   Settings tile, daily reminder, app lock (fingerprint, face or PIN), export
   (PDF, JSON, Markdown, CSV) and encrypted backup.
-- Encrypted backups use the same format on both platforms: an Android backup
-  opens on an iPhone and the reverse.
+- Encrypted backups use the same container on both platforms, but as of iOS
+  1.14 / Android 1.3 neither app restores the other's entries. Cross-platform
+  restore is planned for the next update of both apps.
 - Requests NO internet permission of any kind. The permission is absent from the
   manifest, so the app cannot transmit a journal regardless of its code. This is
   verifiable by anyone in Android Settings › Apps › DailyVox › Permissions.
