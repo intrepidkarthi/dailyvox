@@ -263,6 +263,21 @@
       "source": "/blog/voice-journal-app-that-finds-patterns-in-your-thoughts",
       "destination": "/blog/page/3",
       "statusCode": 301
+    },
+    {
+      "source": "/compare-journal-apps",
+      "destination": "/compare",
+      "permanent": true
+    },
+    {
+      "source": "/guide",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/guide/:path*",
+      "destination": "/blog",
+      "permanent": true
     }
   ],
   "headers": [
