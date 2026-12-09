@@ -1412,14 +1412,22 @@ section{position:relative}
 .sf-col a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
 .sf-col a:focus-visible,.sf-mark:focus-visible,.sf-base a:focus-visible{outline:3px solid var(--sf-cobalt);outline-offset:3px;border-radius:4px}
 .sf-col img{display:block}
-.sf-listed{margin-top:clamp(24px,3.5vw,36px);padding-top:18px;border-top:2px solid rgba(29,31,36,.12)}
-.sf-listed h4{margin:0 0 12px;font:800 15px/1 var(--f-display,'Bricolage Grotesque',system-ui,sans-serif);color:var(--sf-ink)}
-.sf-listed-badges{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center}
-.sf-listed-badges img{display:block;height:40px;width:auto;max-width:100%}
-.sf-listed-links{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:12px;font-size:14px;line-height:1.5}
+.sf-listed{margin-top:clamp(28px,4vw,44px);padding-top:20px;border-top:2px solid rgba(29,31,36,.12)}
+.sf-listed h4{margin:0 0 14px;font:800 15px/1 var(--f-display,'Bricolage Grotesque',system-ui,sans-serif);color:var(--sf-ink)}
+.sf-listed ul{list-style:none;margin:0;padding:0}
+.sf-listed-badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,176px),1fr));gap:10px}
+.sf-listed-badges a{display:flex;align-items:center;justify-content:center;height:64px;padding:8px 12px;
+  background:#fff;border:2px solid rgba(29,31,36,.1);border-radius:12px;text-decoration:none;transition:border-color .15s ease}
+.sf-listed-badges a:hover{border-color:var(--sf-ink)}
+.sf-listed-text{display:flex;flex-direction:column;align-items:center;font:800 16px/1.1 var(--f-display,'Bricolage Grotesque',system-ui,sans-serif);color:var(--sf-ink)}
+.sf-listed-text small{font:600 10px/1.2 var(--f-body,'Figtree',system-ui,sans-serif);color:var(--sf-ink-2);margin-bottom:2px}
+.sf-listed-badges img{display:block;max-height:44px;max-width:100%;width:auto;height:auto}
+.sf-listed .sf-listed-links{margin-top:18px;columns:4 150px;column-gap:24px;font-size:14px;line-height:1.9}
+.sf-listed-links li{break-inside:avoid}
 .sf-listed-links a{color:var(--sf-ink-2);text-decoration:none}
-.sf-listed a:hover{text-decoration:underline;text-underline-offset:4px}
-.sf-listed a:focus-visible{outline:3px solid var(--sf-cobalt);outline-offset:3px;border-radius:4px}
+.sf-listed-links a:hover{color:var(--sf-ink);text-decoration:underline;text-underline-offset:4px}
+.sf-listed a:focus-visible{outline:3px solid var(--sf-cobalt);outline-offset:3px;border-radius:12px}
+@media (prefers-reduced-motion:reduce){.sf-listed-badges a{transition:none}}
 .sf-base{display:flex;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;margin-top:clamp(28px,4vw,44px);
   padding-top:18px;border-top:2px solid rgba(29,31,36,.12);font-size:14px;line-height:1.5;color:var(--sf-ink-2)}
 .sf-base a{color:inherit}
@@ -1766,48 +1774,40 @@ section{position:relative}
           <a href="https://www.instagram.com/getdailyvox/" rel="me">Instagram</a>
           <a href="https://www.reddit.com/user/getDailyVox/" rel="me">Reddit</a>
           <a href="https://www.producthunt.com/products/dailyvox">Product Hunt</a>
-          <a href="https://smollaunch.com" target="_blank" rel="noopener">
-            <img src="https://smollaunch.com/badges/featured.svg" alt="DailyVox — Featured on Smol Launch" loading="lazy" width="250" height="60" style="max-width:100%;height:auto;margin-top:.5rem" />
-          </a>
-          <a href="https://openhunts.com" target="_blank" rel="noopener" title="OpenHunts Club">
-            <img alt="OpenHunts Club Member" loading="lazy" width="486" height="105" src="https://cdn.openhunts.com/badges/club.webp" style="width:195px;max-width:100%;height:auto;margin-top:.5rem">
-          </a>
-          <a href="https://startupbase.io/products/dailyvox?utm_source=startupbase&amp;utm_medium=badge&amp;utm_campaign=launch-badge-light" target="_blank" rel="noopener noreferrer">
-            <img src="https://statics.startupbase.io/site/badges/launched-on-sb.svg" alt="Launched on StartupBase" loading="lazy" height="55" style="height:55px;width:auto;max-width:100%;margin-top:.5rem" />
-          </a>
-          <a href="https://productwatch.io/products/dailyvox" target="_blank" rel="noopener">
-            <img src="https://productwatch.io/backend/api/v1/badge/featured?productId=391a89e5-8912-4964-a89f-00aa94d367eb&amp;darkMode=false" alt="DailyVox featured on Product Watch" loading="lazy" style="max-width:250px;height:auto;margin-top:.5rem" />
-          </a>
         </nav>
       </div>
-      <section class="sf-listed" aria-label="Directories that list DailyVox">
-        <h4>Listed on</h4>
-        <div class="sf-listed-badges">
-          <a href="https://twelve.tools" target="_blank" rel="noopener"><img src="https://twelve.tools/badge0-white.svg" alt="Featured on Twelve Tools" width="148" height="40" loading="lazy"></a>
-          <a href="https://turbo0.com/item/dailyvox" target="_blank" rel="noopener"><img src="https://img.turbo0.com/badge-listed-light.svg" alt="Listed on Turbo0" height="40" loading="lazy"></a>
-          <a href="https://saaslineup.com/product/dailyvox?ref=badge" target="_blank" rel="noopener"><img src="https://saaslineup.com/badge/dailyvox.svg" alt="Featured on SaaSLineup" width="160" height="44" loading="lazy"></a>
-          <a href="https://dailypings.com/p/dailyvox" target="_blank" rel="noopener" title="Featured on DailyPings"><img src="https://dailypings.com/badge.svg" alt="Featured on DailyPings" width="179" height="32" loading="lazy"></a>
-          <a href="https://launchpadly.co/startup/dailyvox?ref=badge" target="_blank" rel="noopener noreferrer" data-launchpadly-badge="dailyvox" data-launchpadly-badge-variant="light"><img src="https://launchpadly.co/embed/badges/startup/dailyvox.svg?variant=light" alt="Launchpadly Startup Directory" width="220" height="48" loading="lazy"></a>
-        </div>
-        <div class="sf-listed-links">
-          <a href="https://yo.directory" target="_blank" rel="noopener">Yo.directory</a>
-          <a href="https://launchtory.com/projects/getdailyvox" target="_blank" rel="noopener">DailyVox on Launchtory</a>
-          <a href="https://www.linkcentre.com" target="_blank" rel="noopener">LinkCentre</a>
-          <a href="https://www.showmysites.com" target="_blank" rel="noopener">ShowMySites</a>
-          <a href="https://launched.tools" target="_blank" rel="noopener">Launched.tools</a>
-          <a href="https://saascubes.com" target="_blank" rel="noopener">SaaSCubes</a>
-          <a href="https://firstlook.tools" target="_blank" rel="noopener">FirstLook</a>
-          <a href="https://thehackstack.com" target="_blank" rel="noopener">The Hack Stack</a>
-          <a href="https://shiporsleep.com" target="_blank" rel="noopener">Ship or Sleep</a>
-          <a href="https://www.realrank.lol/listed/getdailyvox.com" target="_blank" rel="noopener">Listed on RealRank</a>
-          <a href="https://findtoolfor.com" target="_blank" rel="noopener">FindToolFor</a>
-          <a href="https://golanz.com" target="_blank" rel="noopener">Golanz</a>
-          <a href="https://lookingfortools.com" target="_blank" rel="noopener">LookingForTools</a>
-          <a href="https://trustedlaunches.com" target="_blank" rel="noopener">Trusted Launches</a>
-          <a href="https://verifiedlaunches.com" target="_blank" rel="noopener">Verified Launches</a>
-          <a href="https://smollaunchpad.com" target="_blank" rel="noopener">Smol Launchpad</a>
-          <a href="https://smolsaas.com" target="_blank" rel="noopener">SmolSaaS</a>
-        </div>
+      <section class="sf-listed" aria-labelledby="sf-listed-h">
+        <h4 id="sf-listed-h">Listed on</h4>
+        <ul class="sf-listed-badges">
+          <li><a href="https://twelve.tools" target="_blank" rel="noopener"><img src="https://twelve.tools/badge0-white.svg" alt="Featured on Twelve Tools" loading="lazy" decoding="async"></a></li>
+          <li><a href="https://launchpadly.co/startup/dailyvox?ref=badge" target="_blank" rel="noopener" data-launchpadly-badge="dailyvox" data-launchpadly-badge-variant="light"><img src="https://launchpadly.co/embed/badges/startup/dailyvox.svg?variant=light" alt="Launchpadly Startup Directory" loading="lazy" decoding="async"></a></li>
+          <li><a href="https://dailypings.com/p/dailyvox" target="_blank" rel="noopener"><span class="sf-listed-text"><small>Featured on</small>DailyPings</span></a></li>
+          <li><a href="https://saaslineup.com/product/dailyvox?ref=badge" target="_blank" rel="noopener"><img src="https://saaslineup.com/badge/dailyvox.svg" alt="Featured on SaaSLineup" loading="lazy" decoding="async"></a></li>
+          <li><a href="https://turbo0.com/item/dailyvox" target="_blank" rel="noopener"><img src="https://img.turbo0.com/badge-listed-light.svg" alt="Listed on Turbo0" loading="lazy" decoding="async"></a></li>
+          <li><a href="https://www.showmysites.com" target="_blank" rel="noopener"><img src="https://www.showmysites.com/static/backlink/name_logo.webp" alt="ShowMySites" loading="lazy" decoding="async"></a></li>
+          <li><a href="https://smollaunch.com" target="_blank" rel="noopener"><img src="https://smollaunch.com/badges/featured.svg" alt="DailyVox, featured on Smol Launch" loading="lazy" decoding="async"></a></li>
+          <li><a href="https://startupbase.io/products/dailyvox?utm_source=startupbase&amp;utm_medium=badge&amp;utm_campaign=launch-badge-light" target="_blank" rel="noopener"><img src="https://statics.startupbase.io/site/badges/launched-on-sb.svg" alt="Launched on StartupBase" loading="lazy" decoding="async"></a></li>
+          <li><a href="https://productwatch.io/products/dailyvox" target="_blank" rel="noopener"><img src="https://productwatch.io/backend/api/v1/badge/featured?productId=391a89e5-8912-4964-a89f-00aa94d367eb&amp;darkMode=false" alt="DailyVox featured on Product Watch" loading="lazy" decoding="async"></a></li>
+          <li><a href="https://openhunts.com" target="_blank" rel="noopener"><img src="https://cdn.openhunts.com/badges/club.webp" alt="OpenHunts Club Member" loading="lazy" decoding="async"></a></li>
+        </ul>
+        <ul class="sf-listed-links">
+          <li><a href="https://www.realrank.lol/listed/getdailyvox.com" target="_blank" rel="noopener">RealRank</a></li>
+          <li><a href="https://launchtory.com/projects/getdailyvox" target="_blank" rel="noopener">Launchtory</a></li>
+          <li><a href="https://yo.directory" target="_blank" rel="noopener">Yo.directory</a></li>
+          <li><a href="https://www.linkcentre.com" target="_blank" rel="noopener">LinkCentre</a></li>
+          <li><a href="https://launched.tools" target="_blank" rel="noopener">Launched.tools</a></li>
+          <li><a href="https://shiporsleep.com" target="_blank" rel="noopener">Ship or Sleep</a></li>
+          <li><a href="https://saascubes.com" target="_blank" rel="noopener">SaaSCubes</a></li>
+          <li><a href="https://firstlook.tools" target="_blank" rel="noopener">FirstLook</a></li>
+          <li><a href="https://thehackstack.com" target="_blank" rel="noopener">The Hack Stack</a></li>
+          <li><a href="https://findtoolfor.com" target="_blank" rel="noopener">FindToolFor</a></li>
+          <li><a href="https://golanz.com" target="_blank" rel="noopener">Golanz</a></li>
+          <li><a href="https://lookingfortools.com" target="_blank" rel="noopener">LookingForTools</a></li>
+          <li><a href="https://trustedlaunches.com" target="_blank" rel="noopener">Trusted Launches</a></li>
+          <li><a href="https://verifiedlaunches.com" target="_blank" rel="noopener">Verified Launches</a></li>
+          <li><a href="https://smollaunchpad.com" target="_blank" rel="noopener">Smol Launchpad</a></li>
+          <li><a href="https://smolsaas.com" target="_blank" rel="noopener">SmolSaaS</a></li>
+        </ul>
       </section>
       <div class="sf-base">
         <span>&copy; 2026 DailyVox &middot; iOS 1.14 &middot; Android 1.3 &middot; built on-device, by hand</span>
