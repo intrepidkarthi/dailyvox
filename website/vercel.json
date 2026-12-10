@@ -278,6 +278,11 @@
       "source": "/guide/:path*",
       "destination": "/blog",
       "permanent": true
+    },
+    {
+      "source": "/blog/one-time-purchase-mood-tracker-apps",
+      "destination": "/blog/free-mood-tracker-app",
+      "statusCode": 301
     }
   ],
   "headers": [
