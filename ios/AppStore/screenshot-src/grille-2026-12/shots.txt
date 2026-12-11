@@ -1,0 +1,25 @@
+# Captures for gen.py (pass 3, 2026-12-11). Feed to capture.sh: `./capture.sh Night < night-lines`.
+# Simulator system locale first (both sims), so status bar and app times match the en-GB dates:
+#   xcrun simctl spawn <dev> defaults write -g AppleLocale en_GB
+#   xcrun simctl spawn <dev> defaults write -g AppleLanguages -array en-GB en
+#   xcrun simctl spawn <dev> defaults write -g AppleICUForce12HourTime -bool true   (then reboot the sim)
+# iPhone 17 Pro Max (1320x2868), Night:
+iphone69-01-journal-sealed-dark 9 -StartTab journal
+iphone69-02-recording-dark 8 -ScreenshotScene recording
+iphone69-03-privacy-check-dark 8 -ScreenshotScene privacyCheck
+iphone69-05-your-year-dark 9 -ScreenshotScene yourYear
+iphone69-07-typing-dark 8 -ScreenshotScene typing
+# iPhone, Day:
+iphone69-04-ask-cited-light 14 -StartTab ask -ScreenshotScene ask
+iphone69-06-capsule-open-day-light 9 -ScreenshotScene capsule -ScreenshotDate 2027-12-11
+iphone69-00-today-light 8
+# iPad Pro 13-inch (2064x2752), D=<ipad id>, Night:
+ipad13-01-journal-sealed-dark 12 -StartTab journal
+ipad13-02-recording-dark 10 -ScreenshotScene recording
+ipad13-05-your-year-dark 11 -ScreenshotScene yourYear
+# iPad, Day:
+ipad13-04-seal-sheet-light 12 -ScreenshotScene seal
+ipad13-00-today-light 10
+# Shot on 11 Dec 2026 (a Friday): the capsule is recorded "tonight" and the capsule
+# frame pins the clock to 11 Dec 2027 so the same capsule has opened. Shooting on
+# another day moves every date; pass -ScreenshotDate <that day + 1 year> instead.
