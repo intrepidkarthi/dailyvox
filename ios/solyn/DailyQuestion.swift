@@ -150,6 +150,30 @@ enum DailyQuestions {
         ]
     }
 
+    /// Everyday questions that speak of tonight or tomorrow, by index, and
+    /// the neutral question each one gives way to before the evening. The
+    /// greeting says "Good morning" until 12 and "Good afternoon" until 17;
+    /// a headline under it asking about tonight read as the app not knowing
+    /// what time it was.
+    static let eveningOnly: [Int: Int] = [
+        26: 24,   // "…put down for tonight?"  → "…something you're in the middle of?"
+        27: 20,   // "…intention for tomorrow?" → "What are you looking forward to?"
+    ]
+
+    /// The evening hours, matching the greeting: "Good evening" from 17,
+    /// "Good night" from 21 until 5.
+    static func isEvening(hour: Int) -> Bool { !(5..<17).contains(hour) }
+
+    /// `question`, made to agree with the hour the greeting shows. Only an
+    /// evening-only everyday question changes, and only before 17:00; the
+    /// lineup itself still depends on the day alone.
+    static func agreeing(_ question: DailyQuestion, hour: Int) -> DailyQuestion {
+        guard question.kind == .everyday, !isEvening(hour: hour) else { return question }
+        let pool = everyday
+        guard let i = pool.firstIndex(of: question.text), let j = eveningOnly[i] else { return question }
+        return DailyQuestion(text: pool[j], kind: .everyday)
+    }
+
     static var fallback: DailyQuestion {
         DailyQuestion(text: everyday[0], kind: .everyday)
     }

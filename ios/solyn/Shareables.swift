@@ -297,7 +297,7 @@ enum Shareables {
     /// visibly new — the field is denser than last night and the bright one has
     /// moved. The only text is a count and a duration.
     private static func drawTonight(_ c: CGContext, _ s: CGSize, _ f: [Fact], _ airplane: Bool) {
-        fill(c, s, UIColor(DS.Palette.navy))
+        fill(c, s, UIColor(DS.Brand.navy))
         var rng = Seeded(seed: UInt64(f.first?.date.timeIntervalSince1970 ?? 42))
         scatter(c, s, count: 300, rng: &rng, topInset: 140, bottomInset: 260)
 
@@ -320,7 +320,7 @@ enum Shareables {
             let p = place(fact.date)
             let age = SkyEncoding.age(fact.date, in: skySpan)
             let r: CGFloat = 4 + CGFloat(1 - age) * 3
-            c.setFillColor(UIColor(DS.Palette.navyText)
+            c.setFillColor(UIColor(DS.Brand.navyText)
                 .withAlphaComponent(0.20 + 0.35 * (1 - age)).cgColor)
             c.fillEllipse(in: CGRect(x: p.x - r, y: p.y - r, width: r * 2, height: r * 2))
         }
@@ -334,15 +334,15 @@ enum Shareables {
         let tonight = place(newest.date)
         for step in stride(from: 5, through: 1, by: -1) {
             let r = CGFloat(step) * 17
-            c.setFillColor(UIColor(DS.Palette.gold)
+            c.setFillColor(UIColor(DS.Brand.gold)
                 .withAlphaComponent(0.05 * (1.15 - CGFloat(step) / 6)).cgColor)
             c.fillEllipse(in: CGRect(x: tonight.x - r, y: tonight.y - r,
                                      width: r * 2, height: r * 2))
         }
-        star(c, at: tonight, r: 30, colour: UIColor(DS.Palette.gold))
+        star(c, at: tonight, r: 30, colour: UIColor(DS.Brand.gold))
 
         text(c, String(localized: "TONIGHT", comment: "Share card image (Tonight), drawn on a 1080px square and posted publicly. Label at the top. Upper case, monospaced, centred; keep it under about 34 characters or it runs off the card."), at: CGPoint(x: s.width / 2, y: 128),
-             font: mono(26), colour: UIColor(DS.Palette.goldNight), align: .center)
+             font: mono(26), colour: UIColor(DS.Brand.goldNight), align: .center)
 
         // `text(at:)` positions the TOP of the line, not its baseline. The
         // count was drawn at 120pt with 60pt of room before its caption, so
@@ -352,12 +352,12 @@ enum Shareables {
         let countFont = display(120)
         let countTop = s.height - 330
         text(c, "\(nightCount)", at: CGPoint(x: s.width / 2, y: countTop),
-             font: countFont, colour: UIColor(DS.Palette.navyText), align: .center)
+             font: countFont, colour: UIColor(DS.Brand.navyText), align: .center)
         text(c, nightCount == 1
                 ? String(localized: "NIGHT KEPT", comment: "Share card image (Tonight), drawn on a 1080px square and posted publicly. Caption under the count when it is 1. Upper case, monospaced, centred; keep it under about 34 characters or it runs off the card.")
                 : String(localized: "NIGHTS KEPT", comment: "Share card image (Tonight), drawn on a 1080px square and posted publicly. Caption under the count of nights (any count but 1; add plural variations if your language needs them). Upper case, monospaced, centred; keep it under about 34 characters or it runs off the card."),
              at: CGPoint(x: s.width / 2, y: countTop + countFont.lineHeight + 14),
-             font: mono(24), colour: UIColor(DS.Palette.navyText).withAlphaComponent(0.55),
+             font: mono(24), colour: UIColor(DS.Brand.navyText).withAlphaComponent(0.55),
              align: .center)
 
         footer(c, s, airplane
@@ -371,7 +371,7 @@ enum Shareables {
     /// label, no mood, regardless of the redaction toggle. People post art, not
     /// diaries. There is nothing here to redact, which is the entire idea.
     private static func drawMySky(_ c: CGContext, _ s: CGSize, _ f: [Fact], _ airplane: Bool) {
-        fill(c, s, UIColor(DS.Palette.navy))
+        fill(c, s, UIColor(DS.Brand.navy))
         var rng = Seeded(seed: UInt64(f.first?.date.timeIntervalSince1970 ?? 42))
         scatter(c, s, count: 140, rng: &rng, topInset: 120, bottomInset: 300)
 
@@ -380,20 +380,20 @@ enum Shareables {
         constellation(c, centre: centre, s: s, count: min(4, max(f.count, 1)), spread: 0.23)
 
         text(c, String(localized: "MY SKY · NIGHT \(String(nights(f)))", comment: "Share card image (My Sky), drawn on a 1080px square and posted publicly. Label at the top left; the placeholder is how many nights the user has spoken. Upper case, monospaced, about 22 characters."), at: CGPoint(x: 84, y: 96),
-             font: mono(20), colour: UIColor(DS.Palette.goldNight))
+             font: mono(20), colour: UIColor(DS.Brand.goldNight))
 
         if airplane {
             text(c, String(localized: "ON AIRPLANE MODE", comment: "Share card image (My Sky), drawn on a 1080px square and posted publicly. Label at the top right when the user stamps the card as made in airplane mode. Upper case, monospaced, about 18 characters."), at: CGPoint(x: s.width - 84, y: 96),
-                 font: mono(20), colour: UIColor(DS.Palette.goldNight), align: .right)
+                 font: mono(20), colour: UIColor(DS.Brand.goldNight), align: .right)
         }
 
         text(c, String(localized: "\(String(f.count)) stars.", comment: "Share card image (My Sky), drawn on a 1080px square and posted publicly. First of two headline lines; the placeholder is the number of entries (stars). Display face, about 16 characters. The number arrives as digits in a string placeholder, exactly as the English has always printed it (never grouped), so the catalog cannot vary it by count: phrase it so one form reads right for every count."), at: CGPoint(x: 84, y: s.height - 300),
-             font: display(58), colour: UIColor(DS.Palette.navyText))
+             font: display(58), colour: UIColor(DS.Brand.navyText))
         text(c, String(localized: "Zero uploads.", comment: "Share card image (My Sky), drawn on a 1080px square and posted publicly. Second headline line. Display face, about 16 characters."), at: CGPoint(x: 84, y: s.height - 228),
-             font: display(58), colour: UIColor(DS.Palette.navyText))
+             font: display(58), colour: UIColor(DS.Brand.navyText))
         text(c, String(localized: "Every one made from my voice, on my phone.", comment: "Share card image (My Sky), drawn on a 1080px square and posted publicly. Line under the headline, first person: the user is posting it. About 45 characters."),
              at: CGPoint(x: 84, y: s.height - 156),
-             font: body(26), colour: UIColor(DS.Palette.navyText).withAlphaComponent(0.6))
+             font: body(26), colour: UIColor(DS.Brand.navyText).withAlphaComponent(0.6))
 
         footer(c, s, String(localized: "A SKY MADE OF YOU · GETDAILYVOX.COM", comment: "Share card image: footer line along the bottom edge, upper case, monospaced. Keep it under about 40 characters. The address stays as it is."))
     }
@@ -437,7 +437,7 @@ enum Shareables {
     /// Twin tab and the Tonight card place it — distance is how long ago, angle
     /// is the hour — then threaded oldest to newest so it reads as one figure.
     private static func drawStory(_ c: CGContext, _ s: CGSize, _ f: [Fact]) {
-        fill(c, s, UIColor(DS.Palette.navy))
+        fill(c, s, UIColor(DS.Brand.navy))
         var rng = Seeded(seed: UInt64(f.first?.date.timeIntervalSince1970 ?? 42))
         scatter(c, s, count: 420, rng: &rng, topInset: 0, bottomInset: 0)
 
@@ -460,9 +460,9 @@ enum Shareables {
         let points = drawn.map { place($0.date) }
 
         // The core the sky grows out of, as on the Twin tab.
-        c.setFillColor(UIColor(DS.Palette.gold).withAlphaComponent(0.14).cgColor)
+        c.setFillColor(UIColor(DS.Brand.gold).withAlphaComponent(0.14).cgColor)
         c.fillEllipse(in: CGRect(x: centre.x - 40, y: centre.y - 40, width: 80, height: 80))
-        c.setFillColor(UIColor(DS.Palette.gold).withAlphaComponent(0.55).cgColor)
+        c.setFillColor(UIColor(DS.Brand.gold).withAlphaComponent(0.55).cgColor)
         c.fillEllipse(in: CGRect(x: centre.x - 12, y: centre.y - 12, width: 24, height: 24))
 
         // Constellation lines: each star to its nearest neighbour, when it is
@@ -473,7 +473,7 @@ enum Shareables {
             c.saveGState()
             c.setLineWidth(2)
             c.setLineCap(.round)
-            c.setStrokeColor(UIColor(DS.Palette.gold).withAlphaComponent(0.30).cgColor)
+            c.setStrokeColor(UIColor(DS.Brand.gold).withAlphaComponent(0.30).cgColor)
             let reach = s.width * 0.11
             for (i, p) in points.enumerated() {
                 var best: (j: Int, d: CGFloat)? = nil
@@ -492,7 +492,7 @@ enum Shareables {
         for (fact, p) in zip(drawn, points).dropLast() {
             let age = SkyEncoding.age(fact.date, in: span)
             let r: CGFloat = 5 + CGFloat(1 - age) * 4
-            c.setFillColor(UIColor(DS.Palette.navyText)
+            c.setFillColor(UIColor(DS.Brand.navyText)
                 .withAlphaComponent(0.35 + 0.5 * (1 - age)).cgColor)
             c.fillEllipse(in: CGRect(x: p.x - r, y: p.y - r, width: r * 2, height: r * 2))
         }
@@ -501,31 +501,31 @@ enum Shareables {
         if let newest = points.last {
             for step in stride(from: 5, through: 1, by: -1) {
                 let r = CGFloat(step) * 16
-                c.setFillColor(UIColor(DS.Palette.gold)
+                c.setFillColor(UIColor(DS.Brand.gold)
                     .withAlphaComponent(0.05 * (1.15 - CGFloat(step) / 6)).cgColor)
                 c.fillEllipse(in: CGRect(x: newest.x - r, y: newest.y - r,
                                          width: r * 2, height: r * 2))
             }
-            star(c, at: newest, r: 26, colour: UIColor(DS.Palette.gold))
+            star(c, at: newest, r: 26, colour: UIColor(DS.Brand.gold))
         }
 
         // Top and bottom stay clear of the Story chrome: Instagram lays its
         // progress bar and avatar over roughly the top 250px and the reply bar
         // over the bottom 250px.
         text(c, lines[0], at: CGPoint(x: s.width / 2, y: 300),
-             font: mono(26), colour: UIColor(DS.Palette.goldNight), align: .center)
+             font: mono(26), colour: UIColor(DS.Brand.goldNight), align: .center)
         text(c, lines[1], at: CGPoint(x: s.width / 2, y: s.height - 560),
-             font: display(92), colour: UIColor(DS.Palette.navyText), align: .center)
+             font: display(92), colour: UIColor(DS.Brand.navyText), align: .center)
         text(c, lines[2], at: CGPoint(x: s.width / 2, y: s.height - 330),
-             font: mono(26), colour: UIColor(DS.Palette.navyText).withAlphaComponent(0.55),
+             font: mono(26), colour: UIColor(DS.Brand.navyText).withAlphaComponent(0.55),
              align: .center)
     }
 
     // MARK: - F2 · Privacy receipt
 
     private static func drawReceipt(_ c: CGContext, _ s: CGSize, _ f: [Fact]) {
-        fill(c, s, UIColor(DS.Palette.navyText))
-        let ink = UIColor(DS.Palette.ink)
+        fill(c, s, UIColor(DS.Brand.navyText))
+        let ink = UIColor(DS.Brand.ink)
 
         text(c, "DAILYVOX", at: CGPoint(x: s.width / 2, y: 104),
              font: mono(30), colour: ink, align: .center)
@@ -534,7 +534,7 @@ enum Shareables {
         let receiptDate = LocaleFormat.date(Date(), template: LocaleFormat.monthDayYear)
         text(c, String(localized: "PRIVACY RECEIPT · \(receiptDate.uppercased(with: .current))", comment: "Share card image (Receipt), drawn on a 1080px square and posted publicly. Line under the DAILYVOX heading; the placeholder is today's date in the reader's format, upper-cased. Monospaced, about 34 characters."),
              at: CGPoint(x: s.width / 2, y: 156), font: mono(20),
-             colour: UIColor(DS.Palette.inkSoft), align: .center)
+             colour: UIColor(DS.Brand.inkSoft), align: .center)
         dotted(c, s, y: 214)
 
         let words = f.reduce(0) { $0 + $1.text.split(whereSeparator: \.isWhitespace).count }
@@ -573,29 +573,29 @@ enum Shareables {
                 ? String(localized: "YOUR DATA STAYED YOURS", comment: "Share card image (Receipt), drawn on a 1080px square and posted publicly. Total line when iCloud sync is on (data went only to the user's own account). Upper case, monospaced, about 24 characters.")
                 : String(localized: "YOUR DATA STAYED HOME", comment: "Share card image (Receipt), drawn on a 1080px square and posted publicly. Total line when iCloud sync is off (data never left the phone). Upper case, monospaced, about 24 characters."),
              at: CGPoint(x: 96, y: y),
-             font: mono(28), colour: UIColor(DS.Palette.goldDay))
-        star(c, at: CGPoint(x: s.width - 118, y: y + 14), r: 20, colour: UIColor(DS.Palette.gold))
+             font: mono(28), colour: UIColor(DS.Brand.goldDay))
+        star(c, at: CGPoint(x: s.width - 118, y: y + 14), r: 20, colour: UIColor(DS.Brand.gold))
         dotted(c, s, y: y + 58)
 
         text(c, String(localized: "THANK YOU FOR TALKING TO YOURSELF", comment: "Share card image (Receipt), drawn on a 1080px square and posted publicly. Sign-off at the foot, like a shop receipt. Upper case, monospaced, centred; keep it under about 34 characters or it runs off the card."), at: CGPoint(x: s.width / 2, y: y + 108),
-             font: mono(22), colour: UIColor(DS.Palette.inkSoft), align: .center)
+             font: mono(22), colour: UIColor(DS.Brand.inkSoft), align: .center)
         text(c, String(localized: "GETDAILYVOX.COM · OPEN SOURCE", comment: "Share card image (Receipt), drawn on a 1080px square and posted publicly. Last line. The address stays as it is. Upper case, monospaced, centred; keep it under about 34 characters or it runs off the card."), at: CGPoint(x: s.width / 2, y: y + 150),
-             font: mono(22), colour: UIColor(DS.Palette.inkSoft), align: .center)
+             font: mono(22), colour: UIColor(DS.Brand.inkSoft), align: .center)
     }
 
     // MARK: - F3 · Year One
 
     private static func drawYearOne(_ c: CGContext, _ s: CGSize, _ f: [Fact], _ includeNames: Bool) {
-        fill(c, s, UIColor(DS.Palette.navy))
+        fill(c, s, UIColor(DS.Brand.navy))
         var rng = Seeded(seed: UInt64(f.count) &* 7919)
         scatter(c, s, count: 70, rng: &rng, topInset: 0, bottomInset: 0)
 
         text(c, String(localized: "YOUR SKY · YEAR ONE", comment: "Share card image (Year One), drawn on a 1080px square and posted publicly. Label at the top left. Upper case, monospaced, about 22 characters."), at: CGPoint(x: 84, y: 108),
-             font: mono(22), colour: UIColor(DS.Palette.goldNight))
+             font: mono(22), colour: UIColor(DS.Brand.goldNight))
         text(c, String(localized: "\(String(nights(f))) nights.", comment: "Share card image (Year One), drawn on a 1080px square and posted publicly. First headline line; the placeholder is the number of nights spoken. Display face, about 16 characters. The number arrives as digits in a string placeholder, exactly as the English has always printed it (never grouped), so the catalog cannot vary it by count: phrase it so one form reads right for every count."), at: CGPoint(x: 84, y: 200),
-             font: display(66), colour: UIColor(DS.Palette.navyText))
+             font: display(66), colour: UIColor(DS.Brand.navyText))
         text(c, String(localized: "One sky.", comment: "Share card image (Year One), drawn on a 1080px square and posted publicly. Second headline line. Display face, about 16 characters."), at: CGPoint(x: 84, y: 276),
-             font: display(66), colour: UIColor(DS.Palette.navyText))
+             font: display(66), colour: UIColor(DS.Brand.navyText))
 
         let counts = f.flatMap(\.people).reduce(into: [String: Int]()) { $0[$1, default: 0] += 1 }
         let brightest = counts.max { $0.value < $1.value }
@@ -617,10 +617,10 @@ enum Shareables {
         var y: CGFloat = 430
         for (k, v) in rows {
             text(c, k, at: CGPoint(x: 84, y: y), font: body(26),
-                 colour: UIColor(DS.Palette.navyText).withAlphaComponent(0.6))
+                 colour: UIColor(DS.Brand.navyText).withAlphaComponent(0.6))
             text(c, v, at: CGPoint(x: s.width - 84, y: y), font: displayBody(26),
-                 colour: UIColor(DS.Palette.navyText), align: .right)
-            c.setStrokeColor(UIColor(DS.Palette.navyText).withAlphaComponent(0.1).cgColor)
+                 colour: UIColor(DS.Brand.navyText), align: .right)
+            c.setStrokeColor(UIColor(DS.Brand.navyText).withAlphaComponent(0.1).cgColor)
             c.setLineWidth(2)
             c.move(to: CGPoint(x: 84, y: y + 44)); c.addLine(to: CGPoint(x: s.width - 84, y: y + 44))
             c.strokePath()
@@ -636,34 +636,34 @@ enum Shareables {
 
     private static func drawMilestone(_ c: CGContext, _ s: CGSize, _ f: [Fact]) {
         let night = milestoneReached(f) ?? 42
-        fill(c, s, UIColor(DS.Palette.navy))
+        fill(c, s, UIColor(DS.Brand.navy))
         var rng = Seeded(seed: UInt64(night) &* 7919)
         scatter(c, s, count: 110, rng: &rng, topInset: 0, bottomInset: 0)
 
         let centre = CGPoint(x: s.width / 2, y: s.height * 0.40)
         for (r, w) in [(CGFloat(230), CGFloat(3)), (265, 2), (300, 1.5)] {
-            c.setStrokeColor(UIColor(DS.Palette.gold).withAlphaComponent(0.35).cgColor)
+            c.setStrokeColor(UIColor(DS.Brand.gold).withAlphaComponent(0.35).cgColor)
             c.setLineWidth(w)
             c.strokeEllipse(in: CGRect(x: centre.x - r, y: centre.y - r, width: r * 2, height: r * 2))
         }
-        c.setFillColor(UIColor(DS.Palette.gold).withAlphaComponent(0.11).cgColor)
+        c.setFillColor(UIColor(DS.Brand.gold).withAlphaComponent(0.11).cgColor)
         c.fillEllipse(in: CGRect(x: centre.x - 196, y: centre.y - 196, width: 392, height: 392))
 
         text(c, "\(night)", at: CGPoint(x: centre.x, y: centre.y - 74),
-             font: display(150), colour: UIColor(DS.Palette.gold), align: .center)
+             font: display(150), colour: UIColor(DS.Brand.gold), align: .center)
         text(c, night == 1
                 ? String(localized: "NIGHT SPOKEN", comment: "Share card image (Milestone), drawn on a 1080px square and posted publicly. Caption under the number on the seal when it is 1. Upper case, monospaced, centred; keep it under about 34 characters or it runs off the card.")
                 : String(localized: "NIGHTS SPOKEN", comment: "Share card image (Milestone), drawn on a 1080px square and posted publicly. Caption under the number of nights on the seal (any count but 1; add plural variations if your language needs them). Upper case, monospaced, centred; keep it under about 34 characters or it runs off the card."),
              at: CGPoint(x: centre.x, y: centre.y + 110),
-             font: mono(24), colour: UIColor(DS.Palette.goldNight), align: .center)
+             font: mono(24), colour: UIColor(DS.Brand.goldNight), align: .center)
 
         // Derived from the figure on the seal, never a fallback string: an
         // Android probe rendered a seal reading 1 under "Forty-two nights."
         text(c, milestoneHeadline(night), at: CGPoint(x: s.width / 2, y: s.height - 268),
-             font: display(52), colour: UIColor(DS.Palette.navyText), align: .center)
+             font: display(52), colour: UIColor(DS.Brand.navyText), align: .center)
         text(c, String(localized: "Nobody sold me this. I just kept talking.", comment: "Share card image (Milestone), drawn on a 1080px square and posted publicly. Line under the headline, first person: the user is posting it. About 45 characters."),
              at: CGPoint(x: s.width / 2, y: s.height - 196),
-             font: body(26), colour: UIColor(DS.Palette.navyText).withAlphaComponent(0.6),
+             font: body(26), colour: UIColor(DS.Brand.navyText).withAlphaComponent(0.6),
              align: .center)
 
         footer(c, s, String(localized: "MINTED ON THIS PHONE · GETDAILYVOX.COM", comment: "Share card image: footer line along the bottom edge, upper case, monospaced. Keep it under about 40 characters. The address stays as it is."))
@@ -679,7 +679,7 @@ enum Shareables {
         // A 1080x1920 field with a 280px constellation in the middle of it read
         // as an empty wallpaper — which is what it was. The sky now fills the
         // frame: a denser star field, wider arms, and a caption you can read.
-        fill(c, s, UIColor(DS.Palette.navy))
+        fill(c, s, UIColor(DS.Brand.navy))
         var rng = Seeded(seed: UInt64(f.first?.date.timeIntervalSince1970 ?? 42))
         scatter(c, s, count: 520, rng: &rng, topInset: 0, bottomInset: 0)
 
@@ -693,7 +693,7 @@ enum Shareables {
         let caption = String(localized: "\(String(nights(f))) NIGHTS \u{00B7} A SKY MADE OF YOU",
                              comment: "Lock-screen wallpaper image: caption near the bottom. The placeholder is the number of nights spoken; the rest is the app's tagline. Upper case, monospaced, about 34 characters. The number arrives as digits in a string placeholder, exactly as the English has always printed it (never grouped), so the catalog cannot vary it by count: phrase it so one form reads right for every count.")
         text(c, caption, at: CGPoint(x: s.width / 2, y: s.height - 150),
-             font: mono(30), colour: UIColor(DS.Palette.navyText).withAlphaComponent(0.5),
+             font: mono(30), colour: UIColor(DS.Brand.navyText).withAlphaComponent(0.5),
              align: .center)
     }
 
@@ -717,7 +717,7 @@ enum Shareables {
     /// anyone would post this is the sentence about themselves, so that is what
     /// gets the display face and the count drops to a ledger row.
     private static func drawBody(_ c: CGContext, _ s: CGSize, _ f: [Fact], include: Bool) {
-        fill(c, s, UIColor(DS.Palette.navy))
+        fill(c, s, UIColor(DS.Brand.navy))
         var rng = Seeded(seed: UInt64(f.first?.date.timeIntervalSince1970 ?? 7))
         scatter(c, s, count: 150, rng: &rng, topInset: 80, bottomInset: 300)
 
@@ -726,7 +726,7 @@ enum Shareables {
         let short = measured.filter { ($0.sleepHours ?? 0) < 7 }
 
         text(c, String(localized: "HOW YOU SLEPT \u{00B7} HOW YOU WROTE", comment: "Share card image (Body), drawn on a 1080px square and posted publicly. Label at the top left. Upper case, monospaced, about 34 characters."), at: CGPoint(x: 84, y: 130),
-             font: mono(22), colour: UIColor(DS.Palette.goldNight))
+             font: mono(22), colour: UIColor(DS.Brand.goldNight))
 
         // Both sides need a real sample before a comparison means anything, and
         // a gap smaller than a tenth is not a difference — it is the scorer's
@@ -753,9 +753,9 @@ enum Shareables {
                         String(localized: "your body kept.", comment: "Share card image (Body), drawn on a 1080px square and posted publicly. Headline, line 2 of 2: '12 nights / your body kept.' About 18 characters.")]
         }
         text(c, headline[0], at: CGPoint(x: 84, y: 250), font: display(66),
-             colour: UIColor(DS.Palette.navyText))
+             colour: UIColor(DS.Brand.navyText))
         text(c, headline[1], at: CGPoint(x: 84, y: 330), font: display(66),
-             colour: UIColor(DS.Palette.navyText))
+             colour: UIColor(DS.Brand.navyText))
 
         // The ledger is built first and then anchored ABOVE the footer, so a
         // card with two rows and a card with five both sit on the same baseline
@@ -785,9 +785,9 @@ enum Shareables {
         var y = s.height - 230 - rowHeight * CGFloat(rows.count - 1)
         for (label, value, gold) in rows {
             text(c, label, at: CGPoint(x: 84, y: y), font: body(27),
-                 colour: UIColor(DS.Palette.navyText).withAlphaComponent(0.62))
+                 colour: UIColor(DS.Brand.navyText).withAlphaComponent(0.62))
             text(c, value, at: CGPoint(x: s.width - 84, y: y), font: body(27),
-                 colour: UIColor(gold ? DS.Palette.goldNight : DS.Palette.navyText),
+                 colour: UIColor(gold ? DS.Brand.goldNight : DS.Brand.navyText),
                  align: .right)
             dotted(c, s, y: y + 34)
             y += rowHeight
@@ -806,16 +806,16 @@ enum Shareables {
     // MARK: - F · gift a star
 
     private static func drawGift(_ c: CGContext, _ s: CGSize, _ f: [Fact]) {
-        fill(c, s, UIColor(DS.Palette.navySurface))
+        fill(c, s, UIColor(DS.Brand.navySurface))
         let cx = s.width / 2
-        star(c, at: CGPoint(x: cx, y: 300), r: 74, colour: UIColor(DS.Palette.gold))
+        star(c, at: CGPoint(x: cx, y: 300), r: 74, colour: UIColor(DS.Brand.gold))
 
         text(c, String(localized: "I kept \(String(f.count)) stars.", comment: "Share card image (Gift a star), drawn on a 1080px square and posted publicly. Headline, line 1 of 2, first person: the user is inviting a friend. The placeholder is the number of entries (stars). Display face, about 18 characters. The number arrives as digits in a string placeholder, exactly as the English has always printed it (never grouped), so the catalog cannot vary it by count: phrase it so one form reads right for every count."), at: CGPoint(x: cx, y: 450),
-             font: display(60), colour: UIColor(DS.Palette.navyText), align: .center)
+             font: display(60), colour: UIColor(DS.Brand.navyText), align: .center)
         text(c, String(localized: "Start yours.", comment: "Share card image (Gift a star), drawn on a 1080px square and posted publicly. Headline, line 2 of 2: an invitation to the friend reading it. About 18 characters."), at: CGPoint(x: cx, y: 526),
-             font: display(60), colour: UIColor(DS.Palette.navyText), align: .center)
+             font: display(60), colour: UIColor(DS.Brand.navyText), align: .center)
 
-        let soft = UIColor(DS.Palette.navyText).withAlphaComponent(0.6)
+        let soft = UIColor(DS.Brand.navyText).withAlphaComponent(0.6)
         text(c, String(localized: "Forty-two seconds a night, spoken not typed.", comment: "Share card image (Gift a star), drawn on a 1080px square and posted publicly. Line under the headline. Forty-two is a soft target, never a limit: never 'at least' or 'maximum'. About 45 characters."),
              at: CGPoint(x: cx, y: 626), font: body(27), colour: soft, align: .center)
         text(c, String(localized: "Free, open source, and it never goes online.", comment: "Share card image (Gift a star), drawn on a 1080px square and posted publicly. Second line under the headline. About 45 characters."),
@@ -826,9 +826,9 @@ enum Shareables {
         // phone home to attribute anything.
         text(c, String(localized: "NO TRACKING LINK · NOTHING TO ATTRIBUTE", comment: "Share card image (Gift a star), drawn on a 1080px square and posted publicly. Line above the address: the card has no referral code. Upper case, monospaced, centred; keep it under about 34 characters or it runs off the card."),
              at: CGPoint(x: cx, y: s.height - 320), font: mono(21),
-             colour: UIColor(DS.Palette.goldNight), align: .center)
+             colour: UIColor(DS.Brand.goldNight), align: .center)
         text(c, "getdailyvox.com", at: CGPoint(x: cx, y: s.height - 246),
-             font: display(34), colour: UIColor(DS.Palette.navyText), align: .center)
+             font: display(34), colour: UIColor(DS.Brand.navyText), align: .center)
 
         footer(c, s, String(localized: "A SKY MADE OF YOU", comment: "Share card image: footer line along the bottom edge, upper case, monospaced. Keep it under about 40 characters. The app's tagline; translate it the same way on every card."))
     }
@@ -854,7 +854,7 @@ enum Shareables {
                                 rng: inout Seeded, topInset: CGFloat, bottomInset: CGFloat) {
         for _ in 0..<count {
             let a = 0.07 + Double(rng.next()) * 0.28
-            c.setFillColor(UIColor(DS.Palette.navyText).withAlphaComponent(a).cgColor)
+            c.setFillColor(UIColor(DS.Brand.navyText).withAlphaComponent(a).cgColor)
             let x = rng.next() * s.width
             let y = topInset + rng.next() * (s.height - topInset - bottomInset)
             let r = 1 + rng.next() * 2.2
@@ -864,7 +864,7 @@ enum Shareables {
 
     private static func orbits(_ c: CGContext, centre: CGPoint, radii: [CGFloat]) {
         c.saveGState()
-        c.setStrokeColor(UIColor(DS.Palette.navyText).withAlphaComponent(0.13).cgColor)
+        c.setStrokeColor(UIColor(DS.Brand.navyText).withAlphaComponent(0.13).cgColor)
         c.setLineWidth(2)
         c.setLineDash(phase: 0, lengths: [3, 18])
         for r in radii {
@@ -895,35 +895,35 @@ enum Shareables {
 
             // Floor the alpha: past the eighth arm the old formula went
             // negative and the strokes vanished.
-            c.setStrokeColor(UIColor(DS.Palette.gold)
+            c.setStrokeColor(UIColor(DS.Brand.gold)
                 .withAlphaComponent(max(0.18, 0.48 - Double(i) * 0.035)).cgColor)
             c.setLineWidth(3)
             c.move(to: centre)
             c.addQuadCurve(to: p, control: ctrl)
             c.strokePath()
 
-            let node = i == 1 ? UIColor(DS.Palette.starBlue) : UIColor(DS.Palette.navyText)
+            let node = i == 1 ? UIColor(DS.Brand.starBlue) : UIColor(DS.Brand.navyText)
             c.setFillColor(node.cgColor)
             let nr = max(7, 17 - CGFloat(i) * 1.1)
             c.fillEllipse(in: CGRect(x: p.x - nr, y: p.y - nr, width: nr * 2, height: nr * 2))
         }
-        c.setFillColor(UIColor(DS.Palette.gold).withAlphaComponent(0.24).cgColor)
+        c.setFillColor(UIColor(DS.Brand.gold).withAlphaComponent(0.24).cgColor)
         c.fillEllipse(in: CGRect(x: centre.x - 46, y: centre.y - 46, width: 92, height: 92))
-        c.setFillColor(UIColor(DS.Palette.gold).cgColor)
+        c.setFillColor(UIColor(DS.Brand.gold).cgColor)
         c.fillEllipse(in: CGRect(x: centre.x - 26, y: centre.y - 26, width: 52, height: 52))
     }
 
     private static func footer(_ c: CGContext, _ s: CGSize, _ claim: String) {
         text(c, "DailyVox", at: CGPoint(x: 84, y: s.height - 78),  // i18n-ignore: app name
-             font: display(30), colour: UIColor(DS.Palette.navyText))
-        star(c, at: CGPoint(x: 232, y: s.height - 62), r: 13, colour: UIColor(DS.Palette.gold))
+             font: display(30), colour: UIColor(DS.Brand.navyText))
+        star(c, at: CGPoint(x: 232, y: s.height - 62), r: 13, colour: UIColor(DS.Brand.gold))
         text(c, claim, at: CGPoint(x: s.width - 84, y: s.height - 72), font: mono(19),
-             colour: UIColor(DS.Palette.navyText).withAlphaComponent(0.6), align: .right)
+             colour: UIColor(DS.Brand.navyText).withAlphaComponent(0.6), align: .right)
     }
 
     private static func dotted(_ c: CGContext, _ s: CGSize, y: CGFloat) {
         c.saveGState()
-        c.setStrokeColor(UIColor(DS.Palette.inkMute).cgColor)
+        c.setStrokeColor(UIColor(DS.Brand.inkMute).cgColor)
         c.setLineWidth(3)
         c.setLineDash(phase: 0, lengths: [4, 10])
         c.move(to: CGPoint(x: 96, y: y)); c.addLine(to: CGPoint(x: s.width - 96, y: y))
