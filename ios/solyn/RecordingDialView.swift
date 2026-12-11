@@ -140,14 +140,43 @@ struct RecordingDialView: View {
     private func statusLabel(opacity: Double) -> some View {
         Text(statusText)
             .font(.dv(size: 10, weight: .semibold, design: .monospaced))
-            .tracking(1.6)
+            .tracking(ThemeRuntime.isGrille ? 0 : 1.6)
             .foregroundColor(DS.Palette.gold.opacity(opacity))
             .frame(height: 14)
     }
 
     // MARK: - The dial
 
+    @ViewBuilder
     private var dial: some View {
+        if ThemeRuntime.isGrille { grilleDial } else { ringDial }
+    }
+
+    /// Grille: the 42 slots of the icon's grille, one lighting gold for each
+    /// second spoken. Past 42 the grille stays full (a shape, not a cutoff).
+    /// Nothing orbits or breathes; the information is the slots.
+    private var grilleDial: some View {
+        VStack(spacing: 22) {
+            GrilleMark(rows: 7, lit: min(elapsed, Self.ritual), dimmed: true,
+                       slotOff: Color(hex: ThemeRuntime.palette.skySlotOff),
+                       gold: DS.Palette.gold)
+                .frame(width: 236)
+                .animation(reduceMotion ? nil : .easeOut(duration: 0.2), value: elapsed)
+            VStack(spacing: 6) {
+                Text(String(format: "%d:%02d", elapsed / 60, elapsed % 60))
+                    .font(.dv(size: 52, weight: .medium, design: .monospaced))
+                    .foregroundColor(DS.Palette.navyText)
+                    .monospacedDigit()
+                Text(ticksLine)
+                    .font(.dv(size: 11, design: .monospaced))
+                    .foregroundColor(DS.Palette.navyText.opacity(0.72))
+            }
+        }
+        .frame(height: 288)
+        .accessibilityElement(children: .combine)
+    }
+
+    private var ringDial: some View {
         ZStack {
             // The colour theme's dressing for the dial — Sticker's die-cut
             // ring, Monsoon's ripples, Spring's buds, Diwali's rangoli dots.
@@ -298,10 +327,10 @@ struct RecordingDialView: View {
                             Circle().fill(Color.white).frame(width: 84, height: 84)
                         }
                         Circle()
-                            .fill(DS.Palette.coral)
+                            .fill(stopFill)
                             .frame(width: 76, height: 76)
                         RoundedRectangle(cornerRadius: 4, style: .continuous)
-                            .fill(Color.white)
+                            .fill(Color(hex: ThemeRuntime.palette.glyph(on: ThemeRuntime.palette.recording)))
                             .frame(width: 24, height: 24)
                     }
                 }
@@ -346,6 +375,9 @@ struct RecordingDialView: View {
         }
         .frame(maxWidth: .infinity)
     }
+
+    /// Recording's colour: coral, or Grille's gold.
+    private var stopFill: Color { Color(hex: ThemeRuntime.palette.recording) }
 
     private func dialAction<Glyph: View>(label: String,
                                          action: @escaping () -> Void,

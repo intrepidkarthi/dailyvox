@@ -41,6 +41,15 @@ struct SealSheet: View {
         }
     }
 
+    /// The Seal button: the action colour, except Grille by night, where
+    /// sealing is gold (the one thing its gold means).
+    private var sealFillHex: UInt32 {
+        let p = ThemeRuntime.palette
+        return theme.isNight ? p.gold : p.sage
+    }
+    private var sealFill: Color { Color(hex: sealFillHex) }
+    private var onAccent: Color { Color(hex: ThemeRuntime.palette.glyph(on: sealFillHex)) }
+
     private var opensOn: Date { TimeCapsule.opensOn(capsuleChoice(choice), sealedAt: now) }
 
     private func title(_ c: Choice) -> String {
@@ -57,14 +66,12 @@ struct SealSheet: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 18) {
                     HStack(spacing: 10) {
-                        Image(systemName: "envelope.badge.shield.half.filled")
-                            .font(.dv(.title2))
-                            .foregroundColor(theme.goldText)
-                            .accessibilityHidden(true)
                         Text("Seal it", comment: "Typed-entry sheet and recording dial: control that saves the entry as a time capsule, opened on a later date. Two short words.")
                             .font(.dv(.title2, design: .rounded, weight: .bold))
                             .foregroundColor(theme.textColor)
                             .accessibilityAddTraits(.isHeader)
+                        Spacer(minLength: 0)
+                        GrilleRow(width: 34, colour: theme.textColor)
                     }
                     Text("A message to your future self. Until the day it opens it is a locked card in your Journal, and nothing in DailyVox reads it \u{2014} not search, Ask, your Twin or your mood calendar.")
                         .font(.dv(.subheadline))
@@ -77,20 +84,19 @@ struct SealSheet: View {
                                 withAnimation(.easeOut(duration: 0.15)) { choice = c }
                                 HapticManager.shared.selectionChanged()
                             } label: {
-                                HStack {
+                                HStack(spacing: 12) {
+                                    // The grille's choice mark: one slot, gold when chosen.
+                                    GrilleChoiceSlot(chosen: choice == c, outline: theme.secondaryTextColor)
                                     Text(title(c))
-                                        .font(.dv(.body, design: .rounded, weight: .semibold))
+                                        .font(.dv(.body, weight: choice == c ? .semibold : .regular))
                                         .foregroundColor(theme.textColor)
                                     Spacer()
                                     if c != .pick {
                                         Text(LocaleFormat.date(TimeCapsule.opensOn(capsuleChoice(c), sealedAt: now),
                                                                template: LocaleFormat.monthDayYear))
-                                            .font(.dv(.subheadline))
+                                            .font(.dv(.footnote, design: .monospaced))
                                             .foregroundColor(theme.secondaryTextColor)
                                     }
-                                    Image(systemName: choice == c ? "largecircle.fill.circle" : "circle")
-                                        .font(.dv(.body))
-                                        .foregroundColor(choice == c ? theme.accentColor : theme.secondaryTextColor)
                                 }
                                 .padding(.horizontal, 16)
                                 .frame(minHeight: 52)
@@ -99,12 +105,13 @@ struct SealSheet: View {
                             .buttonStyle(.plain)
                             .accessibilityAddTraits(choice == c ? .isSelected : [])
                             if c != Choice.allCases.last {
-                                Rectangle().fill(theme.textColor.opacity(0.08)).frame(height: 1)
+                                Rectangle().fill(theme.lineColor).frame(height: 1)
                                     .padding(.leading, 16)
                             }
                         }
                     }
-                    .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(theme.cardBackgroundColor))
+                    .background(RoundedRectangle(cornerRadius: DS.Radius.lg, style: .continuous).fill(theme.cardBackgroundColor))
+                    .overlay(RoundedRectangle(cornerRadius: DS.Radius.lg, style: .continuous).stroke(theme.lineColor, lineWidth: 1))
 
                     if choice == .pick {
                         DatePicker(String(localized: "Opens on", comment: "Seal sheet (time capsule): label of the calendar for the day the entry opens. About 12 characters."),
@@ -114,7 +121,8 @@ struct SealSheet: View {
                             .datePickerStyle(.graphical)
                             .tint(theme.accentColor)
                             .padding(8)
-                            .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(theme.cardBackgroundColor))
+                            .background(RoundedRectangle(cornerRadius: DS.Radius.lg, style: .continuous).fill(theme.cardBackgroundColor))
+                            .overlay(RoundedRectangle(cornerRadius: DS.Radius.lg, style: .continuous).stroke(theme.lineColor, lineWidth: 1))
                     }
 
                     Text("You can open it early from the Journal. It is hidden, not encrypted: anyone who can open your journal can open it.")
@@ -126,12 +134,17 @@ struct SealSheet: View {
                         HapticManager.shared.entrySaved()
                         onSeal(opensOn)
                     } label: {
-                        Text("Seal until \(LocaleFormat.date(opensOn, template: LocaleFormat.monthDayYear))")
-                            .font(.dv(.body, design: .rounded, weight: .bold))
-                            .foregroundColor(Color(hex: ThemeRuntime.palette.glyph(on: theme.isNight ? ThemeRuntime.palette.gold : ThemeRuntime.palette.sage)))
-                            .multilineTextAlignment(.center)
-                            .frame(maxWidth: .infinity, minHeight: 50)
-                            .background(RoundedRectangle(cornerRadius: 14, style: .continuous).fill(theme.accentColor))
+                        HStack(spacing: 10) {
+                            // The bolt that seals it. On a gold button it
+                            // takes the button's text colour.
+                            GrilleBolt(height: 15, colour: theme.isNight ? onAccent : nil)
+                            Text("Seal until \(LocaleFormat.date(opensOn, template: LocaleFormat.monthDayYear))")
+                                .font(.dv(.body, weight: .semibold))
+                                .foregroundColor(onAccent)
+                                .multilineTextAlignment(.center)
+                        }
+                        .frame(maxWidth: .infinity, minHeight: 50)
+                        .background(RoundedRectangle(cornerRadius: DS.Radius.button == 999 ? 14 : DS.Radius.button, style: .continuous).fill(sealFill))
                     }
                     .buttonStyle(.plain)
                     .accessibilityIdentifier("sealConfirm")
@@ -139,7 +152,7 @@ struct SealSheet: View {
                     Button(action: onDismiss) {
                         Text(dismissTitle)
                             .font(.dv(.subheadline, design: .rounded, weight: .semibold))
-                            .foregroundColor(theme.accentColor)
+                            .foregroundColor(theme.linkColor)
                             .frame(maxWidth: .infinity, minHeight: 44)
                     }
                     .buttonStyle(.plain)
@@ -162,27 +175,25 @@ struct SealedEntryRow: View {
 
     var body: some View {
         HStack(spacing: DS.Space.md) {
-            RoundedRectangle(cornerRadius: 1.5, style: .continuous)
-                .fill(theme.secondaryTextColor.opacity(0.35))
-                .frame(width: 3)
-            Image(systemName: "lock.fill")
-                .font(.dv(.subheadline, weight: .semibold))
-                .foregroundColor(theme.goldText)
-                .frame(width: 32, height: 32)
-                .background(Circle().fill(theme.goldText.opacity(0.14)))
-                .accessibilityHidden(true)
+            // The sealed grille: the 42 slots dimmed to the line colour and
+            // the gold bolt down the gap between the four and the two.
+            GrilleMark(rows: 7, dimmed: true, bolt: true,
+                       slotOff: Color(hex: theme.isNight ? ThemeRuntime.palette.skySlotOff : ThemeRuntime.palette.slotOff))
+                .frame(width: 58)
             VStack(alignment: .leading, spacing: 4) {
                 Text(SealedCopy.sealedUntil(entry))
-                    .font(.dv(.body, design: .rounded, weight: .semibold))
+                    .font(.dv(size: 17, weight: .semibold, design: .rounded))
                     .foregroundColor(theme.textColor)
-                Text(SealedCopy.recorded(entry).uppercased())
-                    .font(.dv(size: 9.5, weight: .semibold, design: .monospaced))
-                    .tracking(1.1)
-                    .foregroundColor(theme.secondaryTextColor)
+                Text(SealedCopy.recorded(entry))
+                    .font(.dv(size: 12, design: .monospaced))
+                    .foregroundColor(theme.sealGoldText)
             }
             Spacer(minLength: 0)
         }
-        .padding(.vertical, DS.Space.xs)
+        .padding(DS.Space.sm)
+        .background(RoundedRectangle(cornerRadius: DS.Radius.lg, style: .continuous).fill(theme.cardBackgroundColor))
+        .overlay(RoundedRectangle(cornerRadius: DS.Radius.lg, style: .continuous).stroke(theme.lineColor, lineWidth: 1))
+        .padding(.vertical, DS.Space.xxs)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(Text("Time capsule. \(SealedCopy.sealedUntil(entry)). \(SealedCopy.recorded(entry))."))
         .accessibilityHint(Text("Opens the sealed entry, where you can open it early."))
@@ -218,12 +229,10 @@ struct SealedEntryView: View {
             WarmBackground()
             VStack(spacing: 18) {
                 Spacer()
-                Image(systemName: "lock.fill")
-                    .font(.dv(size: 34, weight: .semibold))
-                    .foregroundColor(theme.goldText)
-                    .frame(width: 84, height: 84)
-                    .background(Circle().fill(theme.goldText.opacity(0.14)))
-                    .accessibilityHidden(true)
+                GrilleMark(rows: 7, dimmed: true, bolt: true,
+                           slotOff: Color(hex: theme.isNight ? ThemeRuntime.palette.skySlotOff : ThemeRuntime.palette.slotOff))
+                    .frame(width: 112)
+                    .padding(.bottom, 6)
                 Text(SealedCopy.sealedUntil(entry))
                     .font(.dv(.title2, design: .rounded, weight: .bold))
                     .foregroundColor(theme.textColor)
@@ -243,11 +252,11 @@ struct SealedEntryView: View {
                     confirmOpen = true
                 } label: {
                     Text("Open early")
-                        .font(.dv(.body, design: .rounded, weight: .semibold))
-                        .foregroundColor(theme.accentColor)
+                        .font(.dv(.body, weight: .semibold))
+                        .foregroundColor(theme.textColor)
                         .frame(maxWidth: .infinity, minHeight: 50)
-                        .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous)
-                            .stroke(theme.accentColor, lineWidth: 1.5))
+                        .overlay(RoundedRectangle(cornerRadius: DS.Radius.button == 999 ? 14 : DS.Radius.button, style: .continuous)
+                            .stroke(theme.lineColor, lineWidth: 1))
                 }
                 .buttonStyle(.plain)
                 .padding(.horizontal, 24)

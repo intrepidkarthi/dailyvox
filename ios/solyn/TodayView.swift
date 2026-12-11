@@ -343,7 +343,7 @@ struct TodayView: View {
                                 .frame(maxWidth: .infinity)
                                 .padding(.vertical, 12)
                                 .background(Color.accentColor)
-                                .foregroundColor(.white)
+                                .foregroundColor(ThemeManager.shared.onAccent)
                                 .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
                         }
                         .buttonStyle(.plain)
@@ -756,7 +756,7 @@ struct TodayView: View {
                     // word on the screen before you speak.
                     Text(greeting)
                         .font(.dv(size: 15, weight: .bold, design: .rounded))
-                        .foregroundColor(decor.headerInk(dv) ?? (theme.isNight ? theme.goldText : theme.accentColor))
+                        .foregroundColor(decor.headerInk(dv) ?? (ThemeRuntime.isGrille ? theme.textColor : (theme.isNight ? theme.goldText : theme.accentColor)))
                     Text(formattedToday)
                         .font(.dv(size: 12.5))
                         .foregroundColor(decor.headerInkSoft(dv) ?? theme.secondaryTextColor)
@@ -818,7 +818,7 @@ struct TodayView: View {
             // said the same thing twice.
             Text(micCaption)
                 .font(.dv(size: 10, weight: .semibold, design: .monospaced))
-                .tracking(1.4)
+                .tracking(ThemeRuntime.isGrille ? 0 : 1.4)
                 .foregroundColor(theme.secondaryTextColor)
                 .multilineTextAlignment(.center)
 
@@ -926,7 +926,7 @@ struct TodayView: View {
         } label: {
             Text("I can\u{2019}t talk right now")
                 .font(.dv(.footnote, design: .rounded, weight: .medium))
-                .foregroundColor(theme.accentColor)
+                .foregroundColor(theme.linkColor)
                 .frame(minHeight: 44)
                 .padding(.horizontal, 12)
                 .contentShape(Rectangle())
@@ -1074,7 +1074,7 @@ struct TodayView: View {
                                 if let duration = entry.value(forKey: "duration") as? Double, duration > 0 {
                                     Text("\u{25B6} " + formatDuration(duration))
                                         .font(.dv(size: 10, weight: .heavy, design: .rounded))
-                                        .foregroundColor(theme.accentColor)
+                                        .foregroundColor(theme.linkColor)
                                         .padding(.horizontal, 9)
                                         .padding(.vertical, 5)
                                         .background(Capsule().fill(theme.warmSubtleFill))
@@ -1318,8 +1318,17 @@ struct TodayView: View {
             }
         } label: {
             ZStack {
+                // Grille: a flat disc in a hairline ring, with the grille's
+                // one 4+2 row under it as the "this is the mic" marker. No
+                // halo, no pulse, no orbit.
+                if ThemeRuntime.isGrille {
+                    Circle()
+                        .stroke(theme.lineColor, lineWidth: 1)
+                        .frame(width: recordButtonOuterSize + 14, height: recordButtonOuterSize + 14)
+                }
+
                 // First-time attention pulse
-                if allEntries.isEmpty && recordingState == .idle {
+                if !ThemeRuntime.isGrille && allEntries.isEmpty && recordingState == .idle {
                     Circle()
                         .stroke(buttonColor.opacity(0.25), lineWidth: 2)
                         .frame(width: recordButtonOuterSize + 20, height: recordButtonOuterSize + 20)
@@ -1330,7 +1339,7 @@ struct TodayView: View {
                 }
 
                 // Recording pulse rings — concentric, expanding outward
-                if recordingState == .recording {
+                if !ThemeRuntime.isGrille && recordingState == .recording {
                     ForEach(0..<3, id: \.self) { i in
                         Circle()
                             .stroke(buttonColor.opacity(0.35), lineWidth: 2)
@@ -1345,9 +1354,11 @@ struct TodayView: View {
                 }
 
                 // A flat halo: one tint, a hard edge, no blur (no gradients).
-                Circle()
-                    .fill(buttonColor.opacity(recordingState == .idle ? 0.12 : 0.06))
-                    .frame(width: recordButtonOuterSize + 10, height: recordButtonOuterSize + 10)
+                if !ThemeRuntime.isGrille {
+                    Circle()
+                        .fill(buttonColor.opacity(recordingState == .idle ? 0.12 : 0.06))
+                        .frame(width: recordButtonOuterSize + 10, height: recordButtonOuterSize + 10)
+                }
 
                 // Main circle
                 Circle()
@@ -1361,11 +1372,20 @@ struct TodayView: View {
                 // THE RING IS A SHAPE, NOT A CUTOFF. It fills to 42s and keeps
                 // counting quietly; a ring that stopped there would invert the
                 // meaning of the whole motif.
-                TickRing(
-                    diameter: recordButtonOuterSize + 34,
-                    elapsed: recordingState == .recording ? Int(recorder.currentTime) : 0,
-                    recording: recordingState == .recording
-                )
+                if ThemeRuntime.isGrille {
+                    // While recording, one slot lights gold per second.
+                    GrilleMark(rows: 1,
+                               lit: recordingState == .recording ? min(6, Int(recorder.currentTime) / 7) : 0,
+                               dimmed: recordingState == .recording)
+                        .frame(width: 34)
+                        .offset(y: (recordButtonOuterSize + 14) / 2 + 14)
+                } else {
+                    TickRing(
+                        diameter: recordButtonOuterSize + 34,
+                        elapsed: recordingState == .recording ? Int(recorder.currentTime) : 0,
+                        recording: recordingState == .recording
+                    )
+                }
 
                 // Icon
                 Group {
@@ -2122,7 +2142,7 @@ struct TodayReflectionCard: View {
                     HStack(alignment: .firstTextBaseline, spacing: 8) {
                         Image(systemName: "moon.stars")
                             .font(.dv(.footnote))
-                            .foregroundColor(theme.accentColor)
+                            .foregroundColor(theme.linkColor)
                         Text("For tomorrow: you mentioned \(anchor). Maybe start there.")
                             .font(.dv(.footnote, design: .rounded, weight: .semibold))
                             .foregroundColor(theme.textColor.opacity(0.85))

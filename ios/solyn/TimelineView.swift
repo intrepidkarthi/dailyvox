@@ -179,7 +179,7 @@ struct TimelineView: View {
                     Text(label)
                         .font(.dv(size: 12, weight: .bold, design: .rounded))
                 }
-                .foregroundColor(.white)
+                .foregroundColor(DS.Palette.onSage)
                 .padding(.horizontal, 12)
                 .padding(.vertical, 7)
                 .background(Capsule().fill(DS.Palette.sage))
@@ -326,14 +326,7 @@ struct TimelineView: View {
                     // their place on a journal this long, but as a divider you
                     // scan past — not a second title competing with "Journal"
                     // and a per-month word count nobody asked for.
-                    Section(header:
-                            Text(sectionTitle(for: key).uppercased())
-                                .font(.dv(size: 10, weight: .semibold, design: .monospaced))
-                                .tracking(1.3)
-                                .foregroundColor(theme.secondaryTextColor)
-                                .textCase(nil)
-                                .padding(.top, DS.Space.xs)
-                        ) {
+                    Section(header: monthHeader(sectionTitle(for: key))) {
                             ForEach(sectionEntries) { entry in
                                 // ZStack + opacity-0 link rather than a plain
                                 // NavigationLink: in a List a NavigationLink
@@ -358,6 +351,7 @@ struct TimelineView: View {
                                     }
                                 }
                                 .listRowSeparator(.hidden)
+                                .grilleRowBackground()
                             }
                             .onDelete { indexSet in
                                 delete(entries: sectionEntries, at: indexSet)
@@ -825,7 +819,7 @@ struct TimelineView: View {
                         Text("Search by meaning instead")
                     }
                     .font(.dv(size: 14, weight: .semibold, design: .rounded))
-                    .foregroundColor(theme.accentColor)
+                    .foregroundColor(theme.linkColor)
                     .padding(.horizontal, 16)
                     .frame(minHeight: 44)
                     .contentShape(Rectangle())
@@ -972,6 +966,29 @@ struct TimelineView: View {
             }
     }
 
+    /// The month divider. Grille: the grille's one 4+2 row and the month in
+    /// mono, no capitals. Other themes: the quiet tracked mono rule.
+    @ViewBuilder
+    private func monthHeader(_ title: String) -> some View {
+        if ThemeRuntime.isGrille {
+            HStack(spacing: 10) {
+                GrilleRow(width: 24, colour: theme.textColor)
+                Text(title)
+                    .font(.dv(size: 12.5, design: .monospaced))
+                    .foregroundColor(theme.secondaryTextColor)
+                    .textCase(nil)
+            }
+            .padding(.top, DS.Space.xs)
+        } else {
+            Text(title.uppercased())
+                .font(.dv(size: 10, weight: .semibold, design: .monospaced))
+                .tracking(1.3)
+                .foregroundColor(theme.secondaryTextColor)
+                .textCase(nil)
+                .padding(.top, DS.Space.xs)
+        }
+    }
+
     private func sectionTitle(for key: SectionKey) -> String {
         var comps = DateComponents()
         comps.year = key.year
@@ -1064,7 +1081,8 @@ struct EntryRowView: View {
             parts.append(String(localized: "\(String(wordCount)) WORDS",
                                 comment: "Journal row meta line, upper case: the entry's word count, as in 'TODAY · 2M 05 · 58 WORDS'. The placeholder is the count (1 or more). About 10 characters."))
         }
-        return parts.joined(separator: " \u{00B7} ")
+        // Grille separates mono meta with spaces, not middle dots.
+        return parts.joined(separator: ThemeRuntime.isGrille ? "   " : " \u{00B7} ")
     }
 
     private var relativeDay: String {
