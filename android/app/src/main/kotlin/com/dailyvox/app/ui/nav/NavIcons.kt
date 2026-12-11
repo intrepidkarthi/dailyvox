@@ -15,7 +15,7 @@ import com.dailyvox.app.R
  * These replace hand-drawn Canvas paths, which looked exactly as crude as they
  * were: icon design at 20dp is a craft, and approximating it in a few drawCircle
  * calls does not survive contact with a real screen. Rounded is the variant that
- * sits with Nunito rather than fighting it.
+ * sits with FunnelDisplay rather than fighting it.
  *
  * `androidx.compose.material.icons` is discontinued and no longer a transitive
  * dependency of material3, so these are vendored as assets rather than pulled

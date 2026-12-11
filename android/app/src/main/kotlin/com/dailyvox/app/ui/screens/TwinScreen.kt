@@ -174,13 +174,13 @@ fun TwinScreen(
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.Bottom,
         ) {
-            Text(stringResource(R.string.twin_title), fontFamily = Nunito, fontSize = 30.sp, fontWeight = FontWeight.ExtraBold,
+            Text(stringResource(R.string.twin_title), fontFamily = FunnelDisplay, fontSize = 30.sp, fontWeight = FontWeight.ExtraBold,
                  color = nz.ink)
             Row(verticalAlignment = Alignment.CenterVertically) {
                 // Star count, not a percentage. The number is what the user made.
                 Text(
                     stringResource(R.string.twin_star_count, entries.size, depth),
-                    fontFamily = Nunito, fontSize = 14.sp, fontWeight = FontWeight.ExtraBold,
+                    fontFamily = FunnelDisplay, fontSize = 14.sp, fontWeight = FontWeight.ExtraBold,
                     letterSpacing = 0.5.sp, color = goldText,
                 )
                 Spacer(Modifier.width(6.dp))
@@ -264,7 +264,7 @@ fun TwinScreen(
                 Modifier.size(34.dp).clip(CircleShape).background(nz.reward),
                 contentAlignment = Alignment.Center,
             ) {
-                Text("✦", fontFamily = Nunito, fontSize = 15.sp, fontWeight = FontWeight.ExtraBold,
+                Text("✦", fontFamily = FunnelDisplay, fontSize = 15.sp, fontWeight = FontWeight.ExtraBold,
                      color = nz.onReward)   // ink on the gold disc, both themes
             }
             Text(
@@ -382,7 +382,7 @@ private fun SkyLink(title: String, sub: String, onClick: () -> Unit, modifier: M
             .clickable(onClick = onClick)
             .padding(horizontal = 15.dp, vertical = 14.dp),
     ) {
-        Text(title, fontFamily = Nunito, fontSize = 16.sp, fontWeight = FontWeight.ExtraBold,
+        Text(title, fontFamily = FunnelDisplay, fontSize = 16.sp, fontWeight = FontWeight.ExtraBold,
              color = nz.ink)
         Spacer(Modifier.height(3.dp))
         Text(sub, fontSize = 12.5.sp, color = nz.inkSoft)
@@ -441,7 +441,7 @@ private fun SkyName(
 ) {
     Text(
         if (tag) name else com.dailyvox.app.system.LocaleFormat.upper(name),
-        fontFamily = Nunito, fontSize = if (tag) 12.sp else 11.5.sp, fontWeight = FontWeight.Black,
+        fontFamily = FunnelDisplay, fontSize = if (tag) 12.sp else 11.5.sp, fontWeight = FontWeight.Black,
         letterSpacing = if (tag) 0.sp else 0.6.sp, color = if (tag) Color(0xFF1D1F24) else color, maxLines = 1,
         modifier = Modifier.layout { measurable, constraints ->
             val p = measurable.measure(constraints.copy(minWidth = 0, minHeight = 0))

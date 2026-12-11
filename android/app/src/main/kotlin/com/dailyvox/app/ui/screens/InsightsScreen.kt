@@ -129,12 +129,12 @@ fun InsightsScreen(
                 // Welcome back, never a zero. What they kept is right below it.
                 Text(
                     stringResource(R.string.streak_welcome_back),
-                    fontFamily = com.dailyvox.app.ui.theme.Nunito, fontSize = 20.sp, lineHeight = 26.sp,
+                    fontFamily = com.dailyvox.app.ui.theme.FunnelDisplay, fontSize = 20.sp, lineHeight = 26.sp,
                     fontWeight = FontWeight.ExtraBold, color = goldText,
                 )
             } else {
                 Row(verticalAlignment = Alignment.Bottom) {
-                    Text("${streak.current}", fontFamily = com.dailyvox.app.ui.theme.Nunito, fontSize = 40.sp, fontWeight = FontWeight.ExtraBold,
+                    Text("${streak.current}", fontFamily = com.dailyvox.app.ui.theme.FunnelDisplay, fontSize = 40.sp, fontWeight = FontWeight.ExtraBold,
                          color = goldText)
                     Spacer(Modifier.width(8.dp))
                     Text(
@@ -183,7 +183,7 @@ fun InsightsScreen(
                                 // beside it, and as a rendering fault rather
                                 // than a bad day.
                                 when (e) {
-                                    null -> com.dailyvox.app.ui.theme.LocalDvPalette.current.reward.copy(alpha = 0.18f)
+                                    null -> com.dailyvox.app.ui.theme.goldWashOf(com.dailyvox.app.ui.theme.LocalDvPalette.current, 0.18f)
                                     else -> valenceColor(e.valence)
                                         .copy(alpha = 0.5f + ((e.valence ?: 0f) + 1f) / 2f * 0.5f)
                                 }
@@ -234,7 +234,7 @@ fun InsightsScreen(
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.Bottom,
                 ) {
-                    Text(stringResource(R.string.goal_progress, nights, target), fontFamily = com.dailyvox.app.ui.theme.Nunito, fontSize = 20.sp,
+                    Text(stringResource(R.string.goal_progress, nights, target), fontFamily = com.dailyvox.app.ui.theme.FunnelDisplay, fontSize = 20.sp,
                          fontWeight = FontWeight.ExtraBold, color = goldText)
                     MonoLabel(
                         // Never "you are behind". The only number the app will
@@ -343,7 +343,7 @@ fun InsightsScreen(
                             Box(
                                 Modifier.size(28.dp)
                                     .clip(RoundedCornerShape(9.dp))
-                                    .background(com.dailyvox.app.ui.theme.LocalDvPalette.current.reward.copy(alpha = 0.16f)),
+                                    .background(com.dailyvox.app.ui.theme.goldWashOf(com.dailyvox.app.ui.theme.LocalDvPalette.current, 0.16f)),
                                 contentAlignment = Alignment.Center,
                             ) {
                                 Text("\u2726", fontSize = 13.sp, color = goldText)

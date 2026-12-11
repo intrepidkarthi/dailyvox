@@ -485,6 +485,7 @@
     <string name="settings_theme_day">Day</string>
     <string name="settings_theme_night">Night</string>
     <string name="settings_theme_sunset">Sunset</string>
+    <string name="settings_theme_system">System</string>
     <!-- Reminder card section label, CAPITALS, beside a switch. "LOCAL ONLY": scheduled on the phone, no server. About 30 characters. -->
     <string name="settings_reminder_label">DAILY REMINDER · LOCAL ONLY</string>
     <!-- Reminder card: a preview of the notification's title, in quotation marks. Should match reminder_title. About 32 characters. -->
@@ -1377,6 +1378,7 @@
     <string name="appearance_title">Appearance</string>
     <string name="appearance_back">Back to Settings</string>
     <string name="appearance_mode_sunset_description">Sunset: night after the real sunset</string>
+    <string name="appearance_mode_system_description">System: follows your phone\'s dark mode</string>
     <string name="appearance_day_only">%1$s is drawn for daylight. At night it keeps the default navy with its own accent.</string>
     <string name="appearance_christmas_season">Christmas is here from December 1 to January 6.</string>
     <string name="appearance_theme_tile">%1$s theme</string>
@@ -1388,6 +1390,7 @@
     <string name="theme_group_seasons">Seasons</string>
     <string name="theme_group_festivals">Festivals</string>
     <string name="theme_name_default">Default</string>
+    <string name="theme_name_grille">Grille</string>
     <string name="theme_name_sticker">Sticker</string>
     <string name="theme_name_high_contrast">High contrast</string>
     <string name="theme_name_mist">Mist</string>
@@ -1507,6 +1510,7 @@
     <string name="seal_pick_date">Pick a date</string>
     <string name="seal_cancel">Cancel</string>
     <string name="seal_date_confirm">Seal</string>
+    <string name="seal_until_button">Seal until %1$s</string>
     <string name="seal_clear">Don\'t seal</string>
     <!-- %1$s is a date. -->
     <string name="sealed_until">Sealed until %1$s</string>

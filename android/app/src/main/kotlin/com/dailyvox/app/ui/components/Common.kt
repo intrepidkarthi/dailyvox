@@ -34,7 +34,9 @@ import com.dailyvox.app.ui.theme.*
 fun DvCard(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
     val pal = LocalDvPalette.current
     val dark = pal.isNight
-    val shape = RoundedCornerShape(22.dp)
+    // Grille: square-ish (12), a 1dp hairline, no shadow in either mode.
+    val grille = LocalThemeId.current == ThemeId.GRILLE
+    val shape = RoundedCornerShape(if (grille) 12.dp else 22.dp)
     // Themes that outline their cards (Sticker, High contrast, the calm set)
     // draw their own line; Default keeps the 5% hairline in day, none at night.
     val border = pal.cardBorder?.let { Modifier.border(pal.cardBorderWidth, it, shape) }
@@ -51,7 +53,7 @@ fun DvCard(modifier: Modifier = Modifier, content: @Composable ColumnScope.() ->
                     size = size, cornerRadius = androidx.compose.ui.geometry.CornerRadius(22.dp.toPx()),
                 )
             } else Modifier)
-            .then(if (dark || hard) Modifier else Modifier.shadow(
+            .then(if (dark || hard || grille) Modifier else Modifier.shadow(
                 elevation = 6.dp, shape = shape,
                 ambientColor = pal.ink.copy(alpha = 0.10f), spotColor = pal.ink.copy(alpha = 0.10f),
             ))
@@ -59,7 +61,7 @@ fun DvCard(modifier: Modifier = Modifier, content: @Composable ColumnScope.() ->
             .background(MaterialTheme.colorScheme.surface)
             .then(border)
             .then(modifier)
-            .padding(18.dp),
+            .padding(if (grille) 16.dp else 18.dp),
         content = content,
     )
 }
@@ -104,12 +106,15 @@ fun valenceColor(v: Float?): Color = when {
 /** Uppercase mono label — the design's DM Mono data-label role. */
 @Composable
 fun MonoLabel(text: String, modifier: Modifier = Modifier) {
+    // Grille: data in Reddit Mono as written -- no tracked capitals, no eyebrow.
+    val grille = LocalThemeId.current == ThemeId.GRILLE
     Text(
         // The reader's capitals, not Locale.ROOT's (B-13). Same for English.
-        com.dailyvox.app.system.LocaleFormat.upper(text),
-        fontFamily = DmMono,
-        fontSize = 10.5.sp,
-        letterSpacing = 1.2.sp,
+        if (grille) text else com.dailyvox.app.system.LocaleFormat.upper(text),
+        fontFamily = RedditMono,
+        fontSize = if (grille) 11.5.sp else 10.5.sp,
+        letterSpacing = if (grille) 0.sp else 1.2.sp,
+        style = androidx.compose.ui.text.TextStyle(fontFeatureSettings = "tnum"),
         fontWeight = FontWeight.Medium,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
         modifier = modifier,
@@ -122,6 +127,7 @@ fun ScreenTitle(
     onBack: (() -> Unit)? = null,
     trailing: (@Composable () -> Unit)? = null,
 ) {
+    Column(Modifier.fillMaxWidth()) {
     Row(
         Modifier.fillMaxWidth().padding(bottom = 8.dp),
         horizontalArrangement = Arrangement.SpaceBetween,
@@ -144,10 +150,22 @@ fun ScreenTitle(
                 )
                 Spacer(Modifier.width(4.dp))
             }
-            Text(text, fontFamily = com.dailyvox.app.ui.theme.Nunito, fontSize = 30.sp, fontWeight = FontWeight.ExtraBold,
+            Text(text, fontFamily = com.dailyvox.app.ui.theme.FunnelDisplay, fontSize = 30.sp,
+                 fontWeight = if (isGrille()) FontWeight.SemiBold else FontWeight.ExtraBold,
+                 letterSpacing = if (isGrille()) (-0.6).sp else 0.sp,
                  color = MaterialTheme.colorScheme.onBackground)
+            // Grille: the 4+2 row beside the title is the "you are here" mark.
+            if (isGrille()) {
+                Spacer(Modifier.width(12.dp))
+                GrilleRow(width = 26.dp)
+            }
         }
         trailing?.invoke()
+    }
+    // Grille: a hairline under every screen header.
+    if (isGrille()) {
+        Box(Modifier.fillMaxWidth().padding(bottom = 10.dp).height(1.dp).background(currentGrilleTokens().line))
+    }
     }
 }
 

@@ -109,8 +109,11 @@ fun JournalScreen(
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Text(stringResource(R.string.journal_title), fontFamily = com.dailyvox.app.ui.theme.Nunito, fontSize = 30.sp, fontWeight = FontWeight.ExtraBold,
-                 color = MaterialTheme.colorScheme.onBackground)
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(stringResource(R.string.journal_title), fontFamily = com.dailyvox.app.ui.theme.FunnelDisplay, fontSize = 30.sp, fontWeight = FontWeight.ExtraBold,
+                     color = MaterialTheme.colorScheme.onBackground)
+                com.dailyvox.app.ui.components.GrilleTitleMark()
+            }
             // Queues today's recordings back to back. Green, because playing is
             // an action — the pill is the one green thing on this screen.
             // Today's entries that have a recording to play. Typed entries have
@@ -162,13 +165,14 @@ fun JournalScreen(
             }
         }
 
+        com.dailyvox.app.ui.components.GrilleHeaderRule(Modifier.padding(bottom = 12.dp))
         // "Search by meaning" is the design's phrasing and the eventual engine
         // call. Today it is content-word overlap -- the same lexical leg the iOS
         // retriever already weights at 60% -- so the label is not a promise the
         // implementation breaks, just one it does not yet fully keep.
         Box(
             Modifier.fillMaxWidth()
-                .clip(RoundedCornerShape(18.dp))
+                .clip(RoundedCornerShape(if (com.dailyvox.app.ui.components.isGrille()) 10.dp else 18.dp))
                 .background(MaterialTheme.colorScheme.surfaceVariant)
                 .padding(horizontal = 16.dp, vertical = 14.dp)
         ) {
@@ -281,10 +285,11 @@ fun JournalScreen(
                 // than sticky, because it is a divider you scroll past and a
                 // pinned one would sit on top of the card being read.
                 item(key = "month-$month", contentType = "month") {
+                    val grilleMonth = com.dailyvox.app.ui.components.isGrille()
                     Text(
-                        com.dailyvox.app.system.LocaleFormat.upper(month),
-                        fontFamily = com.dailyvox.app.ui.theme.DmMono,
-                        fontSize = 10.sp, letterSpacing = 1.3.sp,
+                        if (grilleMonth) month else com.dailyvox.app.system.LocaleFormat.upper(month),
+                        fontFamily = com.dailyvox.app.ui.theme.RedditMono,
+                        fontSize = if (grilleMonth) 12.sp else 10.sp, letterSpacing = if (grilleMonth) 0.sp else 1.3.sp,
                         fontWeight = FontWeight.SemiBold,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.animateItem().padding(top = 4.dp),
@@ -310,6 +315,7 @@ fun JournalScreen(
 
 @Composable
 private fun EntryCard(e: Entry, onClick: () -> Unit) {
+    if (com.dailyvox.app.ui.components.isGrille()) { GrilleEntryCard(e, onClick); return }
     DvCard(Modifier.clickable(onClick = onClick)) {
         Row(Modifier.height(IntrinsicSize.Min)) {
             // Mood accent, as iOS draws it: a 3dp hairline so the journal can be
@@ -361,13 +367,81 @@ private fun EntryCard(e: Entry, onClick: () -> Unit) {
     }
 }
 
+/**
+ * Grille's entry row (comp g4): the entry's own grille on the left, one slot
+ * lit per second it ran (42 fills it; a typed entry has none lit), the words,
+ * then a mono meta line led by the mood dot. The mood dot keeps the fixed mood
+ * colour; nothing else on the row is coloured.
+ */
+@Composable
+private fun GrilleEntryCard(e: Entry, onClick: () -> Unit) {
+    val res = LocalContext.current.resources
+    val loc = androidx.compose.ui.platform.LocalConfiguration.current.locales[0]
+    // These were written in capitals for the old mono eyebrow; Grille has no
+    // tracked capitals. German keeps the capital its nouns need.
+    fun plain(t: String): String {
+        val low = t.lowercase(loc)
+        return if (loc.language == "de") low.replace(Regex("(^|\\s)(\\p{L})")) { m -> m.groupValues[1] + m.groupValues[2].uppercase(loc) } else low
+    }
+    val meta = stringResource(
+        R.string.journal_card_meta,
+        dateLabel(res, e.createdAt),
+        if (e.audioPath.isNullOrBlank() && e.durationSec == 0) plain(stringResource(R.string.journal_card_typed))
+        else durationLabel(e.durationSec),
+        if (e.isUntranscribed) plain(stringResource(R.string.journal_card_not_transcribed))
+        else plain(pluralStringResource(R.plurals.journal_card_words, e.wordCount, e.wordCount)),
+    ).replace(" \u00B7 ", "   ")
+    DvCard(Modifier.clickable(onClick = onClick)) {
+        Row {
+            com.dailyvox.app.ui.components.GrilleMark(
+                width = 34.dp, lit = e.durationSec.coerceIn(0, 42),
+                modifier = Modifier.padding(top = 4.dp),
+            )
+            Spacer(Modifier.width(14.dp))
+            Column(Modifier.weight(1f)) {
+                Text(
+                    if (e.isUntranscribed) stringResource(R.string.journal_card_untranscribed)
+                    else e.text,
+                    fontSize = 15.5.sp, lineHeight = 22.sp,
+                    maxLines = 2,
+                    overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+                    color = MaterialTheme.colorScheme.onSurface,
+                )
+                Spacer(Modifier.height(8.dp))
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    com.dailyvox.app.ui.components.ValenceDot(e.valence, size = 7)
+                    Spacer(Modifier.width(8.dp))
+                    MonoLabel(meta)
+                }
+                val people = com.dailyvox.app.system.ReadingLanguage.people(e)
+                if (people.isNotEmpty() || e.sleepHours != null) {
+                    Spacer(Modifier.height(10.dp))
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp),
+                            verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        people.take(3).forEach { SpecChip(it, gold = false) }
+                        e.sleepHours?.let { SpecChip(stringResource(R.string.journal_card_sleep, it), gold = false) }
+                    }
+                }
+            }
+        }
+    }
+}
+
 /** The design's chip: DM Mono 9.5, radius 10, green tint or gold tint. */
 @Composable
 private fun SpecChip(text: String, gold: Boolean) {
     val night = com.dailyvox.app.ui.theme.LocalDvPalette.current.isNight
+    if (com.dailyvox.app.ui.components.isGrille()) {
+        // Grille: a plain sunk chip in Funnel Sans, no tint and no capitals.
+        val pal = com.dailyvox.app.ui.theme.LocalDvPalette.current
+        Text(text, fontSize = 12.sp, fontWeight = FontWeight.Medium, color = pal.onChip,
+             modifier = Modifier.clip(RoundedCornerShape(8.dp)).background(pal.chip)
+                 .padding(horizontal = 9.dp, vertical = 4.dp))
+        return
+    }
     Text(
         text,
-        fontFamily = com.dailyvox.app.ui.theme.DmMono,
+        fontFamily = com.dailyvox.app.ui.theme.RedditMono,
         fontSize = 10.sp,
         letterSpacing = 0.6.sp,
         fontWeight = FontWeight.SemiBold,
@@ -381,9 +455,9 @@ private fun SpecChip(text: String, gold: Boolean) {
             .clip(RoundedCornerShape(10.dp))
             .background(
                 when {
-                    gold && night -> com.dailyvox.app.ui.theme.LocalDvPalette.current.reward.copy(alpha = 0.16f)
+                    gold && night -> com.dailyvox.app.ui.theme.goldWashOf(com.dailyvox.app.ui.theme.LocalDvPalette.current, 0.16f)
                     gold -> com.dailyvox.app.ui.theme.LocalDvPalette.current.rewardTint
-                    night -> com.dailyvox.app.ui.theme.LocalDvPalette.current.reward.copy(alpha = 0.10f)
+                    night -> com.dailyvox.app.ui.theme.goldWashOf(com.dailyvox.app.ui.theme.LocalDvPalette.current, 0.10f)
                     else -> com.dailyvox.app.ui.theme.LocalDvPalette.current.chip
                 }
             )
@@ -434,7 +508,7 @@ private fun TwinNoticedCard(p: Insights.Finding, onAsk: () -> Unit) {
     Row(
         Modifier.fillMaxWidth()
             .clip(RoundedCornerShape(18.dp))
-            .background(com.dailyvox.app.ui.theme.LocalDvPalette.current.reward.copy(alpha = if (night) 0.14f else 0.13f))
+            .background(com.dailyvox.app.ui.theme.goldWashOf(com.dailyvox.app.ui.theme.LocalDvPalette.current, if (night) 0.14f else 0.13f))
             .clickable(onClick = onAsk)
             .padding(15.dp),
         verticalAlignment = Alignment.CenterVertically,

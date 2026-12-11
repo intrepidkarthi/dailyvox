@@ -409,8 +409,8 @@ private fun CiteChip(text: String, solid: Boolean = false, onClick: (() -> Unit)
         modifier = Modifier
             .clip(RoundedCornerShape(10.dp))
             .background(
-                if (solid) com.dailyvox.app.ui.theme.LocalDvPalette.current.reward.copy(alpha = if (night) 0.28f else 0.38f)
-                else com.dailyvox.app.ui.theme.LocalDvPalette.current.reward.copy(alpha = if (night) 0.16f else 0.20f)
+                if (solid) com.dailyvox.app.ui.theme.goldWashOf(com.dailyvox.app.ui.theme.LocalDvPalette.current, if (night) 0.28f else 0.38f)
+                else com.dailyvox.app.ui.theme.goldWashOf(com.dailyvox.app.ui.theme.LocalDvPalette.current, if (night) 0.16f else 0.20f)
             )
             .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier)
             .padding(horizontal = 9.dp, vertical = 5.dp),

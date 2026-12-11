@@ -283,6 +283,7 @@
     <string name="settings_theme_day">Tag</string>
     <string name="settings_theme_night">Nacht</string>
     <string name="settings_theme_sunset">Abendrot</string>
+    <string name="settings_theme_system">System</string>
     <string name="settings_reminder_label">TÄGLICHE ERINNERUNG · NUR LOKAL</string>
     <string name="settings_reminder_preview">„Der Stern von heute Abend wartet“</string>
     <string name="settings_reminder_note">Entfällt, sobald du gesprochen hast · auf dem Gerät geplant, keine Push-Server.</string>
@@ -773,6 +774,7 @@
     <string name="appearance_title">Darstellung</string>
     <string name="appearance_back">Zurück zu den Einstellungen</string>
     <string name="appearance_mode_sunset_description">Abendrot: Nacht ab dem echten Sonnenuntergang</string>
+    <string name="appearance_mode_system_description">System: folgt dem dunklen Modus deines Handys</string>
     <string name="appearance_day_only">%1$s ist für das Tageslicht gestaltet. Nachts bleibt es beim Standard-Marineblau, mit eigenem Akzent.</string>
     <string name="appearance_christmas_season">Weihnachten gibt es hier vom 1. Dezember bis 6. Januar.</string>
     <string name="appearance_theme_tile">Design %1$s</string>
@@ -784,6 +786,7 @@
     <string name="theme_group_seasons">Jahreszeiten</string>
     <string name="theme_group_festivals">Feste</string>
     <string name="theme_name_default">Standard</string>
+    <string name="theme_name_grille">Grille</string>
     <string name="theme_name_sticker">Sticker</string>
     <string name="theme_name_high_contrast">Hoher Kontrast</string>
     <string name="theme_name_mist">Nebel</string>
@@ -868,6 +871,7 @@
     <string name="seal_pick_date">Datum wählen</string>
     <string name="seal_cancel">Abbrechen</string>
     <string name="seal_date_confirm">Versiegeln</string>
+    <string name="seal_until_button">Versiegeln bis %1$s</string>
     <string name="seal_clear">Nicht versiegeln</string>
     <string name="sealed_until">Versiegelt bis %1$s</string>
     <string name="sealed_card_meta">Aufgenommen am %1$s</string>

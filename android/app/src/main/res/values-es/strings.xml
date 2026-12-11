@@ -304,6 +304,7 @@
     <string name="settings_theme_day">Día</string>
     <string name="settings_theme_night">Noche</string>
     <string name="settings_theme_sunset">Atardecer</string>
+    <string name="settings_theme_system">Sistema</string>
     <string name="settings_reminder_label">RECORDATORIO DIARIO · SOLO LOCAL</string>
     <string name="settings_reminder_preview">«La estrella de esta noche te espera»</string>
     <string name="settings_reminder_note">Se omite si ya hablaste · programado en el dispositivo, sin servidores push.</string>
@@ -820,6 +821,7 @@
     <string name="appearance_title">Apariencia</string>
     <string name="appearance_back">Volver a Ajustes</string>
     <string name="appearance_mode_sunset_description">Atardecer: noche desde la puesta de sol real</string>
+    <string name="appearance_mode_system_description">Sistema: sigue el modo oscuro de tu teléfono</string>
     <string name="appearance_day_only">%1$s está pensado para la luz del día. De noche conserva el azul marino predeterminado, con su propio acento.</string>
     <string name="appearance_christmas_season">La Navidad está aquí del 1 de diciembre al 6 de enero.</string>
     <string name="appearance_theme_tile">Tema %1$s</string>
@@ -831,6 +833,7 @@
     <string name="theme_group_seasons">Estaciones</string>
     <string name="theme_group_festivals">Fiestas</string>
     <string name="theme_name_default">Predeterminado</string>
+    <string name="theme_name_grille">Grille</string>
     <string name="theme_name_sticker">Pegatina</string>
     <string name="theme_name_high_contrast">Alto contraste</string>
     <string name="theme_name_mist">Niebla</string>
@@ -917,6 +920,7 @@
     <string name="seal_pick_date">Elegir una fecha</string>
     <string name="seal_cancel">Cancelar</string>
     <string name="seal_date_confirm">Sellar</string>
+    <string name="seal_until_button">Sellar hasta el %1$s</string>
     <string name="seal_clear">No sellar</string>
     <string name="sealed_until">Sellada hasta el %1$s</string>
     <string name="sealed_card_meta">Grabada el %1$s</string>

@@ -494,6 +494,10 @@ fun SpeakScreen(
             }
         }
         }
+        if (com.dailyvox.app.ui.components.isGrille()) {
+            Spacer(Modifier.height(12.dp))
+            com.dailyvox.app.ui.components.GrilleDivider()
+        }
 
         Spacer(Modifier.height(if (tall) 56.dp else 28.dp))
         // The question of the day. An invitation, never a gate: the record
@@ -515,7 +519,7 @@ fun SpeakScreen(
             // screen; sp throughout, so the user's font scale still applies.
             fontSize = if (!atRest || asked.length <= 34) 32.sp else 26.sp,
             lineHeight = if (!atRest || asked.length <= 34) 38.sp else 32.sp,
-            fontWeight = FontWeight.ExtraBold, fontFamily = com.dailyvox.app.ui.theme.Nunito,
+            fontWeight = FontWeight.ExtraBold, fontFamily = com.dailyvox.app.ui.theme.FunnelDisplay,
             textAlign = androidx.compose.ui.text.style.TextAlign.Center,
             color = MaterialTheme.colorScheme.onBackground,
             modifier = Modifier
@@ -1351,6 +1355,10 @@ private fun RecordButton(
     val scheme = MaterialTheme.colorScheme
     val reward = com.dailyvox.app.ui.theme.LocalDvPalette.current.reward
     val recordDisc = com.dailyvox.app.ui.theme.LocalDvPalette.current.record
+    // Grille: the ring is 42 slots, dim at rest and lit gold one a second while
+    // recording; no orbiting star and no tint halo (gold is never decoration).
+    val grille = com.dailyvox.app.ui.components.isGrille()
+    val slotOff = com.dailyvox.app.ui.components.currentGrilleTokens().slotOff
     val label = stringResource(when (state) {
         SpeechCapture.State.RECORDING -> R.string.speak_button_stop
         SpeechCapture.State.PROCESSING -> R.string.speak_button_processing
@@ -1424,6 +1432,17 @@ private fun RecordButton(
                     c.y + (ringR * kotlin.math.sin(a)).toFloat(),
                 )
                 val on = state == SpeechCapture.State.RECORDING && i < litTicks
+                if (grille) {
+                    // A slot, pointing at the centre: 10 x 4 in the icon's units.
+                    val u = Offset(p.x - c.x, p.y - c.y) / ringR
+                    val half = 4.5.dp.toPx()
+                    drawLine(
+                        color = if (on) com.dailyvox.app.ui.theme.Grille.Gold else slotOff,
+                        start = p - u * half, end = p + u * half,
+                        strokeWidth = 3.6.dp.toPx(), cap = androidx.compose.ui.graphics.StrokeCap.Round,
+                    )
+                    return@repeat
+                }
                 drawCircle(
                     color = if (on) reward else reward.copy(alpha = 0.28f),
                     radius = 2.25.dp.toPx(),
@@ -1431,6 +1450,12 @@ private fun RecordButton(
                 )
             }
 
+            val discR = size.minDimension * 0.373f * press   // 112/300 of the box
+            val base = if (state == SpeechCapture.State.RECORDING) recordDisc else scheme.primary
+            if (grille) {
+                drawCircle(base, radius = discR, center = c)
+                return@Canvas
+            }
             // The orbiting star — the "solar-system idle" the spec asks for.
             val oa = Math.toRadians(orbit - 90.0)
             val op = Offset(
@@ -1442,11 +1467,9 @@ private fun RecordButton(
 
             // The disc. Green acts in Day; at night the actor is gold, which is
             // already what colorScheme.primary resolves to.
-            val discR = size.minDimension * 0.373f * press   // 112/300 of the box
             // Flat, like everything else in the product: no glow, no lit
             // crown. A flat tint ring stands in for the old blurred halo, and
             // the disc is one solid colour.
-            val base = if (state == SpeechCapture.State.RECORDING) recordDisc else scheme.primary
             drawCircle(base.copy(alpha = 0.16f), radius = discR * 1.08f, center = c)
             drawCircle(base, radius = discR, center = c)
         }

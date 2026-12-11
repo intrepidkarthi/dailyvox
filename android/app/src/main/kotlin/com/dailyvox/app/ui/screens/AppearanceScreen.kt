@@ -37,7 +37,7 @@ import androidx.compose.ui.unit.sp
 import com.dailyvox.app.ui.theme.DvPalette
 import com.dailyvox.app.ui.theme.LocalDvPalette
 import com.dailyvox.app.ui.theme.MoodColors
-import com.dailyvox.app.ui.theme.Nunito
+import com.dailyvox.app.ui.theme.FunnelDisplay
 import com.dailyvox.app.ui.theme.ThemeGroup
 import com.dailyvox.app.ui.theme.ThemeId
 import com.dailyvox.app.ui.theme.paletteFor
@@ -53,12 +53,14 @@ fun modeLabel(mode: ThemeChoice) = stringResource(when (mode) {
     ThemeChoice.LIGHT -> R.string.settings_theme_day
     ThemeChoice.DARK -> R.string.settings_theme_night
     ThemeChoice.SUNSET -> R.string.settings_theme_sunset
+    ThemeChoice.SYSTEM -> R.string.settings_theme_system
 })
 
 /** The shipped themes' names. The unreleased twelve have none on purpose:
  *  nothing can show them (see [ThemeRelease]); their English label stands in. */
 @StringRes
 fun themeNameRes(id: ThemeId): Int? = when (id) {
+    ThemeId.GRILLE -> R.string.theme_name_grille
     ThemeId.DEFAULT -> R.string.theme_name_default
     ThemeId.STICKER -> R.string.theme_name_sticker
     ThemeId.HIGH_CONTRAST -> R.string.theme_name_high_contrast
@@ -144,7 +146,7 @@ fun AppearanceScreen(
                      .semantics { contentDescription = backLabel }
                      .defaultMinSize(48.dp, 48.dp).wrapContentSize())
             Spacer(Modifier.width(4.dp))
-            Text(stringResource(R.string.appearance_title), fontFamily = Nunito, fontSize = 30.sp, fontWeight = FontWeight.ExtraBold,
+            Text(stringResource(R.string.appearance_title), fontFamily = FunnelDisplay, fontSize = 30.sp, fontWeight = FontWeight.ExtraBold,
                  color = scheme.onBackground, modifier = Modifier.semantics { heading() })
         }
 
@@ -198,6 +200,7 @@ private fun ModeControl(mode: ThemeChoice, onMode: (ThemeChoice) -> Unit, modifi
     val scheme = MaterialTheme.colorScheme
     val pal = LocalDvPalette.current
     val sunsetDescription = stringResource(R.string.appearance_mode_sunset_description)
+    val systemDescription = stringResource(R.string.appearance_mode_system_description)
     Row(
         modifier
             .fillMaxWidth()
@@ -225,6 +228,7 @@ private fun ModeControl(mode: ThemeChoice, onMode: (ThemeChoice) -> Unit, modifi
                         selected = on
                         contentDescription = when (choice) {
                             ThemeChoice.SUNSET -> sunsetDescription
+                            ThemeChoice.SYSTEM -> systemDescription
                             else -> label
                         }
                     }

@@ -23,6 +23,7 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.rotate
+import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import kotlin.math.PI
@@ -42,7 +43,7 @@ import kotlin.math.sin
  *
  * Shapes follow the theme mockups (Nov 2026), simplified for small sizes.
  */
-val LocalThemeId = staticCompositionLocalOf { ThemeId.DEFAULT }
+val LocalThemeId = staticCompositionLocalOf { ThemeId.GRILLE }
 
 private val Ink = Color(0xFF1D1F24)
 private val White = Color.White
@@ -290,7 +291,7 @@ fun decorPhase(periodMs: Int = 9000): State<Float> {
 fun Modifier.themeHeader(bleed: Dp, bottomExtra: Dp = 10.dp): Modifier {
     val id = LocalThemeId.current
     val p = LocalDvPalette.current
-    if (!decorated(id, p) || id in setOf(ThemeId.DEFAULT, ThemeId.HIGH_CONTRAST)) return this
+    if (!decorated(id, p) || id in setOf(ThemeId.GRILLE, ThemeId.DEFAULT, ThemeId.HIGH_CONTRAST)) return this
     if (id == ThemeId.STICKER) return this.drawBehind {
         // The streak column sits on a sunflower sticker: die-cut, hard shadow, a tilt.
         val w = 116.dp.toPx(); val h = 70.dp.toPx()
@@ -396,6 +397,20 @@ fun hasAnimatedSky(id: ThemeId) = id == ThemeId.MONSOON || id == ThemeId.WINTER
 fun DrawScope.drawTile(id: ThemeId, p: DvPalette, dpPx: Float) {
     val w = size.width; val h = size.height
     when (id) {
+        ThemeId.GRILLE -> {
+            // Day and night, side by side: the same grille in both.
+            drawRect(Grille.DayBg)
+            drawRect(Grille.NightBg, topLeft = Offset(w / 2f, 0f), size = Size(w / 2f, h))
+            val gw = w * .3f
+            val gh = gw * com.dailyvox.app.ui.components.GrilleGeometry.height(7, false) / com.dailyvox.app.ui.components.GrilleGeometry.WIDTH
+            translate(w * .1f, (h - gh) / 2f) {
+                drawIntoGrille(Size(gw, gh), Grille.DayInk, Grille.DayLine)
+            }
+            translate(w * .6f, (h - gh) / 2f) {
+                drawIntoGrille(Size(gw, gh), Grille.NightInk, Grille.NightSlotOff)
+            }
+            return
+        }
         ThemeId.STICKER -> {
             drawRect(p.ground)
             val card = Rect(w * .14f, h * .22f, w * .78f, h * .78f)
@@ -472,4 +487,16 @@ fun DrawScope.raindrop(c: Offset, h: Float, fill: Color, edge: Color) {
         close()
     }
     drawPath(p, edge, style = Stroke(h * .14f)); drawPath(p, fill)
+}
+
+/** A full 42-slot grille into a [box] at the current origin. */
+private fun DrawScope.drawIntoGrille(box: Size, slot: Color, off: Color) {
+    val u = box.width / com.dailyvox.app.ui.components.GrilleGeometry.WIDTH
+    for (row in 0 until 7) for (col in 0 until 6) {
+        drawRoundRect(
+            slot,
+            topLeft = Offset(com.dailyvox.app.ui.components.GrilleGeometry.columns[col] * u, row * 8f * u),
+            size = Size(10f * u, 4f * u), cornerRadius = CornerRadius(2f * u),
+        )
+    }
 }

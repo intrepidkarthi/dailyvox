@@ -90,10 +90,12 @@ fun YearScreen(
                      .semantics { contentDescription = backDescription; role = Role.Button }
                      .defaultMinSize(48.dp, 48.dp).wrapContentSize())
             Spacer(Modifier.width(4.dp))
-            Text(stringResource(R.string.year_title), fontFamily = com.dailyvox.app.ui.theme.Nunito,
+            Text(stringResource(R.string.year_title), fontFamily = com.dailyvox.app.ui.theme.FunnelDisplay,
                  fontSize = 30.sp, fontWeight = FontWeight.ExtraBold, color = scheme.onBackground,
                  modifier = Modifier.semantics { heading() })
+            com.dailyvox.app.ui.components.GrilleTitleMark()
         }
+        com.dailyvox.app.ui.components.GrilleHeaderRule(Modifier.padding(horizontal = 24.dp, vertical = 6.dp))
         Text(
             stringResource(R.string.year_explainer),
             fontSize = 13.sp, lineHeight = 19.sp, color = scheme.onSurfaceVariant,
@@ -141,7 +143,7 @@ private fun YearGrid(
     Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp)) {
         Text(
             String.format(locale, "%d", year),
-            fontFamily = com.dailyvox.app.ui.theme.Nunito, fontSize = 22.sp, fontWeight = FontWeight.ExtraBold,
+            fontFamily = com.dailyvox.app.ui.theme.FunnelDisplay, fontSize = 22.sp, fontWeight = FontWeight.ExtraBold,
             color = scheme.onBackground, modifier = Modifier.padding(start = 8.dp, top = 6.dp, bottom = 6.dp)
                 .semantics { heading() },
         )

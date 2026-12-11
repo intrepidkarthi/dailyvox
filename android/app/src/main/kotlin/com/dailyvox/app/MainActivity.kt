@@ -49,8 +49,7 @@ class MainActivity : FragmentActivity() {
         // to draw. It was always cream, so the default (Sunset) theme opened
         // after dark on a cream flash before the navy sky arrived.
         val prefs = getSharedPreferences("dailyvox", MODE_PRIVATE)
-        val theme = prefs.getString("theme", "SUNSET")
-        val night = theme == "DARK" || (theme == "SUNSET" && com.dailyvox.app.system.SolarClock.isAfterSunset())
+        val night = nightFor(prefs.getString("theme", null))
         // Debug builds only: `--es dv_date 2026-12-24` sets the date the theme
         // season is judged by, so Christmas can be screenshotted in any month.
         if (com.dailyvox.app.BuildConfig.DEBUG) intent?.getStringExtra("dv_date")?.let {
@@ -82,10 +81,19 @@ class MainActivity : FragmentActivity() {
      * then cut to navy. The platform remembers a splash theme for the NEXT
      * launch, so leave it set to whatever the app looks like right now.
      */
+    /** Night or day for a stored mode, before Compose is up. Nothing stored is
+     *  [ThemeChoice.SYSTEM], the default since Grille. */
+    private fun nightFor(stored: String?): Boolean = when (stored ?: "SYSTEM") {
+        "DARK" -> true
+        "SUNSET" -> com.dailyvox.app.system.SolarClock.isAfterSunset()
+        "SYSTEM" -> (resources.configuration.uiMode and android.content.res.Configuration.UI_MODE_NIGHT_MASK) ==
+            android.content.res.Configuration.UI_MODE_NIGHT_YES
+        else -> false
+    }
+
     override fun onStop() {
         super.onStop()
-        val theme = getSharedPreferences("dailyvox", MODE_PRIVATE).getString("theme", "SUNSET")
-        val night = theme == "DARK" || (theme == "SUNSET" && com.dailyvox.app.system.SolarClock.isAfterSunset())
+        val night = nightFor(getSharedPreferences("dailyvox", MODE_PRIVATE).getString("theme", null))
         runCatching {
             splashScreen.setSplashScreenTheme(if (night) R.style.Theme_DailyVox_Night else R.style.Theme_DailyVox)
         }
@@ -135,7 +143,14 @@ private fun DailyVoxApp(vm: AppViewModel, activity: FragmentActivity) {
     // default because the app is used at night". Defaulting to SYSTEM meant most
     // phones opened this on cream, which is the Light theme — technically in the
     // spec, and the reason the app read as beige and lifeless.
-    var theme by rememberSaveable { mutableStateOf(ThemeChoice.valueOf(prefs.getString("theme", "SUNSET")!!)) }
+    // SYSTEM by default since Grille (Dec 2026): the brand is one system in two
+    // modes and follows the phone. Only a mode someone actually chose is
+    // stored, so every install that never touched it moves with the default;
+    // an explicit Day, Night or Sunset is kept.
+    var theme by rememberSaveable {
+        mutableStateOf(runCatching { ThemeChoice.valueOf(prefs.getString("theme", null) ?: "SYSTEM") }
+            .getOrDefault(ThemeChoice.SYSTEM))
+    }
     // The palette is a separate choice from the Day/Night/Sunset mode, stored
     // under its own key, so every install from before themes reads as Default.
     var themeId by rememberSaveable {
@@ -318,6 +333,7 @@ private fun DailyVoxApp(vm: AppViewModel, activity: FragmentActivity) {
         // change when the evening arrives, not only on next launch.
         // Follows the real sun (§2.8), not a fixed clock window.
         ThemeChoice.SUNSET -> com.dailyvox.app.system.SolarClock.isAfterSunset()
+        ThemeChoice.SYSTEM -> androidx.compose.foundation.isSystemInDarkTheme()
     }
 
     DailyVoxTheme(darkTheme = dark, themeId = themeId) {

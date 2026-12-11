@@ -22,6 +22,8 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
@@ -116,50 +118,123 @@ fun SealDialog(onSeal: (Long) -> Unit, onDismiss: () -> Unit) {
         return
     }
 
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = { Text(stringResource(R.string.seal_title)) },
-        text = {
-            Column {
-                Text(stringResource(R.string.seal_body), fontSize = 14.sp, lineHeight = 20.sp)
-                Spacer(Modifier.height(14.dp))
-                listOf(
-                    R.string.seal_one_month to Sealed.Span.ONE_MONTH,
-                    R.string.seal_six_months to Sealed.Span.SIX_MONTHS,
-                    R.string.seal_one_year to Sealed.Span.ONE_YEAR,
-                ).forEach { (label, span) ->
-                    val until = capsuleDate(Sealed.openingDay(span, today))
-                    SealOption(stringResource(label), until) { onSeal(Sealed.opensOn(span, today, zone)) }
-                    Spacer(Modifier.height(8.dp))
-                }
-                SealOption(stringResource(R.string.seal_pick_date), null) { picking = true }
-            }
-        },
-        confirmButton = {},
-        dismissButton = {
-            TextButton(onClick = onDismiss) { Text(stringResource(R.string.seal_cancel)) }
-        },
-        containerColor = scheme.surface,
-    )
+    SealSheet(today = today, zone = zone, onSeal = onSeal, onPick = { picking = true }, onDismiss = onDismiss)
 }
 
+/**
+ * "Seal it" as a sheet, the comp's shape (g4): the note, four choices, and one
+ * button that says exactly what will happen ("Seal until 11 Dec 2027"). A
+ * choice is marked with a slot that fills gold when chosen -- gold means
+ * chosen or sealed, nothing else -- and the button carries the gold bolt.
+ */
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun SealOption(label: String, until: String?, onClick: () -> Unit) {
-    val scheme = MaterialTheme.colorScheme
-    Row(
-        Modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(14.dp))
-            .background(scheme.surfaceVariant)
-            .clickable(onClick = onClick)
-            .semantics(mergeDescendants = true) { role = Role.Button }
-            .defaultMinSize(minHeight = 48.dp)
-            .padding(horizontal = 14.dp, vertical = 12.dp),
-        verticalAlignment = Alignment.CenterVertically,
+private fun SealSheet(
+    today: LocalDate,
+    zone: ZoneId,
+    onSeal: (Long) -> Unit,
+    onPick: () -> Unit,
+    onDismiss: () -> Unit,
+) {
+    val pal = com.dailyvox.app.ui.theme.LocalDvPalette.current
+    val tok = currentGrilleTokens()
+    var chosen by remember { mutableStateOf(Sealed.Span.ONE_YEAR) }
+    val sheet = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    ModalBottomSheet(
+        onDismissRequest = onDismiss,
+        sheetState = sheet,
+        containerColor = pal.ground,
+        contentColor = pal.ink,
+        scrimColor = tok.scrim,
+        shape = RoundedCornerShape(topStart = 18.dp, topEnd = 18.dp),
+        dragHandle = {
+            Box(Modifier.padding(top = 10.dp, bottom = 6.dp).size(width = 34.dp, height = 4.dp)
+                .clip(RoundedCornerShape(2.dp)).background(tok.line))
+        },
     ) {
-        Text(label, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = scheme.onSurface,
-             modifier = Modifier.weight(1f))
-        until?.let { Text(it, fontSize = 13.sp, color = scheme.onSurfaceVariant) }
+        Column(Modifier.fillMaxWidth().padding(horizontal = 20.dp).padding(bottom = 20.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(stringResource(R.string.seal_action),
+                     fontFamily = com.dailyvox.app.ui.theme.FunnelDisplay, fontWeight = FontWeight.SemiBold,
+                     fontSize = 24.sp, letterSpacing = (-0.4).sp, color = pal.ink,
+                     modifier = Modifier.weight(1f).semantics { heading() })
+                GrilleRow(width = 34.dp)
+            }
+            Spacer(Modifier.height(8.dp))
+            Text(stringResource(R.string.seal_body), fontSize = 14.sp, lineHeight = 20.sp, color = pal.inkSoft)
+            Spacer(Modifier.height(14.dp))
+            Box(Modifier.fillMaxWidth().height(1.dp).background(tok.line))
+            listOf(
+                R.string.seal_one_month to Sealed.Span.ONE_MONTH,
+                R.string.seal_six_months to Sealed.Span.SIX_MONTHS,
+                R.string.seal_one_year to Sealed.Span.ONE_YEAR,
+            ).forEach { (label, span) ->
+                SealChoice(
+                    label = stringResource(label),
+                    until = capsuleDate(Sealed.openingDay(span, today)),
+                    on = span == chosen,
+                    onClick = { chosen = span },
+                )
+            }
+            SealChoice(stringResource(R.string.seal_pick_date), until = null, on = false, onClick = onPick)
+            Spacer(Modifier.height(16.dp))
+            val until = capsuleDate(Sealed.openingDay(chosen, today))
+            Row(
+                Modifier
+                    .fillMaxWidth()
+                    .heightIn(min = 52.dp)
+                    .clip(RoundedCornerShape(10.dp))
+                    .background(pal.action)
+                    .clickable { onSeal(Sealed.opensOn(chosen, today, zone)) }
+                    .semantics(mergeDescendants = true) { role = Role.Button },
+                horizontalArrangement = Arrangement.Center,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                // The bolt: gold on the ink button by day; on the gold night
+                // button it takes the button's ink so it stays visible.
+                Box(Modifier.size(width = 6.dp, height = 14.dp).clip(RoundedCornerShape(1.dp))
+                    .background(if (pal.action == tok.gold) pal.onAction else tok.gold))
+                Spacer(Modifier.width(10.dp))
+                Text(stringResource(R.string.seal_until_button, until), fontSize = 16.sp,
+                     fontWeight = FontWeight.SemiBold, color = pal.onAction)
+            }
+        }
+    }
+}
+
+/** One choice: a slot (outlined, or gold when chosen), the label, and the
+ *  opening date in mono on the chosen one. */
+@Composable
+private fun SealChoice(label: String, until: String?, on: Boolean, onClick: () -> Unit) {
+    val pal = com.dailyvox.app.ui.theme.LocalDvPalette.current
+    val tok = currentGrilleTokens()
+    Column {
+        Row(
+            Modifier
+                .fillMaxWidth()
+                .clickable(onClick = onClick)
+                .semantics(mergeDescendants = true) {
+                    role = if (until != null) Role.RadioButton else Role.Button
+                    if (until != null) selected = on
+                }
+                .defaultMinSize(minHeight = 52.dp)
+                .padding(horizontal = 2.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Canvas(Modifier.size(width = 18.dp, height = 8.dp)) {
+                val r = CornerRadius(this.size.height / 2f)
+                if (on) drawRoundRect(tok.gold, cornerRadius = r)
+                else drawRoundRect(tok.ink3, cornerRadius = r, style = Stroke(1.4.dp.toPx()))
+            }
+            Spacer(Modifier.width(14.dp))
+            Text(label, fontSize = 16.sp, fontWeight = if (on) FontWeight.SemiBold else FontWeight.Normal,
+                 color = pal.ink, modifier = Modifier.weight(1f))
+            if (on && until != null) {
+                Text(until, fontFamily = com.dailyvox.app.ui.theme.RedditMono, fontSize = 13.sp,
+                     color = pal.inkSoft)
+            }
+        }
+        Box(Modifier.fillMaxWidth().height(1.dp).background(tok.line))
     }
 }
 
@@ -182,16 +257,24 @@ fun OpenEarlyDialog(opensOn: Long, onOpen: () -> Unit, onDismiss: () -> Unit) {
  */
 @Composable
 fun SealedCard(entry: Entry, onClick: () -> Unit) {
-    val scheme = MaterialTheme.colorScheme
+    val pal = com.dailyvox.app.ui.theme.LocalDvPalette.current
+    val tok = currentGrilleTokens()
     val opens = capsuleDate(entry.opensOn ?: 0L)
     val recorded = capsuleDate(com.dailyvox.app.system.MoodYear.localDay(entry.createdAt, ZoneId.systemDefault()))
     val description = stringResource(R.string.sealed_card_description, recorded, opens)
+    // "Sealed until %1$s", split so the date can be the headline (comp g4).
+    // The words before the date stay the translator's, whatever their order;
+    // a language that puts the date first keeps the whole line.
+    val full = stringResource(R.string.sealed_until, opens)
+    val at = full.indexOf(opens)
+    val lead = if (at > 0 && at + opens.length == full.length) full.substring(0, at).trim() else null
+    val shape = RoundedCornerShape(12.dp)
     Row(
         Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(18.dp))
-            .background(scheme.surface)
-            .border(1.dp, scheme.onSurfaceVariant.copy(alpha = 0.25f), RoundedCornerShape(18.dp))
+            .clip(shape)
+            .background(pal.surface)
+            .border(1.dp, tok.line, shape)
             .clickable(onClick = onClick)
             .semantics(mergeDescendants = true) {
                 role = Role.Button
@@ -200,19 +283,25 @@ fun SealedCard(entry: Entry, onClick: () -> Unit) {
             .padding(horizontal = 16.dp, vertical = 16.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Box(
-            Modifier.size(36.dp).clip(RoundedCornerShape(18.dp)).background(scheme.surfaceVariant),
-            contentAlignment = Alignment.Center,
-        ) { LockGlyph(scheme.onSurfaceVariant, 16.dp) }
-        Spacer(Modifier.width(14.dp))
+        // The capsule's mark: 42 slots dimmed to the line colour, and the gold
+        // bolt down the gap between the four and the two.
+        GrilleMark(width = 60.dp, sealed = true, tokens = tok)
+        Spacer(Modifier.width(16.dp))
         Column(Modifier.weight(1f)) {
-            Text(stringResource(R.string.sealed_until, opens), fontSize = 15.5.sp,
-                 fontWeight = FontWeight.SemiBold, color = scheme.onSurface)
-            Spacer(Modifier.height(3.dp))
-            MonoLabel(stringResource(R.string.sealed_card_meta, recorded))
+            if (lead != null) {
+                Text(lead, fontSize = 13.sp, fontWeight = FontWeight.Medium, color = pal.inkSoft)
+                Text(opens, fontFamily = com.dailyvox.app.ui.theme.FunnelDisplay, fontSize = 22.sp,
+                     fontWeight = FontWeight.SemiBold, letterSpacing = (-0.3).sp, color = pal.ink, maxLines = 1)
+            } else {
+                Text(full, fontFamily = com.dailyvox.app.ui.theme.FunnelDisplay, fontSize = 19.sp,
+                     fontWeight = FontWeight.SemiBold, color = pal.ink)
+            }
+            Spacer(Modifier.height(5.dp))
+            Text(stringResource(R.string.sealed_card_meta, recorded),
+                 fontFamily = com.dailyvox.app.ui.theme.RedditMono, fontSize = 12.sp, color = tok.goldText)
             Spacer(Modifier.height(6.dp))
             Text(stringResource(R.string.sealed_card_hint), fontSize = 12.5.sp, lineHeight = 18.sp,
-                 color = scheme.onSurfaceVariant)
+                 color = pal.inkSoft)
         }
     }
 }
@@ -225,16 +314,17 @@ fun JustSealedCard(opensOn: Long, onDone: () -> Unit) {
         Modifier
             .fillMaxWidth()
             .widthIn(max = 460.dp)
-            .clip(RoundedCornerShape(20.dp))
+            .clip(RoundedCornerShape(12.dp))
             .background(scheme.surface)
+            .border(1.dp, currentGrilleTokens().line, RoundedCornerShape(12.dp))
             .padding(horizontal = 18.dp, vertical = 16.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically,
             modifier = Modifier.semantics(mergeDescendants = true) {
                 liveRegion = androidx.compose.ui.semantics.LiveRegionMode.Polite
             }) {
-            LockGlyph(scheme.onSurface, 16.dp)
-            Spacer(Modifier.width(10.dp))
+            GrilleMark(width = 30.dp, sealed = true)
+            Spacer(Modifier.width(12.dp))
             Text(stringResource(R.string.sealed_until, capsuleDate(opensOn)), fontSize = 15.sp,
                  fontWeight = FontWeight.Bold, color = scheme.onSurface)
         }
@@ -264,12 +354,14 @@ fun CapsuleCard(opened: Resurface.Opened, goldText: Color, onOpen: (Entry) -> Un
     val body = opened.excerpt?.let { stringResource(R.string.past_quote, bidi(it)) }
         ?: stringResource(R.string.capsule_card_wordless)
     val description = stringResource(R.string.capsule_card_description, label, body)
+    val tok = currentGrilleTokens()
     Column(
         Modifier
             .fillMaxWidth()
             .widthIn(max = 460.dp)
-            .clip(RoundedCornerShape(20.dp))
+            .clip(RoundedCornerShape(12.dp))
             .background(scheme.surface)
+            .border(1.dp, tok.line, RoundedCornerShape(12.dp))
             .clickable { onOpen(opened.entry) }
             .semantics(mergeDescendants = true) {
                 role = Role.Button
@@ -277,7 +369,13 @@ fun CapsuleCard(opened: Resurface.Opened, goldText: Color, onOpen: (Entry) -> Un
             }
             .padding(horizontal = 18.dp, vertical = 16.dp),
     ) {
-        Text("✦ $label", fontSize = 13.sp, lineHeight = 18.sp, fontWeight = FontWeight.Bold, color = goldText)
+        // The capsule has opened: the 4+2 row is gold.
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            GrilleRow(width = 26.dp, color = tok.gold)
+            Spacer(Modifier.width(10.dp))
+            Text(label, fontSize = 13.sp, lineHeight = 18.sp, fontWeight = FontWeight.SemiBold,
+                 color = if (isGrille()) tok.goldText else goldText)
+        }
         Spacer(Modifier.height(8.dp))
         Text(body, fontSize = 15.sp, lineHeight = 22.sp,
              fontStyle = if (opened.excerpt != null) FontStyle.Italic else FontStyle.Normal,

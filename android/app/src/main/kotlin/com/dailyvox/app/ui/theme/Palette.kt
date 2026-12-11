@@ -62,8 +62,22 @@ data class DvPalette(
 ) {
     /** Text or a glyph drawn ON a [reward] fill (the gold disc, the rate chip).
      *  Navy on Default's gold; white once a theme's reward is dark (High contrast). */
-    val onReward: Color get() = if (reward.luminance() > 0.18f) NightBackground else Color.White
+    val onReward: Color get() = when {
+        reward == Grille.Gold -> Grille.GoldInk
+        reward.luminance() > 0.18f -> NightBackground
+        else -> Color.White
+    }
 }
+
+/** True for the brand's own two palettes (not a theme borrowing its night). */
+val DvPalette.isGrille: Boolean get() = this === GrilleDay || this === GrilleNight
+
+/**
+ * A soft wash behind something the user made (a chip, a notice). Every other
+ * theme tints it with the reward gold; Grille uses the cool sunk grey instead,
+ * because gold on white is cream and gold means sealed, chosen or recording.
+ */
+fun DvPalette.goldWash(alpha: Float): Color = if (isGrille) chip else reward.copy(alpha = alpha)
 
 @Immutable
 data class NightPalette(
@@ -100,6 +114,12 @@ enum class ThemeGroup(val label: String) {
  * already had.
  */
 enum class ThemeId(val key: String, val label: String, val group: ThemeGroup) {
+    /** The brand (Dec 2026): white day, blue-black night, the icon's 4+2 grille
+     *  as every mark, gold only for sealed / chosen / recording. */
+    GRILLE("grille", "Grille", ThemeGroup.BOLD),
+    /** The 1.0-1.4 cream-and-forest palette. Kept defined (backups, tests, a
+     *  later "Classic" if anyone asks), but no longer released: a stored
+     *  "default" now resolves to [GRILLE]. */
     DEFAULT("default", "Default", ThemeGroup.BOLD),
     STICKER("sticker", "Sticker", ThemeGroup.BOLD),
     HIGH_CONTRAST("high_contrast", "High contrast", ThemeGroup.BOLD),
@@ -121,10 +141,10 @@ enum class ThemeId(val key: String, val label: String, val group: ThemeGroup) {
     EID("eid", "Eid", ThemeGroup.FESTIVALS);
 
     /** True when the theme has its own night palette rather than the fallback. */
-    val hasOwnDark: Boolean get() = this in setOf(DEFAULT, STICKER, HIGH_CONTRAST, MONSOON)
+    val hasOwnDark: Boolean get() = this in setOf(GRILLE, DEFAULT, STICKER, HIGH_CONTRAST, MONSOON)
 
     companion object {
-        fun fromKey(key: String?): ThemeId = entries.firstOrNull { it.key == key } ?: DEFAULT
+        fun fromKey(key: String?): ThemeId = entries.firstOrNull { it.key == key } ?: GRILLE
     }
 }
 
@@ -141,7 +161,7 @@ enum class ThemeId(val key: String, val label: String, val group: ThemeGroup) {
  */
 object ThemeRelease {
     val released: List<ThemeId> = listOf(
-        ThemeId.DEFAULT, ThemeId.STICKER, ThemeId.HIGH_CONTRAST,
+        ThemeId.GRILLE, ThemeId.STICKER, ThemeId.HIGH_CONTRAST,
         ThemeId.MIST, ThemeId.PAPER_NOTEBOOK,
         ThemeId.WINTER,
         ThemeId.CHRISTMAS,
@@ -161,9 +181,12 @@ object ThemeRelease {
     fun available(date: java.time.LocalDate, vararg inUse: ThemeId): List<ThemeId> =
         released.filter { inSeason(it, date) || it in inUse }
 
-    /** A stored key as the theme to apply: unknown or unreleased is Default. */
+    /** A stored key as the theme to apply: unknown or unreleased is Grille.
+     *  This is also the migration: every install on the old Default (stored
+     *  "default", or nothing stored at all) opens on Grille, with no flag to
+     *  set and nothing to undo. */
     fun applied(key: String?): ThemeId =
-        ThemeId.fromKey(key).takeIf { it in released } ?: ThemeId.DEFAULT
+        ThemeId.fromKey(key).takeIf { it in released } ?: ThemeId.GRILLE
 
     /** Debug builds only (`--es dv_date 2026-12-24`), for screenshots of the season. */
     @Volatile var debugDate: java.time.LocalDate? = null
@@ -181,7 +204,7 @@ fun inkOn(fill: Color): Color {
     return if (contrast(Color.White, fill) >= contrast(NightBackground, fill)) Color.White else NightBackground
 }
 
-val LocalDvPalette = staticCompositionLocalOf { DefaultDay }
+val LocalDvPalette = staticCompositionLocalOf { GrilleDay }
 
 fun paletteFor(id: ThemeId, dark: Boolean): DvPalette =
     if (dark) darkPalettes[id] ?: fallbackNight(lightPalettes.getValue(id)) else lightPalettes.getValue(id)
@@ -213,17 +236,110 @@ val DefaultNight = DvPalette(
     night = DefaultNightZone,
 )
 
-/** Until a theme's dark variant is drawn: Default's night throughout (page
- *  and sky, so the two never meet as two different navies), with the theme's
+/** Until a theme's dark variant is drawn: the brand's night throughout (page
+ *  and sky, so the two never meet as two different darks), with the theme's
  *  own night accent as the actor, the tab and the dial. */
 private fun fallbackNight(light: DvPalette): DvPalette {
     val accent = light.night.reward
-    return DefaultNight.copy(
-        action = accent, onAction = NightBackground,
-        tabActive = accent, onTabActive = NightBackground,
-        night = DefaultNightZone.copy(reward = accent, rewardText = accent, onReward = NightBackground),
+    return GrilleNight.copy(
+        action = accent, onAction = Grille.NightBg,
+        tabActive = accent, onTabActive = Grille.NightBg,
+        cardBorder = null,
+        night = GrilleNightZone.copy(reward = accent, rewardText = accent, onReward = Grille.NightBg),
     )
 }
+
+// ── Grille, day and night (the brand, Dec 2026) ─────────────────────────────
+
+/**
+ * The brand's two token sets, verbatim from the spec (GRILLE.md). Pure white,
+ * a cool grey and blue-black: no cream, no green, no terracotta. Gold means
+ * one thing in both modes -- sealed, chosen, now recording -- so it is the
+ * reward, the record disc and the night actor, and never decoration.
+ */
+object Grille {
+    val Gold = Color(0xFFE2AE45)
+    val GoldInk = Color(0xFF16110A)
+
+    val DayBg = Color(0xFFFFFFFF)
+    val DaySunk = Color(0xFFF1F3F6)
+    val DayInk = Color(0xFF0A0E17)
+    val DayInk2 = Color(0xFF3F4756)
+    val DayInk3 = Color(0xFF5E6676)
+    val DayLine = Color(0xFFD8DDE5)
+    val DayGoldText = Color(0xFF8C6411)
+    val DayDot = Color(0xFF8E96A3)
+
+    val NightBg = Color(0xFF0A0E17)
+    val NightRaise = Color(0xFF131A28)
+    val NightSunk = Color(0xFF192132)
+    val NightInk = Color(0xFFECEFF5)
+    val NightInk2 = Color(0xFFAEB6C6)
+    val NightInk3 = Color(0xFF8A93A6)
+    val NightLine = Color(0xFF252E42)
+    val NightSlotOff = Color(0xFF2A3449)
+    val NightDot = Color(0xFF7E8798)
+}
+
+/** The marks' colours for one mode: lit slot, unlit slot, hairline, the
+ *  third text tone, and the cool sunk fill. */
+@Immutable
+data class GrilleTokens(
+    val slot: Color,
+    val slotOff: Color,
+    val line: Color,
+    val ink3: Color,
+    val sunk: Color,
+    val gold: Color,
+    val goldText: Color,
+    val scrim: Color,
+)
+
+val GrilleDayTokens = GrilleTokens(
+    slot = Grille.DayInk, slotOff = Grille.DayLine, line = Grille.DayLine, ink3 = Grille.DayInk3,
+    sunk = Grille.DaySunk, gold = Grille.Gold, goldText = Grille.DayGoldText,
+    scrim = Color(0x6B0A0E17),
+)
+
+val GrilleNightTokens = GrilleTokens(
+    slot = Grille.NightInk, slotOff = Grille.NightSlotOff, line = Grille.NightLine, ink3 = Grille.NightInk3,
+    sunk = Grille.NightSunk, gold = Grille.Gold, goldText = Grille.Gold,
+    scrim = Color(0x80000000),
+)
+
+fun grilleTokens(night: Boolean) = if (night) GrilleNightTokens else GrilleDayTokens
+
+private val GrilleNightZone = NightPalette(
+    ground = Grille.NightBg, surface = Grille.NightRaise, ink = Grille.NightInk, inkSoft = Grille.NightInk2,
+    reward = Grille.Gold, rewardText = Grille.Gold, onReward = Grille.GoldInk,
+)
+
+val GrilleDay = DvPalette(
+    isNight = false,
+    ground = Grille.DayBg, surface = Grille.DayBg, ink = Grille.DayInk, inkSoft = Grille.DayInk2,
+    // The button is ink with white text in day (spec); gold stays for the
+    // record disc and what is sealed or chosen.
+    action = Grille.DayInk, onAction = Grille.DayBg, positive = Grille.DayInk,
+    chip = Grille.DaySunk, onChip = Grille.DayInk,
+    // Reward TEXT is plain ink: gold is for sealed, chosen and recording only,
+    // and those draw from [GrilleTokens.goldText] directly.
+    reward = Grille.Gold, rewardText = Grille.DayInk2, rewardTint = Grille.DaySunk,
+    record = Grille.Gold, tabActive = Grille.DayInk, onTabActive = Grille.DayBg,
+    cardBorder = Grille.DayLine,
+    night = GrilleNightZone,
+)
+
+val GrilleNight = DvPalette(
+    isNight = true,
+    ground = Grille.NightBg, surface = Grille.NightRaise, ink = Grille.NightInk, inkSoft = Grille.NightInk2,
+    // At night the button is gold with near-black text (spec).
+    action = Grille.Gold, onAction = Grille.GoldInk, positive = Grille.NightInk,
+    chip = Grille.NightSunk, onChip = Grille.NightInk,
+    reward = Grille.Gold, rewardText = Grille.NightInk2, rewardTint = Grille.NightSunk,
+    record = Grille.Gold, tabActive = Grille.Gold, onTabActive = Grille.GoldInk,
+    cardBorder = Grille.NightLine,
+    night = GrilleNightZone,
+)
 
 // ── Builder for the mockup themes ───────────────────────────────────────────
 
@@ -255,6 +371,7 @@ private fun mock(
 )
 
 private val lightPalettes: Map<ThemeId, DvPalette> = mapOf(
+    ThemeId.GRILLE to GrilleDay,
     ThemeId.DEFAULT to DefaultDay,
     ThemeId.STICKER to mock(
         bg = 0xF4F5F1, card = 0xFFFFFF, line = 0x1D1F24, lineWidth = 2.dp,
@@ -394,6 +511,7 @@ private val lightPalettes: Map<ThemeId, DvPalette> = mapOf(
 )
 
 private val darkPalettes: Map<ThemeId, DvPalette> = mapOf(
+    ThemeId.GRILLE to GrilleNight,
     ThemeId.DEFAULT to DefaultNight,
     ThemeId.STICKER to mock(
         night = true,
@@ -421,3 +539,6 @@ private val darkPalettes: Map<ThemeId, DvPalette> = mapOf(
         band = 0x22303D, bandInk = 0xEEF2F4,
     ),
 )
+
+/** [goldWash] for call sites that reach the palette by its full name. */
+fun goldWashOf(p: DvPalette, alpha: Float): Color = p.goldWash(alpha)

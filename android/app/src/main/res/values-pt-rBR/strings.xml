@@ -309,6 +309,7 @@
     <string name="settings_theme_day">Dia</string>
     <string name="settings_theme_night">Noite</string>
     <string name="settings_theme_sunset">Pôr do sol</string>
+    <string name="settings_theme_system">Sistema</string>
     <string name="settings_reminder_label">LEMBRETE DIÁRIO · SÓ LOCAL</string>
     <string name="settings_reminder_preview">“A estrela de hoje está esperando”</string>
     <string name="settings_reminder_note">Pula quando você já falou · agendado no aparelho, sem servidores de push.</string>
@@ -826,6 +827,7 @@
     <string name="appearance_title">Aparência</string>
     <string name="appearance_back">Voltar para Configurações</string>
     <string name="appearance_mode_sunset_description">Pôr do sol: noite a partir do pôr do sol de verdade</string>
+    <string name="appearance_mode_system_description">Sistema: segue o modo escuro do celular</string>
     <string name="appearance_day_only">%1$s foi pensado para a luz do dia. À noite, mantém o azul-marinho padrão, com seu próprio destaque.</string>
     <string name="appearance_christmas_season">O Natal fica aqui de 1º de dezembro a 6 de janeiro.</string>
     <string name="appearance_theme_tile">Tema %1$s</string>
@@ -837,6 +839,7 @@
     <string name="theme_group_seasons">Estações</string>
     <string name="theme_group_festivals">Festas</string>
     <string name="theme_name_default">Padrão</string>
+    <string name="theme_name_grille">Grille</string>
     <string name="theme_name_sticker">Adesivo</string>
     <string name="theme_name_high_contrast">Alto contraste</string>
     <string name="theme_name_mist">Névoa</string>
@@ -923,6 +926,7 @@
     <string name="seal_pick_date">Escolher uma data</string>
     <string name="seal_cancel">Cancelar</string>
     <string name="seal_date_confirm">Lacrar</string>
+    <string name="seal_until_button">Lacrar até %1$s</string>
     <string name="seal_clear">Não lacrar</string>
     <string name="sealed_until">Lacrado até %1$s</string>
     <string name="sealed_card_meta">Gravado em %1$s</string>

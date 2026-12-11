@@ -309,6 +309,7 @@
     <string name="settings_theme_day">Jour</string>
     <string name="settings_theme_night">Nuit</string>
     <string name="settings_theme_sunset">Couchant</string>
+    <string name="settings_theme_system">Système</string>
     <string name="settings_reminder_label">RAPPEL QUOTIDIEN · LOCAL</string>
     <string name="settings_reminder_preview">« L\'étoile de ce soir t\'attend »</string>
     <string name="settings_reminder_note">Sauté si tu as déjà parlé · programmé sur l\'appareil, sans serveur push.</string>
@@ -826,6 +827,7 @@
     <string name="appearance_title">Apparence</string>
     <string name="appearance_back">Retour aux paramètres</string>
     <string name="appearance_mode_sunset_description">Couchant : la nuit dès le vrai coucher du soleil</string>
+    <string name="appearance_mode_system_description">Système : suit le mode sombre du téléphone</string>
     <string name="appearance_day_only">%1$s est pensé pour la lumière du jour. La nuit, il garde le bleu marine par défaut, avec son propre accent.</string>
     <string name="appearance_christmas_season">Noël est là du 1er décembre au 6 janvier.</string>
     <string name="appearance_theme_tile">Thème %1$s</string>
@@ -837,6 +839,7 @@
     <string name="theme_group_seasons">Saisons</string>
     <string name="theme_group_festivals">Fêtes</string>
     <string name="theme_name_default">Par défaut</string>
+    <string name="theme_name_grille">Grille</string>
     <string name="theme_name_sticker">Autocollant</string>
     <string name="theme_name_high_contrast">Contraste élevé</string>
     <string name="theme_name_mist">Brume</string>
@@ -923,6 +926,7 @@
     <string name="seal_pick_date">Choisir une date</string>
     <string name="seal_cancel">Annuler</string>
     <string name="seal_date_confirm">Sceller</string>
+    <string name="seal_until_button">Sceller jusqu\'au %1$s</string>
     <string name="seal_clear">Ne pas sceller</string>
     <string name="sealed_until">Scellée jusqu\'au %1$s</string>
     <string name="sealed_card_meta">Enregistrée le %1$s</string>

@@ -304,6 +304,7 @@
     <string name="settings_theme_day">Giorno</string>
     <string name="settings_theme_night">Notte</string>
     <string name="settings_theme_sunset">Tramonto</string>
+    <string name="settings_theme_system">Sistema</string>
     <string name="settings_reminder_label">PROMEMORIA · SOLO LOCALE</string>
     <string name="settings_reminder_preview">«La stella di stasera ti aspetta»</string>
     <string name="settings_reminder_note">Salta se hai già parlato · programmato sul dispositivo, nessun server push.</string>
@@ -820,6 +821,7 @@
     <string name="appearance_title">Aspetto</string>
     <string name="appearance_back">Torna alle Impostazioni</string>
     <string name="appearance_mode_sunset_description">Tramonto: notte dal vero tramonto</string>
+    <string name="appearance_mode_system_description">Sistema: segue la modalità scura del telefono</string>
     <string name="appearance_day_only">%1$s è pensato per la luce del giorno. Di notte mantiene il blu notte predefinito, con il proprio accento.</string>
     <string name="appearance_christmas_season">Natale è qui dal 1° dicembre al 6 gennaio.</string>
     <string name="appearance_theme_tile">Tema %1$s</string>
@@ -831,6 +833,7 @@
     <string name="theme_group_seasons">Stagioni</string>
     <string name="theme_group_festivals">Feste</string>
     <string name="theme_name_default">Predefinito</string>
+    <string name="theme_name_grille">Grille</string>
     <string name="theme_name_sticker">Adesivo</string>
     <string name="theme_name_high_contrast">Contrasto elevato</string>
     <string name="theme_name_mist">Nebbia</string>
@@ -917,6 +920,7 @@
     <string name="seal_pick_date">Scegli una data</string>
     <string name="seal_cancel">Annulla</string>
     <string name="seal_date_confirm">Sigilla</string>
+    <string name="seal_until_button">Sigilla fino al %1$s</string>
     <string name="seal_clear">Non sigillare</string>
     <string name="sealed_until">Sigillata fino al %1$s</string>
     <string name="sealed_card_meta">Registrata il %1$s</string>

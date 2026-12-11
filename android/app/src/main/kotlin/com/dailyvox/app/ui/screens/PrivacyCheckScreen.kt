@@ -90,10 +90,12 @@ fun PrivacyCheckScreen(
                      .semantics { contentDescription = backDescription; role = Role.Button }
                      .defaultMinSize(48.dp, 48.dp).wrapContentSize())
             Spacer(Modifier.width(4.dp))
-            Text(stringResource(R.string.privacy_check_title), fontFamily = com.dailyvox.app.ui.theme.Nunito,
+            Text(stringResource(R.string.privacy_check_title), fontFamily = com.dailyvox.app.ui.theme.FunnelDisplay,
                  fontSize = 30.sp, fontWeight = FontWeight.ExtraBold, color = scheme.onBackground,
                  modifier = Modifier.semantics { heading() })
+            com.dailyvox.app.ui.components.GrilleTitleMark()
         }
+        com.dailyvox.app.ui.components.GrilleHeaderRule(Modifier.padding(horizontal = 24.dp, vertical = 6.dp))
         Text(
             stringResource(R.string.privacy_check_intro),
             fontSize = 13.sp, lineHeight = 19.sp, color = scheme.onSurfaceVariant,
@@ -199,7 +201,7 @@ private fun Card(content: @Composable ColumnScope.() -> Unit) {
 
 @Composable
 private fun Label(text: String) {
-    Text(text, fontFamily = com.dailyvox.app.ui.theme.DmMono, fontSize = 10.5.sp, letterSpacing = 1.2.sp,
+    Text(text, fontFamily = com.dailyvox.app.ui.theme.RedditMono, fontSize = 10.5.sp, letterSpacing = 1.2.sp,
          fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onSurfaceVariant,
          modifier = Modifier.padding(bottom = 6.dp).semantics { heading() })
 }
@@ -214,12 +216,12 @@ private fun Fact(title: String, value: String?, valueColor: Color, raw: String? 
         Column(Modifier.weight(1f).padding(end = 12.dp)) {
             Text(title, fontSize = 15.sp, lineHeight = 20.sp, fontWeight = FontWeight.Medium, color = MaterialTheme.colorScheme.onSurface)
             raw?.let {
-                Text(it, fontFamily = com.dailyvox.app.ui.theme.DmMono, fontSize = 10.5.sp, lineHeight = 14.sp,
+                Text(it, fontFamily = com.dailyvox.app.ui.theme.RedditMono, fontSize = 10.5.sp, lineHeight = 14.sp,
                      color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
         value?.let {
-            Text(it, fontFamily = com.dailyvox.app.ui.theme.DmMono, fontSize = 12.sp, letterSpacing = 0.5.sp,
+            Text(it, fontFamily = com.dailyvox.app.ui.theme.RedditMono, fontSize = 12.sp, letterSpacing = 0.5.sp,
                  fontWeight = FontWeight.SemiBold, color = valueColor)
         }
     }
