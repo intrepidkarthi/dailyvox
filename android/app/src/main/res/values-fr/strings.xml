@@ -818,4 +818,34 @@
     <string name="share_offer_not_now_description">Pas maintenant. Ce ne sera plus proposé.</string>
     <string name="settings_share_offer">Proposer de partager les étapes</string>
     <string name="settings_share_offer_note">Après les nuits 7, 21 et 42, une fois chacune, une carte te propose de partager ton ciel. Elle montre des étoiles et un nombre, jamais tes mots. Rien n\'est envoyé tant que tu ne choisis pas une app pour l\'envoyer.</string>
+
+    <!-- 1.4 themes: Appearance (AppearanceScreen.kt), its Settings row, and the theme names.
+         Only the seven shipped themes have names here; the rest are unreachable. -->
+    <string name="settings_appearance">Apparence</string>
+    <string name="settings_appearance_description">Apparence, %1$s</string>
+    <string name="appearance_title">Apparence</string>
+    <string name="appearance_back">Retour aux paramètres</string>
+    <string name="appearance_mode_sunset_description">Couchant : la nuit dès le vrai coucher du soleil</string>
+    <string name="appearance_day_only">%1$s est pensé pour la lumière du jour. La nuit, il garde le bleu marine par défaut, avec son propre accent.</string>
+    <string name="appearance_christmas_season">Noël est là du 1er décembre au 6 janvier.</string>
+    <string name="appearance_theme_tile">Thème %1$s</string>
+    <string name="appearance_preview_description">Aperçu de l\'écran d\'accueil avec ce thème</string>
+    <string name="appearance_preview_entry">Sarah m\'a appelé sur la route du retour, et je l\'ai enfin dit à voix haute.</string>
+    <string name="appearance_preview_mood">Au calme</string>
+    <string name="theme_group_bold">Affirmés</string>
+    <string name="theme_group_calm">Doux et profonds</string>
+    <string name="theme_group_seasons">Saisons</string>
+    <string name="theme_group_festivals">Fêtes</string>
+    <string name="theme_name_default">Par défaut</string>
+    <string name="theme_name_sticker">Autocollant</string>
+    <string name="theme_name_high_contrast">Contraste élevé</string>
+    <string name="theme_name_mist">Brume</string>
+    <string name="theme_name_paper_notebook">Carnet</string>
+    <string name="theme_name_winter">Hiver</string>
+    <string name="theme_name_christmas">Noël</string>
+    <string name="insights_last_30_note_unread">Chaque étoile est un soir où tu as parlé. Ce soir t\'attend.</string>
+    <string-array name="daily_questions_daytime">
+        <item>Qu\'as-tu en tête en ce moment ?</item>
+        <item>Qu\'aimerais-tu déposer aujourd\'hui ?</item>
+    </string-array>
 </resources>
