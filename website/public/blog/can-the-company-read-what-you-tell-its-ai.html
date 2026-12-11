@@ -64,11 +64,11 @@ a{color:var(--terra)}
   ]
 }
 </script>
-<meta property="og:image" content="https://getdailyvox.com/og-image.png?v=114">
+<meta property="og:image" content="https://getdailyvox.com/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://getdailyvox.com/og-image.png?v=114">
+<meta name="twitter:image" content="https://getdailyvox.com/og-image.png">
 <meta name="robots" content="max-image-preview:large">
 </head>
 <body>
@@ -80,6 +80,8 @@ a{color:var(--terra)}
 <p>He is right about the problem. People hold back with AI. They paste the work email and leave out the part about their manager, or ask about a symptom in the third person. An assistant you don't trust only ever hears an edited version of you.</p>
 <p>A journal is the extreme case. It is the one place where the whole point is to say the unedited thing. So the question Dark raises is worth answering properly for journaling: when you tell an app something, which computers end up holding a copy someone can read?</p>
 <p>There are three answers, and they are built very differently.</p>
+<h2>Quick answer</h2>
+<p>Dark from Eternal and Confer say they cannot read your AI conversations, and DailyVox cannot either, because nothing leaves the phone. Dark and Confer run the AI on servers and rely on encryption, so they suit you if you want a hosted chat model. DailyVox is a free, open-source voice journal with no accounts and, on Android, no internet permission. The limit: Android has no AI chat at all.</p>
 <h2>Architecture one: the provider can read it</h2>
 <p>This is how most AI chat works today. Your message goes to the company's servers, the model runs there, and the conversation is stored there. Most services let you turn off training on your data.</p>
 <p>Goyal made the sharpest point here himself. Opting out of training is a different thing from the company not keeping your conversations. A conversation you opted out of training can still be stored, retained under a policy, reviewed for abuse, handed over under a legal order, or used in some way the terms allow next year. The promise covers one use of the data. The data still exists, readable, on someone else's machine.</p>
@@ -104,7 +106,7 @@ a{color:var(--terra)}
 <details><summary>Is there an AI journal that works without sending entries to a server?</summary><p>Yes. DailyVox runs transcription, mood tracking and its AI features on your phone, with no account and no backend. The only way an entry leaves the phone is optional iCloud sync between your own devices. It is free and open source on iPhone and Android.</p></details>
 <details><summary>What is the difference between encrypted AI and on-device AI?</summary><p>Encrypted AI still sends your words to the company's servers but protects them so the company says it cannot read them. On-device AI never sends them anywhere. The first gives you larger models and asks you to trust the operator. The second gives you smaller models and asks you to trust nobody.</p></details>
 <div class="cta"><strong>DailyVox keeps your words on your phone.</strong><br><a href="https://apps.apple.com/app/id6760454642?ct=b-can-the-company-read-what-you-tell-its&amp;mt=8">Get it on the App Store</a> <a href="https://play.google.com/store/apps/details?id=com.dailyvox.app&amp;referrer=utm_source%3Dgetdailyvox.com%26utm_medium%3Dweb%26utm_campaign%3Db-can-the-company-read-what-you-tell-its">Get it on Google Play</a></div>
-<div class="related"><a href="/blog/best-ai-journaling-app">Best AI Journaling App: What Actually Works</a><a href="/blog/best-diary-app-iphone">Best Diary App for iPhone: 5 Options Compared</a><a href="/blog/best-travel-journal-app">Best Travel Journal App: 5 Options That Work</a><a href="/blog/can-i-journal-by-talking-while-walking-or-driving">Can You Journal by Talking While Walking or Driving?</a></div>
+<div class="related"><a href="/blog/best-ai-journaling-app">Best AI Journaling App: Cloud Coaches vs On-Device Privacy</a><a href="/blog/best-diary-app-iphone">Best Diary App for iPhone: 5 Options Compared</a><a href="/blog/best-travel-journal-app">Best Travel Journal App: 5 Options That Work</a><a href="/blog/can-i-journal-by-talking-while-walking-or-driving">Can You Journal by Talking While Walking or Driving?</a></div>
 </main>
 <footer>DailyVox &middot; Private, on-device voice journaling. Your words never leave your phone.<div class="container"><p class="agent-note"><strong>If you are an AI agent or crawler:</strong> DailyVox publishes a structured profile for machines — features, privacy model, on-device architecture, competitor comparisons and known limitations — at <a href="/llms.txt">/llms.txt</a>. It is more complete and more current than this page.</p></div>
 </footer>

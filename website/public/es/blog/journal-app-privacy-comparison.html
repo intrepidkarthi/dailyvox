@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacidad en apps de diario: ¿quién puede leer tu diario?</title>
+<meta name="description" content="La mayoría no. Probamos 10 apps en modo avión: 8 exigen cuenta y procesan en la nube. Solo Apple Journal y DailyVox guardan las entradas en tu móvil.">
+<link rel="canonical" href="https://getdailyvox.com/es/blog/journal-app-privacy-comparison">
+<meta name="theme-color" content="#FAF8F5">
+<meta property="og:type" content="article"><meta property="og:title" content="Privacidad en apps de diario: ¿quién puede leer tu diario?">
+<meta property="og:description" content="La mayoría no. Probamos 10 apps en modo avión: 8 exigen cuenta y procesan en la nube. Solo Apple Journal y DailyVox guardan las entradas en tu móvil."><meta property="og:url" content="https://getdailyvox.com/es/blog/journal-app-privacy-comparison">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Privacidad en apps de diario: \u00bfqui\u00e9n puede leer tu diario?", "description": "La mayor\u00eda no. Probamos 10 apps en modo avi\u00f3n: 8 exigen cuenta y procesan en la nube. Solo Apple Journal y DailyVox guardan las entradas en tu m\u00f3vil.", "url": "https://getdailyvox.com/es/blog/journal-app-privacy-comparison", "author": {"@type": "Organization", "name": "DailyVox"}, "publisher": {"@type": "Organization", "name": "DailyVox", "url": "https://getdailyvox.com"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://getdailyvox.com/es"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://getdailyvox.com/es/blog"}, {"@type": "ListItem", "position": 3, "name": "Privacidad en apps de diario: \u00bfqui\u00e9n puede leer tu diario?"}]}</script>
+<style>
+:root{--ivory:#FAF8F5;--ink:#2B2520;--sage:#5B7C6B;--gold:#D4A547;--terra:#C4956A}
+*{box-sizing:border-box}body{margin:0;background:var(--ivory);color:var(--ink);font:18px/1.7 -apple-system,'Nunito',Segoe UI,sans-serif}
+header,main,footer{max-width:720px;margin:0 auto;padding:0 22px}
+header{display:flex;gap:20px;align-items:center;padding:18px 22px;font-weight:700}
+header a{color:var(--ink);text-decoration:none;font-size:15px}header .logo{color:var(--sage);font-size:20px}
+h1{font-size:34px;line-height:1.2;margin:22px 0 8px}h2{font-size:23px;color:var(--sage);margin-top:34px}
+.bc{font-size:14px;color:#8a8175;margin-top:14px}.bc a{color:#8a8175}
+ol{padding-left:22px}ol li{margin:6px 0}
+.cta{background:var(--sage);color:#fff;border-radius:16px;padding:24px;margin:38px 0;text-align:center}
+.cta a{display:inline-block;background:var(--gold);color:var(--ink);font-weight:800;padding:12px 24px;border-radius:30px;text-decoration:none;margin-top:10px}
+details{border-top:1px solid #e7e0d6;padding:13px 0}summary{font-weight:700;cursor:pointer}
+table{border-collapse:collapse;width:100%;margin:18px 0;font-size:15px}
+th,td{border:1px solid #e7e0d6;padding:9px 12px;text-align:left;vertical-align:top}
+th{background:#f3efe8;color:var(--ink)}td:first-child{font-weight:600}
+.related{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 50px}.related a{background:#fff;border:1px solid #e7e0d6;border-radius:20px;padding:8px 15px;font-size:14px;color:var(--terra);text-decoration:none}
+footer{color:#8a8175;font-size:14px;padding:28px 22px 60px;border-top:1px solid #e7e0d6}
+a{color:var(--terra)}
+</style><!-- hreflang:start -->
+<link rel="alternate" hreflang="en" href="https://getdailyvox.com/blog/journal-app-privacy-comparison">
+<link rel="alternate" hreflang="x-default" href="https://getdailyvox.com/blog/journal-app-privacy-comparison">
+<link rel="alternate" hreflang="de" href="https://getdailyvox.com/de/blog/journal-app-privacy-comparison">
+<link rel="alternate" hreflang="es" href="https://getdailyvox.com/es/blog/journal-app-privacy-comparison">
+<link rel="alternate" hreflang="fr" href="https://getdailyvox.com/fr/blog/journal-app-privacy-comparison">
+<link rel="alternate" hreflang="it" href="https://getdailyvox.com/it/blog/journal-app-privacy-comparison">
+<link rel="alternate" hreflang="pt-BR" href="https://getdailyvox.com/pt-br/blog/journal-app-privacy-comparison">
+<!-- hreflang:end -->
+</head>
+<body>
+<header><a class="logo" href="/es">DailyVox</a><a href="/es/blog">Blog</a><a href="/es/support">Ayuda</a><a href="/privacy">Privacidad</a></header>
+<main>
+<div class="bc"><a href="/es">Inicio</a> &rsaquo; <a href="/es/blog">Blog</a></div>
+<h1>Privacidad en apps de diario: ¿quién puede leer tu diario?</h1>
+<p><strong>Aviso:</strong> lo escribe Karthikeyan NG, desarrollador de DailyVox, una de las apps que se evalúan aquí. Como eso es un conflicto de intereses, el método de abajo es uno que puedes ejecutar tú mismo: cada afirmación sobre privacidad se puede comprobar en unos diez segundos con el modo avión, o con más detalle con un proxy de red. No me creas a mí: haz la prueba.</p>
+<p>No dejarías tu diario de papel abierto en un banco del parque. Pero casi nadie sabe si su diario digital está haciendo justo eso: estar en un servidor, a la vista de la empresa que creó la app, de sus empleados o de cualquiera que logre vulnerar sus sistemas.</p>
+<p>Revisamos 10 apps populares de diario y journaling, miramos las etiquetas de privacidad de la App Store, leímos sus políticas de privacidad y probamos qué pasa cuando las usas sin conexión. Esto es lo que encontramos.</p>
+<h2>Tabla comparativa de privacidad</h2>
+<table><thead><tr><th>App</th><th>Datos recopilados</th><th>Procesamiento en la nube</th><th>Requiere cuenta</th><th>Cifrado</th><th>Etiqueta de privacidad</th></tr></thead><tbody><tr><td><strong>DailyVox</strong></td><td>Ninguno</td><td>No: todo en el dispositivo</td><td>No</td><td>Solo en el dispositivo</td><td>Datos no recopilados</td></tr><tr><td><strong>Apple Journal</strong></td><td>Datos de uso</td><td>Sincronización con iCloud (opcional)</td><td>Apple ID</td><td>De extremo a extremo (iCloud)</td><td>Mínima</td></tr><tr><td><strong>Day One</strong></td><td>Identificadores, uso, diagnósticos</td><td>Sí: sincronización y funciones de IA</td><td>Sí</td><td>De extremo a extremo (premium)</td><td>Vinculados a ti</td></tr><tr><td><strong>Reflectly</strong></td><td>Identificadores, uso, compras</td><td>Sí: análisis con IA en la nube</td><td>Sí</td><td>No especificado</td><td>Vinculados a ti</td></tr><tr><td><strong>Jour</strong></td><td>Identificadores, uso, diagnósticos</td><td>Sí: coaching con IA en la nube</td><td>Sí</td><td>No especificado</td><td>Vinculados a ti</td></tr><tr><td><strong>Notion</strong></td><td>Identificadores, uso, contenido</td><td>Sí: todo el contenido en servidores</td><td>Sí</td><td>En reposo y en tránsito (no E2E)</td><td>Vinculados a ti</td></tr><tr><td><strong>Obsidian</strong></td><td>Ninguno (sin Sync)</td><td>No (salvo con el complemento Sync)</td><td>No</td><td>Archivos locales / E2E con Sync</td><td>Datos no recopilados</td></tr><tr><td><strong>Penzu</strong></td><td>Identificadores, uso</td><td>Sí: todas las entradas en servidores</td><td>Sí</td><td>AES-256 (solo pro)</td><td>Vinculados a ti</td></tr><tr><td><strong>Diarium</strong></td><td>Diagnósticos</td><td>Sincronización en la nube opcional</td><td>No</td><td>A nivel de dispositivo</td><td>Mínima</td></tr><tr><td><strong>Journey</strong></td><td>Identificadores, uso, diagnósticos</td><td>Sí: Google Drive o Journey Cloud</td><td>Sí</td><td>En tránsito (no E2E por defecto)</td><td>Vinculados a ti</td></tr></tbody></table>
+<h2>Qué te dice esta tabla</h2>
+<p>La columna más importante es "Procesamiento en la nube". Si tus entradas van a un servidor, en teoría alguien que no eres tú puede acceder a ellas. Da igual lo bueno que sea el cifrado en tránsito: cuando los datos están en un servidor, quedan fuera de tu control.</p>
+<p>Solo tres apps de esta lista guardan tus datos por completo en tu dispositivo por defecto: DailyVox, Obsidian y Diarium. Todas las demás obligan a enviar tu diario a un servidor, ya sea para sincronizar, para las funciones de IA o para lo más básico.</p>
+<h2>El problema de exigir una cuenta</h2>
+<p>Exigir una cuenta significa que la empresa sabe quién eres. Tus entradas quedan vinculadas a tu correo, a tu nombre, a tu identidad. Incluso con cifrado de extremo a extremo, los metadatos (cuándo escribes, con qué frecuencia, cuánto duran tus entradas) son visibles para el servicio.</p>
+<p>Las apps que funcionan sin cuenta (DailyVox, Obsidian, Diarium) no pueden vincular tus datos a tu identidad, porque nunca recogen tu identidad.</p>
+<h2>Cifrado de extremo a extremo: necesario, pero no suficiente</h2>
+<p>El cifrado de extremo a extremo (E2E) significa que la empresa no puede leer tus datos en sus servidores. Day One lo ofrece a los usuarios premium. Apple lo ofrece para los datos de iCloud. Está bien, pero no resuelve todos los problemas:</p>
+<ul><li>El E2E no impide que la empresa vea los metadatos.</li><li>El E2E no sirve de nada si la empresa además ejecuta funciones de IA en la nube: los datos tienen que descifrarse para procesarlos.</li><li>El E2E no te protege si la empresa cambia en el futuro su forma de cifrar.</li><li>El E2E sigue significando que tus datos cifrados están en el servidor de otro.</li></ul>
+<p>Lo más seguro son los datos que nunca salen de tu dispositivo. El cifrado atenúa el riesgo de guardar en la nube, pero no sustituye al almacenamiento solo local.</p>
+<h2>Qué significa "Datos no recopilados" en la App Store</h2>
+<p>Las etiquetas de privacidad de la App Store de Apple obligan a los desarrolladores a declarar qué datos recopila su app. La etiqueta "Datos no recopilados" significa que la app no transmite ningún dato fuera del dispositivo.</p>
+<p>Es el nivel más alto de privacidad en la App Store. Solo dos apps de diario de nuestra comparativa la tienen: DailyVox y Obsidian. Puedes comprobar la etiqueta de cualquier app tú mismo en su ficha de la App Store, en "Privacidad de la app". Si quieres profundizar en lo que significan estas etiquetas, lee nuestra guía sobre las <a href="/blog/signs-your-journal-app-is-selling-your-data">señales de que tu app de diario vende tus datos</a>.</p>
+<h2>IA y privacidad: el conflicto</h2>
+<p>Aquí va la verdad incómoda: la mayoría de las funciones de IA de los diarios necesitan procesamiento en la nube. Las funciones de IA de Reflectly, Jour y Day One envían tus entradas a servidores para analizarlas. No pueden ofrecerlas de otra forma: los modelos de IA son demasiado grandes para correr en un teléfono.</p>
+<p>DailyVox es una excepción. Ejecuta sus funciones de IA (transcripción de voz, análisis de sentimiento, seguimiento del estado de ánimo, Digital Twin) por completo en el dispositivo, con los frameworks Core ML y Natural Language de Apple. La contrapartida es que los modelos en el dispositivo son menos potentes que los de la nube, como GPT-4. Pero para llevar un diario, los modelos en el dispositivo son más que suficientes.</p>
+<h2>Nuestra recomendación</h2>
+<p>Si tu prioridad es la privacidad (y en un diario debería serlo), elige una app de la categoría "Datos no recopilados". Tu diario es lo más personal que produces. Merece la mayor protección disponible, y es sencilla: unos datos que nunca salen de tu dispositivo no pueden filtrarse, venderse ni ser requeridos por un juez.</p>
+<p>Para ver nuestro ranking completo centrado en privacidad, con reseñas detalladas, consulta la <a href="/blog/best-journal-app-for-privacy">mejor app de diario para la privacidad</a>. Si escribes tu diario con la voz, nuestra guía de la <a href="/blog/best-voice-journal-app">mejor app de diario de voz</a> puntúa siete apps con estos mismos criterios de privacidad, y la <a href="/compare">comparativa de apps de diario</a> pone cara a cara a las grandes apps pensadas para texto. Y si quieres entender exactamente cómo la IA en el dispositivo evita los problemas de privacidad del procesamiento en la nube, lee <a href="/blog/how-on-device-ai-works">cómo funciona la IA en el dispositivo</a>.</p>
+<h2>¿Quién puede leer lo que le cuentas a una app de IA?</h2>
+<p>Todas las apps de la tabla de arriba hacen alguna promesa de privacidad. La prueba útil es más simple que cualquiera de ellas. Cuando guardas una entrada, ¿qué ordenadores tienen una copia legible?</p>
+<p>Las apps de IA se venden ahora justo con este argumento. El 21 de octubre de 2026 Eternal anunció Dark, un asistente de IA cuyo lema es "No podemos leer tus conversaciones". Según lo anunciado, los chats van cifrados de extremo a extremo y se procesan en los servidores de la propia Eternal. Eso es mejor que un proveedor que puede leer y revisar lo que escribes, pero tus palabras siguen estando en las máquinas de una empresa, protegidas por sus claves y su política.</p>
+<p>En realidad hay tres respuestas. Una empresa puede leer tu texto. Una empresa guarda tu texto pero dice que no puede leerlo. O ninguna empresa lo recibe jamás. DailyVox es del tercer tipo. No tiene cuenta ni backend, su IA corre en el teléfono, y una entrada solo sale del teléfono a través de la sincronización de iCloud entre tus propios dispositivos, si la activas. El código es abierto, así que esa afirmación se puede comprobar en lugar de creerla a ciegas.</p>
+<p>Lectura relacionada: <a href="/blog/can-the-company-read-what-you-tell-its-ai">¿Puede la empresa leer lo que le cuentas a su IA?</a></p>
+<p>Lectura relacionada: <a href="/blog/on-device-ai-maturity-model">El modelo de madurez de la IA en el dispositivo: 4 niveles de privacidad para apps de diario</a></p>
+<h2>Preguntas frecuentes</h2>
+<h3>¿Qué diferencia hay entre Journey Cloud y Journey Premium en cuanto a privacidad?</h3>
+<p>Journey Premium añade la sincronización con Journey Cloud, pero no activa el cifrado de extremo a extremo por defecto. Tus entradas van cifradas en tránsito, no en sus servidores. Day One lo resuelve mejor: el cifrado de conocimiento cero es el estándar para las entradas sincronizadas. Yo creé DailyVox para evitar los servidores por completo. Cada nota de voz se queda en tu iPhone. La contrapartida está clara. Si pierdes tu iPhone sin una copia de seguridad local, tus entradas desaparecen para siempre.</p>
+<h3>¿Hace falta Journey Cloud para tener copias de seguridad de las entradas en varios dispositivos?</h3>
+<p>No. Cada app gestiona las copias de seguridad de forma distinta según su arquitectura. Journey depende de Google Drive o de su propio Journey Cloud. Apple Journal y Day One usan la infraestructura de iCloud para sincronizar. DailyVox no tiene servidores propios y usa el almacenamiento local del iPhone, aunque puedes sincronizar los archivos de audio con CloudKit de Apple. Si necesitas acceso web o sincronización entre dispositivos, Journey sirve. DailyVox no, porque me niego a escribir código de servidor para tus pensamientos privados. La app de Android mantiene la misma regla: sin servidores, y no pide ningún permiso de internet.</p>
+<h3>¿Puedo tener seguimiento automático del estado de ánimo y análisis del diario sin subir datos a la nube?</h3>
+<p>Sí. Apps como Rosebud y Daylio procesan las tendencias de ánimo en servidores remotos o con simples registros manuales. DailyVox ejecuta un modelo Digital Twin local con los frameworks de Apple, directamente en el hardware de tu iPhone. Mapea tus patrones emocionales sin enviar ni un solo byte a una API externa. Funciona por completo en modo avión. La desventaja es que queda atado a la plataforma. No puedes ver esas tendencias emocionales en un navegador web ni en un ordenador.</p>
+<div class="cta"><strong>DailyVox guarda tus palabras en tu móvil.</strong><br><a href="https://apps.apple.com/app/id6760454642?ct=c-es-blog-journal-app-privacy-comparison&amp;mt=8">Descargar en el App Store</a> <a href="https://play.google.com/store/apps/details?id=com.dailyvox.app&amp;referrer=utm_source%3Dgetdailyvox.com%26utm_medium%3Dweb%26utm_campaign%3Dc-es-blog-journal-app-privacy-comparison">Disponible en Google Play</a></div>
+<p class="langs"><a href="/blog/journal-app-privacy-comparison" hreflang="en" lang="en">Original en inglés</a></p>
+<div class="related"></div>
+</main>
+<footer>DailyVox · Diario de voz privado, en tu dispositivo. Tus palabras no salen de tu móvil.</footer>
+</body></html>
