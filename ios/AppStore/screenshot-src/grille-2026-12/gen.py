@@ -26,6 +26,7 @@ CROP_BOXES = {
     'sealcard': ('iphone69-03-journal-sealed-dark.png', (117, 1647, 1203, 1849)),
     'askchips': ('iphone69-06-ask-cited-light.png', (150, 1155, 990, 1290)),
     'privrow': ('iphone69-08-privacy-check-dark.png', (62, 925, 1258, 1190)),
+    'typefoot': ('iphone69-10-typing-dark.png', (20, 2540, 1300, 2750)),
     'entryhead': ('iphone69-01-today-light.png', (84, 420, 560, 480)),
     'entrytext': ('iphone69-01-today-light.png', (84, 488, 1240, 694)),
     'ipadseal': ('ipad13-03-journal-sealed-dark.png', (70, 1030, 1995, 1180)),
@@ -60,7 +61,7 @@ def grille_row(frame_idx, width, y, slot_w=60, slot_h=24, color='#000'):
             f'style="top:{y}px" fill="{color}">{"".join(rects)}</svg>')
 
 
-def page(f, W, H, idx):
+def page(f, W, H, idx, zoom=1.0):
     t = TOK[f['mode']]
     L = f['layout']
     head = f['head']
@@ -76,6 +77,7 @@ def page(f, W, H, idx):
 @font-face{{font-family:'Reddit Mono';src:url('file://{FONTS}RedditMono-Variable.ttf') format('truetype');font-weight:200 900}}
 *{{margin:0;padding:0;box-sizing:border-box}}
 html,body{{width:{W}px;height:{H}px;overflow:hidden;background:{t['bg']};color:{t['tx']};-webkit-font-smoothing:antialiased}}
+.stage{{position:relative;width:{W}px;height:{H}px;overflow:hidden}}
 .row{{position:absolute;left:0;display:block}}
 .copy{{position:absolute;left:{L['margin']}px;top:{L['copy_top']}px;width:{W-2*L['margin']}px}}
 h1{{font-family:'Funnel Display';font-weight:600;font-size:{L['h1']}px;line-height:1.0;letter-spacing:-0.03em;color:{t['tx']};font-feature-settings:'tnum' 0}}
@@ -87,12 +89,12 @@ p.sub{{font-family:'Funnel Sans';font-weight:400;font-size:{L['sub']}px;line-hei
 .co img{{display:block;width:100%}}
 .mono{{font-family:'Reddit Mono';font-variant-numeric:tabular-nums}}
 """
-    body = f"""<!doctype html><html><head><meta charset="utf-8"><style>{css}</style></head><body>
+    body = f"""<!doctype html><html><head><meta charset="utf-8"><style>{css}</style></head><body><div class="stage">
 {grille_row(idx, W, L['row_top'], color=t['slotoff'] if f.get('row_quiet', True) else t['slot'])}
 <div class="copy"><h1>{head}</h1><p class="sub">{html.escape(f['sub'])}</p></div>
 <div class="phone"><img src="file://{RAW}{f['screen']}"></div>
 {callouts}
-</body></html>"""
+</div></body></html>"""
     return body
 
 
@@ -115,7 +117,20 @@ def co_entry(left, top, width, pad, radius, ring=10, scale=1.0):
                 f'border-radius:{radius+ring}px;background:{t["bg"]}">'
                 f'<div style="background:#FFFFFF;border:3px solid {d["line"]};border-radius:{radius}px;padding:{pad}px {pad}px {pad*0.8}px">'
                 f'<img src="file://{CROPS}entryhead.png" style="width:{476*scale}px;margin-left:-6px">'
-                f'<img src="file://{CROPS}entrytext.png" style="width:{1156*scale}px;margin-top:{10*scale}px;margin-left:-6px"></div></div>')
+                f'<div style="font-family:\'Funnel Sans\';font-weight:400;font-size:{42*scale}px;line-height:1.42;color:{d["tx"]};margin-top:{14*scale}px">'
+                f'Sarah called on the drive home and I ended up saying the thing I’ve been avoiding out loud for about three weeks — that I’m not actually fine about the move.</div></div></div>')
+    return build
+
+
+def co_card(left, top, width, title, body, ring=12):
+    """A plain card in the app's own words (raised surface, 1px line, no shadow)."""
+    def build(t, L):
+        return (f'<div class="co" style="left:{left}px;top:{top}px;width:{width}px;border:{ring}px solid {t["bg"]};'
+                f'border-radius:{48+ring}px;background:{t["bg"]}"><div style="background:{t["raise_"]};border:3px solid {t["line"]};'
+                f'border-radius:48px;padding:46px 52px 50px">'
+                f'<div style="font-family:\'Funnel Sans\';font-weight:600;font-size:56px;line-height:1.15;color:{t["tx"]}">{title}</div>'
+                f'<div style="font-family:\'Funnel Sans\';font-weight:400;font-size:44px;line-height:1.3;color:{t["tx2"]};margin-top:12px">{body}</div>'
+                f'</div></div>')
     return build
 
 
@@ -133,10 +148,13 @@ def co_notif(left, top, width, k=1.0):
     return build
 
 
-# ---------- iPhone 6.9" 1290 x 2796 ----------
-PW, PH = 1290, 2796
-P_LAYOUT = dict(margin=96, row_top=150, copy_top=232, h1=136, sub=46, sub_gap=34, sub_w=1060,
-                phone=dict(w=1040, top=850, border=14, radius=156))
+# ---------- iPhone 6.9" native 1320 x 2868 ----------
+# Laid out on a 1290-wide stage and zoomed 1320/1290 so every number below stays readable;
+# the stage is 2803 tall so the zoomed page fills 2868 exactly (the phone bleeds off the bottom).
+PW, PH = 1290, 2803
+PZ = 1320 / 1290
+P_LAYOUT = dict(margin=96, row_top=150, copy_top=232, h1=136, sub=46, sub_gap=34, sub_w=1080,
+                phone=dict(w=1040, top=790, border=14, radius=156))
 
 
 def P(**kw):
@@ -145,25 +163,26 @@ def P(**kw):
     L.update(kw)
     return L
 
-# phone scale for callout alignment: (1040-28)/1320 = 0.7667 ; screen top = 850+14 = 864
+# phone scale for callout alignment: (1040-28)/1320 = 0.7667 ; screen top = 790+14 = 804
+# Rhythm: night / day alternating. One idea per frame. Gold only on sealed / opening words.
 IPHONE = [
     dict(slug='01_say_it_tonight', mode='night', screen='iphone69-03-journal-sealed-dark.png',
          head='Say it tonight.<br>Hear it <span class="g">next year.</span>',
          sub='Seal an entry for a month, six months or a year. It stays hidden until the day it opens.',
-         layout=P(), callouts=[co_img('sealcard', 46, 2052, 1198, 50, ring=12)]),
+         layout=P(), callouts=[co_img('sealcard', 46, 1992, 1198, 50, ring=12)]),
     dict(slug='02_talk_for_42_seconds', mode='day', screen='iphone69-02-recording-dark.png',
          head='42 seconds.<br>Diary done.',
-         sub='Tap, talk, stop. Your iPhone writes it down as today’s entry.',
-         layout=P(phone=dict(w=960, top=850)),
-         callouts=[co_entry(40, 2120, 1210, 44, 44, ring=12, scale=0.95)]),
-    dict(slug='03_private_by_construction', mode='night', screen='iphone69-01-today-dark.png',
-         head='Private by<br>construction.',
-         sub='No account. No server. Works in airplane mode.',
-         layout=P()),
+         sub='Tap, talk, stop. Your iPhone writes it down.',
+         layout=P(phone=dict(w=1000, top=790)),
+         callouts=[co_entry(40, 2040, 1210, 44, 44, ring=12, scale=0.95)]),
+    dict(slug='03_transcribed_on_this_iphone', mode='night', screen='iphone69-08-privacy-check-dark.png',
+         head='Transcribed on<br>this iPhone.',
+         sub='No account to make. Privacy check shows where every entry lives.',
+         layout=P(), callouts=[co_img('privrow', 46, 1440, 1198, 60, ring=12, border=(3, 'line'))]),
     dict(slug='04_answers_from_your_entries', mode='day', screen='iphone69-06-ask-cited-light.png',
          head='Answers from<br>your own entries.',
          sub='Ask your Twin anything. Every answer shows the entries it came from.',
-         layout=P(), callouts=[co_img('askchips', 120, 1700, 1120, 30, ring=0, border=(3, 'line'))]),
+         layout=P(), callouts=[co_img('askchips', 40, 2010, 1210, 32, ring=0, border=(3, 'line'))]),
     dict(slug='05_your_year', mode='night', screen='iphone69-07-your-year-dark.png',
          head='Your year,<br>one mood a day.',
          sub='Each day takes the colour of the mood you chose.',
@@ -171,11 +190,11 @@ IPHONE = [
     dict(slug='06_one_morning_it_opens', mode='day', screen='iphone69-05-capsule-open-day-light.png',
          head='One morning,<br><span class="g">it opens.</span>',
          sub='On the day, the sealed entry comes back to you.',
-         layout=P(), callouts=[co_notif(52, 960, 1186)]),
-    dict(slug='07_privacy_you_can_check', mode='night', screen='iphone69-08-privacy-check-dark.png',
-         head='Privacy you<br>can check.',
-         sub='Privacy check reads this iPhone and says where everything lives.',
-         layout=P(), callouts=[co_img('privrow', 46, 1500, 1198, 60, ring=12, border=(3, 'line'))]),
+         layout=P(), callouts=[co_notif(52, 900, 1186)]),
+    dict(slug='07_cant_talk_type_it', mode='night', screen='iphone69-10-typing-dark.png',
+         head='Can’t talk?<br>Type it.',
+         sub='Around people? Type tonight’s entry. It counts the same as a spoken one.',
+         layout=P(), callouts=[co_card(46, 1620, 1198, 'Typed, not recorded.', 'Nothing is sent to DailyVox.')]),
     dict(slug='08_free_no_ads', mode='day', screen='iphone69-09-twin-sky-dark.png',
          head='Free. No ads.<br>No subscription.',
          sub='In English, Deutsch, Español, Français, Italiano and Português.',
@@ -202,34 +221,37 @@ IPAD = [
          layout=D(), callouts=[co_img('ipadseal', 110, 1640, 1844, 40, ring=14)]),
     dict(slug='02_talk_for_42_seconds', mode='day', screen='ipad13-02-recording-dark.png',
          head='42 seconds.<br>Diary done.',
-         sub='Tap, talk, stop. Your iPad writes it down as today’s entry.',
-         layout=D(phone=dict(w=1460, top=900)), callouts=[]),
-    dict(slug='03_private_by_construction', mode='night', screen='ipad13-01-today-light.png',
-         head='Private by<br>construction.',
-         sub='No account. No server. Works in airplane mode.',
+         sub='Tap, talk, stop. Your iPad writes it down.',
+         layout=D(phone=dict(w=1460, top=900)),
+         callouts=[co_img('ipadentry', 136, 2120, 1792, 28, ring=14, border=(3, 'line'))]),
+    dict(slug='03_transcribed_on_this_ipad', mode='night', screen='ipad13-01-today-light.png',
+         head='Transcribed on<br>this iPad.',
+         sub='No account to make. Your voice becomes text on this iPad.',
          layout=D()),
     dict(slug='04_pick_the_day_it_opens', mode='day', screen='ipad13-04-seal-sheet-light.png',
          head='Pick the day<br>it opens.',
-         sub='Hidden, not encrypted, and yours to open early from the Journal.',
+         sub='Hidden, not encrypted. You can open it early.',
          layout=D()),
 ]
 
 
-def render(frames, W, H, prefix):
+def render(frames, W, H, prefix, zoom=1.0):
     os.makedirs(OUT, exist_ok=True)
     outs = []
     for i, f in enumerate(frames):
         hp = f'{TPL}{prefix}_{f["slug"]}.html'
-        open(hp, 'w').write(page(f, W, H, i))
+        open(hp, 'w').write(page(f, W, H, i, zoom))
         os.makedirs(f'{OUT}{prefix}', exist_ok=True)
         png = f'{OUT}{prefix}/{f["slug"]}.png'
         subprocess.run([CHROME, '--headless=new', '--disable-gpu', f'--screenshot={png}', f'--window-size={W},{H}',
-                        '--hide-scrollbars', '--force-device-scale-factor=1', '--allow-file-access-from-files',
+                        '--hide-scrollbars', f'--force-device-scale-factor={zoom}', '--allow-file-access-from-files',
                         '--virtual-time-budget=4000', 'file://' + hp], check=True,
                        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         im = Image.open(png)
-        if im.mode != 'RGB':  # App Store rejects alpha
-            im.convert('RGB').save(png)
+        want = (round(W * zoom), round(H * zoom))
+        if im.size != want:  # dsf rounding can leave a pixel either way; App Store wants exact
+            im = im.convert('RGB').crop((0, 0) + want) if im.width >= want[0] and im.height >= want[1] else im.resize(want, Image.LANCZOS)
+        im.convert('RGB').save(png)  # App Store rejects alpha
         outs.append(png)
     return outs
 
@@ -250,7 +272,7 @@ if __name__ == '__main__':
     which = sys.argv[1] if len(sys.argv) > 1 else 'all'
     ph = pa = []
     if which in ('all', 'iphone'):
-        ph = render(IPHONE, PW, PH, 'iphone69')
+        ph = render(IPHONE, PW, PH, 'iphone69', PZ)
     if which in ('all', 'ipad'):
         pa = render(IPAD, DW, DH, 'ipad13')
     if ph:
@@ -258,4 +280,8 @@ if __name__ == '__main__':
         sheet(ph, TPL + 'thumb_iphone.png', h=260, gap=10)
     if pa:
         sheet(pa, OUT + 'contact_ipad.png')
+    if os.path.exists(OUT + 'contact_iphone.png') and os.path.exists(OUT + 'contact_ipad.png'):
+        a, b = Image.open(OUT + 'contact_iphone.png'), Image.open(OUT + 'contact_ipad.png')
+        c = Image.new('RGB', (max(a.width, b.width), a.height + b.height), (120, 126, 138))
+        c.paste(a, (0, 0)); c.paste(b, (0, a.height)); c.save(OUT + 'contact_sheet.png')
     print('\n'.join(ph + pa))
