@@ -17,6 +17,10 @@ A journal is the extreme case. It is the one place where the whole point is to s
 
 There are three answers, and they are built very differently.
 
+## Quick answer
+
+Dark from Eternal and Confer say they cannot read your AI conversations, and DailyVox cannot either, because nothing leaves the phone. Dark and Confer run the AI on servers and rely on encryption, so they suit you if you want a hosted chat model. DailyVox is a free, open-source voice journal with no accounts and, on Android, no internet permission. The limit: Android has no AI chat at all.
+
 ## Architecture one: the provider can read it
 
 This is how most AI chat works today. Your message goes to the company's servers, the model runs there, and the conversation is stored there. Most services let you turn off training on your data.
