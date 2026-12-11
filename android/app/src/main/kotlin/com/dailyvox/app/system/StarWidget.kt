@@ -130,10 +130,14 @@ class StarWidget : AppWidgetProvider() {
             // widget that rendered "tonight is waiting · 0" forever and reported
             // nothing anywhere. A throw here skips the update and leaves the
             // last good content on screen, which is the honest failure.
-            val entries = Repo.get(context).allBlocking()
+            val all = Repo.get(context).allBlocking()
+            // The count shown is of readable entries (1.5: a sealed entry is
+            // not on the widget). The run is every day spoken, sealed or not,
+            // so the widget and Speak never disagree about the streak.
+            val entries = Sealed.readable(all, System.currentTimeMillis())
             val zone = java.time.ZoneId.systemDefault()
             val today = Streak.localDay(System.currentTimeMillis(), zone)
-            val days = entries.map { Streak.localDay(it.createdAt, zone) }.toSet()
+            val days = all.map { Streak.localDay(it.createdAt, zone) }.toSet()
             val streak = Streak.of(days, today)
             val spokenTonight = streak.spokenToday
 
@@ -159,14 +163,14 @@ class StarWidget : AppWidgetProvider() {
                 R.id.widget_label,
                 styled(context, if (wide) label else
                     context.getString(if (spokenTonight) R.string.widget_tonight_filed else R.string.widget_tonight_waiting),
-                    R.font.nunito_variable),
+                    R.font.funnel_display_variable),
             )
             views.setTextViewText(
                 R.id.widget_count,
                 styled(context,
                        if (wide) context.resources.getQuantityString(R.plurals.widget_in_your_sky, entries.size, entries.size)
                        else "${entries.size}",
-                       R.font.dm_mono_medium),
+                       R.font.reddit_mono_variable),
             )
 
             val dots = intArrayOf(R.id.d0, R.id.d1, R.id.d2, R.id.d3, R.id.d4, R.id.d5, R.id.d6)

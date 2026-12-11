@@ -1,5 +1,6 @@
 package com.dailyvox.app.ui.screens
 
+import com.dailyvox.app.ui.theme.link
 import com.dailyvox.app.R
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.pluralStringResource
@@ -86,9 +87,8 @@ fun AskScreen(
 ) {
     val context = LocalContext.current
     val scheme = MaterialTheme.colorScheme
-    val night = scheme.background == com.dailyvox.app.ui.theme.NightBackground
-    val goldText = if (night) com.dailyvox.app.ui.theme.NightGoldText
-                   else com.dailyvox.app.ui.theme.DayGoldText
+    val night = com.dailyvox.app.ui.theme.LocalDvPalette.current.isNight
+    val goldText = com.dailyvox.app.ui.theme.LocalDvPalette.current.rewardText
 
     val speaker = remember { com.dailyvox.app.system.Speaker(context) }
     DisposableEffect(Unit) { onDispose { speaker.release() } }
@@ -247,7 +247,7 @@ fun AskScreen(
                         Text(
                             stringResource(if (speakingId == m.id) R.string.ask_read_aloud_stop else R.string.ask_read_aloud),
                             fontSize = 12.sp, fontWeight = FontWeight.SemiBold,
-                            color = scheme.primary,
+                            color = com.dailyvox.app.ui.theme.LocalDvPalette.current.link,
                             modifier = Modifier
                                 .clip(RoundedCornerShape(12.dp))
                                 .clickable {
@@ -263,11 +263,13 @@ fun AskScreen(
                                 Spacer(Modifier.height(6.dp))
                                 Text(
                                     f, fontSize = 13.sp, fontWeight = FontWeight.Medium,
-                                    color = goldText,
+                                    color = com.dailyvox.app.ui.theme.LocalDvPalette.current.link,
                                     modifier = Modifier
                                         .clip(RoundedCornerShape(13.dp))
-                                        .background(com.dailyvox.app.ui.theme.Gold
-                                            .copy(alpha = 0.14f))
+                                        // goldWash: the cool sunk grey on Grille (gold on
+                                        // white is cream, and a follow-up is not sealed or chosen).
+                                        .background(com.dailyvox.app.ui.theme.goldWashOf(
+                                            com.dailyvox.app.ui.theme.LocalDvPalette.current, 0.14f))
                                         .clickable { send(f) }
                                         .padding(horizontal = 12.dp, vertical = 9.dp),
                                 )
@@ -299,11 +301,11 @@ fun AskScreen(
                 remaining.forEach { q ->
                     Text(
                         q.text, fontSize = 13.sp, fontWeight = FontWeight.SemiBold,
-                        color = scheme.primary,
+                        color = com.dailyvox.app.ui.theme.LocalDvPalette.current.link,
                         modifier = Modifier
                             .clip(RoundedCornerShape(18.dp))
-                            .background(scheme.primary.copy(alpha = 0.08f))
-                            .border(1.dp, scheme.primary.copy(alpha = 0.30f),
+                            .background(com.dailyvox.app.ui.theme.LocalDvPalette.current.link.copy(alpha = 0.08f))
+                            .border(1.dp, com.dailyvox.app.ui.theme.LocalDvPalette.current.link.copy(alpha = 0.30f),
                                     RoundedCornerShape(18.dp))
                             .clickable { send(q.text) }
                             .padding(horizontal = 14.dp, vertical = 9.dp),
@@ -401,18 +403,17 @@ private fun ThinkingRow() {
  */
 @Composable
 private fun CiteChip(text: String, solid: Boolean = false, onClick: (() -> Unit)? = null) {
-    val night = MaterialTheme.colorScheme.background == com.dailyvox.app.ui.theme.NightBackground
-    val goldText = if (night) com.dailyvox.app.ui.theme.NightGoldText
-                   else com.dailyvox.app.ui.theme.DayGoldText
+    val night = com.dailyvox.app.ui.theme.LocalDvPalette.current.isNight
+    val goldText = com.dailyvox.app.ui.theme.LocalDvPalette.current.rewardText
     Text(
         text,
         fontSize = 9.5.sp, letterSpacing = 0.6.sp, fontWeight = FontWeight.SemiBold,
-        color = if (solid && !night) com.dailyvox.app.ui.theme.DayGoldText else goldText,
+        color = if (solid && !night) com.dailyvox.app.ui.theme.LocalDvPalette.current.rewardText else goldText,
         modifier = Modifier
             .clip(RoundedCornerShape(10.dp))
             .background(
-                if (solid) com.dailyvox.app.ui.theme.Gold.copy(alpha = if (night) 0.28f else 0.38f)
-                else com.dailyvox.app.ui.theme.Gold.copy(alpha = if (night) 0.16f else 0.20f)
+                if (solid) com.dailyvox.app.ui.theme.goldWashOf(com.dailyvox.app.ui.theme.LocalDvPalette.current, if (night) 0.28f else 0.38f)
+                else com.dailyvox.app.ui.theme.goldWashOf(com.dailyvox.app.ui.theme.LocalDvPalette.current, if (night) 0.16f else 0.20f)
             )
             .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier)
             .padding(horizontal = 9.dp, vertical = 5.dp),

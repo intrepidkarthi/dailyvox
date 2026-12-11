@@ -2,6 +2,96 @@
 
 All notable changes to DailyVox are documented here.
 
+## [Android 1.5] — mood calendar, privacy check, time capsule, text first
+
+versionCode 11. Four things, all on the phone, no permission added. Database
+version 7. The five translations of the new strings are machine drafts.
+
+### Added
+- **How's today?** A one-tap mood check-in on Today, with no recording and no
+  typing. One per day; tapping another mood replaces it, tapping the chosen one
+  clears it. Stored in its own table (`mood_checkins`), not as an empty entry,
+  and it does not count towards the speaking streak.
+- **Your year.** A calendar with one square per day, swipe for earlier years,
+  coloured with the fixed mood colours (never the theme's). A day shows its
+  check-in, otherwise the mood the user picked on an entry that day, latest
+  first; never a suggested mood. Tapping a day shows its check-in and entries.
+- **Settings › Privacy check.** Live facts read from the phone when the page
+  opens: the permissions the installed app requested and holds (PackageManager),
+  that the internet permission is absent, that Android cloud backup is off
+  (`allowBackup`, read from the installed app), that speech recognition is
+  on-device and whether the offline pack for the speaking language is installed,
+  where entries live, and links to export everything and to Android's app info
+  to delete everything. The "0 calls" on Speak is a fixed line, so the page shows
+  "No internet permission" with the permission list as the proof, not a counter.
+- **Time capsule.** "Seal it" when saving a typed entry, or from the reflection
+  after a spoken one: 1 month, 6 months, 1 year, or a picked date. A sealed entry
+  is a locked card in the Journal with no text, mood, audio or preview, and every
+  other surface leaves it out until it opens: search, Ask, the Twin and the
+  engine, Insights' mood curve and dot strip, the weekly recap, a week ago, on
+  this day, share cards, the widget's count, Your year, the reminder's quote, the
+  reflection and the research export (`Sealed.readable`, one predicate). It
+  stays in the streak and in backups. On the date it is on Today for a week, with
+  a "A message from you" notification at about 9am if notifications are allowed
+  (inexact AlarmManager alarm like the reminder, re-armed on every app start; no
+  exact-alarm or boot permission). "Open early" is allowed after a confirmation.
+  Sealing hides an entry; it does not encrypt it.
+- **Text first.** Speak leads with the typing box, and the microphone becomes a
+  "Speak instead" button with one line saying why and a fix, when the microphone
+  was refused, when the phone has no on-device recogniser, when the offline pack
+  for the speaking language is missing, or when voice produced no words earlier
+  that day. Re-checked on every return to the app. Settings › Start with typing
+  does the same by choice. The Galaxy S24 deaf-mode fallback in
+  `SpeechCapture.kt` is unchanged; text first only reads its outcome.
+
+### Changed
+- **Backups.** Entries now carry their `id`, an optional `opensOn`, and the
+  user's own mood as `mood` (with `suggestedMood` only when it differs, and
+  `selfLabelEmotion` for a canon label), the keys iOS uses; a new optional
+  top-level `moodCheckIns` array holds check-ins. Import keeps a file's ids and
+  skips an entry whose id, or whose moment and words, are already here, so
+  importing the same file twice adds nothing. An iOS `mood` equal to its
+  `suggestedMood` stays a suggestion, as on iOS. Android still writes dates as epoch milliseconds. Import
+  now also reads ISO-8601 dates, so a backup made on an iPhone restores on
+  Android (before this, every iPhone entry was skipped for want of a numeric
+  date). Older backups import unchanged. A build older than 1.5 ignores the new
+  keys, and shows a sealed entry unsealed.
+- Ask now reads the whole journal, not the Journal tab's current search results.
+
+## [Android 1.4] — themes
+
+versionCode 10. Colour themes, curated: Settings now has one Appearance row that
+opens a screen with a live preview, the Day / Night / Sunset mode, and seven
+themes. Twelve more palettes are designed and in the code, and unreachable until
+a later release. Nothing changes for anyone who does not open Appearance.
+
+### Added
+- **Settings › Appearance.** Default, Sticker, High contrast, Mist, Paper
+  notebook and Winter, plus Christmas. Each theme is a palette (page, actor,
+  reward, recording disc, and its own night for the sky and the dial) with
+  small flat decorations on Today's header, the dial, the entry, the sky and the
+  streak. Mood colours never change with the theme.
+- **Christmas is seasonal.** It is in the picker from 1 December to 6 January,
+  by the phone's date. Chosen in season, it stays applied afterwards and stays
+  listed while it is in use; once another theme is picked it leaves the picker
+  until next December.
+- One list, `ThemeRelease.released`, decides what the picker shows and what a
+  stored preference can resolve to; a stored key for an unreleased theme opens
+  on Default.
+- Appearance, the theme names and every label and description on it are in all
+  six languages (the five translations are machine drafts).
+
+### Fixed
+- **Insights no longer implies mood where it cannot read it.** "Brighter stars
+  were better days" shows only when an entry in the last 30 nights was read for
+  mood; otherwise the note says only that each star is a night you spoke. The
+  30-night strip now reads valence through the language gate, like the mood
+  curve, so a non-English entry's star is grey rather than a guessed mood.
+- **Insights' status bar icons were invisible in daylight** when it was opened
+  from the Twin tab: the icons followed the tab (night sky) rather than the
+  page on screen. The system bar icons now follow the luminance of whatever is
+  behind them, on every theme.
+
 ## [Android 1.3] — languages, and share your sky
 
 versionCode 9. The app is now available in German, Spanish, French, Italian and

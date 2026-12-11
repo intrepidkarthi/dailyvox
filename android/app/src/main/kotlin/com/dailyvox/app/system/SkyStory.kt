@@ -164,14 +164,10 @@ object SkyStory {
         val cy = SKY_TOP + h * 0.47f
         val minDim = minOf(w, h)
 
-        // The Twin sky's centre glow, as it looks on screen: gold at 22% fading
-        // to nothing. Part of the sky art, not UI chrome.
-        val glowR = minDim * 0.62f
-        c.drawCircle(cx, cy, glowR, Shareables.paint().apply {
-            shader = android.graphics.RadialGradient(
-                cx, cy, glowR, Color.argb(56, 217, 164, 65), Color.TRANSPARENT,
-                android.graphics.Shader.TileMode.CLAMP)
-        })
+        // The Twin sky's centre wash, as it looks on screen: two flat gold
+        // tints, no gradient. Part of the sky art, not UI chrome.
+        c.drawCircle(cx, cy, minDim * 0.42f, Shareables.paint().apply { color = Color.argb(13, 217, 164, 65) })
+        c.drawCircle(cx, cy, minDim * 0.24f, Shareables.paint().apply { color = Color.argb(15, 217, 164, 65) })
 
         val ring = Shareables.paint().apply {
             style = Paint.Style.STROKE; strokeWidth = 2.5f

@@ -1,11 +1,14 @@
 package com.dailyvox.app.ui.screens
 
+import com.dailyvox.app.ui.theme.link
+import com.dailyvox.app.ui.theme.themeHeader
 import com.dailyvox.app.ui.components.SpeechErrorCard
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.*
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -18,7 +21,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.pointerInput
@@ -47,8 +49,6 @@ import com.dailyvox.app.ui.components.MonoLabel
 import com.dailyvox.app.ui.components.MoodPicker
 import com.dailyvox.app.ui.components.moodWord
 import com.dailyvox.app.ui.components.PrivateKeyboard
-import com.dailyvox.app.ui.theme.Gold
-import com.dailyvox.app.ui.theme.StarGold
 import kotlinx.coroutines.delay
 
 /**
@@ -86,6 +86,9 @@ fun SpeakScreen(
     onShareOffer: () -> Unit = {},
     onDismissShareOffer: () -> Unit = {},
     onRecordingChanged: (Boolean) -> Unit = {},
+    /** True while the night-sky recording dial fills the screen (not while
+     *  typing, which stays on the page), so the system bars can match it. */
+    onDialShowing: (Boolean) -> Unit = {},
     onInsights: () -> Unit = {},
     onSettings: () -> Unit = {},
     /** The entry from about a week ago, quoted; null hides the card. */
@@ -99,12 +102,23 @@ fun SpeakScreen(
     question: DailyQuestion.Question = DailyQuestion.Question.Everyday(0),
     /** "Another question". Only ever changes the words above the button. */
     onAnotherQuestion: () -> Unit = {},
+    /** Today's mood check-in (1.5), or null. */
+    checkInMood: String? = null,
+    onCheckIn: (String?) -> Unit = {},
+    onYear: () -> Unit = {},
+    /** Time capsules that have opened, for their week on Today (1.5). */
+    opened: List<com.dailyvox.app.system.Resurface.Opened> = emptyList(),
+    /** The opening moment of the entry just sealed; null hides the note. */
+    justSealed: Long? = null,
+    onDismissJustSealed: () -> Unit = {},
+    /** Seal an entry already saved (the reflection card's "Seal it"). */
+    onSeal: (String, Long) -> Unit = { _, _ -> },
+    /** A typed entry saved sealed until the given moment. */
+    onSavedSealed: (String, Long) -> Unit = { t, _ -> onSaved(t, 0, null) },
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
-    val goldText = if (MaterialTheme.colorScheme.background ==
-                       com.dailyvox.app.ui.theme.NightBackground)
-        com.dailyvox.app.ui.theme.NightGoldText else com.dailyvox.app.ui.theme.DayGoldText
+    val goldText = com.dailyvox.app.ui.theme.LocalDvPalette.current.rewardText
     val capture = remember { SpeechCapture(context) }
     val recorder = remember { AudioRecorder(context) }
     // The Today card's play chip. Same AudioQueue the Journal's "Play today"
@@ -132,6 +146,55 @@ fun SpeakScreen(
     // a trip to another app mid-sentence does not lose the draft.
     var typing by rememberSaveable { mutableStateOf(false) }
     var typed by rememberSaveable { mutableStateOf("") }
+    // A seal chosen in the composer, applied when the typed entry is saved.
+    var typedSeal by rememberSaveable { mutableStateOf<Long?>(null) }
+    // Which "Seal it" dialog is open: COMPOSER, an entry id, or none.
+    var sealFor by rememberSaveable { mutableStateOf<String?>(null) }
+
+    // ── Text first (1.5) ───────────────────────────────────────────────────
+    // Re-read on every resume: a permission granted in Settings, a pack
+    // installed, the switch flipped, or midnight passing after a failed
+    // session all put the mic back in front without a restart.
+    val lifecycleOwner = androidx.lifecycle.compose.LocalLifecycleOwner.current
+    var resumeTick by remember { mutableIntStateOf(0) }
+    DisposableEffect(lifecycleOwner) {
+        val observer = androidx.lifecycle.LifecycleEventObserver { _, event ->
+            if (event == androidx.lifecycle.Lifecycle.Event.ON_RESUME) resumeTick++
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
+    }
+    // Bumped when a session's outcome is recorded or the probe answers.
+    var voiceTick by remember { mutableIntStateOf(0) }
+    val textFirst = remember(resumeTick, voiceTick, granted, mic.denied) {
+        val today = java.time.LocalDate.now()
+        com.dailyvox.app.system.TextFirst.decide(
+            micGranted = granted,
+            micDenied = mic.denied,
+            recogniserAvailable = android.speech.SpeechRecognizer.isOnDeviceRecognitionAvailable(context),
+            packMissing = com.dailyvox.app.system.TextFirst.packMissing(
+                probed = !SpeechCapture.needsProbe(context),
+                installed = SpeechCapture.installedPacks(context),
+                supported = SpeechCapture.supportedPacks(context),
+                want = SpeechCapture.wanted(context),
+            ),
+            voiceFailedOn = com.dailyvox.app.system.TextFirst.voiceFailedOn(context),
+            today = today,
+            preferTyping = com.dailyvox.app.system.TextFirst.prefersTyping(context),
+        )
+    }
+    // The pack question needs the recogniser's answer for the current
+    // language; ask once per language setting, as recording itself would.
+    LaunchedEffect(resumeTick) {
+        if (capture.state.value == SpeechCapture.State.IDLE && SpeechCapture.needsProbe(context) &&
+            android.speech.SpeechRecognizer.isOnDeviceRecognitionAvailable(context)) {
+            capture.refreshLanguages { _, _ -> voiceTick++ }
+        }
+    }
+    fun voiceOutcome(producedWords: Boolean) {
+        com.dailyvox.app.system.TextFirst.recordVoiceOutcome(context, producedWords, java.time.LocalDate.now())
+        voiceTick++
+    }
 
     val state by capture.state.collectAsState()
     val captureError by capture.error.collectAsState()
@@ -194,6 +257,7 @@ fun SpeakScreen(
     LaunchedEffect(Unit) {
         capture.finished.collect { text ->
             val path = recorder.stop()?.absolutePath
+            if (text.isNotBlank()) voiceOutcome(producedWords = true)
             if (text.isNotBlank()) {
                 onSaved(text, elapsed.coerceAtLeast(1), path)
                 if (streakMilestone(liveStreak)) haptics.streakMilestone()
@@ -227,6 +291,9 @@ fun SpeakScreen(
                     as? com.dailyvox.app.audio.FileTranscriber.Result.Text)?.value.orEmpty()
             pendingFile = null
             capture.fileDone()
+            // The deaf fallback's outcome, read, not changed: words from the
+            // file mean voice works on this phone; none means it did not.
+            voiceOutcome(producedWords = heard.isNotBlank())
             // No words is still an entry: the audio is kept and the entry page
             // offers to transcribe it again.
             onSaved(heard.ifBlank { before }, seconds, file.absolutePath)
@@ -249,6 +316,8 @@ fun SpeakScreen(
             // entry: filing it would put an empty, unplayable-looking row in the
             // journal. The error card still says nothing was caught.
             if (elapsed < MIN_KEPT_SECONDS) { recorder.discard(); return@collect }
+            // Spoke for a while and the recogniser gave nothing back.
+            voiceOutcome(producedWords = false)
             val path = recorder.stop()?.absolutePath ?: return@collect
             onSaved("", elapsed.coerceAtLeast(1), path)
             haptics.entrySaved()
@@ -309,6 +378,10 @@ fun SpeakScreen(
         )
     }
 
+    LaunchedEffect(state) {
+        onDialShowing(state == SpeechCapture.State.RECORDING || state == SpeechCapture.State.PAUSED)
+    }
+
     // Back closes the composer rather than leaving the app; the draft stays.
     androidx.activity.compose.BackHandler(enabled = typing) { typing = false }
 
@@ -351,6 +424,15 @@ fun SpeakScreen(
         modifier.fillMaxSize().imePadding().verticalScroll(rememberScrollState()).padding(horizontal = 24.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
+        // The theme's header: a band and its weather for the seasons and the
+        // banded festivals, a small motif for the rest. Drawn behind the header
+        // only, never behind what the user wrote. Text on a band takes its ink.
+        val pal = com.dailyvox.app.ui.theme.LocalDvPalette.current
+        val onBand = pal.band?.takeIf { com.dailyvox.app.ui.theme.decorated(com.dailyvox.app.ui.theme.LocalThemeId.current, pal) }?.let { pal.onBand }
+        val headInk = onBand ?: MaterialTheme.colorScheme.onBackground
+        val headSoft = onBand?.copy(alpha = 0.82f) ?: MaterialTheme.colorScheme.onSurfaceVariant
+        val headGold = onBand ?: goldText
+        Column(Modifier.fillMaxWidth().themeHeader(bleed = 24.dp)) {
         Spacer(Modifier.height(14.dp))
         // Spec §2.2: greeting + date on the left, streak and star chips on the
         // right. This read "Day 21 · 17% resolved" — a progress figure that
@@ -368,13 +450,13 @@ fun SpeakScreen(
                         else -> R.string.speak_greeting_evening
                     }),
                     fontSize = 15.sp, fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.onBackground,
+                    color = headInk,
                 )
                 Spacer(Modifier.height(2.dp))
                 Text(
                     com.dailyvox.app.system.LocaleFormat.dateFormat("EEEE, MMMM d", "EEEEMMMMd")
                         .format(java.util.Date()),
-                    fontSize = 12.5.sp, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    fontSize = 12.5.sp, color = headSoft,
                 )
             }
             Row(verticalAlignment = Alignment.Top) {
@@ -393,24 +475,29 @@ fun SpeakScreen(
                             com.dailyvox.app.system.Streak.Kind.NEW -> stringResource(R.string.streak_none_yet)
                         },
                         fontSize = 12.5.sp, fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.onBackground,
+                        color = headInk,
                     )
                     Spacer(Modifier.height(2.dp))
                     Text(
                         androidx.compose.ui.res.pluralStringResource(R.plurals.speak_year_count, yearCount, yearCount), fontSize = 11.sp,
-                        fontWeight = FontWeight.SemiBold, color = goldText,
+                        fontWeight = FontWeight.SemiBold, color = headGold,
                     )
                 }
                 Text(
                     "\u22EF",
                     fontSize = 20.sp,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    color = headSoft,
                     modifier = Modifier.clip(RoundedCornerShape(12.dp))
                         .clickable(onClick = onSettings)
                         .defaultMinSize(minWidth = 44.dp, minHeight = 44.dp)
                         .wrapContentSize(),
                 )
             }
+        }
+        }
+        if (com.dailyvox.app.ui.components.isGrille()) {
+            Spacer(Modifier.height(12.dp))
+            com.dailyvox.app.ui.components.GrilleDivider()
         }
 
         Spacer(Modifier.height(if (tall) 56.dp else 28.dp))
@@ -433,7 +520,7 @@ fun SpeakScreen(
             // screen; sp throughout, so the user's font scale still applies.
             fontSize = if (!atRest || asked.length <= 34) 32.sp else 26.sp,
             lineHeight = if (!atRest || asked.length <= 34) 38.sp else 32.sp,
-            fontWeight = FontWeight.ExtraBold, fontFamily = com.dailyvox.app.ui.theme.Nunito,
+            fontWeight = FontWeight.ExtraBold, fontFamily = com.dailyvox.app.ui.theme.FunnelDisplay,
             textAlign = androidx.compose.ui.text.style.TextAlign.Center,
             color = MaterialTheme.colorScheme.onBackground,
             modifier = Modifier
@@ -462,7 +549,11 @@ fun SpeakScreen(
             )
         }
 
-        if (typing) {
+        // Text first: the composer leads when voice cannot work here, or when
+        // the person asked for it. Only at rest; a recording in progress or
+        // being filed keeps the record button's place.
+        val textFirstActive = textFirst != null && state == SpeechCapture.State.IDLE
+        if (typing || textFirstActive) {
             Spacer(Modifier.height(if (tall) 28.dp else 16.dp))
             TypedComposer(
                 hint = asked,
@@ -474,15 +565,38 @@ fun SpeakScreen(
                         // The same path a spoken entry takes, with no seconds and
                         // no audio: Journal and Entry detail already read that
                         // pair as "typed", and the Today card shows no play chip.
-                        onSaved(t, 0, null)
+                        // Typed counts exactly like spoken, in text-first too.
+                        val seal = typedSeal
+                        onDismissReflection(); onDismissShareOffer(); onDismissJustSealed()
+                        if (seal != null) onSavedSealed(t, seal) else onSaved(t, 0, null)
                         if (streakMilestone(streak)) haptics.streakMilestone()
                         else haptics.entrySaved()
                         typed = ""
+                        typedSeal = null
                         typing = false
                     }
                 },
                 onBack = { typing = false },
+                // In text-first the composer IS the screen: no "back to
+                // speaking", and no keyboard thrown up on every visit.
+                showBack = typing && !textFirstActive,
+                autoFocus = typing,
+                seal = typedSeal,
+                onSeal = { sealFor = SEAL_COMPOSER },
+                onClearSeal = { typedSeal = null },
             )
+            if (textFirstActive && !typing) {
+                Spacer(Modifier.height(16.dp))
+                TextFirstMic(
+                    reason = textFirst!!,
+                    capture = capture,
+                    onMic = {
+                        if (!granted) mic.request()
+                        else { onDismissReflection(); onDismissShareOffer(); capture.clearError(); haptics.recordStart(); elapsed = 0; recorder.start(); capture.start() }
+                    },
+                    onFixMic = { mic.request() },
+                )
+            }
         } else {
             Spacer(Modifier.height(if (tall) 44.dp else 20.dp))
             // Scaled to the window. At a fixed 232dp the button plus the headline
@@ -531,7 +645,7 @@ fun SpeakScreen(
                 Text(
                     stringResource(R.string.speak_cant_talk),
                     fontSize = 14.sp, fontWeight = FontWeight.SemiBold,
-                    color = MaterialTheme.colorScheme.primary,
+                    color = com.dailyvox.app.ui.theme.LocalDvPalette.current.link,
                     modifier = Modifier
                         .clip(RoundedCornerShape(16.dp))
                         .clickable { onDismissReflection(); onDismissShareOffer(); capture.clearError(); typing = true }
@@ -558,7 +672,8 @@ fun SpeakScreen(
         if (reflection != null && state == SpeechCapture.State.IDLE && !typing) {
             Spacer(Modifier.height(if (tall) 28.dp else 18.dp))
             ReflectionCard(reflection, onDismiss = onDismissReflection,
-                           onMood = onReflectionMood, goldText = goldText)
+                           onMood = onReflectionMood, goldText = goldText,
+                           onSeal = { sealFor = reflection.entryId })
         }
 
         // The one-time Story offer, after the save that made night 7, 21 or 42.
@@ -567,6 +682,27 @@ fun SpeakScreen(
             Spacer(Modifier.height(if (tall) 16.dp else 12.dp))
             ShareOfferCard(shareOffer, onShare = onShareOffer,
                            onNotNow = onDismissShareOffer, goldText = goldText)
+        }
+
+        sealFor?.let { target ->
+            com.dailyvox.app.ui.components.SealDialog(
+                onSeal = { at ->
+                    if (target == SEAL_COMPOSER) typedSeal = at else onSeal(target, at)
+                    sealFor = null
+                },
+                onDismiss = { sealFor = null },
+            )
+        }
+
+        if (justSealed != null && state == SpeechCapture.State.IDLE && !typing) {
+            Spacer(Modifier.height(if (tall) 16.dp else 12.dp))
+            com.dailyvox.app.ui.components.JustSealedCard(justSealed, onDone = onDismissJustSealed)
+        }
+
+        // One tap, no recording, no typing (1.5). At rest only.
+        if (state == SpeechCapture.State.IDLE && !typing) {
+            Spacer(Modifier.height(if (tall) 24.dp else 16.dp))
+            com.dailyvox.app.ui.components.MoodCheckInCard(checkInMood, onPick = onCheckIn, onYear = onYear)
         }
 
         // Today's entry, once it exists (B2). The design surfaces the star the
@@ -659,6 +795,11 @@ fun SpeakScreen(
         // each card only when there is a real entry under it, so a new user
         // sees nothing here rather than an empty promise.
         if (state == SpeechCapture.State.IDLE && !typing) {
+            // A capsule that opened: on Today for its first week (1.5).
+            opened.forEach {
+                Spacer(Modifier.height(if (tall) 28.dp else 18.dp))
+                com.dailyvox.app.ui.components.CapsuleCard(it, goldText, onOpenEntry)
+            }
             recap?.let {
                 Spacer(Modifier.height(if (tall) 28.dp else 18.dp))
                 com.dailyvox.app.ui.components.RecapCard(it, goldText, onOpenEntry)
@@ -718,6 +859,7 @@ private fun ReflectionCard(
     onDismiss: () -> Unit,
     onMood: (String?) -> Unit,
     goldText: Color,
+    onSeal: () -> Unit = {},
 ) {
     val scheme = MaterialTheme.colorScheme
     val res = LocalContext.current.resources
@@ -820,12 +962,30 @@ private fun ReflectionCard(
         Spacer(Modifier.height(6.dp))
         // Same quiet text-button shape as "I can't talk right now", with the
         // touch target the size Play's pre-launch report measures.
+        val sealDescription = stringResource(R.string.seal_action_description)
+        Row(Modifier.align(Alignment.End), verticalAlignment = Alignment.CenterVertically) {
+        Row(
+            Modifier
+                .clip(RoundedCornerShape(16.dp))
+                .clickable(onClick = onSeal)
+                .semantics(mergeDescendants = true) {
+                    role = Role.Button
+                    contentDescription = sealDescription
+                }
+                .defaultMinSize(minWidth = 48.dp, minHeight = 48.dp)
+                .padding(horizontal = 12.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            com.dailyvox.app.ui.components.LockGlyph(com.dailyvox.app.ui.theme.LocalDvPalette.current.link, 14.dp)
+            Spacer(Modifier.width(6.dp))
+            Text(stringResource(R.string.seal_action), fontSize = 14.sp, fontWeight = FontWeight.SemiBold,
+                 color = com.dailyvox.app.ui.theme.LocalDvPalette.current.link)
+        }
         Text(
             stringResource(R.string.reflection_done),
             fontSize = 14.sp, fontWeight = FontWeight.SemiBold,
-            color = scheme.primary,
+            color = com.dailyvox.app.ui.theme.LocalDvPalette.current.link,
             modifier = Modifier
-                .align(Alignment.End)
                 .clip(RoundedCornerShape(16.dp))
                 .clickable(onClick = onDismiss)
                 .semantics {
@@ -836,6 +996,7 @@ private fun ReflectionCard(
                 .padding(horizontal = 14.dp)
                 .wrapContentHeight(Alignment.CenterVertically),
         )
+        }
     }
 }
 
@@ -892,7 +1053,7 @@ private fun ShareOfferCard(
         ) {
             Text(
                 stringResource(R.string.share_offer_not_now),
-                fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = scheme.primary,
+                fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = com.dailyvox.app.ui.theme.LocalDvPalette.current.link,
                 modifier = Modifier
                     .clip(RoundedCornerShape(16.dp))
                     .clickable(onClick = onNotNow)
@@ -962,7 +1123,7 @@ private fun ReflectionMood(card: Reflection.Card, onMood: (String?) -> Unit) {
             Text(
                 stringResource(R.string.reflection_mood_clear),
                 fontSize = 14.sp, fontWeight = FontWeight.SemiBold,
-                color = scheme.primary,
+                color = com.dailyvox.app.ui.theme.LocalDvPalette.current.link,
                 modifier = Modifier
                     .padding(top = 4.dp)
                     .clip(RoundedCornerShape(16.dp))
@@ -992,10 +1153,16 @@ private fun TypedComposer(
     onText: (String) -> Unit,
     onSave: () -> Unit,
     onBack: () -> Unit,
+    showBack: Boolean = true,
+    autoFocus: Boolean = true,
+    /** The opening moment chosen with "Seal it", or null (1.5). */
+    seal: Long? = null,
+    onSeal: () -> Unit = {},
+    onClearSeal: () -> Unit = {},
 ) {
     val scheme = MaterialTheme.colorScheme
     val focus = remember { FocusRequester() }
-    LaunchedEffect(Unit) { focus.requestFocus() }
+    LaunchedEffect(autoFocus) { if (autoFocus) focus.requestFocus() }
     val canSave = text.isNotBlank()
 
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
@@ -1010,7 +1177,41 @@ private fun TypedComposer(
         )
         Spacer(Modifier.height(8.dp))
         MonoLabel(stringResource(R.string.speak_typed_stored))
-        Spacer(Modifier.height(16.dp))
+        Spacer(Modifier.height(10.dp))
+        // "Seal it": default off. Once chosen, the date shows with a way back.
+        val sealDescription = stringResource(R.string.seal_action_description)
+        val clearLabel = stringResource(R.string.seal_clear)
+        Row(
+            Modifier
+                .clip(RoundedCornerShape(16.dp))
+                .clickable(onClick = onSeal)
+                .semantics(mergeDescendants = true) { role = Role.Button; contentDescription = sealDescription }
+                .defaultMinSize(minHeight = 44.dp)
+                .padding(horizontal = 12.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            com.dailyvox.app.ui.components.LockGlyph(if (seal != null) scheme.onSurface else com.dailyvox.app.ui.theme.LocalDvPalette.current.link, 14.dp)
+            Spacer(Modifier.width(6.dp))
+            Text(
+                if (seal != null) stringResource(R.string.sealed_until, com.dailyvox.app.ui.components.capsuleDate(seal))
+                else stringResource(R.string.seal_action),
+                fontSize = 14.sp, fontWeight = FontWeight.SemiBold,
+                color = if (seal != null) scheme.onSurface else com.dailyvox.app.ui.theme.LocalDvPalette.current.link,
+            )
+        }
+        if (seal != null) {
+            Text(
+                clearLabel, fontSize = 13.sp, color = scheme.onSurfaceVariant,
+                modifier = Modifier
+                    .clip(RoundedCornerShape(14.dp))
+                    .clickable(onClick = onClearSeal)
+                    .semantics { role = Role.Button }
+                    .defaultMinSize(minHeight = 44.dp)
+                    .padding(horizontal = 12.dp)
+                    .wrapContentHeight(Alignment.CenterVertically),
+            )
+        }
+        Spacer(Modifier.height(12.dp))
         Text(
             stringResource(R.string.speak_typed_save),
             fontSize = 16.sp, fontWeight = FontWeight.Bold,
@@ -1025,6 +1226,7 @@ private fun TypedComposer(
                 .padding(vertical = 18.dp)
                 .wrapContentWidth(Alignment.CenterHorizontally),
         )
+        if (showBack) {
         Spacer(Modifier.height(8.dp))
         Text(
             stringResource(R.string.speak_typed_back),
@@ -1038,8 +1240,109 @@ private fun TypedComposer(
                 .padding(vertical = 12.dp)
                 .wrapContentWidth(Alignment.CenterHorizontally),
         )
+        }
     }
 }
+
+/**
+ * The microphone in text-first mode: a secondary button, one line saying why
+ * typing leads, and the fix when there is one. The reasons are
+ * [com.dailyvox.app.system.TextFirst.Reason]; the person who simply prefers
+ * typing gets the button and no explanation.
+ */
+@Composable
+private fun TextFirstMic(
+    reason: com.dailyvox.app.system.TextFirst.Reason,
+    capture: SpeechCapture,
+    onMic: () -> Unit,
+    onFixMic: () -> Unit,
+) {
+    val scheme = MaterialTheme.colorScheme
+    val context = LocalContext.current
+    val description = stringResource(R.string.textfirst_speak_instead_description)
+    Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.widthIn(max = 460.dp)) {
+        Row(
+            Modifier
+                .clip(RoundedCornerShape(22.dp))
+                .border(1.5.dp, com.dailyvox.app.ui.theme.LocalDvPalette.current.link, RoundedCornerShape(22.dp))
+                .clickable(onClick = onMic)
+                .semantics(mergeDescendants = true) { role = Role.Button; contentDescription = description }
+                .defaultMinSize(minHeight = 48.dp)
+                .padding(horizontal = 18.dp, vertical = 10.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            MicGlyph(com.dailyvox.app.ui.theme.LocalDvPalette.current.link, 16.dp)
+            Spacer(Modifier.width(8.dp))
+            Text(stringResource(R.string.textfirst_speak_instead), fontSize = 15.sp,
+                 fontWeight = FontWeight.Bold, color = com.dailyvox.app.ui.theme.LocalDvPalette.current.link)
+        }
+        val (line, fix) = when (reason) {
+            com.dailyvox.app.system.TextFirst.Reason.MIC_DENIED ->
+                R.string.textfirst_reason_mic to R.string.textfirst_fix_mic
+            com.dailyvox.app.system.TextFirst.Reason.NO_RECOGNISER ->
+                R.string.textfirst_reason_recogniser to R.string.textfirst_fix_recogniser
+            com.dailyvox.app.system.TextFirst.Reason.PACK_MISSING ->
+                R.string.textfirst_reason_pack to R.string.textfirst_fix_pack
+            com.dailyvox.app.system.TextFirst.Reason.VOICE_FAILED ->
+                R.string.textfirst_reason_failed to null
+            com.dailyvox.app.system.TextFirst.Reason.PREFERRED -> null to null
+        }
+        line?.let {
+            Spacer(Modifier.height(10.dp))
+            Text(stringResource(it), fontSize = 13.sp, lineHeight = 19.sp,
+                 color = scheme.onSurfaceVariant,
+                 textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+        }
+        fix?.let {
+            val pack by capture.pack.collectAsState()
+            val packText = if (reason == com.dailyvox.app.system.TextFirst.Reason.PACK_MISSING)
+                com.dailyvox.app.ui.components.packLine(context.resources, pack) else null
+            Text(
+                packText ?: stringResource(it),
+                fontSize = 14.sp, fontWeight = FontWeight.SemiBold,
+                color = if (packText != null) scheme.onSurfaceVariant else com.dailyvox.app.ui.theme.LocalDvPalette.current.link,
+                modifier = Modifier
+                    .clip(RoundedCornerShape(16.dp))
+                    .clickable(enabled = packText == null) {
+                        when (reason) {
+                            com.dailyvox.app.system.TextFirst.Reason.MIC_DENIED -> onFixMic()
+                            com.dailyvox.app.system.TextFirst.Reason.PACK_MISSING -> capture.downloadPack()
+                            else -> com.dailyvox.app.ui.components.openSpeechSettings(context)
+                        }
+                    }
+                    .semantics { role = Role.Button }
+                    .defaultMinSize(minHeight = 48.dp)
+                    .padding(horizontal = 14.dp)
+                    .wrapContentHeight(Alignment.CenterVertically),
+            )
+        }
+    }
+}
+
+/** The record button's microphone, small, for secondary buttons. */
+@Composable
+private fun MicGlyph(ink: Color, size: androidx.compose.ui.unit.Dp) {
+    Canvas(Modifier.size(size)) {
+        val w = this.size.width; val h = this.size.height
+        val stroke = w * 0.1f
+        drawRoundRect(
+            color = ink, topLeft = Offset(w * 0.34f, 0f),
+            size = androidx.compose.ui.geometry.Size(w * 0.32f, h * 0.60f),
+            cornerRadius = androidx.compose.ui.geometry.CornerRadius(w * 0.16f),
+        )
+        drawArc(
+            color = ink, startAngle = 0f, sweepAngle = 180f, useCenter = false,
+            topLeft = Offset(w * 0.20f, h * 0.22f),
+            size = androidx.compose.ui.geometry.Size(w * 0.60f, h * 0.52f),
+            style = Stroke(stroke, cap = androidx.compose.ui.graphics.StrokeCap.Round),
+        )
+        drawLine(ink, Offset(w * 0.5f, h * 0.74f), Offset(w * 0.5f, h * 0.92f), stroke,
+                 cap = androidx.compose.ui.graphics.StrokeCap.Round)
+    }
+}
+
+/** [sealFor]'s value for the composer's own seal (entry ids are UUIDs). */
+private const val SEAL_COMPOSER = "composer"
 
 @Composable
 private fun RecordButton(
@@ -1051,6 +1354,12 @@ private fun RecordButton(
     onTap: () -> Unit,
 ) {
     val scheme = MaterialTheme.colorScheme
+    val reward = com.dailyvox.app.ui.theme.LocalDvPalette.current.reward
+    val recordDisc = com.dailyvox.app.ui.theme.LocalDvPalette.current.record
+    // Grille: the ring is 42 slots, dim at rest and lit gold one a second while
+    // recording; no orbiting star and no tint halo (gold is never decoration).
+    val grille = com.dailyvox.app.ui.components.isGrille()
+    val slotOff = com.dailyvox.app.ui.components.currentGrilleTokens().slotOff
     val label = stringResource(when (state) {
         SpeechCapture.State.RECORDING -> R.string.speak_button_stop
         SpeechCapture.State.PROCESSING -> R.string.speak_button_processing
@@ -1124,45 +1433,46 @@ private fun RecordButton(
                     c.y + (ringR * kotlin.math.sin(a)).toFloat(),
                 )
                 val on = state == SpeechCapture.State.RECORDING && i < litTicks
+                if (grille) {
+                    // A slot, pointing at the centre: 10 x 4 in the icon's units.
+                    val u = Offset(p.x - c.x, p.y - c.y) / ringR
+                    val half = 4.5.dp.toPx()
+                    drawLine(
+                        color = if (on) com.dailyvox.app.ui.theme.Grille.Gold else slotOff,
+                        start = p - u * half, end = p + u * half,
+                        strokeWidth = 3.6.dp.toPx(), cap = androidx.compose.ui.graphics.StrokeCap.Round,
+                    )
+                    return@repeat
+                }
                 drawCircle(
-                    color = if (on) Gold else Gold.copy(alpha = 0.28f),
+                    color = if (on) reward else reward.copy(alpha = 0.28f),
                     radius = 2.25.dp.toPx(),
                     center = p,
                 )
             }
 
+            val discR = size.minDimension * 0.373f * press   // 112/300 of the box
+            val base = if (state == SpeechCapture.State.RECORDING) recordDisc else scheme.primary
+            if (grille) {
+                drawCircle(base, radius = discR, center = c)
+                return@Canvas
+            }
             // The orbiting star — the "solar-system idle" the spec asks for.
             val oa = Math.toRadians(orbit - 90.0)
             val op = Offset(
                 c.x + ((ringR + 6.dp.toPx()) * kotlin.math.cos(oa)).toFloat(),
                 c.y + ((ringR + 6.dp.toPx()) * kotlin.math.sin(oa)).toFloat(),
             )
-            drawCircle(Gold.copy(alpha = 0.35f), radius = 7.dp.toPx(), center = op)
-            drawCircle(Gold, radius = 4.5.dp.toPx(), center = op)
+            drawCircle(reward.copy(alpha = 0.35f), radius = 7.dp.toPx(), center = op)
+            drawCircle(reward, radius = 4.5.dp.toPx(), center = op)
 
             // The disc. Green acts in Day; at night the actor is gold, which is
             // already what colorScheme.primary resolves to.
-            val discR = size.minDimension * 0.373f * press   // 112/300 of the box
-            drawCircle(
-                brush = Brush.radialGradient(
-                    listOf(scheme.primary.copy(alpha = 0.30f), Color.Transparent),
-                    center = Offset(c.x, c.y + discR * 0.18f), radius = discR * 1.5f,
-                ),
-                radius = discR * 1.5f,
-                center = Offset(c.x, c.y + discR * 0.18f),
-            )
-            // Lit from above: a lighter crown falling to the base colour, so the
-            // disc has the volume of the gold 3D mic in the brand mark rather
-            // than reading as a flat sticker.
-            val base = if (state == SpeechCapture.State.RECORDING) scheme.error else scheme.primary
-            drawCircle(
-                brush = Brush.verticalGradient(
-                    listOf(androidx.compose.ui.graphics.lerp(base, Color.White, 0.16f), base),
-                    startY = c.y - discR, endY = c.y + discR,
-                ),
-                radius = discR,
-                center = c,
-            )
+            // Flat, like everything else in the product: no glow, no lit
+            // crown. A flat tint ring stands in for the old blurred halo, and
+            // the disc is one solid colour.
+            drawCircle(base.copy(alpha = 0.16f), radius = discR * 1.08f, center = c)
+            drawCircle(base, radius = discR, center = c)
         }
 
         // A microphone, drawn: capsule, the U-shaped holder, stem and foot.
@@ -1170,7 +1480,10 @@ private fun RecordButton(
         // geometric strokes, per §8.9, and it rides the press scale.
         Canvas(Modifier.size(diameter * 0.25f * press)) {
             val w = size.width; val h = size.height
-            val ink = scheme.onPrimary
+            // The glyph's ink is chosen against the disc it sits on, so it
+            // clears 3:1 on the action disc and the recording disc alike
+            // (ThemePaletteTest.micGlyphClearsThreeToOne).
+            val ink = if (state == SpeechCapture.State.RECORDING) com.dailyvox.app.ui.theme.inkOn(recordDisc) else scheme.onPrimary
             val stroke = w * 0.085f
             drawRoundRect(
                 color = ink,
@@ -1217,12 +1530,18 @@ private fun streakMilestone(s: com.dailyvox.app.system.Streak.State): Boolean =
  * to the original line rather than crashing the home screen.
  */
 @Composable
-internal fun dailyQuestionText(q: DailyQuestion.Question): String {
+internal fun dailyQuestionText(
+    q: DailyQuestion.Question,
+    hour: Int = java.util.Calendar.getInstance().get(java.util.Calendar.HOUR_OF_DAY),
+): String {
     val everyday = androidx.compose.ui.res.stringArrayResource(R.array.daily_questions)
+    val daytime = androidx.compose.ui.res.stringArrayResource(R.array.daily_questions_daytime)
     val plain = androidx.compose.ui.res.stringArrayResource(R.array.daily_questions_plain)
     val fallback = everyday.firstOrNull() ?: "How was your day, really?"
     return when (q) {
-        is DailyQuestion.Question.Everyday -> everyday.getOrNull(q.index) ?: fallback
+        is DailyQuestion.Question.Everyday ->
+            QuestionTime.daytimeVariant(q.index, hour)?.let { daytime.getOrNull(it) }
+                ?: everyday.getOrNull(q.index) ?: fallback
         is DailyQuestion.Question.Plain -> plain.getOrNull(q.index) ?: fallback
         is DailyQuestion.Question.Grounded -> stringResource(
             when {
@@ -1233,4 +1552,21 @@ internal fun dailyQuestionText(q: DailyQuestion.Question): String {
             q.name,
         )
     }
+}
+
+/**
+ * The greeting and the question must agree about the time of day. Two
+ * everyday questions say "tonight"; under "Good morning" or "Good afternoon"
+ * they read wrong, so in the greeting's daytime hours they are asked in a
+ * daytime wording ([R.array.daily_questions_daytime]) instead. The hours are
+ * the greeting's own (SpeakScreen header): 5-11 morning, 12-16 afternoon.
+ */
+internal object QuestionTime {
+    /** Index in daily_questions -> index in daily_questions_daytime. */
+    val EVENING_WORDED = mapOf(6 to 0, 15 to 1)
+
+    fun isDaytime(hour: Int) = hour in 5..16
+
+    fun daytimeVariant(everydayIndex: Int, hour: Int): Int? =
+        if (isDaytime(hour)) EVENING_WORDED[everydayIndex] else null
 }

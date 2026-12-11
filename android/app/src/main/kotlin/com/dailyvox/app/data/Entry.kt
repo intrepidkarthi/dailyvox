@@ -90,6 +90,15 @@ data class Entry(
      * behind the user's back.
      */
     val language: String? = null,
+
+    /**
+     * Time capsule (1.5): the moment this entry opens, as epoch millis of the
+     * local start of the chosen day, or null for an ordinary entry. Until then
+     * the entry is SEALED, and every surface that reads words, moods or audio
+     * skips it ([com.dailyvox.app.system.Sealed]). Hidden, not encrypted: the
+     * row is the same row, and "Open early" is one confirmation away.
+     */
+    val opensOn: Long? = null,
 ) {
     /**
      * Words actually spoken. `text.split(" ").size` returns **1** for an empty
@@ -172,6 +181,9 @@ interface EntryDao {
 }
 
 /**
+ * Version 7 (1.5) adds `opensOn` (time capsule; nullable, never backfilled)
+ * and the `mood_checkins` table. See MIGRATION_6_7.
+ *
  * Version 6 adds `language` (plan B-2). Nullable and not backfilled: an entry
  * from before 1.3 has no record of what the recogniser was asked for, and a
  * guess written into the column would be indistinguishable from a fact.
@@ -194,9 +206,48 @@ interface EntryDao {
  * existing install crashed on launch. Bumping the number is only half the fix —
  * see MIGRATION_1_2, because the other half is not deleting anyone's diary.
  */
-@Database(entities = [Entry::class], version = 6, exportSchema = true)
+@Database(entities = [Entry::class, MoodCheckIn::class], version = 7, exportSchema = true)
 abstract class DailyVoxDb : RoomDatabase() {
     abstract fun entries(): EntryDao
+    abstract fun checkIns(): MoodCheckInDao
+}
+
+/**
+ * One tap of "How's today?" (1.5): the user's own word for a day, with no
+ * recording and no text. Its own table rather than a text-less entry, so old
+ * builds, search, the Twin and the streak never see an empty entry.
+ *
+ * [day] is the LOCAL calendar day as ISO `yyyy-MM-dd`, unique, which is what
+ * makes "at most one per day" a database fact rather than a hope: a time zone
+ * or a DST change cannot turn one day into two keys. The backup writes it as
+ * epoch millis of that day's local start, like every other Android date
+ * ([com.dailyvox.app.system.Backup]). [mood] is a canon key ([com.dailyvox.app.system.SelfLabels]).
+ */
+@Entity(tableName = "mood_checkins", indices = [Index(value = ["day"], unique = true)])
+data class MoodCheckIn(
+    @PrimaryKey val id: String,
+    val day: String,
+    val mood: String,
+    val createdAt: Long,
+    val updatedAt: Long,
+)
+
+@Dao
+interface MoodCheckInDao {
+    @Query("SELECT * FROM mood_checkins ORDER BY day DESC")
+    fun observeAll(): Flow<List<MoodCheckIn>>
+
+    @Query("SELECT * FROM mood_checkins ORDER BY day DESC")
+    suspend fun allOnce(): List<MoodCheckIn>
+
+    @Query("SELECT * FROM mood_checkins WHERE day = :day")
+    suspend fun byDay(day: String): MoodCheckIn?
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsert(checkIn: MoodCheckIn)
+
+    @Query("DELETE FROM mood_checkins WHERE day = :day")
+    suspend fun deleteDay(day: String)
 }
 
 /**

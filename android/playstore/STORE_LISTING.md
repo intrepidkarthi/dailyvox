@@ -2,7 +2,8 @@
 
 **Status: LIVE on Google Play since 2026-10-02**
 (play.google.com/store/apps/details?id=com.dailyvox.app). The copy below is the
-listing for **1.2**; paste the full description on that release.
+listing for **1.4**. It replaces the live en-US text, which claimed Health Connect
+Body signals, photo attachments and search by meaning — none of which the app has.
 
 ---
 
@@ -31,7 +32,7 @@ Play shows above the fold.
 **Paste this:**
 
 ```
-Private on-device audio diary. No internet permission: check it in app info.
+Private on-device audio diary. No internet permission, so your words stay put.
 ```
 
 *Why:* Play shows this above the fold, before anyone taps *Read more*, so it
@@ -56,22 +57,25 @@ Speak for forty-two seconds. That's the whole app.
 DailyVox turns what you say into a private journal, and builds a Digital Twin
 that learns who you are from your own words. All of it happens on this phone.
 
+Speak English, German, Spanish, French, Italian or Brazilian Portuguese.
+
 WHY YOU CAN BELIEVE THAT
 
-Most journal apps promise privacy. This one can be checked in ten seconds,
-without trusting a word of this page:
+Most journal apps promise privacy. This one can be checked without trusting a
+word of this page:
 
-• Open Android Settings → Apps → DailyVox → Permissions.
-• There is no internet permission there. Not "unused" — absent.
+• The app's permission list is public: its manifest is on GitHub. Internet is
+  not on it. Not "unused" — absent.
 • An app cannot use a permission it does not hold. Not through a bug, not
   through an update, not if someone forks it.
 
-Then turn on airplane mode and record an entry. Everything still works, because
-there is no server to be cut off from.
+Or skip the code: turn on airplane mode and record an entry. Everything still
+works, because there is no server to be cut off from.
 
 The complete list of what DailyVox asks for:
 • Microphone — to hear you
-• Notifications — the optional evening reminder, and the recording timer
+• Notifications — the optional evening reminder and milestones, and the
+  recording timer
 • Vibration — haptics
 • Biometrics — the optional app lock
 
@@ -121,14 +125,14 @@ in earlier years and a weekly recap. One rest day a week won't break your streak
 WHAT ELSE IS IN IT
 
 • Search your journal by typing or by voice
+• Six color themes, and Christmas for the holidays
 • Play back the original recording of any entry
 • See exactly what the Twin filed from each entry, and correct it
 • Tell it how the day actually felt — your word, not its guess
 • Home screen widget and a Quick Settings tile for one-tap recording
-• Optional evening reminder, with no streak guilt if you miss a night
+• Optional evening reminder
 • App lock with your fingerprint, face, or device PIN
 • Export as PDF or readable JSON, and an encrypted backup you control
-• Your backup opens on an iPhone too — the format is identical on both
 
 FREE, AND OPEN
 

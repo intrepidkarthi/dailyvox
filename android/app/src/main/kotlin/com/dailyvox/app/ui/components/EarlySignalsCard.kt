@@ -38,8 +38,11 @@ data class EarlySignalsColors(
             accent = accent,
         )
 
-        /** The Twin tab is always night (§8.4), in both themes. */
-        val night = EarlySignalsColors(NightSurface, NightText, NightTextSecondary, NightGoldText)
+        /** The Twin tab is always night (§8.4), in every mode — in the theme's own night. */
+        val night: EarlySignalsColors
+            @Composable @ReadOnlyComposable get() = LocalDvPalette.current.night.let {
+                EarlySignalsColors(it.surface, it.ink, it.inkSoft, it.rewardText)
+            }
     }
 }
 
@@ -58,7 +61,7 @@ fun EarlySignalsCard(signals: EarlySignals.Signals, colors: EarlySignalsColors, 
     val body: @Composable ColumnScope.() -> Unit = {
         Text(
             pluralStringResource(R.plurals.early_heading, signals.entries, signals.entries),
-            fontFamily = Nunito, fontSize = 16.sp, lineHeight = 22.sp, fontWeight = FontWeight.ExtraBold,
+            fontFamily = FunnelDisplay, fontSize = 16.sp, lineHeight = 22.sp, fontWeight = FontWeight.ExtraBold,
             color = colors.accent,
             modifier = Modifier.semantics { heading() },
         )

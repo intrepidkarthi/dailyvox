@@ -3,6 +3,10 @@ package com.dailyvox.app.ui.screens
 import com.dailyvox.app.R
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.pluralStringResource
+import com.dailyvox.app.ui.theme.themeBandStrip
+import com.dailyvox.app.ui.theme.raindrop
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -12,7 +16,7 @@ import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import com.dailyvox.app.ui.theme.Nunito
+import com.dailyvox.app.ui.theme.FunnelDisplay
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -98,8 +102,11 @@ fun EntryDetailScreen(
         }
     }
     Column(modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp)) {
-        Spacer(Modifier.height(8.dp))
+        // The theme's band as a strip across the top, for themes that have one.
+        Spacer(Modifier.fillMaxWidth().height(8.dp).themeBandStrip(bleed = 20.dp))
         var menu by remember { mutableStateOf(false) }
+        val dropMark = com.dailyvox.app.ui.theme.LocalThemeId.current == com.dailyvox.app.ui.theme.ThemeId.MONSOON &&
+            com.dailyvox.app.ui.theme.decorated(com.dailyvox.app.ui.theme.ThemeId.MONSOON, com.dailyvox.app.ui.theme.LocalDvPalette.current)
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(com.dailyvox.app.ui.components.backGlyph(), fontSize = 30.sp, style = androidx.compose.material3.LocalTextStyle.current.merge(com.dailyvox.app.ui.components.Directional.GlyphStyle),
                  color = MaterialTheme.colorScheme.onBackground,
@@ -111,8 +118,14 @@ fun EntryDetailScreen(
             Spacer(Modifier.width(6.dp))
             Column(Modifier.weight(1f)) {
                 Text(com.dailyvox.app.system.LocaleFormat.dateFormat("EEEE d MMMM", "EEEEdMMMM").format(Date(entry.createdAt)),
-                     fontSize = 21.sp, fontWeight = FontWeight.ExtraBold, fontFamily = Nunito,
-                     color = MaterialTheme.colorScheme.onBackground)
+                     fontSize = 21.sp, fontWeight = FontWeight.ExtraBold, fontFamily = FunnelDisplay,
+                     color = MaterialTheme.colorScheme.onBackground,
+                     modifier = Modifier.drawWithContent {
+                         drawContent()
+                         // Monsoon marks a kept entry with a raindrop.
+                         if (dropMark) raindrop(Offset(size.width + 12.dp.toPx(), size.height / 2f), 13.dp.toPx(),
+                                                androidx.compose.ui.graphics.Color(0xFF5E8FB8), androidx.compose.ui.graphics.Color.White)
+                     })
                 MonoLabel(stringResource(
                     R.string.entry_header_meta,
                     com.dailyvox.app.system.LocaleFormat.dateFormat("h:mm a", "jmm").format(Date(entry.createdAt)),
@@ -164,7 +177,7 @@ fun EntryDetailScreen(
                 // it from -- so it asks once.
                 if (confirmDelete) androidx.compose.material3.AlertDialog(
                     onDismissRequest = { confirmDelete = false },
-                    title = { Text(stringResource(R.string.entry_delete_title), fontFamily = Nunito, fontWeight = FontWeight.ExtraBold) },
+                    title = { Text(stringResource(R.string.entry_delete_title), fontFamily = FunnelDisplay, fontWeight = FontWeight.ExtraBold) },
                     text = { Text(stringResource(R.string.entry_delete_body)) },
                     confirmButton = {
                         androidx.compose.material3.TextButton(onClick = { confirmDelete = false; onDelete() }) {
@@ -205,9 +218,8 @@ fun EntryDetailScreen(
         // B4: the entities the Twin found are underlined in gold, inside the
         // transcript. Seeing them in place is the point — it is the difference
         // between "the app says it found Sarah" and "here is where."
-        val night = MaterialTheme.colorScheme.background == com.dailyvox.app.ui.theme.NightBackground
-        val goldTone = if (night) com.dailyvox.app.ui.theme.NightGoldText
-                       else com.dailyvox.app.ui.theme.DayGoldText
+        val night = com.dailyvox.app.ui.theme.LocalDvPalette.current.isNight
+        val goldTone = com.dailyvox.app.ui.theme.LocalDvPalette.current.rewardText
         if (entry.isUntranscribed) {
             UntranscribedBlock(entry, onTranscribed)
             Spacer(Modifier.height(6.dp))
@@ -377,7 +389,7 @@ fun EntryDetailScreen(
             }
             Box(
                 Modifier.size(52.dp).clip(CircleShape)
-                    .background(com.dailyvox.app.ui.theme.Gold.copy(alpha = 0.16f))
+                    .background(com.dailyvox.app.ui.theme.goldWashOf(com.dailyvox.app.ui.theme.LocalDvPalette.current, 0.16f))
                     .clickable {
                         val card = com.dailyvox.app.system.ShareCard.render(context, entry)
                         com.dailyvox.app.system.Exporters.share(context, card, "image/png")
@@ -475,20 +487,22 @@ private fun AudioBar(path: String, seed: String, fallbackMs: Int) {
     // length stands in so the label reads 1:42 rather than 0:00 before play.
     val total = playback.durationMs.takeIf { it > 0 } ?: fallbackMs.coerceAtLeast(1)
     val progress = (pos.toFloat() / total).coerceIn(0f, 1f)
-    val night = com.dailyvox.app.ui.theme.NightText
+    // The player is a piece of the night sky in every mode: the theme's own night.
+    val nz = com.dailyvox.app.ui.theme.LocalDvPalette.current.night
+    val night = nz.ink
     val playDescription = stringResource(R.string.entry_audio_play)
     val pauseDescription = stringResource(R.string.entry_audio_pause)
 
     Row(
         Modifier.fillMaxWidth()
             .clip(RoundedCornerShape(20.dp))
-            .background(com.dailyvox.app.ui.theme.NightSurface)
+            .background(nz.surface)
             .padding(horizontal = 14.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Box(
             Modifier.size(44.dp).clip(CircleShape)
-                .background(com.dailyvox.app.ui.theme.Gold)
+                .background(nz.reward)
                 .clickable {
                     playback.toggle(path) { playing = false; pos = 0 }
                     playing = playback.isPlaying
@@ -498,7 +512,7 @@ private fun AudioBar(path: String, seed: String, fallbackMs: Int) {
         ) {
             // Drawn, not a text glyph: ▶ and ‖ render at different weights and
             // baselines per font, and on some OEMs as colour emoji.
-            val ink = com.dailyvox.app.ui.theme.NightBackground
+            val ink = nz.onReward
             androidx.compose.foundation.Canvas(Modifier.size(16.dp)) {
                 if (playing) {
                     val bw = 4.dp.toPx()
@@ -542,7 +556,7 @@ private fun AudioBar(path: String, seed: String, fallbackMs: Int) {
                 val lit = i.toFloat() / WAVE_BARS <= progress && progress > 0f
                 val bh = size.height * hf
                 drawRoundRect(
-                    if (lit) com.dailyvox.app.ui.theme.Gold else night.copy(alpha = 0.22f),
+                    if (lit) nz.reward else night.copy(alpha = 0.22f),
                     topLeft = androidx.compose.ui.geometry.Offset(i * (bw + gap), (size.height - bh) / 2f),
                     size = androidx.compose.ui.geometry.Size(bw, bh),
                     cornerRadius = androidx.compose.ui.geometry.CornerRadius(bw / 2f),
@@ -555,7 +569,7 @@ private fun AudioBar(path: String, seed: String, fallbackMs: Int) {
         val shown = if (playing || pos > 0) pos else total
         Text(
             "%d:%02d".format(shown / 60000, (shown / 1000) % 60),
-            fontFamily = com.dailyvox.app.ui.theme.DmMono, fontWeight = FontWeight.Medium,
+            fontFamily = com.dailyvox.app.ui.theme.RedditMono, fontWeight = FontWeight.Medium,
             fontSize = 13.sp, color = night.copy(alpha = 0.7f),
         )
     }
@@ -633,7 +647,7 @@ private fun UntranscribedBlock(entry: Entry, onTranscribed: (String, String) -> 
     ) {
         Text(
             stringResource(R.string.entry_untranscribed_title),
-            fontFamily = Nunito, fontSize = 17.sp, fontWeight = FontWeight.ExtraBold,
+            fontFamily = FunnelDisplay, fontSize = 17.sp, fontWeight = FontWeight.ExtraBold,
             color = MaterialTheme.colorScheme.onSurface,
         )
         Spacer(Modifier.height(6.dp))
@@ -737,7 +751,7 @@ private fun FittedLabel(text: String, color: androidx.compose.ui.graphics.Color)
     val wrap = size <= MIN_LABEL_SP
     Text(
         text,
-        fontFamily = Nunito, fontSize = size.sp, fontWeight = FontWeight.Bold,
+        fontFamily = FunnelDisplay, fontSize = size.sp, fontWeight = FontWeight.Bold,
         lineHeight = (size + 3f).sp, color = color,
         maxLines = if (wrap) 2 else 1, softWrap = wrap,
         textAlign = androidx.compose.ui.text.style.TextAlign.Center,
