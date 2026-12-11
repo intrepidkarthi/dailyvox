@@ -1,5 +1,6 @@
 package com.dailyvox.app.ui.components
 
+import com.dailyvox.app.ui.theme.link
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -333,7 +334,7 @@ fun JustSealedCard(opensOn: Long, onDone: () -> Unit) {
              color = scheme.onSurfaceVariant)
         Text(
             stringResource(R.string.just_sealed_done),
-            fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = scheme.primary,
+            fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = com.dailyvox.app.ui.theme.LocalDvPalette.current.link,
             modifier = Modifier
                 .align(Alignment.End)
                 .clip(RoundedCornerShape(16.dp))

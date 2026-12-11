@@ -1,5 +1,6 @@
 package com.dailyvox.app.ui.components
 
+import com.dailyvox.app.ui.theme.link
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -65,7 +66,7 @@ fun MoodCheckInCard(current: String?, onPick: (String?) -> Unit, onYear: () -> U
             val yearDescription = stringResource(R.string.checkin_your_year_description)
             Text(
                 stringResource(R.string.checkin_your_year) + " " + forwardGlyph(),
-                fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = scheme.primary,
+                fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = com.dailyvox.app.ui.theme.LocalDvPalette.current.link,
                 modifier = Modifier
                     .clip(RoundedCornerShape(12.dp))
                     .clickable(onClick = onYear)

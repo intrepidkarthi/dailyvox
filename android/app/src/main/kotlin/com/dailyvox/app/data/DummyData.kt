@@ -136,28 +136,36 @@ object DummyData {
      * release build.
      */
     fun moodsAndCapsules(seeded: List<Entry>, zone: java.time.ZoneId): Pair<List<Entry>, List<MoodCheckIn>> {
-        val canon = listOf("joy", "neutral", "joy", "sadness", "surprise", "joy", "fear", "neutral", "anger", "joy")
+        // A balanced mix, so Your year reads as a record of different days and
+        // not a wall of one colour: every mood the picker offers, joy and
+        // neutral a little more often, the others evenly.
+        val canon = listOf("joy", "sadness", "neutral", "surprise", "fear", "joy", "anger", "neutral", "disgust", "surprise", "sadness", "fear")
         val labelled = seeded.mapIndexed { i, e -> if (i % 3 == 0) e.copy(selfLabel = canon[i % canon.size]) else e }
         val today = java.time.LocalDate.now(zone)
         val now = System.currentTimeMillis()
-        val checkIns = (0L..150L).filter { it % 4L != 3L && it % 11L != 5L }.map { back ->
+        val checkIns = (0L..330L).filter { it % 4L != 3L && it % 11L != 5L }.map { back ->
             val day = today.minusDays(back)
             MoodCheckIn(
                 id = UUID.randomUUID().toString(), day = day.toString(),
-                mood = canon[((back * 7 + back / 9) % canon.size).toInt()],
+                mood = canon[((back * 5 + back / 7 + back / 13) % canon.size).toInt()],
                 createdAt = now - back * 86_400_000L, updatedAt = now - back * 86_400_000L,
             )
         }
         val sealed = Entry(
             id = UUID.randomUUID().toString(),
-            text = "Writing this for next summer. I hope the move happened and that you stopped waiting for permission.",
-            createdAt = now - 3 * 86_400_000L, durationSec = 0, valence = null,
-            opensOn = com.dailyvox.app.system.Sealed.opensOn(com.dailyvox.app.system.Sealed.Span.SIX_MONTHS, today, zone),
+            text = "Dear future me. Did you call Mum more often this year? I hope the ridge trail is still yours on Sunday mornings.",
+            // Recorded today, sealed for a year: the card reads "Sealed until
+            // 11 Dec 2027" over "Recorded 11 Dec 2026" when shot on 11 Dec 2026.
+            createdAt = now, durationSec = 0, valence = null,
+            opensOn = com.dailyvox.app.system.Sealed.opensOn(com.dailyvox.app.system.Sealed.Span.ONE_YEAR, today, zone),
         )
         val opened = Entry(
             id = UUID.randomUUID().toString(),
-            text = "Dear future me. Did you call Mum more often this year? I hope the ridge trail is still yours on Sunday mornings.",
-            createdAt = now - 366 * 86_400_000L, durationSec = 0, valence = null,
+            text = "Writing this a year ahead. I hope the move happened and that you stopped waiting for permission.",
+            // A year before the day it opens. The open-day screenshot itself is
+            // the sealed entry above, shot with the clock moved to 11 Dec 2027
+            // (`adb shell cmd alarm set-time`), so it reads "recorded 11 Dec 2026".
+            createdAt = now - 365 * 86_400_000L, durationSec = 0, valence = null,
             opensOn = com.dailyvox.app.system.Sealed.opensOn(today, zone),
         )
         return (labelled + sealed + opened) to checkIns

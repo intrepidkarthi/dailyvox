@@ -1,5 +1,6 @@
 package com.dailyvox.app.ui.screens
 
+import com.dailyvox.app.ui.theme.link
 import com.dailyvox.app.R
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.pluralStringResource
@@ -246,7 +247,7 @@ fun AskScreen(
                         Text(
                             stringResource(if (speakingId == m.id) R.string.ask_read_aloud_stop else R.string.ask_read_aloud),
                             fontSize = 12.sp, fontWeight = FontWeight.SemiBold,
-                            color = scheme.primary,
+                            color = com.dailyvox.app.ui.theme.LocalDvPalette.current.link,
                             modifier = Modifier
                                 .clip(RoundedCornerShape(12.dp))
                                 .clickable {
@@ -262,11 +263,13 @@ fun AskScreen(
                                 Spacer(Modifier.height(6.dp))
                                 Text(
                                     f, fontSize = 13.sp, fontWeight = FontWeight.Medium,
-                                    color = goldText,
+                                    color = com.dailyvox.app.ui.theme.LocalDvPalette.current.link,
                                     modifier = Modifier
                                         .clip(RoundedCornerShape(13.dp))
-                                        .background(com.dailyvox.app.ui.theme.LocalDvPalette.current.reward
-                                            .copy(alpha = 0.14f))
+                                        // goldWash: the cool sunk grey on Grille (gold on
+                                        // white is cream, and a follow-up is not sealed or chosen).
+                                        .background(com.dailyvox.app.ui.theme.goldWashOf(
+                                            com.dailyvox.app.ui.theme.LocalDvPalette.current, 0.14f))
                                         .clickable { send(f) }
                                         .padding(horizontal = 12.dp, vertical = 9.dp),
                                 )
@@ -298,11 +301,11 @@ fun AskScreen(
                 remaining.forEach { q ->
                     Text(
                         q.text, fontSize = 13.sp, fontWeight = FontWeight.SemiBold,
-                        color = scheme.primary,
+                        color = com.dailyvox.app.ui.theme.LocalDvPalette.current.link,
                         modifier = Modifier
                             .clip(RoundedCornerShape(18.dp))
-                            .background(scheme.primary.copy(alpha = 0.08f))
-                            .border(1.dp, scheme.primary.copy(alpha = 0.30f),
+                            .background(com.dailyvox.app.ui.theme.LocalDvPalette.current.link.copy(alpha = 0.08f))
+                            .border(1.dp, com.dailyvox.app.ui.theme.LocalDvPalette.current.link.copy(alpha = 0.30f),
                                     RoundedCornerShape(18.dp))
                             .clickable { send(q.text) }
                             .padding(horizontal = 14.dp, vertical = 9.dp),

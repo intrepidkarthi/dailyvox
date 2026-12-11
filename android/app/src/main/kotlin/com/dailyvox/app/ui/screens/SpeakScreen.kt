@@ -1,5 +1,6 @@
 package com.dailyvox.app.ui.screens
 
+import com.dailyvox.app.ui.theme.link
 import com.dailyvox.app.ui.theme.themeHeader
 import com.dailyvox.app.ui.components.SpeechErrorCard
 import androidx.compose.animation.animateColorAsState
@@ -644,7 +645,7 @@ fun SpeakScreen(
                 Text(
                     stringResource(R.string.speak_cant_talk),
                     fontSize = 14.sp, fontWeight = FontWeight.SemiBold,
-                    color = MaterialTheme.colorScheme.primary,
+                    color = com.dailyvox.app.ui.theme.LocalDvPalette.current.link,
                     modifier = Modifier
                         .clip(RoundedCornerShape(16.dp))
                         .clickable { onDismissReflection(); onDismissShareOffer(); capture.clearError(); typing = true }
@@ -975,15 +976,15 @@ private fun ReflectionCard(
                 .padding(horizontal = 12.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            com.dailyvox.app.ui.components.LockGlyph(scheme.primary, 14.dp)
+            com.dailyvox.app.ui.components.LockGlyph(com.dailyvox.app.ui.theme.LocalDvPalette.current.link, 14.dp)
             Spacer(Modifier.width(6.dp))
             Text(stringResource(R.string.seal_action), fontSize = 14.sp, fontWeight = FontWeight.SemiBold,
-                 color = scheme.primary)
+                 color = com.dailyvox.app.ui.theme.LocalDvPalette.current.link)
         }
         Text(
             stringResource(R.string.reflection_done),
             fontSize = 14.sp, fontWeight = FontWeight.SemiBold,
-            color = scheme.primary,
+            color = com.dailyvox.app.ui.theme.LocalDvPalette.current.link,
             modifier = Modifier
                 .clip(RoundedCornerShape(16.dp))
                 .clickable(onClick = onDismiss)
@@ -1052,7 +1053,7 @@ private fun ShareOfferCard(
         ) {
             Text(
                 stringResource(R.string.share_offer_not_now),
-                fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = scheme.primary,
+                fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = com.dailyvox.app.ui.theme.LocalDvPalette.current.link,
                 modifier = Modifier
                     .clip(RoundedCornerShape(16.dp))
                     .clickable(onClick = onNotNow)
@@ -1122,7 +1123,7 @@ private fun ReflectionMood(card: Reflection.Card, onMood: (String?) -> Unit) {
             Text(
                 stringResource(R.string.reflection_mood_clear),
                 fontSize = 14.sp, fontWeight = FontWeight.SemiBold,
-                color = scheme.primary,
+                color = com.dailyvox.app.ui.theme.LocalDvPalette.current.link,
                 modifier = Modifier
                     .padding(top = 4.dp)
                     .clip(RoundedCornerShape(16.dp))
@@ -1189,13 +1190,13 @@ private fun TypedComposer(
                 .padding(horizontal = 12.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            com.dailyvox.app.ui.components.LockGlyph(if (seal != null) scheme.onSurface else scheme.primary, 14.dp)
+            com.dailyvox.app.ui.components.LockGlyph(if (seal != null) scheme.onSurface else com.dailyvox.app.ui.theme.LocalDvPalette.current.link, 14.dp)
             Spacer(Modifier.width(6.dp))
             Text(
                 if (seal != null) stringResource(R.string.sealed_until, com.dailyvox.app.ui.components.capsuleDate(seal))
                 else stringResource(R.string.seal_action),
                 fontSize = 14.sp, fontWeight = FontWeight.SemiBold,
-                color = if (seal != null) scheme.onSurface else scheme.primary,
+                color = if (seal != null) scheme.onSurface else com.dailyvox.app.ui.theme.LocalDvPalette.current.link,
             )
         }
         if (seal != null) {
@@ -1263,17 +1264,17 @@ private fun TextFirstMic(
         Row(
             Modifier
                 .clip(RoundedCornerShape(22.dp))
-                .border(1.5.dp, scheme.primary, RoundedCornerShape(22.dp))
+                .border(1.5.dp, com.dailyvox.app.ui.theme.LocalDvPalette.current.link, RoundedCornerShape(22.dp))
                 .clickable(onClick = onMic)
                 .semantics(mergeDescendants = true) { role = Role.Button; contentDescription = description }
                 .defaultMinSize(minHeight = 48.dp)
                 .padding(horizontal = 18.dp, vertical = 10.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            MicGlyph(scheme.primary, 16.dp)
+            MicGlyph(com.dailyvox.app.ui.theme.LocalDvPalette.current.link, 16.dp)
             Spacer(Modifier.width(8.dp))
             Text(stringResource(R.string.textfirst_speak_instead), fontSize = 15.sp,
-                 fontWeight = FontWeight.Bold, color = scheme.primary)
+                 fontWeight = FontWeight.Bold, color = com.dailyvox.app.ui.theme.LocalDvPalette.current.link)
         }
         val (line, fix) = when (reason) {
             com.dailyvox.app.system.TextFirst.Reason.MIC_DENIED ->
@@ -1299,7 +1300,7 @@ private fun TextFirstMic(
             Text(
                 packText ?: stringResource(it),
                 fontSize = 14.sp, fontWeight = FontWeight.SemiBold,
-                color = if (packText != null) scheme.onSurfaceVariant else scheme.primary,
+                color = if (packText != null) scheme.onSurfaceVariant else com.dailyvox.app.ui.theme.LocalDvPalette.current.link,
                 modifier = Modifier
                     .clip(RoundedCornerShape(16.dp))
                     .clickable(enabled = packText == null) {

@@ -73,6 +73,14 @@ data class DvPalette(
 val DvPalette.isGrille: Boolean get() = this === GrilleDay || this === GrilleNight
 
 /**
+ * Quiet text links ("I can't talk right now", "Speak instead", "Done", "Read
+ * aloud"). On Grille they are plain ink in both modes: at night the actor is
+ * gold, and gold means sealed, chosen or recording, never "tap here". Other
+ * themes keep their actor colour.
+ */
+val DvPalette.link: Color get() = if (isGrille) ink else action
+
+/**
  * A soft wash behind something the user made (a chip, a notice). Every other
  * theme tints it with the reward gold; Grille uses the cool sunk grey instead,
  * because gold on white is cream and gold means sealed, chosen or recording.

@@ -147,8 +147,10 @@ object Capsules {
             if (!Reminders.canPostNotifications(context)) return
             ensureChannel(context)
             val recorded = MoodYear.localDay(due.first().createdAt, zone)
+            // MEDIUM, the same as the locked card and the Today card ("recorded
+            // 11 Dec 2026"), so the notification and the app name the day alike.
             val date = java.time.format.DateTimeFormatter
-                .ofLocalizedDate(java.time.format.FormatStyle.LONG)
+                .ofLocalizedDate(java.time.format.FormatStyle.MEDIUM)
                 .withLocale(context.resources.configuration.locales[0])
                 .format(recorded)
             val open = PendingIntent.getActivity(
