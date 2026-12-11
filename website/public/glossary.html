@@ -13,61 +13,63 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Voice Journaling Glossary: Terms & Concepts Explained</title>
   <meta name="description" content="A glossary of 27 key terms related to voice journaling, on-device AI, mood tracking, digital twins, and personal data privacy. Clear definitions for each concept.">
-  <meta name="theme-color" content="#05081a">
+  <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0A0E17" media="(prefers-color-scheme: dark)">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://getdailyvox.com/glossary">
   <meta property="og:title" content="Voice Journaling Glossary: Terms & Concepts Explained">
   <meta property="og:description" content="Glossary of key terms in voice journaling, on-device AI, mood tracking, digital twins, and privacy. Clear definitions for each concept.">
   <link rel="canonical" href="https://getdailyvox.com/glossary">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@500;600;700&amp;family=Funnel+Sans:ital,wght@0,400;0,500;0,600;1,400&amp;family=Reddit+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/brand.css?v=1">
   <link rel="stylesheet" href="style.css">
   <link rel="icon" href="/app-icon.png">
 
   <style>
     .glossary-list {
-      margin-top: 16px;
+      margin-top:16px;
     }
     .glossary-list dt {
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--text);
-      margin-top: 28px;
-      padding-top: 28px;
-      border-top: 1px solid var(--border);
-      letter-spacing: -0.01em;
+      font-size:16px;
+      font-weight:700;
+      color:var(--text);
+      margin-top:28px;
+      padding-top:28px;
+      border-top:1px solid var(--border);
+      letter-spacing:-0.01em;
     }
     .glossary-list dt:first-child {
-      margin-top: 0;
-      padding-top: 0;
-      border-top: none;
+      margin-top:0;
+      padding-top:0;
+      border-top:none;
     }
     .glossary-list dd {
-      font-size: 15px;
-      color: var(--text-muted);
-      line-height: 1.7;
-      margin: 8px 0 0 0;
+      font-size:15px;
+      color:var(--text-muted);
+      line-height:1.7;
+      margin:8px 0 0 0;
     }
     .glossary-nav {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 32px;
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
+      margin-bottom:32px;
     }
     .glossary-nav a {
-      display: inline-block;
-      padding: 6px 12px;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      color: var(--text-muted);
-      text-decoration: none;
-      font-size: 13px;
-      font-weight: 600;
-      transition: all 0.2s;
+      display:inline-block;
+      padding:6px 12px;
+      background:var(--bg-card);
+      border:1px solid var(--border);
+      border-radius:8px;
+      color:var(--text-muted);
+      text-decoration:none;
+      font-size:13px;
+      font-weight:600;
+      transition:all 0.2s;
     }
     .glossary-nav a:hover {
-      color: var(--text);
-      background: var(--bg-card-hover);
-      border-color: rgba(255,255,255,0.1);
+      color:var(--text);
+      background:var(--bg-card-hover);
+      border-color:var(--g-inv-line);
     }
   
 /* ── Shared site footer ────────────────────────────────────────────────────
@@ -76,27 +78,27 @@
    demo entirely. This is the one footer, namespaced dv-f- so it cannot collide
    with whatever each page already defines, and using each page's own custom
    properties with hard fallbacks so it inherits the local palette. */
-.dv-footer{background:var(--paper-2,#F2EDE8);border-top:1px solid var(--rule,rgba(26,26,46,.09));
+.dv-footer{background:var(--g-sunk);border-top:1px solid var(--rule,var(--g-line));
   margin-top:0;padding:clamp(38px,6vh,62px) 0 clamp(22px,3vh,32px);
-  font-family:var(--sans,'Inter',system-ui,sans-serif);color:var(--ink,#1A1A2E)}
+  font-family:var(--sans,'Funnel Sans',system-ui,sans-serif);color:var(--g-tx)}
 .dv-f-wrap{width:min(1180px,calc(100% - 2*clamp(18px,4vw,48px)));margin-inline:auto}
 .dv-f-grid{display:grid;grid-template-columns:1.5fr repeat(4,1fr);gap:clamp(20px,3vw,40px)}
 .dv-f-brand p{margin:12px 0 0;font-size:14px;line-height:1.55;max-width:30ch;
-  color:var(--ink-mute,#5C6A64)}
+  color:var(--ink-mute,var(--g-tx3))}
 .dv-f-mark{display:inline-flex;align-items:center;gap:9px;text-decoration:none;
-  font:800 19px/1 var(--display,'Nunito',system-ui,sans-serif);color:var(--ink,#1A1A2E)}
+  font:800 19px/1 var(--display,'Funnel Display',system-ui,sans-serif);color:var(--g-tx)}
 .dv-f-mark img{border-radius:7px;display:block}
 .dv-f-col{display:flex;flex-direction:column;gap:9px}
-.dv-f-col h4{margin:0 0 4px;font:600 10.5px/1 var(--mono,'DM Mono',ui-monospace,monospace);
-  letter-spacing:.13em;text-transform:uppercase;color:var(--ink-mute,#5C6A64)}
+.dv-f-col h4{margin:0 0 4px;font:600 10.5px/1 var(--mono,'Reddit Mono',ui-monospace,monospace);
+  letter-spacing:0;text-transform:none;color:var(--ink-mute,var(--g-tx3))}
 .dv-f-col a{font-size:14px;line-height:1.45;text-decoration:none;
-  color:var(--ink-dim,rgba(26,26,46,.72))}
-.dv-f-col a:hover{color:var(--uv-text,#3F5A4D);text-decoration:underline}
+  color:var(--ink-dim,var(--g-tx2))}
+.dv-f-col a:hover{color:var(--g-tx);text-decoration:underline}
 .dv-f-base{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
   margin-top:clamp(26px,4vh,44px);padding-top:18px;
-  border-top:1px solid var(--rule,rgba(26,26,46,.09));
-  font:500 12.5px/1.5 var(--mono,'DM Mono',ui-monospace,monospace);
-  color:var(--ink-mute,#5C6A64)}
+  border-top:1px solid var(--rule,var(--g-line));
+  font:500 12.5px/1.5 var(--mono,'Reddit Mono',ui-monospace,monospace);
+  color:var(--ink-mute,var(--g-tx3))}
 .dv-f-base a{color:inherit}
 @media (max-width:900px){.dv-f-grid{grid-template-columns:1fr 1fr;gap:26px}
   .dv-f-brand{grid-column:1 / -1}}
@@ -365,7 +367,7 @@
 
       </dl>
 
-      <div class="article-cta" style="margin-top: 48px;">
+      <div class="article-cta" style="margin-top:48px;">
         <h3>Try DailyVox</h3>
         <p>Free voice journaling with on-device AI. No subscription, no data collection, no account required.</p>
         <a href="https://apps.apple.com/app/id6760454642?ct=c-glossary&amp;mt=8" class="cta-button">Download on the App Store</a>
