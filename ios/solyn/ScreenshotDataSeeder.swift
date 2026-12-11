@@ -48,7 +48,9 @@ struct ScreenshotDataSeeder {
         // before installing. `make_screenshots.sh` does this.
 
         let calendar = Calendar.current
-        let now = Date()
+        // The capsule frame pins this to the morning a capsule opens (a year
+        // after it was recorded); every other frame is the real clock.
+        let now = ScreenshotScene.now
 
         let english: [(text: String, mood: String, daysAgo: Int, starred: Bool, duration: Double)] = [
             // Recent streak (last 7 days)
@@ -256,27 +258,37 @@ struct ScreenshotDataSeeder {
 
     // MARK: - 1.16 fixtures
 
-    /// Check-ins across the year so Your year has something to show, one
-    /// sealed time capsule (a locked card in the Journal) and one that opened
-    /// two days ago (its card on Today). Screenshot-only, like everything here.
+    /// Check-ins across the year so Your year has something to show, and one
+    /// time capsule: sealed in the Journal, or opened on Today in the capsule
+    /// frame. Screenshot-only, like everything here.
     @MainActor
     private static func seedReleaseOneSixteen(context: NSManagedObjectContext, calendar: Calendar,
                                               now: Date, locale: String) {
         let old = NSFetchRequest<NSManagedObject>(entityName: "MoodCheckIn")
         for row in (try? context.fetch(old)) ?? [] { context.delete(row) }
 
-        // A plausible year: most days checked in, weekends brighter, a grey
-        // patch in late winter. Deterministic, so every run draws the same grid.
-        let moods: [Mood] = [.calm, .happy, .grateful, .calm, .tired, .excited, .calm, .anxious, .happy, .sad, .grateful, .calm, .angry]
+        // A plausible year: most days checked in, no one mood running the
+        // grid, a tired patch in late winter. The weights are a demo, chosen so
+        // the calendar reads as a mix (green is calm and grateful, about a
+        // quarter of days). Deterministic, so every run draws the same grid.
+        let weighted: [(Mood, Int)] = [(.happy, 5), (.excited, 3), (.calm, 3), (.grateful, 2),
+                                       (.tired, 3), (.anxious, 2), (.sad, 2), (.angry, 1)]
+        let bag = weighted.flatMap { Array(repeating: $0.0, count: $0.1) }
+        func mix(_ n: Int) -> Int {   // splitmix-style scramble; neighbours land far apart
+            var z = UInt64(n &+ 1) &* 0x9E3779B97F4A7C15
+            z = (z ^ (z >> 30)) &* 0xBF58476D1CE4E5B9
+            z = (z ^ (z >> 27)) &* 0x94D049BB133111EB
+            return Int((z ^ (z >> 31)) & 0x7FFF_FFFF)
+        }
         let today = calendar.startOfDay(for: now)
         for back in 0..<330 {
             guard let day = calendar.date(byAdding: .day, value: -back, to: today) else { continue }
-            let hash = (back &* 2654435761) & 0xFFFF
+            let hash = mix(back)
             if back > 0 && hash % 10 < 3 { continue }   // ~30% of days left blank
-            var mood = moods[hash % moods.count]
+            var mood = bag[(hash / 10) % bag.count]
             let month = calendar.component(.month, from: day)
             if (month == 2 || month == 3) && hash % 4 == 0 { mood = .tired }
-            if back == 0 { mood = .calm }
+            if back == 0 { mood = .happy }
             let c = MoodCheckIn(context: context)
             c.id = UUID()
             c.day = day
@@ -285,32 +297,27 @@ struct ScreenshotDataSeeder {
             c.updatedAt = c.createdAt
         }
 
+        // One capsule, told across two frames, recorded tonight at 21:40 and
+        // sealed for a year (Seal sheet "1 year"):
+        //  - every frame but the capsule one: it is still sealed, a locked
+        //    card at the top of the Journal ("Sealed until" a year from today);
+        //  - the capsule frame runs with -ScreenshotDate set a year on, so the
+        //    same capsule (recorded a year before "now") has opened on Today.
         let english = locale.hasPrefix("en")
-        // Sealed: recorded three days ago, opens in six months.
-        let sealedAt = calendar.date(byAdding: .day, value: -3, to: now) ?? now
-        let sealed = DiaryEntry(context: context)
-        sealed.id = UUID()
-        sealed.date = calendar.date(bySettingHour: 22, minute: 10, second: 0, of: sealedAt)
-        sealed.createdAt = sealed.date
-        sealed.updatedAt = sealed.date
-        sealed.text = english ? "Dear future me: did you take the job? Whatever you chose, I hope you stopped apologising for wanting it." : "\u{2026}"
-        sealed.duration = 58
-        sealed.transcriptLocale = locale
-        sealed.opensOn = TimeCapsule.opensOn(.sixMonths, sealedAt: sealedAt, calendar: calendar)
-
-        // Opened: sealed six months ago for today minus two days.
-        let opened = DiaryEntry(context: context)
-        let recorded = calendar.date(byAdding: .month, value: -6, to: calendar.date(byAdding: .day, value: -2, to: now) ?? now) ?? now
-        opened.id = UUID()
-        opened.date = calendar.date(bySettingHour: 21, minute: 40, second: 0, of: recorded)
-        opened.createdAt = opened.date
-        opened.updatedAt = opened.date
-        opened.text = english
-            ? "Hello from six months ago. Right now I am scared the move will not work out. If you are reading this in a flat you like, take a minute to be proud of us."
+        let words = english
+            ? "Hello from a year ago. Right now I am scared the move will not work out. If you are reading this in a flat you like, take a minute to be proud of us."
             : (ScreenshotSeed.current?.entries.first?.text ?? "")
-        opened.duration = 64
-        opened.transcriptLocale = locale
-        opened.opensOn = calendar.startOfDay(for: calendar.date(byAdding: .day, value: -2, to: now) ?? now)
+        let opening = ScreenshotScene.current == .capsule
+        let recordedDay = opening ? (calendar.date(byAdding: .year, value: -1, to: now) ?? now) : now
+        let capsule = DiaryEntry(context: context)
+        capsule.id = UUID()
+        capsule.date = calendar.date(bySettingHour: 21, minute: 40, second: 0, of: recordedDay)
+        capsule.createdAt = capsule.date
+        capsule.updatedAt = capsule.date
+        capsule.text = words
+        capsule.duration = 42
+        capsule.transcriptLocale = locale
+        capsule.opensOn = TimeCapsule.opensOn(.oneYear, sealedAt: recordedDay, calendar: calendar)
         TimeCapsule.readOnToday = []
 
         try? context.save()

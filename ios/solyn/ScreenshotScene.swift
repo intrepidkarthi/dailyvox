@@ -63,8 +63,10 @@ enum ScreenshotScene: String {
     }
 
     /// `-ScreenshotDate 2026-12-15`: the date the theme picker believes it
-    /// is, so seasonal themes can be captured out of season.
-    static var pinnedDate: Date? {
+    /// is, so seasonal themes can be captured out of season. The capsule
+    /// frame uses it too (see `now`), so a capsule recorded on one day can be
+    /// photographed on the morning it opens a year later.
+    static let pinnedDate: Date? = {
         let args = ProcessInfo.processInfo.arguments
         guard args.contains("-ScreenshotMode"),
               let i = args.firstIndex(of: "-ScreenshotDate"), i + 1 < args.count
@@ -74,7 +76,12 @@ enum ScreenshotScene: String {
         f.locale = Locale(identifier: "en_US_POSIX")
         f.dateFormat = "yyyy-MM-dd"
         return f.date(from: args[i + 1]).map { $0.addingTimeInterval(12 * 3600) }
-    }
+    }()
+
+    /// What Today and the screenshot seed take as "now": the pinned date when
+    /// a screenshot run passes one, otherwise the real clock. Without
+    /// `-ScreenshotMode` this is always `Date()`.
+    static var now: Date { pinnedDate ?? Date() }
 
     static var current: ScreenshotScene? {
         let args = ProcessInfo.processInfo.arguments

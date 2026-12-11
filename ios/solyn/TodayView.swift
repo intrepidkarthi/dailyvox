@@ -165,7 +165,7 @@ struct TodayView: View {
 
     init() {
         let calendar = Calendar.current
-        let startOfDay = calendar.startOfDay(for: Date())
+        let startOfDay = calendar.startOfDay(for: ScreenshotScene.now)
         let endOfDay = calendar.date(byAdding: .day, value: 1, to: startOfDay) ?? startOfDay
         _todayEntries = FetchRequest<DiaryEntry>(
             sortDescriptors: [NSSortDescriptor(keyPath: \DiaryEntry.date, ascending: false)],
@@ -614,7 +614,8 @@ struct TodayView: View {
         }
         .task { await BodyWhisperProvider.shared.refreshIfNeeded() }
         .task(id: resurfaceKey) {
-            resurface = ResurfaceSnapshot.make(from: PastEntry.snapshots(of: allEntries), now: Date(),
+            resurface = ResurfaceSnapshot.make(from: PastEntry.snapshots(of: allEntries, now: ScreenshotScene.now),
+                                               now: ScreenshotScene.now,
                                                readCapsules: TimeCapsule.readOnToday)
         }
         .task(id: questionKey) {
@@ -1935,7 +1936,7 @@ struct TodayView: View {
     // MARK: - Formatting
 
     private var formattedToday: String {
-        LocaleFormat.date(Date(), template: LocaleFormat.weekdayMonthDay)
+        LocaleFormat.date(ScreenshotScene.now, template: LocaleFormat.weekdayMonthDay)
     }
 
     private func formattedTime(_ date: Date) -> String {

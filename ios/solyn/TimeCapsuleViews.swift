@@ -24,7 +24,8 @@ struct SealSheet: View {
     let onDismiss: () -> Void
 
     @Environment(\.dvTheme) private var theme
-    @State private var choice: Choice = .sixMonths
+    // A screenshot run shows the year-long seal the store copy talks about.
+    @State private var choice: Choice = ScreenshotScene.current == .seal ? .oneYear : .sixMonths
     @State private var pickedDay: Date = Calendar.current.date(byAdding: .month, value: 3, to: Date()) ?? Date()
     private let now = Date()
 
