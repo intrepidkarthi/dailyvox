@@ -6,10 +6,10 @@ from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CROPS = {
-    "sealed": ("dark-04-journal-sealed", (59, 1836, 1221, 2252)),
+    "seal": ("dark-07-seal-sheet", (30, 2204, 1250, 2744)),
     "entry": ("light-04-journal-sealed", (59, 1440, 1221, 1738)),
-    "recbar": ("dark-02-recording", (250, 52, 1010, 140)),
-    "answer": ("light-08-ask", (59, 600, 1221, 1070)),
+    "answer": ("light-08-ask", (36, 430, 1244, 1070)),
+    "chips": ("light-08-ask", (59, 1850, 800, 2300)),
     "year": ("dark-11-your-year", (30, 1880, 1250, 2250)),
     "nonet": ("dark-12-privacy-check", (59, 1700, 1221, 2120)),
 }

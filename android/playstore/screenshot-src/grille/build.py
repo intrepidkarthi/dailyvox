@@ -40,40 +40,41 @@ DAY = dict(bg="#FFFFFF", raise_="#FFFFFF", sunk="#F1F3F6", tx="#0A0E17", tx2="#3
 GOLD = "#E2AE45"
 
 # Every frame: mode, headline (HTML, <br> where the line breaks), subline,
-# the capture, and an optional callout (crop name, top y, side margin).
+# the capture, and optional callouts: (crop name, top y[, width]). A callout
+# without a width spans the frame's 72px margins.
 FRAMES = [
     dict(slug="01_time-capsule", mode=NIGHT, hero=True,
-         head='Speak tonight.<br><span class="g">Hear it next year.</span>',
-         sub="Seal an entry until a date you pick. Until then it stays hidden in your journal.",
-         shot="dark-04-journal-sealed", callout=("sealed", 1556)),
+         head='Say it tonight.<br><span class="g">Open it next year.</span>',
+         sub="Seal an entry until a date you pick.",
+         shot="dark-07-seal-sheet", callouts=[("seal", 1486)]),
     dict(slug="02_42-seconds", mode=DAY,
          head="42 seconds.<br>One diary entry.",
          sub="Tap, talk, stop. Your phone writes it down and files it in your journal.",
-         shot="dark-02-recording", callout=("entry", 1640)),
+         shot="dark-02-recording", callouts=[("entry", 1640)]),
     dict(slug="03_private", mode=NIGHT,
          head="No account.<br>No server.",
-         sub="Your voice is transcribed on this phone. It works in airplane mode.",
-         shot="dark-01-today", callout=("recbar", 1772)),
+         sub="The app has no internet permission. Privacy check shows you, live.",
+         shot="dark-12-privacy-check", callouts=[("nonet", 1556)]),
     dict(slug="04_ask-your-twin", mode=DAY,
-         head="Ask your Twin<br>about you.",
-         sub="It answers only from your own entries, on this phone.",
-         shot="light-08-ask", callout=("answer", 1010)),
+         head="Ask your diary<br>about you.",
+         sub="Your Twin answers only from your own entries, on this phone.",
+         shot="light-08-ask", callouts=[("answer", 900), ("chips", 1445, 760)]),
     dict(slug="05_your-year", mode=NIGHT,
-         head="Your year,<br>day by day.",
+         head="Your year<br>in moods.",
          sub="Each day takes the mood you chose. Days you skipped stay blank.",
-         shot="dark-11-your-year", callout=("year", 1624)),
+         shot="dark-11-your-year", callouts=[("year", 1614)]),
     dict(slug="06_open-day", mode=DAY,
          head="It comes back<br>on the day.",
-         sub="The sealed entry returns to Today, with a notification if you allow one.",
-         shot="light-05-capsule-today", notif=True),
-    dict(slug="07_privacy-check", mode=NIGHT,
-         head="Check it<br>yourself.",
-         sub="Privacy check reads the app's permissions live. There is no internet permission.",
-         shot="dark-12-privacy-check", callout=("nonet", 1560)),
+         sub="On the date you picked it opens in your journal, with a notification if you allow one.",
+         shot="light-06-capsule-opened", notif=True, dev_top=760),
+    dict(slug="07_type-it", mode=NIGHT,
+         head="Can\u2019t talk?<br>Type it.",
+         sub="Tap \u201cI can\u2019t talk right now\u201d and write the entry instead. It stays on this phone.",
+         shot="dark-09-text-first"),
     dict(slug="08_free", mode=DAY,
          head="Free. No ads.<br>No subscription.",
          sub="No account to make. In English, Deutsch, Español, Français, Italiano and Português.",
-         shot="dark-10-twin"),
+         shot="light-04-journal-sealed"),
 ]
 
 # The continuous grille line: 4+2 units, the comp's proportions x4.
@@ -120,22 +121,23 @@ FONTS = f"""
 
 def frame_html(i, f):
     m = f["mode"]
-    dev_top = 640
+    dev_top = f.get("dev_top", 640)
     dev_w = 800
     dev_left = (W - dev_w) // 2
     callout = ""
-    if f.get("callout"):
-        name, top = f["callout"]
-        callout = (f'<div class="callout" style="top:{top}px">'
-                   f'<img src="file://{HERE}/crops/{name}.png"></div>')
+    for c in f.get("callouts", []):
+        name, top = c[0], c[1]
+        width = f"width:{c[2]}px" if len(c) > 2 else "right:62px"
+        callout += (f'<div class="callout" style="top:{top}px;{width}">'
+                    f'<img src="file://{HERE}/crops/{name}.png"></div>')
     notif = ""
     if f.get("notif"):
-        notif = f"""<div class="notif" style="top:748px">
+        notif = f"""<div class="notif" style="top:{dev_top - 110}px">
   <img class="ic" src="file://{ICON}">
   <div class="nb"><div class="nh"><span>DailyVox</span><span class="mono">now</span></div>
   <div class="nt">A message from you, recorded Dec 10, 2025</div>
   <div class="nx">It's open in your journal now.</div></div></div>"""
-    hs = 124 if f.get("hero") else 112
+    hs = 116 if f.get("hero") else 112
     return f"""<!doctype html><html><head><meta charset="utf-8"><style>
 {FONTS}
 *{{margin:0;padding:0;box-sizing:border-box}}
@@ -148,7 +150,7 @@ h1 .g{{color:{m['goldtx']}}}
 p{{margin-top:30px;font-size:38px;line-height:1.32;color:{m['tx2']};max-width:900px}}
 .dev{{position:absolute;left:{dev_left}px;top:{dev_top}px;width:{dev_w}px;height:{H}px;border:10px solid {m['bezel']};border-bottom:0;border-radius:74px 74px 0 0;overflow:hidden;background:{m['bg']}}}
 .dev img{{display:block;width:100%}}
-.callout{{position:absolute;left:62px;right:62px;padding:10px;background:{m['bg']};border-radius:40px}}
+.callout{{position:absolute;left:62px;padding:10px;background:{m['bg']};border-radius:40px}}
 .callout img{{display:block;width:100%;border:2px solid {m['tx3'] if m is NIGHT else m['tx']};border-radius:30px}}
 .notif{{position:absolute;left:62px;right:62px;background:{m['sunk']};border:2px solid {m['line']};border-radius:36px;padding:30px 34px;display:flex;gap:26px;align-items:flex-start;outline:10px solid {m['bg']}}}
 .notif .ic{{width:76px;height:76px;border-radius:20px;flex:none}}
