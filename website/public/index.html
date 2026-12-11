@@ -1413,24 +1413,26 @@ section{position:relative}
 .sf-col a:focus-visible,.sf-mark:focus-visible,.sf-base a:focus-visible{outline:3px solid var(--sf-cobalt);outline-offset:3px;border-radius:4px}
 .sf-col img{display:block}
 .sf-listed{margin-top:clamp(28px,4vw,44px);padding-top:20px;border-top:2px solid rgba(29,31,36,.12)}
-.sf-listed h4{margin:0 0 14px;font:800 15px/1 var(--f-display,'Bricolage Grotesque',system-ui,sans-serif);color:var(--sf-ink)}
+.sf-listed-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin:0 0 14px}
+.sf-listed-head h4{margin:0;font:800 15px/1 var(--f-display,'Bricolage Grotesque',system-ui,sans-serif);color:var(--sf-ink)}
+.sf-listed-head a{font:600 13px/1 var(--f-body,'Figtree',system-ui,sans-serif);color:var(--sf-ink-2);text-decoration:none}
+.sf-listed-head a:hover{color:var(--sf-ink);text-decoration:underline;text-underline-offset:4px}
 .sf-listed ul{list-style:none;margin:0;padding:0}
-.sf-listed-badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,176px),1fr));gap:10px}
-.sf-listed-badges a{display:flex;align-items:center;justify-content:center;height:64px;padding:8px 12px;
-  background:#fff;border:2px solid rgba(29,31,36,.1);border-radius:12px;text-decoration:none;transition:border-color .15s ease}
-.sf-listed-badges a:hover{border-color:var(--sf-ink)}
-.sf-listed-text{display:flex;flex-direction:column;align-items:center;font:800 16px/1.1 var(--f-display,'Bricolage Grotesque',system-ui,sans-serif);color:var(--sf-ink)}
-.sf-listed-text small{font:600 10px/1.2 var(--f-body,'Figtree',system-ui,sans-serif);color:var(--sf-ink-2);margin-bottom:2px}
-.sf-listed-badges img{display:block;max-height:44px;max-width:100%;width:auto;height:auto}
-.sf-listed-strip{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center}
-.sf-listed-strip a{display:inline-flex;align-items:center;color:var(--sf-ink-2);font-size:12px;text-decoration:none}
-.sf-listed-strip img{height:26px!important;width:auto!important;display:block}
-.sf-listed .sf-listed-links{margin-top:18px;columns:4 150px;column-gap:24px;font-size:14px;line-height:1.9}
-.sf-listed-links li{break-inside:avoid}
+.sf-listed-badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,148px),1fr));gap:8px}
+.sf-listed-badges a{display:flex!important;align-items:center;justify-content:center;height:52px;padding:6px 10px!important;background:#fff!important;border:1px solid rgba(29,31,36,.12)!important;border-radius:10px!important;text-decoration:none;transition:border-color .15s}
+.sf-listed-badges a:not(:has(img)) > span{filter:grayscale(1);opacity:.72;transition:filter .15s,opacity .15s}
+.sf-listed-badges a:hover > span{filter:none;opacity:1}
+.sf-listed-badges a:hover{border-color:var(--sf-ink)!important}
+.sf-listed-badges img{display:block;max-height:30px!important;max-width:100%!important;width:auto!important;height:auto!important;filter:grayscale(1);opacity:.72;transition:filter .15s,opacity .15s}
+.sf-listed-badges a:hover img,.sf-listed-badges a:focus-visible img{filter:none;opacity:1}
+.sf-listed-text{display:flex;flex-direction:column;align-items:center;font:800 14px/1.1 var(--f-display,'Bricolage Grotesque',system-ui,sans-serif);color:var(--sf-ink-2)}
+.sf-listed-text small{font:600 9px/1.2 var(--f-body,'Figtree',system-ui,sans-serif);color:var(--sf-ink-2);margin-bottom:2px;text-transform:uppercase;letter-spacing:.06em}
+.sf-listed .sf-listed-links{margin-top:14px;display:flex;flex-wrap:wrap;gap:4px 0;font-size:13px;line-height:1.6;color:var(--sf-ink-2)}
+.sf-listed-links li+li::before{content:"·";margin:0 8px;opacity:.5}
 .sf-listed-links a{color:var(--sf-ink-2);text-decoration:none}
 .sf-listed-links a:hover{color:var(--sf-ink);text-decoration:underline;text-underline-offset:4px}
-.sf-listed a:focus-visible{outline:3px solid var(--sf-cobalt);outline-offset:3px;border-radius:12px}
-@media (prefers-reduced-motion:reduce){.sf-listed-badges a{transition:none}}
+.sf-listed a:focus-visible{outline:3px solid var(--sf-cobalt);outline-offset:3px;border-radius:10px}
+@media (prefers-reduced-motion:reduce){.sf-listed-badges a,.sf-listed-badges img{transition:none}}
 .sf-base{display:flex;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;margin-top:clamp(28px,4vw,44px);
   padding-top:18px;border-top:2px solid rgba(29,31,36,.12);font-size:14px;line-height:1.5;color:var(--sf-ink-2)}
 .sf-base a{color:inherit}
@@ -1781,23 +1783,15 @@ section{position:relative}
         </nav>
       </div>
       <section class="sf-listed" aria-labelledby="sf-listed-h">
-        <h4 id="sf-listed-h">Listed on <a href="/featured" style="font-size:13px;font-weight:600;margin-left:8px">see all →</a></h4>
+        <div class="sf-listed-head"><h4 id="sf-listed-h">Listed on</h4><a href="/featured">All 55+ listings →</a></div>
         <ul class="sf-listed-badges">
+          <li><a href="https://launched.tools/tools/dailyvox" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;background:#FFFFFF;border:1px solid #D4D7C9;border-radius:10px;padding:8px 12px;text-decoration:none;font-family:sans-serif"> <span style="width:22px;height:22px;border-radius:6px;background:#C6F94E;display:inline-flex;align-items:center;justify-content:center"> <svg width="13" height="13" viewBox="128 120 264 264"><path d="M214 120 L392 120 L392 298 Z" fill="#15170F"></path><path d="M156 356 L322 190" stroke="#15170F" stroke-width="78" fill="none"></path></svg> </span> <span style="display:flex;flex-direction:column;line-height:1.2"> <span style="font-weight:700;font-size:12px;color:#15170F">Featured on launched.tools</span> <span style="font-size:10px;color:#878C79">REVIEWED ✓</span> </span> </a></li>
           <li><a href="https://twelve.tools" target="_blank" rel="noopener"><img src="https://twelve.tools/badge0-white.svg" alt="Featured on Twelve Tools" loading="lazy" decoding="async"></a></li>
           <li><a href="https://launchpadly.co/startup/dailyvox?ref=badge" target="_blank" rel="noopener" data-launchpadly-badge="dailyvox" data-launchpadly-badge-variant="light"><img src="https://launchpadly.co/embed/badges/startup/dailyvox.svg?variant=light" alt="Launchpadly Startup Directory" loading="lazy" decoding="async"></a></li>
           <li><a href="https://dailypings.com/p/dailyvox" target="_blank" rel="noopener"><span class="sf-listed-text"><small>Featured on</small>DailyPings</span></a></li>
           <li><a href="https://saaslineup.com/product/dailyvox?ref=badge" target="_blank" rel="noopener"><img src="https://saaslineup.com/badge/dailyvox.svg" alt="Featured on SaaSLineup" loading="lazy" decoding="async"></a></li>
           <li><a href="https://turbo0.com/item/dailyvox" target="_blank" rel="noopener"><img src="https://img.turbo0.com/badge-listed-light.svg" alt="Listed on Turbo0" loading="lazy" decoding="async"></a></li>
           <li><a href="https://www.showmysites.com" target="_blank" rel="noopener"><img src="https://www.showmysites.com/static/backlink/name_logo.webp" alt="ShowMySites" loading="lazy" decoding="async"></a></li>
-          <li><a href="https://launched.tools/tools/dailyvox" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;background:#FFFFFF;border:1px solid #D4D7C9;border-radius:10px;padding:8px 12px;text-decoration:none;font-family:sans-serif">
-  <span style="width:22px;height:22px;border-radius:6px;background:#C6F94E;display:inline-flex;align-items:center;justify-content:center">
-    <svg width="13" height="13" viewBox="128 120 264 264"><path d="M214 120 L392 120 L392 298 Z" fill="#15170F"></path><path d="M156 356 L322 190" stroke="#15170F" stroke-width="78" fill="none"></path></svg>
-  </span>
-  <span style="display:flex;flex-direction:column;line-height:1.2">
-    <span style="font-weight:700;font-size:12px;color:#15170F">Featured on launched.tools</span>
-    <span style="font-size:10px;color:#878C79">REVIEWED ✓</span>
-  </span>
-</a></li>
           <li><a href="https://findtoolfor.com/projects/dailyvox?utm_source=badge" target="_blank" rel="noopener noreferrer"><img src="https://findtoolfor.com/findtoolfor/images/badges/featured-on-light.svg" alt="Featured on Find Tool For" style="height:44px;width:auto"/></a></li>
           <li><a href="https://firstlook.tools" target="_blank" rel="noopener"><img src="https://firstlook.tools/badge/badge_light.svg" alt="Featured on First Look" width="160" height="44"></a></li>
           <li><a href="https://neeed.directory" target="_blank" rel="noopener"><img src="https://neeed.directory/badges/neeed-badge-light.svg" alt="Featured on neeed.directory" width="139" /></a></li>
@@ -1809,28 +1803,12 @@ section{position:relative}
           <li><a href="https://uno.directory" target="_blank" rel="noopener"><img src="https://uno.directory/uno-directory.svg" alt="Listed on Uno Directory" width="120" height="30" /></a></li>
           <li><a href="https://smollaunch.com" target="_blank" rel="noopener"><img src="https://smollaunch.com/badges/featured.svg" alt="DailyVox, featured on Smol Launch" loading="lazy" decoding="async"></a></li>
           <li><a href="https://startupbase.io/products/dailyvox?utm_source=startupbase&amp;utm_medium=badge&amp;utm_campaign=launch-badge-light" target="_blank" rel="noopener"><img src="https://statics.startupbase.io/site/badges/launched-on-sb.svg" alt="Launched on StartupBase" loading="lazy" decoding="async"></a></li>
-          <li><a href="https://productwatch.io/products/dailyvox" target="_blank" rel="noopener"><img src="https://productwatch.io/backend/api/v1/badge/featured?productId=391a89e5-8912-4964-a89f-00aa94d367eb&amp;darkMode=false" alt="DailyVox featured on Product Watch" loading="lazy" decoding="async"></a></li>
+          <li><a href="https://productwatch.io/products/dailyvox" target="_blank" rel="noopener"><span class="sf-listed-text"><small>Featured on</small>Product Watch</span></a></li>
           <li><a href="https://openhunts.com" target="_blank" rel="noopener"><img src="https://cdn.openhunts.com/badges/club.webp" alt="OpenHunts Club Member" loading="lazy" decoding="async"></a></li>
-        </ul>
-        <ul class="sf-listed-links">
-          <li><a href="https://www.realrank.lol/listed/getdailyvox.com" target="_blank" rel="noopener">RealRank</a></li>
-          <li><a href="https://launchtory.com/projects/getdailyvox" target="_blank" rel="noopener">Launchtory</a></li>
-          <li><a href="https://yo.directory" target="_blank" rel="noopener">Yo.directory</a></li>
-          <li><a href="https://www.linkcentre.com" target="_blank" rel="noopener">LinkCentre</a></li>
-          <li><a href="https://shiporsleep.com" target="_blank" rel="noopener">Ship or Sleep</a></li>
-          <li><a href="https://saascubes.com" target="_blank" rel="noopener">SaaSCubes</a></li>
-          <li><a href="https://www.tinylaunch.com" target="_blank" rel="noopener">TinyLaunch</a></li>
-          <li><a href="https://versily.com" target="_blank" rel="noopener">Versily</a></li>
-        </ul>
-        <ul class="sf-listed-strip" aria-label="More directories">
-          <li><a href="https://saasterminal.com/project/dailyvox" target="_blank" rel="noopener">SaaSTerminal</a></li>
-          <li><a href="https://startupjuicer.com/project/dailyvox" target="_blank" rel="noopener">StartupJuicer</a></li>
-          <li><a href="https://saashammer.net/project/dailyvox" target="_blank" rel="noopener">SaaSHammer</a></li>
           <li><a href="https://nicklaunches.com/products/dailyvox/" target="_blank" rel="noopener"><img src="https://nicklaunches.com/badges/featured.png" alt="DailyVox on Nick Launches" width="244" height="56" /></a></li>
           <li><a href="https://saasgrow.app?ref=getdailyvox.com" target="_blank" rel="noopener"> <img src="https://saasgrow.app/api/badge?type=featured&amp;style=light" alt="DailyVox on SaaSGrow" width="240" height="54" /> </a></li>
           <li><a href="https://daniellaunches.com" target="_blank"> <img src="https://daniellaunches.com/badge-light.svg" alt="Featured on DanielLaunches" width="220" height="48" /> </a></li>
           <li><a href="https://dayslaunch.com" target="_blank" rel="noopener noreferrer"> <img src="https://dayslaunch.com/badages-awards.svg" alt="Featured on Days Launch" style="height: 54px; width: auto;"/> </a></li>
-          <li><a href="https://www.aitoolzdir.com" target="_blank">AI Toolz Dir</a></li>
           <li><a href="https://findly.tools/dailyvox?utm_source=dailyvox" target="_blank" rel="noopener noreferrer"><img src="https://findly.tools/badges/findly-tools-badge-light.svg" alt="Featured on Findly.tools" width="175" height="55" /></a></li>
           <li><a href="https://newtool.site/item/dailyvox?utm_source=getdailyvox.com" target="_blank" rel="noopener"> <img src="https://newtool.site/badges/newtool-light.svg" alt="Featured on NewTool.site" height = "54px" width = "auto" /> </a></li>
           <li><a href="https://saascity.io" target="_blank" rel="noopener"> <img src="https://saascity.io/badges/featured-dark.svg" alt="Featured on SaaSCity" width="150" height="54" /> </a></li>
@@ -1850,6 +1828,20 @@ section{position:relative}
           <li><a href="https://altern.ai/ai/dailyvox" target="_blank" rel="noopener"><img src="https://data.altern.ai/alternbadge.png" alt="Featured on Altern" width="200" height="43"></a></li>
           <li><a href="https://hunt0.com/products/dailyvox" target="_blank" rel="noopener nofollow"> <img src="https://hunt0.com/badges/hunt0-find-us-on-dark.svg" alt="Find us on HUNT0" width="170" height="53"> </a></li>
           <li><a href="https://productfame.com/" target="_blank" rel="noopener noreferrer"><img src="https://productfame.com/badges/featured-light.svg" alt="Featured on ProductFame" width="245" height="54" /></a></li>
+        </ul>
+        <ul class="sf-listed-links" aria-label="More listings">
+          <li><a href="https://www.realrank.lol/listed/getdailyvox.com" target="_blank" rel="noopener">RealRank</a></li>
+          <li><a href="https://launchtory.com/projects/getdailyvox" target="_blank" rel="noopener">Launchtory</a></li>
+          <li><a href="https://yo.directory" target="_blank" rel="noopener">Yo.directory</a></li>
+          <li><a href="https://www.linkcentre.com" target="_blank" rel="noopener">LinkCentre</a></li>
+          <li><a href="https://shiporsleep.com" target="_blank" rel="noopener">Ship or Sleep</a></li>
+          <li><a href="https://saascubes.com" target="_blank" rel="noopener">SaaSCubes</a></li>
+          <li><a href="https://www.tinylaunch.com" target="_blank" rel="noopener">TinyLaunch</a></li>
+          <li><a href="https://versily.com" target="_blank" rel="noopener">Versily</a></li>
+          <li><a href="https://saasterminal.com/project/dailyvox" target="_blank" rel="noopener">SaaSTerminal</a></li>
+          <li><a href="https://startupjuicer.com/project/dailyvox" target="_blank" rel="noopener">StartupJuicer</a></li>
+          <li><a href="https://saashammer.net/project/dailyvox" target="_blank" rel="noopener">SaaSHammer</a></li>
+          <li><a href="https://www.aitoolzdir.com" target="_blank">AI Toolz Dir</a></li>
         </ul>
       </section>
       <div class="sf-base">
