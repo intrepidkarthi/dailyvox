@@ -77,9 +77,10 @@ struct ResolvedPalette {
         ink = Color(hex: isNight ? p.navyText : p.ink)
         inkSoft = Color(hex: isNight ? p.navyText : p.inkSoft).opacity(isNight ? 0.72 : 1)
         // Green acts by day; by night the action colour is gold (DVTheme rule).
-        action = Color(hex: isNight ? p.gold : p.sage)
+        let actionHex = isNight ? (p.flatCards ? p.navyText : p.gold) : p.sage
+        action = Color(hex: actionHex)
         // The same rule as the real record button (`ThemePalette.glyph`).
-        onAction = Color(hex: p.glyph(on: isNight ? p.gold : p.sage))
+        onAction = Color(hex: p.glyph(on: actionHex))
         reward = Color(hex: p.gold)
         rule = Color(hex: isNight ? p.navyText : p.ink).opacity(0.12)
     }

@@ -3326,6 +3326,88 @@
         }
       }
     },
+    "theme.name.classic" : {
+      "comment" : "Settings > Appearance: name of a colour theme (the original DailyVox look before 1.16: cream paper, green buttons), under its card. Short; the card is about 11 characters wide and wraps to two lines.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Klassisch"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Classic"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Clásico"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Classique"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Classico"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Clássico"
+          }
+        }
+      }
+    },
+    "theme.name.grille" : {
+      "comment" : "Settings > Appearance: name of the DailyVox colour theme (white by day, blue-black by night; named after the slots of the microphone grille in the app icon), under its card. A brand name: keep it as Grille unless your language needs another word. Short; the card is about 11 characters wide.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Grille"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Grille"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Grille"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Grille"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Grille"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Grille"
+          }
+        }
+      }
+    },
     "theme.name.highContrast" : {
       "comment" : "Settings > Appearance: name of a colour theme (black and white, for legibility), under its card. Short; the card is about 11 characters wide and wraps to two lines.",
       "localizations" : {

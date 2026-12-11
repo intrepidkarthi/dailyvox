@@ -53,7 +53,7 @@ struct ThemeDecor {
 extension ThemeID {
     var decor: ThemeDecor {
         switch self {
-        case .standard:
+        case .standard, .grille:
             return ThemeDecor()
         case .sticker:
             return ThemeDecor(card: .sticker, dial: .sticker, streak: .sticker,

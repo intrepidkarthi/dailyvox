@@ -29,6 +29,9 @@ final class ThemePaletteTests: XCTestCase {
             ($0.displayName, $0.palette, $0 == .highContrast ? 7 : 4.5)
         }
         sets.append(("High contrast (night)", .highContrastNight, 7))
+        // Grille's night set is a designed palette too. Its action colour is
+        // gold, so what it must carry is the dark text `glyph(on:)` puts on it.
+        sets.append(("Grille (night)", .grilleNight, 7))
 
         for (name, p, text) in sets {
             assertContrast(p.ink, on: p.ivory, atLeast: text, "ink on paper", name)
@@ -36,7 +39,7 @@ final class ThemePaletteTests: XCTestCase {
             assertContrast(p.inkSoft, on: p.ivory2, atLeast: 4.5, "soft ink on card", name)
             assertContrast(p.navyText, on: p.navy, atLeast: text, "sky text on sky", name)
             assertContrast(p.navyText, on: p.navySurface, atLeast: 4.5, "sky text on sky card", name)
-            assertContrast(0xFFFFFF, on: p.sage, atLeast: 4.5, "white on action colour", name)
+            assertContrast(p.glyph(on: p.sage), on: p.sage, atLeast: 4.5, "text on action colour", name)
             assertContrast(p.sage, on: p.ivory2, atLeast: 3, "action colour on card", name)
             assertContrast(p.goldDay, on: p.ivory2, atLeast: 4.5, "gold text on card", name)
             assertContrast(p.sagePositive, on: p.ivory2, atLeast: 4.5, "positive text on card", name)
@@ -57,7 +60,8 @@ final class ThemePaletteTests: XCTestCase {
     func testStoredNamesAreStable() {
         XCTAssertEqual(ThemeID.standard.rawValue, "default")
         XCTAssertEqual(ThemeID(rawValue: "monsoon"), .monsoon)
-        XCTAssertEqual(ThemeID.allCases.count, 19)
+        XCTAssertEqual(ThemeID.grille.rawValue, "grille")
+        XCTAssertEqual(ThemeID.allCases.count, 20)
         XCTAssertEqual(ThemeGroup.allCases.flatMap(\.themes).count, ThemeID.allCases.count)
     }
 
@@ -73,9 +77,9 @@ final class ThemePaletteTests: XCTestCase {
         gregorian.date(from: DateComponents(year: y, month: m, day: d, hour: hour))!
     }
 
-    /// The curated seven, in picker order. The other twelve stay defined.
-    func testReleasedListIsTheCuratedSeven() {
-        XCTAssertEqual(ThemeID.released, [.standard, .sticker, .highContrast,
+    /// Grille plus the curated seven, in picker order. The other twelve stay defined.
+    func testReleasedListIsGrilleAndTheCuratedSeven() {
+        XCTAssertEqual(ThemeID.released, [.grille, .standard, .sticker, .highContrast,
                                           .mist, .paperNotebook, .winter, .christmas])
         XCTAssertEqual(ThemeID.allCases.filter { !$0.isReleased }.count, 12)
         XCTAssertFalse(ThemeID.diwali.isReleased)
@@ -123,7 +127,7 @@ final class ThemePaletteTests: XCTestCase {
     }
 
     func testPickerShowsChristmasOnlyInSeason() {
-        let six: [ThemeID] = [.standard, .sticker, .highContrast, .mist, .paperNotebook, .winter]
+        let six: [ThemeID] = [.grille, .standard, .sticker, .highContrast, .mist, .paperNotebook, .winter]
         XCTAssertEqual(ThemeID.offered(on: day(2026, 11, 30), calendar: gregorian), six)
         XCTAssertEqual(ThemeID.offered(on: day(2026, 12, 1), calendar: gregorian), six + [.christmas])
         XCTAssertEqual(ThemeID.offered(on: day(2027, 1, 6), calendar: gregorian), six + [.christmas])
@@ -143,12 +147,14 @@ final class ThemePaletteTests: XCTestCase {
         XCTAssertFalse(ThemeID.offered(on: day(2026, 12, 10), calendar: gregorian, keeping: .diwali).contains(.diwali))
     }
 
-    func testStoredPreferenceFallsBackToDefault() {
-        XCTAssertEqual(ThemeID.fromStored(nil), .standard)
-        XCTAssertEqual(ThemeID.fromStored(""), .standard)
-        XCTAssertEqual(ThemeID.fromStored("nonsense"), .standard)
-        XCTAssertEqual(ThemeID.fromStored("diwali"), .standard)
-        XCTAssertEqual(ThemeID.fromStored("monsoon"), .standard)
+    func testStoredPreferenceFallsBackToGrille() {
+        XCTAssertEqual(ThemeID.fromStored(nil), .grille)
+        XCTAssertEqual(ThemeID.fromStored(""), .grille)
+        XCTAssertEqual(ThemeID.fromStored("nonsense"), .grille)
+        XCTAssertEqual(ThemeID.fromStored("diwali"), .grille)
+        XCTAssertEqual(ThemeID.fromStored("monsoon"), .grille)
+        XCTAssertEqual(ThemeID.fromStored("default"), .standard)
+        XCTAssertEqual(ThemeID.fromStored("grille"), .grille)
         XCTAssertEqual(ThemeID.fromStored("winter"), .winter)
         XCTAssertEqual(ThemeID.fromStored("paperNotebook"), .paperNotebook)
         // Out of season, but chosen: not taken away.
@@ -158,7 +164,7 @@ final class ThemePaletteTests: XCTestCase {
     /// Every released theme name, group title and mode label is in the
     /// catalog in all five shipped languages.
     func testReleasedThemeStringsAreTranslated() throws {
-        let keys = ThemeID.released.map { "theme.name.\($0.rawValue == "default" ? "standard" : $0.rawValue)" }
+        let keys = ThemeID.released.map { "theme.name.\($0.rawValue == "default" ? "classic" : $0.rawValue)" }
             + ["theme.group.bold", "theme.group.calm", "theme.group.seasons", "theme.group.festivals",
                "appearance.mode.auto", "appearance.mode.light", "appearance.mode.dark",
                "appearance.mode.sunset", "appearance.mode.title", "appearance.card.selected.a11y"]
@@ -187,6 +193,74 @@ final class ThemePaletteTests: XCTestCase {
         XCTAssertEqual(AppTheme.decode("Dark"), .night)
         XCTAssertEqual(AppTheme.decode("Sunset"), .sunset)
         XCTAssertEqual(AppTheme.decode("system"), .sunset)
+    }
+
+    // MARK: - Grille (1.16)
+
+    /// The brand spec's tokens, exactly.
+    func testGrilleTokensAreTheBrandSpec() {
+        let day = ThemeID.grille.palette(isNight: false)
+        XCTAssertEqual(day.ivory, 0xFFFFFF)
+        XCTAssertEqual(day.ink, 0x0A0E17)
+        XCTAssertEqual(day.inkSoft, 0x3F4756)
+        XCTAssertEqual(day.inkMute, 0x5E6676)
+        XCTAssertEqual(day.line, 0xD8DDE5)
+        XCTAssertEqual(day.sage, 0x0A0E17, "the day button is ink")
+        XCTAssertEqual(day.gold, 0xE2AE45)
+        XCTAssertEqual(day.goldDay, 0x8C6411)
+        let night = ThemeID.grille.palette(isNight: true)
+        XCTAssertEqual(night.ivory, 0x0A0E17)
+        XCTAssertEqual(night.ivory2, 0x131A28)
+        XCTAssertEqual(night.ink, 0xECEFF5)
+        XCTAssertEqual(night.inkSoft, 0xAEB6C6)
+        XCTAssertEqual(night.line, 0x252E42)
+        XCTAssertEqual(night.slotOff, 0x2A3449)
+        XCTAssertEqual(night.sage, 0xECEFF5, "the night action colour is the ink, not gold")
+        XCTAssertEqual(night.glyph(on: night.sage), 0x0A0E17)
+        XCTAssertTrue(ThemeID.grille.hasNightSet)
+    }
+
+    /// No green, no cream, no terracotta anywhere in Grille's two sets.
+    func testGrilleHasNoGreenOrWarmGround() {
+        for p in [ThemePalette.grille, .grilleNight] {
+            func rgb(_ hex: UInt32) -> (Int, Int, Int) {
+                (Int((hex >> 16) & 0xFF), Int((hex >> 8) & 0xFF), Int(hex & 0xFF))
+            }
+            for hex in [p.ivory, p.ivory2, p.ink, p.inkSoft, p.inkMute, p.sage, p.sageDeep,
+                        p.sagePositive, p.forest, p.navy, p.navySurface, p.navyText,
+                        p.terracotta, p.tintSage, p.tintGold, p.tintTerra, p.tintCoral, p.line] {
+                let (r, g, b) = rgb(hex)
+                // Green: G clearly above both R and B.
+                XCTAssertFalse(g > r + 12 && g > b + 12, "green: \(String(hex, radix: 16))")
+            }
+            // Grounds: never a warm light (cream, beige, sand).
+            for hex in [p.ivory, p.ivory2, p.navy, p.navySurface,
+                        p.tintSage, p.tintGold, p.tintTerra, p.tintCoral] {
+                let (r, _, b) = rgb(hex)
+                XCTAssertFalse(r > 200 && r > b + 6, "warm ground: \(String(hex, radix: 16))")
+            }
+        }
+    }
+
+    /// Recording is gold in Grille: the one thing its gold means.
+    func testGrilleRecordsInGold() {
+        XCTAssertEqual(ThemePalette.grille.recordFill(.recording, isNight: false), 0xE2AE45)
+        XCTAssertEqual(ThemePalette.grilleNight.recordFill(.recording, isNight: true), 0xE2AE45)
+        XCTAssertEqual(ThemePalette.standard.recordFill(.recording, isNight: false), 0xD44F45)
+        // Idle is the ink, not gold, in both modes.
+        XCTAssertEqual(ThemePalette.grilleNight.recordFill(.idle, isNight: true), 0xECEFF5)
+        XCTAssertEqual(ThemePalette.grille.recordFill(.idle, isNight: false), 0x0A0E17)
+    }
+
+    /// New installs and the old default move to Grille once; a chosen theme
+    /// stays; after the move, choosing Classic again is respected.
+    func testGrilleMigration() {
+        XCTAssertEqual(ThemeID.migratedToGrille(stored: nil, alreadyMigrated: false), .grille)
+        XCTAssertEqual(ThemeID.migratedToGrille(stored: "default", alreadyMigrated: false), .grille)
+        XCTAssertEqual(ThemeID.migratedToGrille(stored: "winter", alreadyMigrated: false), .winter)
+        XCTAssertEqual(ThemeID.migratedToGrille(stored: "sticker", alreadyMigrated: false), .sticker)
+        XCTAssertEqual(ThemeID.migratedToGrille(stored: "default", alreadyMigrated: true), .standard)
+        XCTAssertEqual(ThemeID.migratedToGrille(stored: nil, alreadyMigrated: true), .grille)
     }
 
     // MARK: - Record button

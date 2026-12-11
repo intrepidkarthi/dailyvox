@@ -93,7 +93,8 @@ enum AppTheme: String, CaseIterable, Identifiable {
     }
 
     /// GREEN ACTS. Gold is never returned here — see DS.Palette.
-    var accentColor: Color { isNight ? DS.Palette.gold : DS.Palette.sage }
+    var accentColor: Color { DVTheme(isNight: isNight).accentColor }
+    var onAccent: Color { DVTheme(isNight: isNight).onAccent }
 
     var secondaryAccent: Color { DS.Palette.terracotta }
 
@@ -200,16 +201,39 @@ struct DVTheme {
     var backgroundColor: Color { isNight ? DS.Palette.navy : DS.Palette.ivory }
     var textColor: Color { isNight ? DS.Palette.navyText : DS.Palette.ink }
     var secondaryTextColor: Color {
-        isNight ? DS.Palette.navyText.opacity(0.6) : DS.Palette.inkSoft
+        // Grille's night text2 (#AEB6C6) is its text at about 72%.
+        isNight ? DS.Palette.navyText.opacity(ThemeRuntime.isGrille ? 0.72 : 0.6) : DS.Palette.inkSoft
     }
     var cardBackgroundColor: Color { isNight ? DS.Palette.navySurface : DS.Palette.ivory2 }
 
     /// GREEN ACTS. Gold by night, because on navy there is no green that reads.
-    var accentColor: Color { isNight ? DS.Palette.gold : DS.Palette.sage }
+    /// Grille acts in its ink: blue-black by day, near-white by night; its
+    /// gold is kept for sealed, chosen and recording.
+    var accentColor: Color {
+        if ThemeRuntime.isGrille { return isNight ? DS.Palette.navyText : DS.Palette.sage }
+        return isNight ? DS.Palette.gold : DS.Palette.sage
+    }
 
     /// Gold TEXT, which differs by ground: #8A6A1F has contrast on cream,
-    /// #EDCB86 has it on navy.
-    var goldText: Color { isNight ? DS.Palette.goldNight : DS.Palette.goldDay }
+    /// #EDCB86 has it on navy. Grille keeps gold for sealed, chosen and
+    /// recording only, so its reward text is the quiet text colour; the
+    /// sealed card reads `sealGoldText`.
+    var goldText: Color { ThemeRuntime.isGrille ? secondaryTextColor : sealGoldText }
+
+    /// Gold as text, always: what a sealed time capsule says.
+    var sealGoldText: Color { isNight ? DS.Palette.goldNight : DS.Palette.goldDay }
+
+    /// A text link or a tinted word. The accent elsewhere; Grille's ink, since
+    /// its night accent is gold and gold is not for links.
+    var linkColor: Color { ThemeRuntime.isGrille ? textColor : accentColor }
+
+    /// Text or a glyph on an accent fill. White, as it always was, except in
+    /// Grille, whose night accent is near-white: there, whatever reads on it.
+    var onAccent: Color {
+        guard ThemeRuntime.isGrille else { return .white }
+        let p = ThemeRuntime.palette
+        return Color(hex: p.glyph(on: isNight ? p.navyText : p.sage))
+    }
 
     var dataColor: Color { DS.Palette.sage }
     var warmBackground: Color { backgroundColor }
@@ -219,8 +243,12 @@ struct DVTheme {
     }
     var warmSecondaryAccent: Color { DS.Palette.terracotta }
 
-    /// Recording is coral in both themes: stop has to read as stop.
-    var recordingColor: Color { DS.Palette.coral }
+    /// Recording is coral in both themes: stop has to read as stop. Grille
+    /// records in gold, the one thing its gold means.
+    var recordingColor: Color { Color(hex: ThemeRuntime.palette.recording) }
+
+    /// Hairlines and card edges.
+    var lineColor: Color { Color(hex: isNight ? ThemeRuntime.palette.skyLine : ThemeRuntime.palette.line) }
 
     /// Day and night have DIFFERENT greens — #8FBF77 has no contrast on cream.
     var successColor: Color { isNight ? DS.Palette.forest : DS.Palette.sagePositive }
@@ -249,6 +277,8 @@ final class ThemeManager: ObservableObject {
     /// stored appearance is reinterpreted: everyone upgrading lands on Default
     /// with the appearance they already had.
     private let colourThemeKey = "selectedColourTheme"
+    /// Set once the old default has been moved to Grille (1.16).
+    private let grilleMigrationKey = "migratedToGrille116"
     /// Mirrored into the App Group so the widgets can follow the theme once
     /// they get their theme pass. Nothing reads it there yet.
     private let sharedDefaults = UserDefaults(suiteName: "group.com.dailyvox.app")
@@ -273,7 +303,7 @@ final class ThemeManager: ObservableObject {
     /// (`.id` in `solynApp`) — and rebuilding while the Settings sheet is up
     /// would close it under the user's finger.
     @Published private(set) var appliedThemeID: ThemeID {
-        didSet { DVFont.nunitoWeightBoost = appliedThemeID == .sticker ? 100 : 0 }
+        didSet { DVFont.displayWeightBoost = appliedThemeID == .sticker ? 100 : 0 }
     }
 
     /// The phone's own light/dark setting, for Auto. Kept current by
@@ -285,17 +315,27 @@ final class ThemeManager: ObservableObject {
     /// different palette rather than the sky colours, so for it a change of
     /// light/dark is a change of palette too.
     var rebuildKey: String {
-        appliedThemeID == .highContrast ? "\(appliedThemeID.rawValue)-\(isNight)" : appliedThemeID.rawValue
+        appliedThemeID.hasNightSet ? "\(appliedThemeID.rawValue)-\(isNight)" : appliedThemeID.rawValue
     }
 
     private init() {
-        let saved = defaults.string(forKey: themeKey) ?? AppTheme.sunset.rawValue
+        // A new install follows the phone's light/dark setting (Grille's day
+        // and night sets, 1.16).
+        let saved = defaults.string(forKey: themeKey) ?? AppTheme.auto.rawValue
         self.selectedTheme = AppTheme.decode(saved)
-        // Only a theme this release ships; anything else is Default.
-        let colour = ThemeID.fromStored(defaults.string(forKey: colourThemeKey))
+        // Only a theme this release ships; anything else is Grille. The old
+        // default moves to Grille once (1.16); a theme someone chose stays.
+        let migrated = defaults.bool(forKey: grilleMigrationKey)
+        let colour = ThemeID.migratedToGrille(stored: defaults.string(forKey: colourThemeKey),
+                                              alreadyMigrated: migrated)
+        if !migrated {
+            defaults.set(true, forKey: grilleMigrationKey)
+            defaults.set(colour.rawValue, forKey: colourThemeKey)
+            sharedDefaults?.set(colour.rawValue, forKey: colourThemeKey)
+        }
         self.themeID = colour
         self.appliedThemeID = colour
-        DVFont.nunitoWeightBoost = colour == .sticker ? 100 : 0
+        DVFont.displayWeightBoost = colour == .sticker ? 100 : 0
     }
 
     /// Called as Settings goes away.
@@ -331,6 +371,10 @@ final class ThemeManager: ObservableObject {
     var warmSecondaryAccent: Color { palette.warmSecondaryAccent }
     var recordingColor: Color { palette.recordingColor }
     var successColor: Color { palette.successColor }
+    var lineColor: Color { palette.lineColor }
+    var linkColor: Color { palette.linkColor }
+    var onAccent: Color { palette.onAccent }
+    var sealGoldText: Color { palette.sealGoldText }
 }
 
 extension View {
