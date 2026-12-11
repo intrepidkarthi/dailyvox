@@ -14,27 +14,23 @@
   <title>AI Journaling App: Free, On-Device and Private (2026)</title>
   <meta name="description" content="DailyVox is a free AI journaling app that runs entirely on-device — voice journaling, mood insights, and a Digital Twin, with no account and no cloud.">
   <meta name="keywords" content="ai journaling app, ai journal app, best ai journal app, ai diary app, journal app with ai, on-device ai journal, free ai journaling app, private ai journal">
-  <meta name="theme-color" content="#FAF8F5">
+  <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0A0E17" media="(prefers-color-scheme: dark)">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://getdailyvox.com/ai-journaling-app">
   <meta property="og:title" content="AI Journaling App: Free, On-Device and Private">
   <meta property="og:description" content="The AI journaling app that runs on your iPhone, not in the cloud. Voice journaling, mood insights, and a private Digital Twin — free, no account.">
-  <meta property="og:image" content="https://getdailyvox.com/og-image.png?v=114">
+  <meta property="og:image" content="https://getdailyvox.com/og-image.png?v=1211">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="DailyVox, the private voice journal: “Say it out loud. Nobody else hears it.” A woman speaks into her phone beside a big yellow dial reading 42 seconds a night, above Download on the App Store and Get it on Google Play buttons. Free, no account.">
+  <meta property="og:image:alt" content="DailyVox, the free voice journal: “Say it tonight. Open it next year.” Beside the headline, the app icon’s grille of 42 slots, one per second of an entry, with a gold bar down its gap. Free, no account, on the phone.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://getdailyvox.com/og-image.png?v=114">
+  <meta name="twitter:image" content="https://getdailyvox.com/og-image.png?v=1211">
   <link rel="canonical" href="https://getdailyvox.com/ai-journaling-app">
 
   <link rel="icon" type="image/x-icon" href="/favicon.ico">
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800;900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 
   <script type="application/ld+json">
   {
@@ -81,129 +77,130 @@
   <script type="application/ld+json">
   { "@context":"https://schema.org","@type":"SoftwareApplication","name":"DailyVox","description":"Free on-device AI journaling app for iPhone — voice journaling with on-device transcription, mood insights, and a private Digital Twin. No account, no cloud.","applicationCategory":"HealthApplication","operatingSystem":"iOS 17.0+, Android 13+","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"downloadUrl":["https://apps.apple.com/app/id6760454642","https://play.google.com/store/apps/details?id=com.dailyvox.app"],"author":{"@type":"Organization","name":"DailyVox","url":"https://getdailyvox.com"} }
   </script>
-
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@500;600;700&amp;family=Funnel+Sans:ital,wght@0,400;0,500;0,600;1,400&amp;family=Reddit+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/brand.css?v=1">
   <style>
-    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
     :root {
-      --paper: #FAF8F5; --paper-2: #F2EDE8;
-      --card: #ffffff;
-      --ink: #1A1A2E;
-      --ink-dim: rgba(26,26,46,0.62); --ink-mute: rgba(26,26,46,0.42);
-      --rule: rgba(26,26,46,0.08); --rule-2: rgba(26,26,46,0.16);
-      --uv: #5B7C6B; --uv-wash: rgba(91,124,107,0.06); --bio: #D4A547;
-      --display: 'Nunito', system-ui, sans-serif;
-      --sans: 'Inter', -apple-system, system-ui, sans-serif;
-      --mono: 'DM Mono', ui-monospace, monospace;
+      --paper:var(--g-bg); --paper-2:var(--g-sunk);
+      --card:var(--g-raise);
+      --ink:var(--g-tx);
+      --ink-dim:var(--g-tx2); --ink-mute:var(--g-tx3);
+      --rule:var(--g-line); --rule-2:var(--g-line);
+      --uv:var(--g-tx); --uv-wash:var(--g-sunk); --bio:var(--g-tx);
+      --display:'Funnel Display', system-ui, sans-serif;
+      --sans:'Funnel Sans', -apple-system, system-ui, sans-serif;
+      --mono:'Reddit Mono', ui-monospace, monospace;
     }
     body {
-      font-family: var(--sans);
-      background: var(--paper); color: var(--ink);
-      line-height: 1.55; -webkit-font-smoothing: antialiased;
+      font-family:var(--sans);
+      background:var(--g-bg); color:var(--g-tx);
+      line-height:1.55; -webkit-font-smoothing:antialiased;
     }
-    a { color: inherit; text-decoration: none; }
-    .wrap { max-width: 960px; margin: 0 auto; padding: 0 28px; }
+    a { color:inherit; text-decoration:none; }
+    .wrap { max-width:960px; margin:0 auto; padding:0 28px; }
     .topbar {
-      position: sticky; top: 0; z-index: 80;
-      background: rgba(250,248,245,0.78);
-      backdrop-filter: blur(18px) saturate(150%); -webkit-backdrop-filter: blur(18px) saturate(150%);
-      border-bottom: 1px solid var(--rule);
+      position:sticky; top:0; z-index:80;
+      background:var(--g-bg);
+      backdrop-filter:none; -webkit-backdrop-filter:none;
+      border-bottom:1px solid var(--rule);
     }
-    .topbar .wrap { display: flex; align-items: center; justify-content: space-between;
-      padding: 14px 28px; gap: 20px; }
-    .logo { display: flex; align-items: center; gap: 10px; }
-    .logo-mark { width: 30px; height: 30px; border-radius: 7px;
-      background: url("/apple-touch-icon.png") center/cover;
-      box-shadow: 0 1px 2px rgba(26,26,46,0.08); }
-    .logo-text { font-family: var(--display); font-weight: 600; font-size: 17px; }
-    .nav { display: flex; gap: 4px; }
-    .nav a { padding: 8px 14px; border-radius: 6px;
-      font-family: var(--mono); font-size: 12px; font-weight: 500;
-      color: var(--ink-dim); }
-    .nav a.active { color: var(--ink); }
-    .nav a:hover { background: rgba(26,26,46,0.04); color: var(--ink); }
-    .cta-btn { background: var(--ink); color: var(--paper);
-      padding: 9px 18px; border-radius: 7px;
-      font-family: var(--mono); font-size: 12px; font-weight: 600; }
-    @media (max-width: 700px) { .nav { display: none; } }
+    .topbar .wrap { display:flex; align-items:center; justify-content:space-between;
+      padding:14px 28px; gap:20px; }
+    .logo { display:flex; align-items:center; gap:10px; }
+    .logo-mark { width:30px; height:30px; border-radius:7px;
+      background:url("/apple-touch-icon.png") center/cover;
+      box-shadow:none; }
+    .logo-text { font-family:var(--display); font-weight:600; font-size:17px; }
+    .nav { display:flex; gap:4px; }
+    .nav a { padding:8px 14px; border-radius:6px;
+      font-family:var(--mono); font-size:12px; font-weight:500;
+      color:var(--ink-dim); }
+    .nav a.active { color:var(--g-tx); }
+    .nav a:hover { background:var(--g-sunk); color:var(--g-tx); }
+    .cta-btn { background:var(--g-btn); color:var(--g-btn-tx);
+      padding:9px 18px; border-radius:7px;
+      font-family:var(--mono); font-size:12px; font-weight:600; }
+    @media (max-width: 700px) { .nav { display:none; } }
 
-    .hero { padding: 72px 0 36px; position: relative; }
-    .hero::before { content: ''; position: absolute; inset: 0;
-      background: radial-gradient(circle at 80% 30%, rgba(91,124,107,0.04) 0%, transparent 40%);
-      pointer-events: none; }
-    .hero .marker { font-family: var(--mono); font-size: 11px; font-weight: 600;
-      letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-mute); margin-bottom: 18px; }
-    .hero .marker .diamond { color: var(--uv); margin-right: 8px; }
-    .hero h1 { font-family: var(--display);
-      font-size: clamp(40px, 5.6vw, 66px); font-weight: 600; line-height: 1.06;
-      letter-spacing: -0.035em; margin-bottom: 22px; }
-    .hero h1 em { font-style: italic; color: var(--uv); }
-    .hero .lede { font-size: 18px; line-height: 1.5; color: var(--ink-dim); max-width: 660px; }
-    .hero .lede strong { color: var(--ink); }
+    .hero { padding:72px 0 36px; position:relative; }
+    .hero::before { content:''; position:absolute; inset:0;
+      background:var(--g-sunk);
+      pointer-events:none; }
+    .hero .marker { font-family:var(--mono); font-size:11px; font-weight:600;
+      letter-spacing:0; text-transform:none; color:var(--ink-mute); margin-bottom:18px; }
+    .hero .marker .diamond { color:var(--g-tx); margin-right:8px; }
+    .hero h1 { font-family:var(--display);
+      font-size:clamp(40px, 5.6vw, 66px); font-weight:600; line-height:1.06;
+      letter-spacing:-0.035em; margin-bottom:22px; }
+    .hero h1 em { font-style:italic; color:var(--g-tx); }
+    .hero .lede { font-size:18px; line-height:1.5; color:var(--ink-dim); max-width:660px; }
+    .hero .lede strong { color:var(--g-tx); }
 
     .answer-box {
-      margin: 26px 0 8px; padding: 22px 26px;
-      background: var(--card); border: 1px solid var(--rule-2);
-      border-left: 3px solid var(--uv); border-radius: 10px;
-      font-size: 18px; line-height: 1.55; color: var(--ink);
-      max-width: 720px;
+      margin:26px 0 8px; padding:22px 26px;
+      background:var(--g-raise); border:1px solid var(--rule-2);
+      border-left:3px solid var(--g-tx); border-radius:10px;
+      font-size:18px; line-height:1.55; color:var(--g-tx);
+      max-width:720px;
     }
-    .answer-box strong { font-weight: 700; }
+    .answer-box strong { font-weight:700; }
 
-    .content { padding: 40px 0 64px; }
+    .content { padding:40px 0 64px; }
     .content h2 {
-      font-family: var(--display);
-      font-size: 28px; font-weight: 600; letter-spacing: -0.018em;
-      margin: 44px 0 14px;
-      position: relative; padding-left: 18px;
+      font-family:var(--display);
+      font-size:28px; font-weight:600; letter-spacing:-0.018em;
+      margin:44px 0 14px;
+      position:relative; padding-left:18px;
     }
     .content h2::before {
-      content: '◆'; position: absolute; left: 0; top: 12px;
-      color: var(--uv); font-size: 10px;
+      content:'◆'; position:absolute; left:0; top:12px;
+      color:var(--g-tx); font-size:10px;
     }
     .content h3 {
-      font-family: var(--display);
-      font-size: 19px; font-weight: 600;
-      margin: 28px 0 8px;
+      font-family:var(--display);
+      font-size:19px; font-weight:600;
+      margin:28px 0 8px;
     }
-    .content p { margin-bottom: 14px; color: var(--ink-dim); }
-    .content p strong { color: var(--ink); font-weight: 600; }
-    .content ul, .content ol { margin: 0 0 16px 24px; }
-    .content li { margin-bottom: 8px; color: var(--ink-dim); }
-    .content li strong { color: var(--ink); }
-    .content a { color: var(--uv); text-decoration: underline;
-      text-decoration-thickness: 1px; text-underline-offset: 2px; }
-    .content table { width: 100%; border-collapse: collapse; margin: 20px 0;
-      font-size: 14px; }
-    .content th, .content td { padding: 12px 16px; text-align: left;
-      border-bottom: 1px solid var(--rule); vertical-align: top; }
-    .content th { font-family: var(--mono); font-size: 11px;
-      letter-spacing: 0.08em; text-transform: uppercase;
-      color: var(--ink-mute); font-weight: 600; }
-    .content td { color: var(--ink-dim); }
-    .content td strong { color: var(--ink); font-weight: 600; }
-    .content .yes { color: var(--uv); font-weight: 700; }
+    .content p { margin-bottom:14px; color:var(--ink-dim); }
+    .content p strong { color:var(--g-tx); font-weight:600; }
+    .content ul, .content ol { margin:0 0 16px 24px; }
+    .content li { margin-bottom:8px; color:var(--ink-dim); }
+    .content li strong { color:var(--g-tx); }
+    .content a { color:var(--g-tx); text-decoration:underline;
+      text-decoration-thickness:1px; text-underline-offset:2px; }
+    .content table { width:100%; border-collapse:collapse; margin:20px 0;
+      font-size:14px; }
+    .content th, .content td { padding:12px 16px; text-align:left;
+      border-bottom:1px solid var(--rule); vertical-align:top; }
+    .content th { font-family:var(--mono); font-size:11px;
+      letter-spacing:0; text-transform:none;
+      color:var(--ink-mute); font-weight:600; }
+    .content td { color:var(--ink-dim); }
+    .content td strong { color:var(--g-tx); font-weight:600; }
+    .content .yes { color:var(--g-tx); font-weight:700; }
 
-    .faq-q { font-family: var(--display); font-size: 18px; font-weight: 600;
-      color: var(--ink); margin: 24px 0 6px; }
+    .faq-q { font-family:var(--display); font-size:18px; font-weight:600;
+      color:var(--g-tx); margin:24px 0 6px; }
 
-    .cta-card { margin: 56px 0 24px; padding: 36px 40px;
-      background: var(--ink); color: var(--paper); border-radius: 12px; }
-    .cta-card h3 { font-family: var(--display); font-size: 24px; font-weight: 600;
-      margin-bottom: 10px; color: var(--paper); }
-    .cta-card p { color: rgba(250,248,245,0.7); margin-bottom: 22px; }
-    .cta-card a { display: inline-block; padding: 12px 22px;
-      background: var(--paper); color: var(--ink); border-radius: 7px;
-      font-family: var(--mono); font-size: 13px; font-weight: 600; text-decoration: none; }
-    .cta-card a:hover { background: var(--bio); }
+    .cta-card { margin:56px 0 24px; padding:36px 40px;
+      background:var(--g-btn); color:var(--g-btn-tx); border-radius:12px; }
+    .cta-card h3 { font-family:var(--display); font-size:24px; font-weight:600;
+      margin-bottom:10px; color:var(--g-btn-tx); }
+    .cta-card p { color:var(--g-inv-tx2); margin-bottom:22px; }
+    .cta-card a { display:inline-block; padding:12px 22px;
+      background:var(--g-bg); color:var(--g-tx); border-radius:7px;
+      font-family:var(--mono); font-size:13px; font-weight:600; text-decoration:none; }
+    .cta-card a:hover { background:var(--g-sunk); }
 
-    .footer { padding: 48px 0; border-top: 1px solid var(--rule); background: var(--paper-2); }
-    .footer .wrap { display: flex; flex-direction: column; gap: 18px; }
-    .footer-row { display: flex; justify-content: space-between; align-items: center;
-      flex-wrap: wrap; gap: 18px; }
-    .footer-links { display: flex; gap: 22px; flex-wrap: wrap; }
-    .footer-links a { font-family: var(--mono); font-size: 12px; color: var(--ink-dim); }
-    .footer-links a:hover { color: var(--ink); }
-    .footer-copy { font-family: var(--mono); font-size: 11px; color: var(--ink-mute); }
+    .footer { padding:48px 0; border-top:1px solid var(--rule); background:var(--g-sunk); }
+    .footer .wrap { display:flex; flex-direction:column; gap:18px; }
+    .footer-row { display:flex; justify-content:space-between; align-items:center;
+      flex-wrap:wrap; gap:18px; }
+    .footer-links { display:flex; gap:22px; flex-wrap:wrap; }
+    .footer-links a { font-family:var(--mono); font-size:12px; color:var(--ink-dim); }
+    .footer-links a:hover { color:var(--g-tx); }
+    .footer-copy { font-family:var(--mono); font-size:11px; color:var(--ink-mute); }
   
 /* ── Shared site footer ────────────────────────────────────────────────────
    Eleven different footers existed across eighteen pages — three class names,
@@ -211,31 +208,34 @@
    demo entirely. This is the one footer, namespaced dv-f- so it cannot collide
    with whatever each page already defines, and using each page's own custom
    properties with hard fallbacks so it inherits the local palette. */
-.dv-footer{background:var(--paper-2,#F2EDE8);border-top:1px solid var(--rule,rgba(26,26,46,.09));
+.dv-footer{background:var(--g-sunk);border-top:1px solid var(--rule,var(--g-line));
   margin-top:0;padding:clamp(38px,6vh,62px) 0 clamp(22px,3vh,32px);
-  font-family:var(--sans,'Inter',system-ui,sans-serif);color:var(--ink,#1A1A2E)}
+  font-family:var(--sans,'Funnel Sans',system-ui,sans-serif);color:var(--g-tx)}
 .dv-f-wrap{width:min(1180px,calc(100% - 2*clamp(18px,4vw,48px)));margin-inline:auto}
 .dv-f-grid{display:grid;grid-template-columns:1.5fr repeat(4,1fr);gap:clamp(20px,3vw,40px)}
 .dv-f-brand p{margin:12px 0 0;font-size:14px;line-height:1.55;max-width:30ch;
-  color:var(--ink-mute,#5C6A64)}
+  color:var(--ink-mute,var(--g-tx3))}
 .dv-f-mark{display:inline-flex;align-items:center;gap:9px;text-decoration:none;
-  font:800 19px/1 var(--display,'Nunito',system-ui,sans-serif);color:var(--ink,#1A1A2E)}
+  font:800 19px/1 var(--display,'Funnel Display',system-ui,sans-serif);color:var(--g-tx)}
 .dv-f-mark img{border-radius:7px;display:block}
 .dv-f-col{display:flex;flex-direction:column;gap:9px}
-.dv-f-col h4{margin:0 0 4px;font:600 10.5px/1 var(--mono,'DM Mono',ui-monospace,monospace);
-  letter-spacing:.13em;text-transform:uppercase;color:var(--ink-mute,#5C6A64)}
+.dv-f-col h4{margin:0 0 4px;font:600 10.5px/1 var(--mono,'Reddit Mono',ui-monospace,monospace);
+  letter-spacing:0;text-transform:none;color:var(--ink-mute,var(--g-tx3))}
 .dv-f-col a{font-size:14px;line-height:1.45;text-decoration:none;
-  color:var(--ink-dim,rgba(26,26,46,.72))}
-.dv-f-col a:hover{color:var(--uv-text,#3F5A4D);text-decoration:underline}
+  color:var(--ink-dim,var(--g-tx2))}
+.dv-f-col a:hover{color:var(--g-tx);text-decoration:underline}
 .dv-f-base{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
   margin-top:clamp(26px,4vh,44px);padding-top:18px;
-  border-top:1px solid var(--rule,rgba(26,26,46,.09));
-  font:500 12.5px/1.5 var(--mono,'DM Mono',ui-monospace,monospace);
-  color:var(--ink-mute,#5C6A64)}
+  border-top:1px solid var(--rule,var(--g-line));
+  font:500 12.5px/1.5 var(--mono,'Reddit Mono',ui-monospace,monospace);
+  color:var(--ink-mute,var(--g-tx3))}
 .dv-f-base a{color:inherit}
 @media (max-width:900px){.dv-f-grid{grid-template-columns:1fr 1fr;gap:26px}
   .dv-f-brand{grid-column:1 / -1}}
 @media (max-width:520px){.dv-f-grid{grid-template-columns:1fr}}
+
+/* g-gutter: keep a side gutter on phones (.content/.hero padding shorthands reset it) */
+.wrap{padding-left:clamp(16px,4vw,28px)!important;padding-right:clamp(16px,4vw,28px)!important}
 </style>
 </head>
 <body>
