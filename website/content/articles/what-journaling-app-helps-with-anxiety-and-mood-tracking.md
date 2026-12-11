@@ -67,6 +67,8 @@ Related reading: [An AI Mood App Should Predict Tomorrow, Not Just Log Today](/b
 
 Related reading: [How to Start Voice Journaling: A Complete Beginner's Guide (2026)](/blog/how-to-start-voice-journaling).
 
+Related reading: [Journal apps that notice when your mood is trending down](/blog/journal-app-that-notices-low-mood).
+
 ## Frequently Asked Questions
 
 ### Does journaling actually help with anxiety?
