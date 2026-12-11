@@ -18,15 +18,25 @@ struct ResurfaceSnapshot: Equatable {
     var weekAgo: Resurfaced?
     var onThisDay: [Resurfaced] = []
     var recap: WeeklyRecap?
+    /// Time capsules that opened recently (1.16), newest first.
+    var capsules: [Resurfaced] = []
 
     static let empty = ResurfaceSnapshot()
 
     /// At most this many "on this day" cards, nearest first. Today is a
     /// screen for speaking; the past gets a corner of it, not the page.
     static let onThisDayLimit = 2
+    /// At most this many opened capsules at once.
+    static let capsuleLimit = 2
 
     static func make(from entries: [PastEntry], now: Date,
-                     calendar: Calendar = .current) -> ResurfaceSnapshot {
+                     calendar: Calendar = .current,
+                     readCapsules: Set<UUID> = []) -> ResurfaceSnapshot {
+        let capsules = Array(Resurfacing.openedCapsules(in: entries, now: now, read: readCapsules,
+                                                        calendar: calendar).prefix(capsuleLimit))
+        let capsuleIDs = Set(capsules.map(\.entryID))
+        // An opened capsule shows as itself, never again as "a week ago".
+        let entries = entries.filter { !capsuleIDs.contains($0.id) }
         let weekAgo = Resurfacing.weekAgo(in: entries, now: now, calendar: calendar)
         let onThisDay = Resurfacing.onThisDay(in: entries, now: now, calendar: calendar)
             .filter { $0.entryID != weekAgo?.entryID }
@@ -35,7 +45,8 @@ struct ResurfaceSnapshot: Equatable {
             Resurfacing.recap(of: entries, week: $0, calendar: calendar,
                               candidates: Resurfacing.engineCandidates)
         }
-        return ResurfaceSnapshot(weekAgo: weekAgo, onThisDay: Array(onThisDay), recap: recap)
+        return ResurfaceSnapshot(weekAgo: weekAgo, onThisDay: Array(onThisDay), recap: recap,
+                                 capsules: capsules)
     }
 }
 
@@ -74,6 +85,10 @@ extension Resurfaced {
         case .fromWeek:
             return String(localized: "From your week",
                           comment: "Label above the one verbatim line quoted in the weekly recap.")
+        case .capsule:
+            let recorded = LocaleFormat.date(date, template: LocaleFormat.monthDayYear)
+            return String(localized: "A message from you, recorded \(recorded)",
+                          comment: "Time capsule: notification title on the day a sealed entry opens. The placeholder is the date it was recorded, already written out for the locale. About 45 characters.")
         }
     }
 }
@@ -128,6 +143,7 @@ struct PastLineCard: View {
         switch item.kind {
         case .daysAgo, .fromWeek: return "clock.arrow.circlepath"
         case .monthsAgo, .yearsAgo: return "calendar"
+        case .capsule: return "envelope.open"
         }
     }
 }
@@ -141,6 +157,10 @@ struct WeeklyRecapCard: View {
     let title: String
     /// Where the quoted line's entry is looked up to open it.
     let entries: FetchedResults<DiaryEntry>
+    /// The short form, for a Today screen without room for the whole card:
+    /// the title, the week and the count. The name and the quote are in
+    /// Insights' recap.
+    var compact: Bool = false
     @Environment(\.dvTheme) private var theme
 
     var body: some View {
@@ -164,14 +184,14 @@ struct WeeklyRecapCard: View {
                 .foregroundColor(theme.textColor)
                 .fixedSize(horizontal: false, vertical: true)
 
-            if let mention = recap.topMention {
+            if !compact, let mention = recap.topMention {
                 Text("You mentioned \(mention.name) ^[\(mention.count) time](inflect: true).")
                     .font(.dv(.subheadline, design: .rounded, weight: .semibold))
                     .foregroundColor(theme.textColor.opacity(0.85))
                     .fixedSize(horizontal: false, vertical: true)
             }
 
-            if let line = recap.line {
+            if !compact, let line = recap.line {
                 ResurfacedEntryLink(entryID: line.entryID, entries: entries) {
                     quote(line)
                 }

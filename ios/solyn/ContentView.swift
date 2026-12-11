@@ -225,7 +225,7 @@ struct DailyVoxTabBar: View {
     private func tab(_ d: Destination) -> some View {
         let active = d == current
         let fg: Color = active
-            ? (night ? DS.Palette.navy : Color.white)
+            ? (ThemeRuntime.isGrille ? DVTheme(isNight: night).onAccent : (night ? DS.Palette.navy : Color.white))
             : (night ? DS.Palette.navyText.opacity(0.6) : theme.secondaryTextColor)
 
         Button {
@@ -248,7 +248,7 @@ struct DailyVoxTabBar: View {
                 .frame(maxWidth: .infinity, minHeight: Self.tabMinHeight)
                 .background(
                     RoundedRectangle(cornerRadius: 17, style: .continuous)
-                        .fill(active ? (night ? DS.Palette.gold : theme.accentColor) : Color.clear)
+                        .fill(active ? (ThemeRuntime.isGrille ? DVTheme(isNight: night).accentColor : (night ? DS.Palette.gold : theme.accentColor)) : Color.clear)
                 )
                 // Without this the transparent part of an inactive tab is not
                 // hit-testable, so three of the four tabs only responded on the
@@ -270,7 +270,13 @@ struct DailyVoxTabBar: View {
     @ViewBuilder
     private var container: some View {
         let shape = RoundedRectangle(cornerRadius: 22, style: .continuous)
-        if #available(iOS 26.0, *) {
+        if ThemeRuntime.isGrille {
+            // Grille: flat. The raised surface and a hairline, no glass, no
+            // shadow.
+            shape
+                .fill(night ? DS.Palette.navySurface : Color.white)
+                .overlay(shape.stroke(ThemeManager.shared.lineColor, lineWidth: 1))
+        } else if #available(iOS 26.0, *) {
             shape
                 // An opaque base UNDER the glass. At .72 tint alone the journal
                 // scrolled visibly through the bar and collided with the labels
@@ -315,15 +321,10 @@ struct StatusBarScrim: View {
     var body: some View {
         GeometryReader { geo in
             let inset = geo.safeAreaInsets.top
-            LinearGradient(
-                colors: [
-                    theme.backgroundColor,
-                    theme.backgroundColor,
-                    theme.backgroundColor.opacity(0),
-                ],
-                startPoint: .top, endPoint: .bottom
-            )
-            .frame(height: inset + 10)
+            // Flat: the page's own colour behind the clock, with a hard edge
+            // at the bottom of the status bar. It was a fade (a gradient).
+            theme.backgroundColor
+            .frame(height: inset)
             .frame(maxHeight: .infinity, alignment: .top)
             .ignoresSafeArea(edges: .top)
             .allowsHitTesting(false)

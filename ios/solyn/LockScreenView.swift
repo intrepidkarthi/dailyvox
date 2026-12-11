@@ -35,7 +35,7 @@ struct LockScreenView: View {
                                height: horizontalSizeClass == .regular ? 132 : 112)
                     Image(systemName: "lock.shield.fill")
                         .font(.dv(size: horizontalSizeClass == .regular ? 56 : 46, weight: .semibold))
-                        .foregroundColor(theme.accentColor)
+                        .foregroundColor(theme.linkColor)
                 }
 
                 VStack(spacing: DS.Space.xs) {

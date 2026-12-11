@@ -70,7 +70,7 @@ struct PilotInviteCard: View {
                     } label: {
                         Text("Learn more")
                             .font(.dv(.subheadline, weight: .semibold))
-                            .foregroundColor(.white)
+                            .foregroundColor(themeManager.onAccent)
                             .padding(.horizontal, 16)
                             .padding(.vertical, 8)
                             .background(Capsule().fill(themeManager.accentColor))

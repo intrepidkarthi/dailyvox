@@ -179,7 +179,7 @@ struct TimelineView: View {
                     Text(label)
                         .font(.dv(size: 12, weight: .bold, design: .rounded))
                 }
-                .foregroundColor(.white)
+                .foregroundColor(DS.Palette.onSage)
                 .padding(.horizontal, 12)
                 .padding(.vertical, 7)
                 .background(Capsule().fill(DS.Palette.sage))
@@ -326,14 +326,7 @@ struct TimelineView: View {
                     // their place on a journal this long, but as a divider you
                     // scan past — not a second title competing with "Journal"
                     // and a per-month word count nobody asked for.
-                    Section(header:
-                            Text(sectionTitle(for: key).uppercased())
-                                .font(.dv(size: 10, weight: .semibold, design: .monospaced))
-                                .tracking(1.3)
-                                .foregroundColor(theme.secondaryTextColor)
-                                .textCase(nil)
-                                .padding(.top, DS.Space.xs)
-                        ) {
+                    Section(header: monthHeader(sectionTitle(for: key))) {
                             ForEach(sectionEntries) { entry in
                                 // ZStack + opacity-0 link rather than a plain
                                 // NavigationLink: in a List a NavigationLink
@@ -347,13 +340,18 @@ struct TimelineView: View {
                                     } label: { EmptyView() }
                                         .opacity(0)
 
-                                    EntryRowView(
-                                        entry: entry,
-                                        searchText: searchText,
-                                        dateString: entryDateString(entry)
-                                    )
+                                    if entry.isSealed {
+                                        SealedEntryRow(entry: entry)
+                                    } else {
+                                        EntryRowView(
+                                            entry: entry,
+                                            searchText: searchText,
+                                            dateString: entryDateString(entry)
+                                        )
+                                    }
                                 }
                                 .listRowSeparator(.hidden)
+                                .grilleRowBackground()
                             }
                             .onDelete { indexSet in
                                 delete(entries: sectionEntries, at: indexSet)
@@ -410,7 +408,7 @@ struct TimelineView: View {
                 // demonstrating nothing.
                 let known = DigitalTwinEngine.shared.knowledgeGraph
                     .topNodes(ofType: .person, limit: 40).map(\.label)
-                screenshotEntry = entries.max {
+                screenshotEntry = entries.readable().max {
                     EntityMatch.present(known, in: $0.text ?? "").count
                         < EntityMatch.present(known, in: $1.text ?? "").count
                 } ?? entries.first
@@ -821,7 +819,7 @@ struct TimelineView: View {
                         Text("Search by meaning instead")
                     }
                     .font(.dv(size: 14, weight: .semibold, design: .rounded))
-                    .foregroundColor(theme.accentColor)
+                    .foregroundColor(theme.linkColor)
                     .padding(.horizontal, 16)
                     .frame(minHeight: 44)
                     .contentShape(Rectangle())
@@ -895,6 +893,14 @@ struct TimelineView: View {
     private var filteredEntries: [DiaryEntry] {
         entries.filter { entry in
             guard let entryDate = entry.date else { return false }
+
+            // A sealed time capsule is a locked card in the plain list and
+            // nothing more: no search, filter or star ever reads it.
+            if entry.isSealed {
+                return searchText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+                    && journalFilter == .all && !showStarredOnly && selectedMoodFilter == nil
+                    && startDate == nil && endDate == nil
+            }
             
             // B3's chips first — they are the coarse cut.
             if !matchesJournalFilter(entry) { return false }
@@ -958,6 +964,29 @@ struct TimelineView: View {
                 if lhs.key.year != rhs.key.year { return lhs.key.year > rhs.key.year }
                 return lhs.key.month > rhs.key.month
             }
+    }
+
+    /// The month divider. Grille: the grille's one 4+2 row and the month in
+    /// mono, no capitals. Other themes: the quiet tracked mono rule.
+    @ViewBuilder
+    private func monthHeader(_ title: String) -> some View {
+        if ThemeRuntime.isGrille {
+            HStack(spacing: 10) {
+                GrilleRow(width: 24, colour: theme.textColor)
+                Text(title)
+                    .font(.dv(size: 12.5, design: .monospaced))
+                    .foregroundColor(theme.secondaryTextColor)
+                    .textCase(nil)
+            }
+            .padding(.top, DS.Space.xs)
+        } else {
+            Text(title.uppercased())
+                .font(.dv(size: 10, weight: .semibold, design: .monospaced))
+                .tracking(1.3)
+                .foregroundColor(theme.secondaryTextColor)
+                .textCase(nil)
+                .padding(.top, DS.Space.xs)
+        }
     }
 
     private func sectionTitle(for key: SectionKey) -> String {
@@ -1052,7 +1081,8 @@ struct EntryRowView: View {
             parts.append(String(localized: "\(String(wordCount)) WORDS",
                                 comment: "Journal row meta line, upper case: the entry's word count, as in 'TODAY · 2M 05 · 58 WORDS'. The placeholder is the count (1 or more). About 10 characters."))
         }
-        return parts.joined(separator: " \u{00B7} ")
+        // Grille separates mono meta with spaces, not middle dots.
+        return parts.joined(separator: ThemeRuntime.isGrille ? "   " : " \u{00B7} ")
     }
 
     private var relativeDay: String {

@@ -17,6 +17,9 @@ import SwiftUI
 /// app — `ivory`/`light` land on `.day`, `dark` on `.night`, `system` on the
 /// closest thing we now have to it, which is Sunset.
 enum AppTheme: String, CaseIterable, Identifiable {
+    /// Follows the phone's own light/dark setting. "Auto" rather than the old
+    /// "system" raw value, which still decodes to Sunset as it always has.
+    case auto = "Auto"
     case day = "Day"
     case night = "Night"
     case sunset = "Sunset"
@@ -27,25 +30,46 @@ enum AppTheme: String, CaseIterable, Identifiable {
     /// and must never be localized.
     var displayName: String {
         switch self {
+        case .auto: return String(localized: "appearance.mode.auto", defaultValue: "Auto", comment: "Settings > Appearance: name of the mode that follows the phone's own light/dark setting. One short word; it shares a segmented control with Light, Dark and Sunset.")
         case .day: return String(localized: "Day", comment: "Settings > Appearance: name of the light theme, under its swatch. One word, about 8 characters.")
         case .night: return String(localized: "Night", comment: "Settings > Appearance: name of the dark theme, under its swatch. One word, about 8 characters.")
         case .sunset: return String(localized: "Sunset", comment: "Settings > Appearance: name of the warm theme, under its swatch. One word, about 8 characters.")
         }
     }
 
-    /// Only the three current cases are offered in Settings.
-    static var allCases: [AppTheme] { [.day, .night, .sunset] }
+    static var allCases: [AppTheme] { [.auto, .day, .night, .sunset] }
 
     static func decode(_ raw: String) -> AppTheme {
         switch raw {
+        case "Auto": return .auto  // i18n-ignore: stored theme identifiers
         case "Day", "Ivory", "Light": return .day  // i18n-ignore: stored theme identifiers
         case "Night", "Dark": return .night  // i18n-ignore: stored theme identifiers
         default: return .sunset
         }
     }
 
+    /// What the mode control says. Stored values stay Day/Night.
+    var label: String {
+        switch self {
+        case .auto: return String(localized: "appearance.mode.auto", defaultValue: "Auto", comment: "Settings > Appearance: name of the mode that follows the phone's own light/dark setting. One short word; it shares a segmented control with Light, Dark and Sunset.")
+        case .day: return String(localized: "appearance.mode.light", defaultValue: "Light", comment: "Settings > Appearance: segmented control, the always-light mode. One short word; it shares the control with Auto, Dark and Sunset.")
+        case .night: return String(localized: "appearance.mode.dark", defaultValue: "Dark", comment: "Settings > Appearance: segmented control, the always-dark mode. One short word; it shares the control with Auto, Light and Sunset.")
+        case .sunset: return String(localized: "appearance.mode.sunset", defaultValue: "Sunset", comment: "Settings > Appearance: segmented control, the mode that is light by day and dark after sunset. One short word; it shares the control with Auto, Light and Dark.")
+        }
+    }
+
+    var explanation: String {
+        switch self {
+        case .auto: return String(localized: "Follows your iPhone's light and dark setting.", comment: "Settings > Appearance: one line under the light/dark control when Auto is chosen.")
+        case .day: return String(localized: "Always light.", comment: "Settings > Appearance: one line under the light/dark control when Light is chosen.")
+        case .night: return String(localized: "Always dark.", comment: "Settings > Appearance: one line under the light/dark control when Dark is chosen.")
+        case .sunset: return String(localized: "Light by day, dark after sunset where you are.", comment: "Settings > Appearance: one line under the light/dark control when Sunset is chosen.")
+        }
+    }
+
     var icon: String {
         switch self {
+        case .auto: return "iphone"
         case .day: return "sun.max"
         case .night: return "moon.stars"
         case .sunset: return "circle.lefthalf.filled"
@@ -56,16 +80,21 @@ enum AppTheme: String, CaseIterable, Identifiable {
     /// the evening arrives, not on next launch.
     var isNight: Bool {
         switch self {
+        case .auto: return ThemeManager.shared.systemIsDark
         case .day: return false
         case .night: return true
         case .sunset: return SolarClock.isAfterSunset()
         }
     }
 
-    var colorScheme: ColorScheme? { isNight ? .dark : .light }
+    /// Auto hands the decision back to the system.
+    var colorScheme: ColorScheme? {
+        self == .auto ? nil : (isNight ? .dark : .light)
+    }
 
     /// GREEN ACTS. Gold is never returned here — see DS.Palette.
-    var accentColor: Color { isNight ? DS.Palette.gold : DS.Palette.sage }
+    var accentColor: Color { DVTheme(isNight: isNight).accentColor }
+    var onAccent: Color { DVTheme(isNight: isNight).onAccent }
 
     var secondaryAccent: Color { DS.Palette.terracotta }
 
@@ -172,16 +201,39 @@ struct DVTheme {
     var backgroundColor: Color { isNight ? DS.Palette.navy : DS.Palette.ivory }
     var textColor: Color { isNight ? DS.Palette.navyText : DS.Palette.ink }
     var secondaryTextColor: Color {
-        isNight ? DS.Palette.navyText.opacity(0.6) : DS.Palette.inkSoft
+        // Grille's night text2 (#AEB6C6) is its text at about 72%.
+        isNight ? DS.Palette.navyText.opacity(ThemeRuntime.isGrille ? 0.72 : 0.6) : DS.Palette.inkSoft
     }
     var cardBackgroundColor: Color { isNight ? DS.Palette.navySurface : DS.Palette.ivory2 }
 
     /// GREEN ACTS. Gold by night, because on navy there is no green that reads.
-    var accentColor: Color { isNight ? DS.Palette.gold : DS.Palette.sage }
+    /// Grille acts in its ink: blue-black by day, near-white by night; its
+    /// gold is kept for sealed, chosen and recording.
+    var accentColor: Color {
+        if ThemeRuntime.isGrille { return isNight ? DS.Palette.navyText : DS.Palette.sage }
+        return isNight ? DS.Palette.gold : DS.Palette.sage
+    }
 
     /// Gold TEXT, which differs by ground: #8A6A1F has contrast on cream,
-    /// #EDCB86 has it on navy.
-    var goldText: Color { isNight ? DS.Palette.goldNight : DS.Palette.goldDay }
+    /// #EDCB86 has it on navy. Grille keeps gold for sealed, chosen and
+    /// recording only, so its reward text is the quiet text colour; the
+    /// sealed card reads `sealGoldText`.
+    var goldText: Color { ThemeRuntime.isGrille ? secondaryTextColor : sealGoldText }
+
+    /// Gold as text, always: what a sealed time capsule says.
+    var sealGoldText: Color { isNight ? DS.Palette.goldNight : DS.Palette.goldDay }
+
+    /// A text link or a tinted word. The accent elsewhere; Grille's ink, since
+    /// its night accent is gold and gold is not for links.
+    var linkColor: Color { ThemeRuntime.isGrille ? textColor : accentColor }
+
+    /// Text or a glyph on an accent fill. White, as it always was, except in
+    /// Grille, whose night accent is near-white: there, whatever reads on it.
+    var onAccent: Color {
+        guard ThemeRuntime.isGrille else { return .white }
+        let p = ThemeRuntime.palette
+        return Color(hex: p.glyph(on: isNight ? p.navyText : p.sage))
+    }
 
     var dataColor: Color { DS.Palette.sage }
     var warmBackground: Color { backgroundColor }
@@ -191,8 +243,12 @@ struct DVTheme {
     }
     var warmSecondaryAccent: Color { DS.Palette.terracotta }
 
-    /// Recording is coral in both themes: stop has to read as stop.
-    var recordingColor: Color { DS.Palette.coral }
+    /// Recording is coral in both themes: stop has to read as stop. Grille
+    /// records in gold, the one thing its gold means.
+    var recordingColor: Color { Color(hex: ThemeRuntime.palette.recording) }
+
+    /// Hairlines and card edges.
+    var lineColor: Color { Color(hex: isNight ? ThemeRuntime.palette.skyLine : ThemeRuntime.palette.line) }
 
     /// Day and night have DIFFERENT greens — #8FBF77 has no contrast on cream.
     var successColor: Color { isNight ? DS.Palette.forest : DS.Palette.sagePositive }
@@ -217,6 +273,15 @@ final class ThemeManager: ObservableObject {
 
     private let defaults = UserDefaults.standard
     private let themeKey = "selectedTheme"
+    /// The colour theme, separate from Day/Night/Sunset. A new key, so nobody's
+    /// stored appearance is reinterpreted: everyone upgrading lands on Default
+    /// with the appearance they already had.
+    private let colourThemeKey = "selectedColourTheme"
+    /// Set once the old default has been moved to Grille (1.16).
+    private let grilleMigrationKey = "migratedToGrille116"
+    /// Mirrored into the App Group so the widgets can follow the theme once
+    /// they get their theme pass. Nothing reads it there yet.
+    private let sharedDefaults = UserDefaults(suiteName: "group.com.dailyvox.app")
 
     @Published var selectedTheme: AppTheme {
         didSet {
@@ -224,9 +289,59 @@ final class ThemeManager: ObservableObject {
         }
     }
 
+    /// What the picker shows as chosen.
+    @Published var themeID: ThemeID {
+        didSet {
+            defaults.set(themeID.rawValue, forKey: colourThemeKey)
+            sharedDefaults?.set(themeID.rawValue, forKey: colourThemeKey)
+        }
+    }
+
+    /// What the app is actually drawn in. It catches up with `themeID` when
+    /// Settings closes: `DS.Palette` is read in hundreds of places that SwiftUI
+    /// does not know depend on it, so the root view is rebuilt on this value
+    /// (`.id` in `solynApp`) — and rebuilding while the Settings sheet is up
+    /// would close it under the user's finger.
+    @Published private(set) var appliedThemeID: ThemeID {
+        didSet { DVFont.displayWeightBoost = appliedThemeID == .sticker ? 100 : 0 }
+    }
+
+    /// The phone's own light/dark setting, for Auto. Kept current by
+    /// `SystemAppearanceReader` at the app root, so flipping the system switch
+    /// with the app open re-themes it.
+    @Published var systemIsDark: Bool = UIScreen.main.traitCollection.userInterfaceStyle == .dark
+
+    /// What the root view is rebuilt on. High contrast's night set is a
+    /// different palette rather than the sky colours, so for it a change of
+    /// light/dark is a change of palette too.
+    var rebuildKey: String {
+        appliedThemeID.hasNightSet ? "\(appliedThemeID.rawValue)-\(isNight)" : appliedThemeID.rawValue
+    }
+
     private init() {
-        let saved = defaults.string(forKey: themeKey) ?? AppTheme.sunset.rawValue
+        // A new install follows the phone's light/dark setting (Grille's day
+        // and night sets, 1.16).
+        let saved = defaults.string(forKey: themeKey) ?? AppTheme.auto.rawValue
         self.selectedTheme = AppTheme.decode(saved)
+        // Only a theme this release ships; anything else is Grille. The old
+        // default moves to Grille once (1.16); a theme someone chose stays.
+        let migrated = defaults.bool(forKey: grilleMigrationKey)
+        let colour = ThemeID.migratedToGrille(stored: defaults.string(forKey: colourThemeKey),
+                                              alreadyMigrated: migrated)
+        if !migrated {
+            defaults.set(true, forKey: grilleMigrationKey)
+            defaults.set(colour.rawValue, forKey: colourThemeKey)
+            sharedDefaults?.set(colour.rawValue, forKey: colourThemeKey)
+        }
+        self.themeID = colour
+        self.appliedThemeID = colour
+        DVFont.displayWeightBoost = colour == .sticker ? 100 : 0
+    }
+
+    /// Called as Settings goes away.
+    func applyPendingTheme() {
+        guard appliedThemeID != themeID else { return }
+        appliedThemeID = themeID
     }
 
     /// Every screen asks this rather than reading the case, so Sunset works
@@ -256,6 +371,10 @@ final class ThemeManager: ObservableObject {
     var warmSecondaryAccent: Color { palette.warmSecondaryAccent }
     var recordingColor: Color { palette.recordingColor }
     var successColor: Color { palette.successColor }
+    var lineColor: Color { palette.lineColor }
+    var linkColor: Color { palette.linkColor }
+    var onAccent: Color { palette.onAccent }
+    var sealGoldText: Color { palette.sealGoldText }
 }
 
 extension View {
@@ -284,31 +403,9 @@ struct WarmBackground: View {
         ZStack {
             themeManager.backgroundColor
 
-            // One warm bloom, placed where the light would come from. Night gets
-            // gold at low alpha (the sky glowing), day gets a paper warmth.
-            RadialGradient(
-                colors: [
-                    (themeManager.isNight ? DS.Palette.gold : DS.Palette.terracotta)
-                        .opacity(themeManager.isNight ? 0.10 : 0.16),
-                    Color.clear,
-                ],
-                center: UnitPoint(x: 0.85, y: 0.05),
-                startRadius: 20,
-                endRadius: 420
-            )
-
-            RadialGradient(
-                colors: [
-                    (themeManager.isNight ? DS.Palette.starBlue : DS.Palette.sage)
-                        .opacity(themeManager.isNight ? 0.06 : 0.04),
-                    Color.clear,
-                ],
-                center: UnitPoint(x: 0.1, y: 0.95),
-                startRadius: 10,
-                endRadius: 320
-            )
+            // Flat colour only: the warm radial blooms that sat here were
+            // gradients, and no screen has gradients any more.
         }
         .ignoresSafeArea()
     }
 }
-

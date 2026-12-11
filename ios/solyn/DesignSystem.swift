@@ -27,13 +27,16 @@ enum DS {
         static let xxxl: CGFloat = 56
     }
 
-    /// Corner radii. Continuous (squircle) corners everywhere for the soft feel.
+    /// Corner radii. Continuous (squircle) corners everywhere for the soft
+    /// feel; Grille is square-ish: 12 for cards, 10 for buttons and inputs.
     enum Radius {
-        static let sm:   CGFloat = 12
-        static let md:   CGFloat = 18
-        static let lg:   CGFloat = 24
-        static let xl:   CGFloat = 32
+        static var sm:   CGFloat { ThemeRuntime.isGrille ? 10 : 12 }
+        static var md:   CGFloat { ThemeRuntime.isGrille ? 12 : 18 }
+        static var lg:   CGFloat { ThemeRuntime.isGrille ? 12 : 24 }
+        static var xl:   CGFloat { ThemeRuntime.isGrille ? 14 : 32 }
         static let pill: CGFloat = 999
+        /// A button's corners: a pill, or Grille's 10.
+        static var button: CGFloat { ThemeRuntime.isGrille ? 10 : 999 }
     }
 
     /// The Evergreen & Gold Hour palette (design system v2.0).
@@ -48,7 +51,11 @@ enum DS {
     /// Token NAMES are unchanged from the sage palette on purpose. Twenty files
     /// read them, and renaming would have meant twenty diffs where the real
     /// change is a set of hex values.
-    enum Palette {
+    /// The original palette, fixed. For things that must not move with the
+    /// theme: mood colours (a record of how someone felt), and the images and
+    /// documents that leave the app — share cards and PDF exports — which keep
+    /// the brand look until they get a theme pass of their own.
+    enum Brand {
         // Day — cream paper, forest ink.
         static let ink        = Color(red: 0.118, green: 0.165, blue: 0.149)   // #1E2A26
         static let inkSoft    = Color(red: 0.361, green: 0.416, blue: 0.392)   // #5C6A64
@@ -86,47 +93,120 @@ enum DS {
         static let tintTerra  = Color(red: 0.953, green: 0.910, blue: 0.863)
         static let tintCoral  = Color(red: 0.973, green: 0.898, blue: 0.875)
     }
+
+    /// The palette IN FORCE: the same role names as always, resolved through
+    /// the selected theme (`ThemePalette`). The comment block above `Brand`
+    /// still describes the grammar every theme keeps.
+    enum Palette {
+        static var ink: Color { Color(hex: ThemeRuntime.palette.ink) }
+        static var inkSoft: Color { Color(hex: ThemeRuntime.palette.inkSoft) }
+        static var inkMute: Color { Color(hex: ThemeRuntime.palette.inkMute) }
+        static var ivory: Color { Color(hex: ThemeRuntime.palette.ivory) }
+        static var ivory2: Color { Color(hex: ThemeRuntime.palette.ivory2) }
+        static var sage: Color { Color(hex: ThemeRuntime.palette.sage) }
+        static var sageDeep: Color { Color(hex: ThemeRuntime.palette.sageDeep) }
+        static var forest: Color { Color(hex: ThemeRuntime.palette.forest) }
+        static var sagePositive: Color { Color(hex: ThemeRuntime.palette.sagePositive) }
+        static var gold: Color { Color(hex: ThemeRuntime.palette.gold) }
+        static var goldDay: Color { Color(hex: ThemeRuntime.palette.goldDay) }
+        static var goldNight: Color { Color(hex: ThemeRuntime.palette.goldNight) }
+        static var navy: Color { Color(hex: ThemeRuntime.palette.navy) }
+        static var navySurface: Color { Color(hex: ThemeRuntime.palette.navySurface) }
+        static var navyText: Color { Color(hex: ThemeRuntime.palette.navyText) }
+        static var starBlue: Color { Color(hex: ThemeRuntime.palette.starBlue) }
+        static var terracotta: Color { Color(hex: ThemeRuntime.palette.terracotta) }
+        static var coral: Color { Color(hex: ThemeRuntime.palette.coral) }
+        static var tintSage: Color { Color(hex: ThemeRuntime.palette.tintSage) }
+        static var tintGold: Color { Color(hex: ThemeRuntime.palette.tintGold) }
+        static var tintTerra: Color { Color(hex: ThemeRuntime.palette.tintTerra) }
+        static var tintCoral: Color { Color(hex: ThemeRuntime.palette.tintCoral) }
+        /// Hairlines and card edges (Grille: #D8DDE5 by day, #252E42 by night).
+        static var line: Color { Color(hex: ThemeRuntime.palette.line) }
+        /// A dimmed grille slot.
+        static var slotOff: Color { Color(hex: ThemeRuntime.palette.slotOff) }
+        /// What reads on the action colour: white, or dark on gold.
+        static var onSage: Color { Color(hex: ThemeRuntime.palette.glyph(on: ThemeRuntime.palette.sage)) }
+    }
 }
 
-// MARK: - Typography (FINAL-SPEC §1: Nunito display, Inter UI, DM Mono data)
+// MARK: - Typography (Grille: Funnel Display heads, Funnel Sans UI, Reddit Mono data)
 
 extension Font {
-    // These were SF Rounded — "soft warm geometric-rounded display at bold",
-    // which is a description of Nunito rather than Nunito. The three real faces
-    // are bundled now (see DVFont.swift); the roles below are unchanged, only
-    // what draws them.
-    //
-    // Sizes stay exactly as they were so no screen re-lays-out on this commit.
+    // The roles are unchanged since the first bundled faces; only what draws
+    // them (see DVFont.swift). `.rounded` is the heading face and falls to
+    // Funnel Sans below 17pt.
 
-    /// Nunito 700 — screen titles and big numbers.
+    /// Funnel Display — screen titles and big numbers.
     static func dsDisplay(_ size: CGFloat = 32) -> Font { .dv(size: size, weight: .bold, design: .rounded) }
     static let dsTitle    = Font.dv(size: 24, weight: .bold,     design: .rounded)
     static let dsTitle2   = Font.dv(size: 19, weight: .semibold, design: .rounded)
     static let dsHeadline = Font.dv(size: 17, weight: .semibold, design: .rounded)
-    /// Inter — body copy, where a display face would tire the eye.
+    /// Funnel Sans — body copy.
     static let dsBody     = Font.dv(size: 16, weight: .regular)
     static let dsCallout  = Font.dv(size: 15, weight: .medium,   design: .rounded)
     static let dsCaption  = Font.dv(size: 13, weight: .medium,   design: .rounded)
     static let dsCaption2 = Font.dv(size: 11, weight: .semibold, design: .rounded)
     static let dsStat     = Font.dv(size: 30, weight: .bold,     design: .rounded)
-    /// DM Mono — data labels, timestamps, privacy facts.
+    /// Reddit Mono — dates, times, durations.
     static let dsMono     = Font.dv(size: 12, weight: .medium,   design: .monospaced)
 }
 
 // MARK: - Shadows (warm-tinted, soft, layered — the "smooth" feel)
 
 extension View {
-    /// Soft resting elevation for cards.
+    /// Soft resting elevation for cards. Grille has no shadows: the card is
+    /// edged with a hairline instead (see `dsHairlineEdge`).
+    @ViewBuilder
     func dsShadowSoft() -> some View {
-        shadow(color: Color(red: 0.357, green: 0.298, blue: 0.227).opacity(0.06), radius: 8, x: 0, y: 3)
+        if ThemeRuntime.palette.flatCards {
+            dsHairlineEdge()
+        } else {
+            shadow(color: Color(red: 0.357, green: 0.298, blue: 0.227).opacity(0.06), radius: 8, x: 0, y: 3)
+        }
     }
     /// Medium elevation for primary surfaces / hovered cards.
+    @ViewBuilder
     func dsShadowMedium() -> some View {
-        shadow(color: Color(red: 0.357, green: 0.298, blue: 0.227).opacity(0.12), radius: 22, x: 0, y: 10)
+        if ThemeRuntime.palette.flatCards {
+            dsHairlineEdge()
+        } else {
+            shadow(color: Color(red: 0.357, green: 0.298, blue: 0.227).opacity(0.12), radius: 22, x: 0, y: 10)
+        }
     }
-    /// Accent glow (e.g., the record button).
+
+    /// A 1px edge in the line colour around whatever shape this view fills,
+    /// for call sites that apply "elevation" without knowing their corner
+    /// radius. Four hard, zero-blur copies of the silhouette offset by one
+    /// pixel each way: an outline, not a shadow or a glow.
+    func dsHairlineEdge() -> some View {
+        let c = ThemeManager.shared.palette.lineColor
+        let px = 1 / UIScreen.main.scale * 2
+        return self
+            .shadow(color: c, radius: 0, x: px, y: 0)
+            .shadow(color: c, radius: 0, x: -px, y: 0)
+            .shadow(color: c, radius: 0, x: 0, y: px)
+            .shadow(color: c, radius: 0, x: 0, y: -px)
+    }
+    /// Was a blurred coloured glow. Flat design has no glows: a hard offset
+    /// in the colour, no blur. `radius` is kept for call sites and ignored.
+    @ViewBuilder
     func dsGlow(_ color: Color, radius: CGFloat = 18) -> some View {
-        shadow(color: color.opacity(0.45), radius: radius, x: 0, y: 8)
+        if ThemeRuntime.palette.flatCards {
+            self
+        } else {
+            shadow(color: color.opacity(0.35), radius: 0, x: 0, y: 4)
+        }
+    }
+}
+
+// MARK: - List rows
+
+extension View {
+    /// Grille: list and form rows sit on the theme's raised surface (white by
+    /// day, #131A28 by night) rather than the system's grouped grey. Other
+    /// themes keep the system row.
+    func grilleRowBackground() -> some View {
+        listRowBackground(ThemeRuntime.isGrille ? ThemeManager.shared.cardBackgroundColor : nil)
     }
 }
 
@@ -147,9 +227,19 @@ struct DSCard<Content: View>: View {
             )
             .overlay(
                 RoundedRectangle(cornerRadius: DS.Radius.lg, style: .continuous)
-                    .stroke(DS.Palette.ink.opacity(0.04), lineWidth: 1)
+                    .stroke(flat ? theme.palette.lineColor : DS.Palette.ink.opacity(0.04), lineWidth: 1)
             )
-            .dsShadowSoft()
+            .modifier(SoftShadowUnlessFlat(flat: flat))
+    }
+
+    private var flat: Bool { ThemeRuntime.palette.flatCards }
+}
+
+/// The soft shadow, except on a flat theme whose card already has its edge.
+struct SoftShadowUnlessFlat: ViewModifier {
+    let flat: Bool
+    func body(content: Content) -> some View {
+        if flat { content } else { content.dsShadowSoft() }
     }
 }
 
@@ -186,7 +276,11 @@ struct DSStatCard: View {
             RoundedRectangle(cornerRadius: DS.Radius.md, style: .continuous)
                 .fill(ThemeManager.shared.warmCardBackground)
         )
-        .dsShadowSoft()
+        .overlay(
+            RoundedRectangle(cornerRadius: DS.Radius.md, style: .continuous)
+                .stroke(ThemeRuntime.palette.flatCards ? ThemeManager.shared.palette.lineColor : .clear, lineWidth: 1)
+        )
+        .modifier(SoftShadowUnlessFlat(flat: ThemeRuntime.palette.flatCards))
     }
 }
 
@@ -214,17 +308,14 @@ struct DSPrimaryButtonStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .font(.dsHeadline)
-            .foregroundColor(.white)
+            .foregroundColor(DS.Palette.onSage)
             .padding(.vertical, 15)
             .padding(.horizontal, DS.Space.xl)
             .frame(maxWidth: .infinity)
             .background(
-                Capsule().fill(
-                    LinearGradient(colors: [DS.Palette.sage, DS.Palette.sageDeep],
-                                   startPoint: .top, endPoint: .bottom)
-                )
+                RoundedRectangle(cornerRadius: DS.Radius.button, style: .continuous)
+                    .fill(configuration.isPressed ? DS.Palette.sageDeep : DS.Palette.sage)
             )
-            .dsGlow(DS.Palette.sage, radius: configuration.isPressed ? 6 : 16)
             .scaleEffect(configuration.isPressed ? 0.97 : 1)
             .animation(.spring(response: 0.3, dampingFraction: 0.7), value: configuration.isPressed)
     }
@@ -239,9 +330,10 @@ struct DSSecondaryButtonStyle: ButtonStyle {
             .padding(.vertical, 15)
             .padding(.horizontal, DS.Space.xl)
             .frame(maxWidth: .infinity)
-            .background(Capsule().fill(theme.warmCardBackground))
-            .overlay(Capsule().stroke(DS.Palette.ink.opacity(0.06), lineWidth: 1))
-            .dsShadowSoft()
+            .background(RoundedRectangle(cornerRadius: DS.Radius.button, style: .continuous).fill(theme.warmCardBackground))
+            .overlay(RoundedRectangle(cornerRadius: DS.Radius.button, style: .continuous)
+                .stroke(ThemeRuntime.palette.flatCards ? theme.palette.lineColor : DS.Palette.ink.opacity(0.06), lineWidth: 1))
+            .modifier(SoftShadowUnlessFlat(flat: ThemeRuntime.palette.flatCards))
             .scaleEffect(configuration.isPressed ? 0.97 : 1)
             .animation(.spring(response: 0.3, dampingFraction: 0.7), value: configuration.isPressed)
     }

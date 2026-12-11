@@ -58,7 +58,8 @@ struct OnboardingView: View {
 
     var body: some View {
         ZStack {
-            LinearGradient(colors: [OB.paper, OB.paper2], startPoint: .top, endPoint: .bottom)
+            // Flat paper: no gradients anywhere.
+            OB.paper
                 .ignoresSafeArea()
             LivingSky(bright: starBorn ? 1 : 0)
 
@@ -385,9 +386,9 @@ private struct SpeakScreen: View {
             Spacer().frame(height: 40)
 
             ZStack {
+                // A hairline ring where a radial glow used to be.
                 Circle()
-                    .fill(RadialGradient(colors: [OB.gold.opacity(0.16), .clear],
-                                         center: .center, startRadius: 6, endRadius: 130))
+                    .stroke(OB.rule, lineWidth: 1)
                     .frame(width: 260, height: 260)
 
                 VoiceStar(level: level, active: phase == .recording, born: flare)
@@ -445,12 +446,10 @@ private struct SpeakScreen: View {
             VStack(spacing: 12) {
                 Button(action: start) {
                     ZStack {
-                        Circle().fill(LinearGradient(colors: [OB.sage, OB.sage.opacity(0.85)],
-                                                     startPoint: .top, endPoint: .bottom))
+                        Circle().fill(OB.sage)
                             .frame(width: 76, height: 76)
-                            .shadow(color: OB.sage.opacity(0.35), radius: 14, y: 6)
                         Image(systemName: "mic.fill").font(.dv(size: 28, weight: .semibold))
-                            .foregroundColor(.white)
+                            .foregroundColor(DS.Palette.onSage)
                     }
                 }
                 Text("Tap to speak").font(.dv(.footnote, design: .rounded, weight: .medium))
@@ -618,7 +617,7 @@ private struct VoiceStar: View {
         let outward: CGFloat = 70 * (1 - born)            // pull inward on birth
         let op: Double = (active ? 0.9 : 0.35) * Double(1 - born)
         return Capsule()
-            .fill(LinearGradient(colors: [OB.gold, OB.sage], startPoint: .top, endPoint: .bottom))
+            .fill(OB.gold)
             .frame(width: 3.2, height: h)
             .offset(y: -outward)
             .rotationEffect(.degrees(angle))
@@ -809,13 +808,11 @@ private struct PrimaryButton: View {
         Button(action: action) {
             Text(title)
                 .font(.dv(.body, design: .rounded, weight: .semibold))
-                .foregroundColor(.white)
+                .foregroundColor(DS.Palette.onSage)
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, 17)
-                .background(LinearGradient(colors: [OB.sage, OB.sage.opacity(0.85)],
-                                           startPoint: .leading, endPoint: .trailing))
-                .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
-                .shadow(color: OB.sage.opacity(0.28), radius: 12, y: 6)
+                .background(OB.sage)
+                .clipShape(RoundedRectangle(cornerRadius: DS.Radius.button == DS.Radius.pill ? 18 : DS.Radius.button, style: .continuous))
         }
     }
 }

@@ -10,6 +10,7 @@ import UniformTypeIdentifiers
 
 struct BackupExportView: View {
     @Environment(\.dvTheme) private var theme
+    @Environment(\.managedObjectContext) private var viewContext
     let entries: [DiaryEntry]
     
     @Environment(\.dismiss) private var dismiss
@@ -153,7 +154,7 @@ struct BackupExportView: View {
                 
                 HStack(spacing: 8) {
                     Image(systemName: "lock.fill")
-                        .foregroundColor(theme.accentColor)
+                        .foregroundColor(theme.linkColor)
                         .font(.dv(.caption))
                     Text("File saved to your device only")
                         .font(.dv(.caption))
@@ -208,6 +209,11 @@ struct BackupExportView: View {
         let bodyTwinPayload = selectedFormat == .encryptedBackup
             ? ExportableBodyTwin.currentInMemory()
             : nil
+        // Check-ins ride both full backups. Read here, on the context's own
+        // (main) queue, before the hop.
+        let checkIns = (selectedFormat == .json || selectedFormat == .encryptedBackup)
+            ? MoodCheckIns.everything(in: viewContext).compactMap(ExportableMoodCheckIn.init)
+            : []
 
         DispatchQueue.global(qos: .userInitiated).async {
             do {
@@ -215,11 +221,12 @@ struct BackupExportView: View {
 
                 switch selectedFormat {
                 case .json:
-                    url = try BackupService.shared.exportToJSON(entries: entries)
+                    url = try BackupService.shared.exportToJSON(entries: entries, moodCheckIns: checkIns)
                 case .encryptedBackup:
                     url = try BackupService.shared.exportEncrypted(entries: entries,
                                                                    password: encryptionPassword,
-                                                                   bodyTwin: bodyTwinPayload)
+                                                                   bodyTwin: bodyTwinPayload,
+                                                                   moodCheckIns: checkIns)
                 case .text, .markdown, .csv, .pdf:
                     var filteredEntries = entries
 
@@ -296,7 +303,7 @@ struct ImportBackupView: View {
                             .frame(width: 80, height: 80)
                         Image(systemName: "doc.badge.plus")
                             .font(.dv(size: 32))
-                            .foregroundColor(theme.accentColor)
+                            .foregroundColor(theme.linkColor)
                     }
                     
                     Text("Import JSON Backup")
@@ -323,7 +330,7 @@ struct ImportBackupView: View {
                 
                 HStack(spacing: 8) {
                     Image(systemName: "arrow.triangle.merge")
-                        .foregroundColor(theme.accentColor)
+                        .foregroundColor(theme.linkColor)
                         .font(.dv(.caption))
                     Text("Existing entries are preserved")
                         .font(.dv(.caption))
@@ -454,6 +461,8 @@ struct ImportBackupView: View {
                     importResult = .success(count)
                     showResult = true
                     HapticManager.shared.entrySaved()
+                    // A restored time capsule gets its opening notification.
+                    ReminderManager.shared.rearmCapsules(in: viewContext)
                 }
             } catch {
                 DispatchQueue.main.async {
@@ -490,6 +499,8 @@ struct ImportBackupView: View {
                     importResult = .success(count)
                     showResult = true
                     HapticManager.shared.entrySaved()
+                    // A restored time capsule gets its opening notification.
+                    ReminderManager.shared.rearmCapsules(in: viewContext)
                 }
             } catch {
                 DispatchQueue.main.async {

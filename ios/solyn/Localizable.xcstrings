@@ -5,6 +5,4075 @@
       "comment" : "Empty string used as a blank placeholder. Nothing to translate.",
       "shouldTranslate" : false
     },
+    "%@ is here for the season, %@ to %@." : {
+      "comment" : "Settings > Appearance: note under the Festivals row while a seasonal theme is offered. First placeholder: theme name ('Christmas'). Second and third: the first and last days it is offered, already formatted as day and month ('1 December', '6 January').",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ gibt es zur Saison, vom %@ bis %@."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ está aquí por la temporada, del %@ al %@."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ est là pour la saison, du %@ au %@."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ c'è per la stagione, dal %@ al %@."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ está aqui na temporada, de %@ a %@."
+          }
+        }
+      }
+    },
+    "%@ stays until you choose another theme. It comes back on %@." : {
+      "comment" : "Settings > Appearance: note under the Festivals row when a seasonal theme is still chosen after its season. First placeholder: theme name ('Christmas'). Second: the day it is offered again, already formatted as day and month ('1 December').",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ bleibt, bis du ein anderes Design wählst. Ab dem %@ ist es wieder da."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ se queda hasta que elijas otro tema. Vuelve el %@."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ reste jusqu'à ce que tu choisisses un autre thème. Il revient le %@."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ resta finché non scegli un altro tema. Torna il %@."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ fica até você escolher outro tema. Volta em %@."
+          }
+        }
+      }
+    },
+    "%@ theme" : {
+      "comment" : "Settings > Appearance: VoiceOver label for a theme card. The placeholder is the theme's name, e.g. 'Winter'.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Design %@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tema %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Thème %@"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tema %@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tema %@"
+          }
+        }
+      }
+    },
+    "%@ theme, %@ mode" : {
+      "comment" : "Settings: VoiceOver value of the Appearance row. First placeholder: the colour theme's name ('Winter'). Second: the light/dark mode's name ('Auto', 'Light', 'Dark' or 'Sunset').",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Design %@, Modus %@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tema %@, modo %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Thème %@, mode %@"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tema %@, modalità %@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tema %@, modo %@"
+          }
+        }
+      }
+    },
+    "%@: no mood" : {
+      "comment" : "Your year calendar: VoiceOver label of a day with no mood. The placeholder is the date, already written out for the locale.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@: keine Stimmung"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@: sin estado de ánimo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ : aucune humeur"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@: nessun umore"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@: sem humor"
+          }
+        }
+      }
+    },
+    "1 month" : {
+      "comment" : "Seal sheet (time capsule): option, open this entry in one month. About 12 characters.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "1 Monat"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "1 mes"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "1 mois"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "1 mese"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "1 mês"
+          }
+        }
+      }
+    },
+    "1 year" : {
+      "comment" : "Seal sheet (time capsule): option, open this entry in one year. About 12 characters.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "1 Jahr"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "1 año"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "1 an"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "1 anno"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "1 ano"
+          }
+        }
+      }
+    },
+    "6 months" : {
+      "comment" : "Seal sheet (time capsule): option, open this entry in six months. About 12 characters.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "6 Monate"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "6 meses"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "6 mois"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "6 mesi"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "6 meses"
+          }
+        }
+      }
+    },
+    "A message from you to you. Nothing in DailyVox reads it until it opens." : {
+      "comment" : "Time capsule: line on the locked page of a sealed entry. Must not claim it cannot be opened.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Eine Nachricht von dir an dich. Nichts in DailyVox liest sie, bis sie sich öffnet."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Un mensaje tuyo para ti. Nada en DailyVox lo lee hasta que se abra."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Un message de toi à toi. Rien dans DailyVox ne le lit avant son ouverture."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Un messaggio da te a te. Niente in DailyVox lo legge finché non si apre."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Uma mensagem sua para você. Nada no DailyVox a lê até ela abrir."
+          }
+        }
+      }
+    },
+    "A message from you, recorded %@" : {
+      "comment" : "Time capsule: notification title on the day a sealed entry opens. The placeholder is the date it was recorded, already written out for the locale. About 45 characters.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Eine Nachricht von dir, aufgenommen am %@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Un mensaje tuyo, grabado el %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Un message de toi, enregistré le %@"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Un messaggio da te, registrato il %@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Uma mensagem sua, gravada em %@"
+          }
+        }
+      }
+    },
+    "A message to your future self. Until the day it opens it is a locked card in your Journal, and nothing in DailyVox reads it — not search, Ask, your Twin or your mood calendar." : {
+      "comment" : "Seal sheet (time capsule): explanation under the title. 'Journal', 'Ask' and 'Twin' are the app's tab names; translate them as the tab bar does. Must not claim the entry cannot be opened.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Eine Nachricht an dein zukünftiges Ich. Bis zu dem Tag, an dem sie sich öffnet, ist sie eine verschlossene Karte in deinem Tagebuch, und nichts in DailyVox liest sie – weder die Suche noch Fragen, dein Twin oder dein Stimmungskalender."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Un mensaje para tu yo del futuro. Hasta el día en que se abra es una tarjeta cerrada en tu Diario, y nada en DailyVox lo lee: ni la búsqueda, ni Preguntar, ni tu Gemelo, ni tu calendario de ánimo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Un message pour ton futur toi. Jusqu’au jour de son ouverture, c’est une carte verrouillée dans ton Journal, et rien dans DailyVox ne le lit — ni la recherche, ni Demander, ni ton Jumeau, ni ton calendrier d’humeur."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Un messaggio per il te del futuro. Fino al giorno in cui si apre è una scheda chiusa nel tuo Diario, e niente in DailyVox lo legge: né la ricerca, né Chiedi, né il tuo Gemello, né il calendario dell’umore."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Uma mensagem para o seu eu do futuro. Até o dia em que abrir, ela é um cartão trancado no seu Diário, e nada no DailyVox a lê — nem a busca, nem Perguntar, nem seu Twin, nem seu calendário de humor."
+          }
+        }
+      }
+    },
+    "ALLOWED" : {
+      "comment" : "Privacy check: a permission's state. Upper case, monospaced, about 12 characters.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ERLAUBT"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "PERMITIDO"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "AUTORISÉ"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "CONSENTITO"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "PERMITIDO"
+          }
+        }
+      }
+    },
+    "Always dark." : {
+      "comment" : "Settings > Appearance: one line under the light/dark control when Dark is chosen.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Immer dunkel."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Siempre oscuro."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Toujours sombre."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sempre scuro."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sempre escuro."
+          }
+        }
+      }
+    },
+    "Always light." : {
+      "comment" : "Settings > Appearance: one line under the light/dark control when Light is chosen.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Immer hell."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Siempre claro."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Toujours clair."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sempre chiaro."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sempre claro."
+          }
+        }
+      }
+    },
+    "Analytics, tracking, third-party SDKs" : {
+      "comment" : "Privacy check: row title. About 40 characters.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Analyse, Tracking, Drittanbieter-SDKs"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Analítica, rastreo, SDK de terceros"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Analyses, suivi, SDK tiers"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Analisi, tracciamento, SDK di terzi"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Análises, rastreamento, SDKs de terceiros"
+          }
+        }
+      }
+    },
+    "appearance.card.selected.a11y" : {
+      "comment" : "Settings > Appearance: VoiceOver value read after a theme card's name when it is the chosen theme. One word.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ausgewählt"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Selected"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Seleccionado"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sélectionné"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Selezionato"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Selecionado"
+          }
+        }
+      }
+    },
+    "appearance.mode.auto" : {
+      "comment" : "Settings > Appearance: name of the mode that follows the phone's own light/dark setting. One short word; it shares a segmented control with Light, Dark and Sunset.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Auto"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Auto"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Auto"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Auto"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Auto"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Auto"
+          }
+        }
+      }
+    },
+    "appearance.mode.dark" : {
+      "comment" : "Settings > Appearance: segmented control, the always-dark mode. One short word; it shares the control with Auto, Light and Sunset.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dunkel"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Dark"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Oscuro"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sombre"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Scuro"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Escuro"
+          }
+        }
+      }
+    },
+    "appearance.mode.light" : {
+      "comment" : "Settings > Appearance: segmented control, the always-light mode. One short word; it shares the control with Auto, Dark and Sunset.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hell"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Light"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Claro"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Clair"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Chiaro"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Claro"
+          }
+        }
+      }
+    },
+    "appearance.mode.sunset" : {
+      "comment" : "Settings > Appearance: segmented control, the mode that is light by day and dark after sunset. One short word; it shares the control with Auto, Light and Dark.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Abendrot"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Sunset"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Atardecer"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Couchant"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tramonto"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pôr do sol"
+          }
+        }
+      }
+    },
+    "appearance.mode.title" : {
+      "comment" : "Settings > Appearance: heading over the Auto / Light / Dark / Sunset control. One word.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Modus"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Mode"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Modo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mode"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Modalità"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Modo"
+          }
+        }
+      }
+    },
+    "Body Twin readings stay in a file iCloud and device backups skip, and are never uploaded. The encrypted backup you make yourself is the only way they leave." : {
+      "comment" : "Privacy check: explanation under Health data. Body Twin is the feature's name.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Body-Twin-Werte liegen in einer Datei, die iCloud und Gerätebackups auslassen, und werden nie hochgeladen. Nur das verschlüsselte Backup, das du selbst erstellst, nimmt sie mit."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Las lecturas del Gemelo corporal se guardan en un archivo que iCloud y las copias del dispositivo omiten, y nunca se suben. La copia cifrada que haces tú es la única forma de que salgan."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Les relevés du Jumeau corporel restent dans un fichier qu’iCloud et les sauvegardes de l’appareil ignorent, et ne sont jamais envoyés. La sauvegarde chiffrée que tu fais toi-même est le seul moyen pour qu’ils sortent."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Le letture del Gemello corporeo restano in un file che iCloud e i backup del dispositivo saltano, e non vengono mai caricate. Il backup crittografato che crei tu è l’unico modo per farle uscire."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "As leituras do Body Twin ficam em um arquivo que o iCloud e os backups do aparelho ignoram, e nunca são enviadas. O backup criptografado que você mesmo faz é o único jeito de elas saírem."
+          }
+        }
+      }
+    },
+    "Change any of these in the iPhone’s Settings app, under DailyVox." : {
+      "comment" : "Privacy check: footer under the permissions list.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Du kannst jede davon in der Einstellungen-App des iPhone unter DailyVox ändern."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Puedes cambiar cualquiera de ellos en la app Ajustes del iPhone, en DailyVox."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tu peux modifier chacune dans l’app Réglages de l’iPhone, sous DailyVox."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Puoi cambiarli nell’app Impostazioni dell’iPhone, alla voce DailyVox."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Altere qualquer uma delas no app Ajustes do iPhone, em DailyVox."
+          }
+        }
+      }
+    },
+    "Checked in: %@" : {
+      "comment" : "Your year calendar, a tapped day: the mood checked in that day. The placeholder is a mood name.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Eingecheckt: %@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Registrado: %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Humeur du jour : %@"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Registrato: %@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Registrado: %@"
+          }
+        }
+      }
+    },
+    "Coloured by the mood you chose: a check-in first, otherwise the mood on that day’s latest entry. Suggested moods and sealed entries are left out." : {
+      "comment" : "Your year calendar: note under the grid. It is the person's own labels, never mood analysis.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Gefärbt nach der Stimmung, die du gewählt hast: zuerst ein Check-in, sonst die Stimmung des letzten Eintrags an dem Tag. Vorgeschlagene Stimmungen und versiegelte Einträge zählen nicht."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Coloreado por el estado de ánimo que elegiste: primero el registro del día; si no, el del último apunte de ese día. Se omiten los estados sugeridos y los apuntes sellados."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Coloré selon l’humeur que tu as choisie : d’abord l’humeur du jour, sinon celle de la dernière entrée de la journée. Les humeurs suggérées et les entrées scellées sont exclues."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Colorato con l’umore che hai scelto: prima la registrazione del giorno, altrimenti l’umore dell’ultima voce di quel giorno. Gli umori suggeriti e le voci sigillate restano fuori."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Colorido pelo humor que você escolheu: primeiro o registro do dia; se não houver, o humor da última entrada daquele dia. Humores sugeridos e entradas lacradas ficam de fora."
+          }
+        }
+      }
+    },
+    "Delete everything" : {
+      "comment" : "Privacy check: link that deletes every entry and check-in, behind a confirmation.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Alles löschen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Eliminar todo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tout supprimer"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Elimina tutto"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apagar tudo"
+          }
+        }
+      }
+    },
+    "Delete everything removes every entry, check-in, recording and photo from this iPhone, and from your iCloud if Sync is on." : {
+      "comment" : "Privacy check: footer under Export everything / Delete everything.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Alles löschen entfernt jeden Eintrag, jeden Check-in, jede Aufnahme und jedes Foto von diesem iPhone – und aus deiner iCloud, wenn die Synchronisierung an ist."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Eliminar todo borra cada apunte, registro de ánimo, grabación y foto de este iPhone, y de tu iCloud si la sincronización está activada."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tout supprimer efface chaque entrée, humeur du jour, enregistrement et photo de cet iPhone, et de ton iCloud si la synchronisation est activée."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Elimina tutto cancella ogni voce, registrazione dell’umore, registrazione audio e foto da questo iPhone, e dal tuo iCloud se la sincronizzazione è attiva."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apagar tudo remove cada entrada, registro de humor, gravação e foto deste iPhone, e do seu iCloud se a sincronização estiver ativada."
+          }
+        }
+      }
+    },
+    "Don’t seal" : {
+      "comment" : "Typed-entry sheet: removes the time-capsule date chosen with 'Seal it'. About 12 characters.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nicht versiegeln"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "No sellar"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ne pas sceller"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Non sigillare"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Não lacrar"
+          }
+        }
+      }
+    },
+    "Double-tap to check in this mood for today." : {
+      "comment" : "VoiceOver hint on a mood in the Today check-in card.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Doppeltippen, um diese Stimmung für heute einzuchecken."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Toca dos veces para registrar este estado de ánimo hoy."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Touche deux fois pour noter cette humeur aujourd’hui."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tocca due volte per registrare questo umore per oggi."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Toque duas vezes para registrar este humor hoje."
+          }
+        }
+      }
+    },
+    "Double-tap to take today's check-in back." : {
+      "comment" : "VoiceOver hint on the chosen mood in the Today check-in card.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Doppeltippen, um den heutigen Check-in zurückzunehmen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Toca dos veces para quitar el registro de hoy."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Touche deux fois pour retirer l’humeur du jour."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tocca due volte per annullare la registrazione di oggi."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Toque duas vezes para desfazer o registro de hoje."
+          }
+        }
+      }
+    },
+    "Every recording is transcribed with Apple’s on-device recognition, which DailyVox requires. It never falls back to a server." : {
+      "comment" : "Privacy check: explanation under Speech recognition.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Jede Aufnahme wird mit Apples Erkennung auf dem Gerät transkribiert, die DailyVox voraussetzt. Es wird nie auf einen Server ausgewichen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cada grabación se transcribe con el reconocimiento en el dispositivo de Apple, que DailyVox exige. Nunca recurre a un servidor."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Chaque enregistrement est transcrit par la reconnaissance sur l’appareil d’Apple, que DailyVox impose. Elle ne se rabat jamais sur un serveur."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ogni registrazione viene trascritta con il riconoscimento sul dispositivo di Apple, che DailyVox richiede. Non ricorre mai a un server."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cada gravação é transcrita com o reconhecimento no aparelho da Apple, que o DailyVox exige. Nunca recorre a um servidor."
+          }
+        }
+      }
+    },
+    "Export everything" : {
+      "comment" : "Privacy check: link to the export screen. About 18 characters.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Alles exportieren"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Exportar todo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tout exporter"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Esporta tutto"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Exportar tudo"
+          }
+        }
+      }
+    },
+    "Facts read from this iPhone, now" : {
+      "comment" : "Settings: line under the 'Privacy check' row. About 34 characters.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Fakten, jetzt von diesem iPhone gelesen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Datos leídos de este iPhone, ahora"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Des faits lus sur cet iPhone, maintenant"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Fatti letti da questo iPhone, ora"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Fatos lidos deste iPhone, agora"
+          }
+        }
+      }
+    },
+    "Follows your iPhone's light and dark setting." : {
+      "comment" : "Settings > Appearance: one line under the light/dark control when Auto is chosen.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Folgt der Hell-/Dunkel-Einstellung deines iPhone."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sigue el ajuste claro u oscuro de tu iPhone."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Suit le réglage clair ou sombre de ton iPhone."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Segue l'impostazione chiara o scura del tuo iPhone."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Segue o ajuste claro ou escuro do seu iPhone."
+          }
+        }
+      }
+    },
+    "Health data" : {
+      "comment" : "Privacy check: row title. About 24 characters.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Gesundheitsdaten"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Datos de salud"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Données de santé"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dati sulla salute"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dados de saúde"
+          }
+        }
+      }
+    },
+    "How are things with Sarah?" : {
+      "comment" : "Settings > Appearance: a sample question in the small picture of the Today screen, as the app would ask it. Keep the name Sarah. About 28 characters.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Wie läuft's mit Sarah?"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "¿Qué tal con Sarah?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Comment ça va avec Sarah ?"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Come va con Sarah?"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Como estão as coisas com a Sarah?"
+          }
+        }
+      }
+    },
+    "How is today, in one tap?" : {
+      "comment" : "Today tab: title of the mood check-in card before a mood is chosen. About 26 characters.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Wie ist heute – mit einem Tipp?"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "¿Cómo va hoy, en un toque?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Comment va aujourd’hui, en un geste ?"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Com’è oggi, con un tocco?"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Como está hoje, em um toque?"
+          }
+        }
+      }
+    },
+    "iCloud Sync is on, so your entries are copied to your own iCloud account. Encrypted by Apple; end-to-end only with Advanced Data Protection." : {
+      "comment" : "Settings > Privacy & Security: section footer while iCloud Sync is on. 'iCloud Sync' is the name of the setting above; 'Advanced Data Protection' is Apple's feature name in the target language. Keep the claim exact: without Advanced Data Protection, Apple holds the keys.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Die iCloud-Synchronisierung ist an, daher werden deine Einträge in dein eigenes iCloud-Konto kopiert. Von Apple verschlüsselt; Ende-zu-Ende nur mit erweitertem Datenschutz."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "La sincronización con iCloud está activada, así que tus apuntes se copian en tu propia cuenta de iCloud. Cifrado por Apple; de extremo a extremo solo con la protección de datos avanzada."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "La synchronisation iCloud est activée, donc tes entrées sont copiées dans ton propre compte iCloud. Chiffré par Apple ; de bout en bout uniquement avec la protection avancée des données."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "La sincronizzazione iCloud è attiva, quindi le tue voci vengono copiate nel tuo account iCloud. Crittografato da Apple; end-to-end solo con la protezione avanzata dei dati."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A sincronização do iCloud está ativada, então suas entradas são copiadas para sua própria conta do iCloud. Criptografado pela Apple; de ponta a ponta só com a Proteção Avançada de Dados."
+          }
+        }
+      }
+    },
+    "In this app’s own storage, protected by iOS file encryption. Recordings and photos never sync; with iCloud Sync on, the words, moods and check-ins do." : {
+      "comment" : "Privacy check: explanation under 'Where entries live'.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Im eigenen Speicher dieser App, geschützt durch die Dateiverschlüsselung von iOS. Aufnahmen und Fotos werden nie synchronisiert; mit iCloud-Synchronisierung werden Texte, Stimmungen und Check-ins synchronisiert."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "En el almacenamiento propio de esta app, protegido por el cifrado de archivos de iOS. Las grabaciones y fotos nunca se sincronizan; con la sincronización con iCloud activada, sí lo hacen las palabras, los estados de ánimo y los registros."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dans le stockage propre de cette app, protégé par le chiffrement des fichiers d’iOS. Les enregistrements et les photos ne sont jamais synchronisés ; avec la synchronisation iCloud, les mots, les humeurs et les humeurs du jour le sont."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nello spazio di questa app, protetto dalla crittografia dei file di iOS. Registrazioni e foto non si sincronizzano mai; con la sincronizzazione iCloud attiva, si sincronizzano parole, umori e registrazioni dell’umore."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "No armazenamento próprio deste app, protegido pela criptografia de arquivos do iOS. Gravações e fotos nunca sincronizam; com a sincronização do iCloud ativada, as palavras, os humores e os registros sincronizam."
+          }
+        }
+      }
+    },
+    "INSTALLED" : {
+      "comment" : "Privacy check: value, the on-device speech model for the language is on this iPhone. Upper case, monospaced, about 12 characters.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "INSTALLIERT"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "INSTALADO"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "INSTALLÉ"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "INSTALLATO"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "INSTALADO"
+          }
+        }
+      }
+    },
+    "Internet permission" : {
+      "comment" : "Privacy check: row title. About 24 characters.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Internetberechtigung"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Permiso de internet"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Autorisation Internet"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Permesso Internet"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Permissão de internet"
+          }
+        }
+      }
+    },
+    "iOS has no internet permission for an app to hold or give up, so there is none to show you here. DailyVox has no server to send anything to; with iCloud Sync on, Apple’s iCloud is the only place your entries go." : {
+      "comment" : "Privacy check: explanation under Internet permission. Say it plainly: iOS has no such permission.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "iOS kennt keine Internetberechtigung, die eine App haben oder abgeben könnte, daher gibt es hier keine zu zeigen. DailyVox hat keinen Server, an den etwas gehen könnte; mit iCloud-Synchronisierung ist Apples iCloud der einzige Ort, an den deine Einträge gehen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "iOS no tiene un permiso de internet que una app pueda tener o ceder, así que aquí no hay ninguno que mostrar. DailyVox no tiene servidor al que enviar nada; con la sincronización con iCloud activada, el iCloud de Apple es el único sitio adonde van tus apuntes."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "iOS n’a pas d’autorisation Internet qu’une app pourrait détenir ou céder, il n’y en a donc aucune à te montrer ici. DailyVox n’a aucun serveur où envoyer quoi que ce soit ; avec la synchronisation iCloud, l’iCloud d’Apple est le seul endroit où vont tes entrées."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "iOS non ha un permesso Internet che un’app possa avere o cedere, quindi qui non c’è nulla da mostrarti. DailyVox non ha un server a cui inviare qualcosa; con la sincronizzazione iCloud attiva, l’iCloud di Apple è l’unico posto in cui vanno le tue voci."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "O iOS não tem uma permissão de internet que um app possa ter ou abrir mão, então não há nenhuma para mostrar aqui. O DailyVox não tem servidor para onde enviar nada; com a sincronização do iCloud ativada, o iCloud da Apple é o único lugar para onde suas entradas vão."
+          }
+        }
+      }
+    },
+    "IPHONE + YOUR ICLOUD" : {
+      "comment" : "Privacy check: value of 'Where entries live' while iCloud Sync is on. Upper case, monospaced, about 22 characters.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "IPHONE + DEINE ICLOUD"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "IPHONE + TU ICLOUD"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "IPHONE + TON ICLOUD"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "IPHONE + IL TUO ICLOUD"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "IPHONE + SEU ICLOUD"
+          }
+        }
+      }
+    },
+    "It opens on %@. Until then it is a locked card in your Journal." : {
+      "comment" : "Time capsule: note after an entry is sealed. The placeholder is the date it opens, already written out for the locale.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sie öffnet sich am %@. Bis dahin ist sie eine verschlossene Karte in deinem Tagebuch."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Se abre el %@. Hasta entonces es una tarjeta cerrada en tu Diario."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Il s’ouvre le %@. D’ici là, c’est une carte verrouillée dans ton Journal."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Si apre il %@. Fino ad allora è una scheda chiusa nel tuo Diario."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ela abre em %@. Até lá, é um cartão trancado no seu Diário."
+          }
+        }
+      }
+    },
+    "It opens today. Tap to read it." : {
+      "comment" : "Time capsule: notification body under 'A message from you, recorded <date>'. Never quotes the entry. About 35 characters.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sie öffnet sich heute. Tippe, um sie zu lesen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Se abre hoy. Toca para leerlo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Il s’ouvre aujourd’hui. Touche pour le lire."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Si apre oggi. Tocca per leggerlo."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ela abre hoje. Toque para ler."
+          }
+        }
+      }
+    },
+    "Keep it unsealed" : {
+      "comment" : "Seal sheet opened from the recording dial: the way out, which keeps the recording as an ordinary entry. About 20 characters.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nicht versiegeln"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dejarlo sin sellar"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Le garder non scellé"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lasciala aperta"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Manter sem lacrar"
+          }
+        }
+      }
+    },
+    "Light by day, dark after sunset where you are." : {
+      "comment" : "Settings > Appearance: one line under the light/dark control when Sunset is chosen.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tagsüber hell, nach Sonnenuntergang bei dir dunkel."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Claro de día, oscuro tras la puesta de sol donde estés."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Clair le jour, sombre après le coucher du soleil là où tu es."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Chiaro di giorno, scuro dopo il tramonto dove ti trovi."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Claro de dia, escuro depois do pôr do sol onde você está."
+          }
+        }
+      }
+    },
+    "LIMITED" : {
+      "comment" : "Privacy check: a permission's state, allowed quietly or for now (provisional notifications). Upper case, monospaced, about 12 characters.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "EINGESCHRÄNKT"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "LIMITADO"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "LIMITÉ"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "LIMITATO"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "LIMITADO"
+          }
+        }
+      }
+    },
+    "MISSING" : {
+      "comment" : "Privacy check: value, there is no on-device speech model for the language on this iPhone. Upper case, monospaced, about 12 characters.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "FEHLT"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "NO INSTALADO"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "MANQUANT"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "MANCANTE"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "AUSENTE"
+          }
+        }
+      }
+    },
+    "NEVER IN ICLOUD" : {
+      "comment" : "Privacy check: value of the Health data row. Upper case, monospaced, about 22 characters.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "NIE IN ICLOUD"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "NUNCA EN ICLOUD"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "JAMAIS DANS ICLOUD"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "MAI IN ICLOUD"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "NUNCA NO ICLOUD"
+          }
+        }
+      }
+    },
+    "Next year" : {
+      "comment" : "Your year calendar: VoiceOver label of the button that shows the next year.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nächstes Jahr"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Año siguiente"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Année suivante"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Anno successivo"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Próximo ano"
+          }
+        }
+      }
+    },
+    "No check-in this day." : {
+      "comment" : "Your year calendar, a tapped day: there was no mood check-in.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "An diesem Tag kein Check-in."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sin registro de ánimo ese día."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pas d’humeur du jour ce jour-là."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nessuna registrazione dell’umore quel giorno."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nenhum registro de humor neste dia."
+          }
+        }
+      }
+    },
+    "No entries this day." : {
+      "comment" : "Your year calendar, a tapped day: there are no (unsealed) entries.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "An diesem Tag keine Einträge."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sin apuntes ese día."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aucune entrée ce jour-là."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nessuna voce quel giorno."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nenhuma entrada neste dia."
+          }
+        }
+      }
+    },
+    "No sync has finished since this version was installed." : {
+      "comment" : "Privacy check: added after the encryption sentence under iCloud Sync when no sync has been recorded yet.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Seit der Installation dieser Version ist noch keine Synchronisierung abgeschlossen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "No ha terminado ninguna sincronización desde que se instaló esta versión."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aucune synchronisation n’a abouti depuis l’installation de cette version."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nessuna sincronizzazione è terminata da quando è installata questa versione."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nenhuma sincronização terminou desde que esta versão foi instalada."
+          }
+        }
+      }
+    },
+    "NONE" : {
+      "comment" : "Privacy check: value, there are none. Upper case, monospaced.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "KEINE"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "NINGUNO"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "AUCUN"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "NESSUNO"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "NENHUM"
+          }
+        }
+      }
+    },
+    "NOT ALLOWED" : {
+      "comment" : "Privacy check: a permission's state. Upper case, monospaced, about 12 characters.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "NICHT ERLAUBT"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "NO PERMITIDO"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "REFUSÉ"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "NON CONSENTITO"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "NÃO PERMITIDO"
+          }
+        }
+      }
+    },
+    "NOT AN IOS SETTING" : {
+      "comment" : "Privacy check: value of the Internet permission row. Upper case, monospaced, about 20 characters.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "KEINE IOS-EINSTELLUNG"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "NO EXISTE EN IOS"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "PAS UN RÉGLAGE IOS"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "NON ESISTE IN IOS"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "NÃO EXISTE NO IOS"
+          }
+        }
+      }
+    },
+    "NOT ASKED YET" : {
+      "comment" : "Privacy check: a permission's state; the app has never asked for it. Upper case, monospaced, about 14 characters.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "NOCH NICHT GEFRAGT"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "AÚN NO PEDIDO"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "PAS ENCORE DEMANDÉ"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "NON ANCORA CHIESTO"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "AINDA NÃO PEDIDO"
+          }
+        }
+      }
+    },
+    "Nothing leaves this iPhone." : {
+      "comment" : "Privacy check: explanation under iCloud Sync when it is off.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nichts verlässt dieses iPhone."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nada sale de este iPhone."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Rien ne quitte cet iPhone."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Niente lascia questo iPhone."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nada sai deste iPhone."
+          }
+        }
+      }
+    },
+    "Notifications" : {
+      "comment" : "Privacy check: permission name, as in iOS Settings.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mitteilungen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Notificaciones"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Notifications"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Notifiche"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Notificações"
+          }
+        }
+      }
+    },
+    "Off this phone" : {
+      "comment" : "Privacy check: section header for what leaves the iPhone. About 20 characters.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Weg von diesem Telefon"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Fuera de este teléfono"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hors de ce téléphone"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Fuori da questo telefono"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Fora deste telefone"
+          }
+        }
+      }
+    },
+    "ON" : {
+      "comment" : "Privacy check: value, the setting is on. Upper case, monospaced.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "AN"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ACTIVADA"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ACTIVÉE"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ATTIVA"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ATIVADA"
+          }
+        }
+      }
+    },
+    "ON THIS IPHONE ONLY" : {
+      "comment" : "Privacy check: value of the Speech recognition row. Upper case, monospaced, about 22 characters.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "NUR AUF DIESEM IPHONE"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "SOLO EN ESTE IPHONE"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "SUR CET IPHONE UNIQUEMENT"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "SOLO SU QUESTO IPHONE"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "SÓ NESTE IPHONE"
+          }
+        }
+      }
+    },
+    "ON · SYNCED %@" : {
+      "comment" : "Privacy check: value of iCloud Sync when it is on. The placeholder is when it last synced, relative and upper case, as in '5 MINUTES AGO'. Monospaced, about 30 characters.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "AN · SYNCHRONISIERT %@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ACTIVADA · SINCRONIZADA %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ACTIVÉE · SYNCHRO %@"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ATTIVA · SINCRONIZZATA %@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ATIVADA · SINCRONIZADA %@"
+          }
+        }
+      }
+    },
+    "ON, NOT SIGNED IN" : {
+      "comment" : "Privacy check: value of iCloud Sync when the setting is on but the iPhone is not signed in to iCloud, so nothing syncs. Upper case, monospaced, about 20 characters.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "AN, NICHT ANGEMELDET"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ACTIVADA, SIN SESIÓN"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ACTIVÉE, NON CONNECTÉ"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ATTIVA, NESSUN ACCESSO"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ATIVADA, SEM LOGIN"
+          }
+        }
+      }
+    },
+    "On-device model: %@" : {
+      "comment" : "Privacy check: row title. The placeholder is the name of the language the user speaks, as in 'On-device model: English (India)'.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Modell auf dem Gerät: %@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Modelo en el dispositivo: %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Modèle sur l’appareil : %@"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Modello sul dispositivo: %@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Modelo no aparelho: %@"
+          }
+        }
+      }
+    },
+    "Open early" : {
+      "comment" : "Time capsule: button on a sealed entry's locked page; opens it before its date after a confirmation. About 14 characters.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Früher öffnen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Abrir antes"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ouvrir plus tôt"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apri prima"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Abrir antes"
+          }
+        }
+      }
+    },
+    "Open it now?" : {
+      "comment" : "Time capsule: title of the confirmation before opening a sealed entry early. About 16 characters.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Jetzt öffnen?"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "¿Abrirlo ya?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "L’ouvrir maintenant ?"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aprirlo ora?"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Abrir agora?"
+          }
+        }
+      }
+    },
+    "Open now" : {
+      "comment" : "Time capsule: confirmation button that opens a sealed entry early. About 12 characters.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Jetzt öffnen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Abrir ahora"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ouvrir maintenant"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apri ora"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Abrir agora"
+          }
+        }
+      }
+    },
+    "Opens a calendar of your year, coloured by the moods you chose." : {
+      "comment" : "VoiceOver hint on the 'Your year' link in the Today check-in card.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Öffnet einen Kalender deines Jahres, gefärbt nach den Stimmungen, die du gewählt hast."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Abre un calendario de tu año, coloreado según los estados de ánimo que elegiste."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ouvre un calendrier de ton année, coloré selon les humeurs que tu as choisies."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apre un calendario del tuo anno, colorato con gli umori che hai scelto."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Abre um calendário do seu ano, colorido pelos humores que você escolheu."
+          }
+        }
+      }
+    },
+    "Opens on" : {
+      "comment" : "Seal sheet (time capsule): label of the calendar for the day the entry opens. About 12 characters.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Öffnet am"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Se abre el"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "S’ouvre le"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Si apre il"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Abre em"
+          }
+        }
+      }
+    },
+    "Opens the sealed entry, where you can open it early." : {
+      "comment" : "VoiceOver hint on a sealed entry's locked card in the Journal.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Öffnet den versiegelten Eintrag, wo du ihn früher öffnen kannst."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Abre el apunte sellado, donde puedes abrirlo antes."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ouvre l’entrée scellée, où tu peux l’ouvrir plus tôt."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apre la voce sigillata, dove puoi aprirla prima."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Abre a entrada lacrada, onde você pode abri-la antes."
+          }
+        }
+      }
+    },
+    "Permissions you have given" : {
+      "comment" : "Privacy check: section header over the live permission states. About 30 characters.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Deine erteilten Berechtigungen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Permisos que has dado"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Autorisations accordées"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Permessi che hai concesso"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Permissões que você deu"
+          }
+        }
+      }
+    },
+    "Pick a date" : {
+      "comment" : "Seal sheet (time capsule): option that shows a calendar to choose the day the entry opens. About 14 characters.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Datum wählen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Elegir fecha"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Choisir une date"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Scegli una data"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Escolher data"
+          }
+        }
+      }
+    },
+    "Preview of Today in the %@ theme" : {
+      "comment" : "Settings > Appearance: VoiceOver label for the small picture of the Today screen at the top of the page. The placeholder is a theme name, e.g. 'Winter'.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vorschau von Heute im Design %@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vista previa de Hoy con el tema %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aperçu d'Aujourd'hui avec le thème %@"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Anteprima di Oggi con il tema %@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Prévia de Hoje com o tema %@"
+          }
+        }
+      }
+    },
+    "Previous year" : {
+      "comment" : "Your year calendar: VoiceOver label of the button that shows the previous year.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vorheriges Jahr"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Año anterior"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Année précédente"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Anno precedente"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ano anterior"
+          }
+        }
+      }
+    },
+    "Privacy check" : {
+      "comment" : "Settings: row and page title for the page of privacy facts read from the iPhone. About 16 characters.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Datenschutz-Check"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Revisión de privacidad"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vérification de confidentialité"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Verifica privacy"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Verificação de privacidade"
+          }
+        }
+      }
+    },
+    "Read from the privacy manifest inside this app: tracking off, %lld data types collected, %lld tracking domains." : {
+      "comment" : "Privacy check: explanation under the analytics row. The placeholders are counts read from the app's privacy manifest (normally 0 and 0).",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aus dem Datenschutz-Manifest in dieser App gelesen: Tracking aus, %lld erfasste Datentypen, %lld Tracking-Domains."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Leído del manifiesto de privacidad de esta app: rastreo desactivado, %lld tipos de datos recopilados, %lld dominios de rastreo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lu dans le manifeste de confidentialité de cette app : suivi désactivé, %lld types de données collectés, %lld domaines de suivi."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Letto dal manifesto sulla privacy di questa app: tracciamento disattivato, %lld tipi di dati raccolti, %lld domini di tracciamento."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lido do manifesto de privacidade deste app: rastreamento desativado, %lld tipos de dados coletados, %lld domínios de rastreamento."
+          }
+        }
+      }
+    },
+    "Read from this iPhone just now. Nothing on this page is a promise you have to take on trust: each line says where it comes from." : {
+      "comment" : "Privacy check: introduction at the top of the page.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Gerade eben von diesem iPhone gelesen. Nichts auf dieser Seite musst du einfach glauben: Jede Zeile sagt, woher sie kommt."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Leído de este iPhone ahora mismo. Nada en esta página es una promesa que debas creer sin más: cada línea dice de dónde sale."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lu sur cet iPhone à l’instant. Rien sur cette page n’est une promesse à croire sur parole : chaque ligne dit d’où elle vient."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Letto da questo iPhone proprio ora. Niente in questa pagina è una promessa da prendere sulla fiducia: ogni riga dice da dove viene."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lido deste iPhone agora mesmo. Nada nesta página é uma promessa para aceitar na confiança: cada linha diz de onde vem."
+          }
+        }
+      }
+    },
+    "Recorded %@" : {
+      "comment" : "Time capsule: line on a sealed entry's locked card. The placeholder is the date it was recorded or typed, already written out for the locale. About 25 characters.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aufgenommen am %@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Grabado el %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Enregistré le %@"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Registrato il %@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Gravado em %@"
+          }
+        }
+      }
+    },
+    "Recordings are still kept, without words, until iOS has a model for this language on this iPhone." : {
+      "comment" : "Privacy check: explanation when the on-device speech model is missing.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aufnahmen werden trotzdem gespeichert, ohne Text, bis iOS ein Modell für diese Sprache auf diesem iPhone hat."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Las grabaciones se guardan igualmente, sin texto, hasta que iOS tenga un modelo para este idioma en este iPhone."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Les enregistrements sont quand même conservés, sans texte, jusqu’à ce qu’iOS ait un modèle pour cette langue sur cet iPhone."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Le registrazioni vengono comunque conservate, senza testo, finché iOS non avrà un modello per questa lingua su questo iPhone."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "As gravações continuam salvas, sem texto, até o iOS ter um modelo para este idioma neste iPhone."
+          }
+        }
+      }
+    },
+    "Sarah called on the drive home and I said it out loud." : {
+      "comment" : "Settings > Appearance: a made-up journal entry in the small picture of the Today screen. Keep the name Sarah. About 55 characters, two short lines.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sarah rief auf der Heimfahrt an, und ich hab's laut gesagt."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sarah llamó de camino a casa y lo dije en voz alta."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sarah a appelé sur le trajet du retour et je l'ai dit à voix haute."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sarah ha chiamato mentre tornavo a casa e l'ho detto ad alta voce."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A Sarah ligou no caminho para casa e eu disse em voz alta."
+          }
+        }
+      }
+    },
+    "Seal it" : {
+      "comment" : "Typed-entry sheet and recording dial: control that saves the entry as a time capsule, opened on a later date. Two short words.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Versiegeln"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sellar"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sceller"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sigilla"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lacrar"
+          }
+        }
+      }
+    },
+    "Seal until %@" : {
+      "comment" : "Seal sheet (time capsule): the confirming button. The placeholder is the date the entry opens, already written out for the locale. About 30 characters.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Versiegeln bis %@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sellar hasta el %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sceller jusqu’au %@"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sigilla fino al %@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lacrar até %@"
+          }
+        }
+      }
+    },
+    "Sealed" : {
+      "comment" : "Time capsule: title of the note after an entry is sealed. One word.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Versiegelt"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sellado"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Scellé"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sigillato"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lacrado"
+          }
+        }
+      }
+    },
+    "Sealed until %@" : {
+      "comment" : "Time capsule: shown in place of a sealed entry's words, on its locked card and in readable exports. The placeholder is the date it opens, already written out for the locale. About 30 characters.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Versiegelt bis %@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sellado hasta el %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Scellé jusqu’au %@"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sigillato fino al %@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lacrado até %@"
+          }
+        }
+      }
+    },
+    "SEE MANIFEST" : {
+      "comment" : "Privacy check: value when the app's privacy manifest could not be read as expected. Upper case, monospaced, about 14 characters.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "SIEHE MANIFEST"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "VER MANIFIESTO"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "VOIR LE MANIFESTE"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "VEDI MANIFESTO"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "VER MANIFESTO"
+          }
+        }
+      }
+    },
+    "Stops recording and saves it sealed until a date you choose." : {
+      "comment" : "VoiceOver hint on the Seal button of the recording dial.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Beendet die Aufnahme und versiegelt sie bis zu einem Datum, das du wählst."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Detiene la grabación y la guarda sellada hasta la fecha que elijas."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Arrête l’enregistrement et le scelle jusqu’à la date que tu choisis."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ferma la registrazione e la sigilla fino alla data che scegli."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Para a gravação e a guarda lacrada até a data que você escolher."
+          }
+        }
+      }
+    },
+    "theme.group.bold" : {
+      "comment" : "Settings > Appearance: heading over a row of theme cards (Default, Sticker, High contrast). One or two words.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kräftig"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Bold"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Intensos"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Affirmés"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Decisi"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Marcantes"
+          }
+        }
+      }
+    },
+    "theme.group.calm" : {
+      "comment" : "Settings > Appearance: heading over a row of quiet, soft theme cards (Mist, Paper notebook). A few words.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ruhig & sanft"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Calm & soulful"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Calma y alma"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Calme et douceur"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Calmi e sereni"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Calmos e serenos"
+          }
+        }
+      }
+    },
+    "theme.group.festivals" : {
+      "comment" : "Settings > Appearance: heading over a row of theme cards named after festivals (Christmas). One word.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Feste"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Festivals"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Fiestas"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Fêtes"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Feste"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Festas"
+          }
+        }
+      }
+    },
+    "theme.group.seasons" : {
+      "comment" : "Settings > Appearance: heading over a row of theme cards named after seasons of the year (Winter). One word.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Jahreszeiten"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Seasons"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Estaciones"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Saisons"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Stagioni"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Estações"
+          }
+        }
+      }
+    },
+    "theme.name.christmas" : {
+      "comment" : "Settings > Appearance: name of a colour theme (the winter holiday, shown only in December and early January), under its card. Short; the card is about 11 characters wide and wraps to two lines.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Weihnachten"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Christmas"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Navidad"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Noël"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Natale"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Natal"
+          }
+        }
+      }
+    },
+    "theme.name.classic" : {
+      "comment" : "Settings > Appearance: name of a colour theme (the original DailyVox look before 1.16: cream paper, green buttons), under its card. Short; the card is about 11 characters wide and wraps to two lines.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Klassisch"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Classic"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Clásico"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Classique"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Classico"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Clássico"
+          }
+        }
+      }
+    },
+    "theme.name.grille" : {
+      "comment" : "Settings > Appearance: name of the DailyVox colour theme (white by day, blue-black by night; named after the slots of the microphone grille in the app icon), under its card. A brand name: keep it as Grille unless your language needs another word. Short; the card is about 11 characters wide.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Grille"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Grille"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Grille"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Grille"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Grille"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Grille"
+          }
+        }
+      }
+    },
+    "theme.name.highContrast" : {
+      "comment" : "Settings > Appearance: name of a colour theme (black and white, for legibility), under its card. Short; the card is about 11 characters wide and wraps to two lines.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hoher Kontrast"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "High contrast"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Alto contraste"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Contraste élevé"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Alto contrasto"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Alto contraste"
+          }
+        }
+      }
+    },
+    "theme.name.mist" : {
+      "comment" : "Settings > Appearance: name of a colour theme (soft blue-grey, like morning mist), under its card. Short; the card is about 11 characters wide and wraps to two lines.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nebel"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Mist"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bruma"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Brume"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Foschia"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Névoa"
+          }
+        }
+      }
+    },
+    "theme.name.paperNotebook" : {
+      "comment" : "Settings > Appearance: name of a colour theme (cream paper with ruled lines and a navy ink, like a school exercise book), under its card. Short; the card is about 11 characters wide and wraps to two lines.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Schulheft"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Paper notebook"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cuaderno"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cahier"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Quaderno"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Caderno"
+          }
+        }
+      }
+    },
+    "theme.name.standard" : {
+      "comment" : "Settings > Appearance: name of a colour theme (the original DailyVox look), under its card. Short; the card is about 11 characters wide and wraps to two lines.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Standard"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Default"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Predeterminado"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Par défaut"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Predefinito"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Padrão"
+          }
+        }
+      }
+    },
+    "theme.name.sticker" : {
+      "comment" : "Settings > Appearance: name of a colour theme (bold, playful, with outlined cards like die-cut stickers), under its card. Short; the card is about 11 characters wide and wraps to two lines.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sticker"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Sticker"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pegatina"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Autocollant"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Adesivo"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Adesivo"
+          }
+        }
+      }
+    },
+    "theme.name.winter" : {
+      "comment" : "Settings > Appearance: name of a colour theme (the season; cool blues with snow), under its card. Short; the card is about 11 characters wide and wraps to two lines.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Winter"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Winter"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Invierno"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hiver"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Inverno"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Inverno"
+          }
+        }
+      }
+    },
+    "THIS IPHONE" : {
+      "comment" : "Privacy check: value of 'Where entries live' while iCloud Sync is off. Upper case, monospaced, about 22 characters.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "DIESES IPHONE"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ESTE IPHONE"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "CET IPHONE"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "QUESTO IPHONE"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ESTE IPHONE"
+          }
+        }
+      }
+    },
+    "This iPhone is not signed in to iCloud, so nothing syncs." : {
+      "comment" : "Privacy check: explanation under iCloud Sync when it is on but iCloud is signed out.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dieses iPhone ist nicht bei iCloud angemeldet, daher wird nichts synchronisiert."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Este iPhone no tiene sesión en iCloud, así que nada se sincroniza."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cet iPhone n’est pas connecté à iCloud, donc rien n’est synchronisé."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Questo iPhone non ha eseguito l’accesso a iCloud, quindi non si sincronizza nulla."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Este iPhone não está conectado ao iCloud, então nada sincroniza."
+          }
+        }
+      }
+    },
+    "Time capsule. %@. %@." : {
+      "comment" : "VoiceOver label of a sealed entry's locked card in the Journal. First placeholder: 'Sealed until <date>'. Second: 'Recorded <date>'.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Zeitkapsel. %@. %@."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cápsula del tiempo. %@. %@."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Capsule temporelle. %@. %@."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Capsula del tempo. %@. %@."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cápsula do tempo. %@. %@."
+          }
+        }
+      }
+    },
+    "Today: %@" : {
+      "comment" : "Today tab: title of the mood check-in card once a mood is chosen. The placeholder is the mood name, as in 'Today: Calm'.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Heute: %@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hoy: %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aujourd’hui : %@"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Oggi: %@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hoje: %@"
+          }
+        }
+      }
+    },
+    "Where entries live" : {
+      "comment" : "Privacy check: row title. About 24 characters.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Wo Einträge liegen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dónde viven los apuntes"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Où sont les entrées"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dove stanno le voci"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Onde ficam as entradas"
+          }
+        }
+      }
+    },
+    "You can open it early from the Journal. It is hidden, not encrypted: anyone who can open your journal can open it." : {
+      "comment" : "Seal sheet (time capsule): honest note above the Seal button. 'Journal' is the tab name. Must say plainly it is hidden, not encrypted.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Du kannst sie im Tagebuch früher öffnen. Sie ist versteckt, nicht verschlüsselt: Wer dein Tagebuch öffnen kann, kann auch sie öffnen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Puedes abrirlo antes desde el Diario. Está oculto, no cifrado: quien pueda abrir tu diario puede abrirlo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tu peux l’ouvrir plus tôt depuis le Journal. Il est caché, pas chiffré : quiconque peut ouvrir ton journal peut l’ouvrir."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Puoi aprirlo prima dal Diario. È nascosto, non crittografato: chi può aprire il tuo diario può aprirlo."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Você pode abrir antes pelo Diário. Ela fica escondida, não criptografada: quem consegue abrir seu diário consegue abri-la."
+          }
+        }
+      }
+    },
+    "You meant it for %@. Once open, it is an ordinary entry again." : {
+      "comment" : "Time capsule: message of the 'Open it now?' confirmation. The placeholder is the date it was meant to open, already written out for the locale.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Gedacht war sie für den %@. Einmal geöffnet, ist sie wieder ein normaler Eintrag."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lo guardaste para el %@. Una vez abierto, vuelve a ser un apunte normal."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tu l’avais prévu pour le %@. Une fois ouvert, c’est de nouveau une entrée ordinaire."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "L’avevi pensato per il %@. Una volta aperto, torna a essere una voce normale."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Você a guardou para %@. Depois de aberta, volta a ser uma entrada comum."
+          }
+        }
+      }
+    },
+    "Your entries" : {
+      "comment" : "Privacy check: section header. About 20 characters.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Deine Einträge"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tus apuntes"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tes entrées"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Le tue voci"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Suas entradas"
+          }
+        }
+      }
+    },
+    "Your entries sync through your personal iCloud account. Encrypted by Apple; end-to-end only with Advanced Data Protection." : {
+      "comment" : "Settings > iCloud Sync: section footer when sync is on and iCloud is available. 'Advanced Data Protection' is Apple's feature name in the target language. Keep the claim exact: without it, Apple holds the keys.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Deine Einträge werden über dein persönliches iCloud-Konto synchronisiert. Von Apple verschlüsselt; Ende-zu-Ende nur mit erweitertem Datenschutz."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tus apuntes se sincronizan a través de tu cuenta personal de iCloud. Cifrado por Apple; de extremo a extremo solo con la protección de datos avanzada."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tes entrées se synchronisent via ton compte iCloud personnel. Chiffré par Apple ; de bout en bout uniquement avec la protection avancée des données."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Le tue voci si sincronizzano tramite il tuo account iCloud personale. Crittografato da Apple; end-to-end solo con la protezione avanzata dei dati."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Suas entradas sincronizam pela sua conta pessoal do iCloud. Criptografado pela Apple; de ponta a ponta só com a Proteção Avançada de Dados."
+          }
+        }
+      }
+    },
+    "Your language can be transcribed without a network." : {
+      "comment" : "Privacy check: explanation when the on-device speech model is installed.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Deine Sprache kann ohne Netzwerk transkribiert werden."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tu idioma se puede transcribir sin conexión."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ta langue peut être transcrite sans réseau."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "La tua lingua può essere trascritta senza rete."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Seu idioma pode ser transcrito sem rede."
+          }
+        }
+      }
+    },
+    "Your voice" : {
+      "comment" : "Privacy check: section header. About 20 characters.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Deine Stimme"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tu voz"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ta voix"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "La tua voce"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sua voz"
+          }
+        }
+      }
+    },
+    "Your year" : {
+      "comment" : "Today check-in card link and calendar title: a calendar of the year coloured by the moods the person chose. About 12 characters.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dein Jahr"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tu año"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ton année"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Il tuo anno"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Seu ano"
+          }
+        }
+      }
+    },
     "·" : {
       "comment" : "A middle dot used as a separator. Nothing to translate.",
       "localizations" : {
@@ -38673,41 +42742,6 @@
       },
       "comment" : "Settings > Privacy & Security: line under 'Privacy First'. About 36 characters."
     },
-    "Your data syncs securely through your personal iCloud account. Only you can access it." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Deine Daten werden sicher über dein persönliches iCloud-Konto synchronisiert. Nur du hast Zugriff darauf."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tus datos se sincronizan de forma segura por tu cuenta personal de iCloud. Solo tú puedes acceder a ellos."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Tes données se synchronisent en toute sécurité via ton compte iCloud personnel. Personne d'autre que toi ne peut y accéder."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "I tuoi dati si sincronizzano in modo sicuro tramite il tuo account iCloud personale. Solo tu puoi accedervi."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Seus dados sincronizam com segurança pela sua conta pessoal do iCloud. Só você pode acessá-los."
-          }
-        }
-      },
-      "comment" : "Settings > iCloud Sync: section footer when sync is on and iCloud is available."
-    },
     "Your Day (Ambient)" : {
       "localizations" : {
         "de" : {
@@ -39579,41 +43613,6 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Seus pensamentos são só seus. A Sincronização do iCloud está desligada, então nada sai deste aparelho."
-          }
-        }
-      }
-    },
-    "Your thoughts are yours alone. iCloud Sync is on, so they are copied to your own iCloud account, encrypted with your Apple ID." : {
-      "comment" : "Settings > Privacy & Security: section footer while iCloud Sync is on. 'iCloud Sync' is the name of the setting above; 'Apple ID' is Apple's term in the target language.",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Deine Gedanken gehören nur dir. iCloud-Sync ist an, also werden sie in deinen eigenen iCloud-Account kopiert, verschlüsselt mit deiner Apple-ID."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Tus pensamientos son solo tuyos. La sincronización con iCloud está activada, así que se copian en tu propia cuenta de iCloud, cifrados con tu Apple ID."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Tes pensées n'appartiennent qu'à toi. La synchronisation iCloud est activée : elles sont copiées sur ton propre compte iCloud, chiffrées avec ton compte Apple."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "I tuoi pensieri sono solo tuoi. La Sincronizzazione iCloud è attiva, quindi vengono copiati nel tuo account iCloud, crittografati con il tuo Apple ID."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Seus pensamentos são só seus. A Sincronização do iCloud está ligada, então eles são copiados para sua própria conta do iCloud, criptografados com sua Conta Apple."
           }
         }
       }

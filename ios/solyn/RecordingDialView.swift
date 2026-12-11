@@ -38,6 +38,9 @@ struct RecordingDialView: View {
     let onDiscard: () -> Void
     let onPause: () -> Void
     let onResume: () -> Void
+    /// 1.16: stop, and save this recording as a sealed time capsule (the
+    /// Seal sheet follows). Nil hides the control.
+    var onSeal: (() -> Void)? = nil
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
@@ -137,15 +140,49 @@ struct RecordingDialView: View {
     private func statusLabel(opacity: Double) -> some View {
         Text(statusText)
             .font(.dv(size: 10, weight: .semibold, design: .monospaced))
-            .tracking(1.6)
+            .tracking(ThemeRuntime.isGrille ? 0 : 1.6)
             .foregroundColor(DS.Palette.gold.opacity(opacity))
             .frame(height: 14)
     }
 
     // MARK: - The dial
 
+    @ViewBuilder
     private var dial: some View {
+        if ThemeRuntime.isGrille { grilleDial } else { ringDial }
+    }
+
+    /// Grille: the 42 slots of the icon's grille, one lighting gold for each
+    /// second spoken. Past 42 the grille stays full (a shape, not a cutoff).
+    /// Nothing orbits or breathes; the information is the slots.
+    private var grilleDial: some View {
+        VStack(spacing: 22) {
+            GrilleMark(rows: 7, lit: min(elapsed, Self.ritual), dimmed: true,
+                       slotOff: Color(hex: ThemeRuntime.palette.skySlotOff),
+                       gold: DS.Palette.gold)
+                .frame(width: 236)
+                .animation(reduceMotion ? nil : .easeOut(duration: 0.2), value: elapsed)
+            VStack(spacing: 6) {
+                Text(String(format: "%d:%02d", elapsed / 60, elapsed % 60))
+                    .font(.dv(size: 52, weight: .medium, design: .monospaced))
+                    .foregroundColor(DS.Palette.navyText)
+                    .monospacedDigit()
+                Text(ticksLine)
+                    .font(.dv(size: 11, design: .monospaced))
+                    .foregroundColor(DS.Palette.navyText.opacity(0.72))
+            }
+        }
+        .frame(height: 288)
+        .accessibilityElement(children: .combine)
+    }
+
+    private var ringDial: some View {
         ZStack {
+            // The colour theme's dressing for the dial — Sticker's die-cut
+            // ring, Monsoon's ripples, Spring's buds, Diwali's rangoli dots.
+            // Behind the instrument, never over its numbers.
+            DialDecoration(style: ThemeManager.shared.appliedThemeID.decor.dial)
+
             // §8.8: under reduced motion the dial still SHOWS everything — the
             // ticks, the arc, the elapsed time — it just stops orbiting and
             // breathing. The information was never in the movement.
@@ -189,15 +226,14 @@ struct RecordingDialView: View {
         let c = CGPoint(x: size.width / 2, y: size.height / 2)
         let r = min(size.width, size.height) * 0.452      // 104/230, off the design
 
-        // Breathing glow, 2.4s.
+        // Breathing, 2.4s: a flat gold disc whose size and tint breathe. No
+        // radial fade (no gradients); the edge is hard.
         let glow = 0.5 + 0.5 * sin(t * Double.pi / 1.2)
-        let gRadius = r * 0.92 * CGFloat(1 + 0.18 * glow)
+        let gRadius = r * 0.80 * CGFloat(1 + 0.10 * glow)
         ctx.fill(
             Path(ellipseIn: CGRect(x: c.x - gRadius, y: c.y - gRadius,
                                    width: gRadius * 2, height: gRadius * 2)),
-            with: .radialGradient(
-                Gradient(colors: [DS.Palette.gold.opacity(0.55 - 0.40 * glow), .clear]),
-                center: c, startRadius: 0, endRadius: gRadius)
+            with: .color(DS.Palette.gold.opacity(0.10 + 0.06 * glow))
         )
 
         // 42 ticks, gold for each second earned.
@@ -271,7 +307,7 @@ struct RecordingDialView: View {
     // MARK: - Controls
 
     private var controls: some View {
-        HStack(alignment: .top, spacing: 20) {
+        HStack(alignment: .top, spacing: onSeal == nil ? 20 : 14) {
             dialAction(label: String(localized: "Discard", comment: "Recording dial (full screen while speaking): label under the small button that throws the recording away. One word, about 10 characters."), action: onDiscard) {
                 Text("\u{2715}")
                     .font(.dv(size: 15))
@@ -283,11 +319,18 @@ struct RecordingDialView: View {
             VStack(spacing: 6) {
                 Button(action: onStop) {
                     ZStack {
+                        // Sticker: the stop button is a tomato sticker — white
+                        // die-cut edge and a hard shadow.
+                        if ThemeManager.shared.appliedThemeID.decor.card == .sticker {
+                            Circle().fill(Color.black.opacity(0.6))
+                                .frame(width: 84, height: 84).offset(x: 3, y: 4)
+                            Circle().fill(Color.white).frame(width: 84, height: 84)
+                        }
                         Circle()
-                            .fill(DS.Palette.coral)
+                            .fill(stopFill)
                             .frame(width: 76, height: 76)
                         RoundedRectangle(cornerRadius: 4, style: .continuous)
-                            .fill(Color.white)
+                            .fill(Color(hex: ThemeRuntime.palette.glyph(on: ThemeRuntime.palette.recording)))
                             .frame(width: 24, height: 24)
                     }
                 }
@@ -318,9 +361,23 @@ struct RecordingDialView: View {
                     }
                 }
             }
+
+            if let onSeal {
+                dialAction(label: String(localized: "Seal it", comment: "Typed-entry sheet and recording dial: control that saves the entry as a time capsule, opened on a later date. Two short words."),
+                           action: onSeal) {
+                    Image(systemName: "lock.fill")
+                        .font(.dv(size: 15, weight: .semibold))
+                        .foregroundColor(DS.Palette.navyText.opacity(0.8))
+                }
+                .accessibilityHint(Text("Stops recording and saves it sealed until a date you choose."))
+                .accessibilityIdentifier("dialSeal")
+            }
         }
         .frame(maxWidth: .infinity)
     }
+
+    /// Recording's colour: coral, or Grille's gold.
+    private var stopFill: Color { Color(hex: ThemeRuntime.palette.recording) }
 
     private func dialAction<Glyph: View>(label: String,
                                          action: @escaping () -> Void,

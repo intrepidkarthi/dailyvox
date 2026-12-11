@@ -180,24 +180,14 @@ struct TwinChatView: View {
         VStack(spacing: 16) {
             // Small twin orb
             ZStack {
+                // Flat: one disc, no radial glow.
                 Circle()
-                    .fill(
-                        RadialGradient(
-                            colors: [
-                                themeManager.accentColor.opacity(0.6),
-                                themeManager.accentColor.opacity(0.2),
-                                .clear
-                            ],
-                            center: .center,
-                            startRadius: 10,
-                            endRadius: 40
-                        )
-                    )
+                    .fill(themeManager.accentColor.opacity(0.35))
                     .frame(width: 80, height: 80)
 
                 Image(systemName: "person.crop.circle.fill")
                     .font(.dv(size: 30))
-                    .foregroundStyle(.white)
+                    .foregroundStyle(themeManager.onAccent)
             }
 
             Text("Ask me anything about your journal")
@@ -239,7 +229,7 @@ struct TwinChatView: View {
             VStack(alignment: message.isUser ? .trailing : .leading, spacing: 4) {
                 Text(message.text)
                     .font(.dv(.subheadline))
-                    .foregroundColor(message.isUser ? .white : themeManager.textColor)
+                    .foregroundColor(message.isUser ? themeManager.onAccent : themeManager.textColor)
                     .padding(.horizontal, 14)
                     .padding(.vertical, 10)
                     .background(
@@ -295,22 +285,12 @@ struct TwinChatView: View {
     private var twinOrb: some View {
         ZStack {
             Circle()
-                .fill(
-                    RadialGradient(
-                        colors: [
-                            themeManager.accentColor.opacity(0.7),
-                            themeManager.accentColor.opacity(0.3)
-                        ],
-                        center: .center,
-                        startRadius: 2,
-                        endRadius: 14
-                    )
-                )
+                .fill(themeManager.accentColor.opacity(0.5))
                 .frame(width: 28, height: 28)
 
             Image(systemName: "person.crop.circle.fill")
                 .font(.dv(.caption))
-                .foregroundStyle(.white)
+                .foregroundStyle(themeManager.onAccent)
         }
     }
 
@@ -370,7 +350,7 @@ struct TwinChatView: View {
                                      : "\(citation.date, format: .dateTime.month(.abbreviated).day())")
                                     .font(.dv(.caption2))
                             }
-                            .foregroundColor(themeManager.accentColor)
+                            .foregroundColor(themeManager.linkColor)
                             .padding(.horizontal, 8)
                             .padding(.vertical, 4)
                             .background(
@@ -452,7 +432,7 @@ struct TwinChatView: View {
                                     .font(.dv(.caption))
                                     .lineLimit(1)
                             }
-                            .foregroundColor(themeManager.accentColor)
+                            .foregroundColor(themeManager.linkColor)
                             .padding(.horizontal, 12)
                             .padding(.vertical, 8)
                             .background(
@@ -630,7 +610,8 @@ struct TwinChatView: View {
     private func entry(for idString: String) -> DiaryEntry? {
         guard let uuid = UUID(uuidString: idString) else { return nil }
         let request = NSFetchRequest<DiaryEntry>(entityName: "DiaryEntry")
-        request.predicate = NSPredicate(format: "id == %@", uuid as CVarArg)
+        // Never a sealed time capsule, even if an index still knew it.
+        request.predicate = SealedFilter.readable(NSPredicate(format: "id == %@", uuid as CVarArg))
         request.fetchLimit = 1
         return (try? viewContext.fetch(request))?.first
     }

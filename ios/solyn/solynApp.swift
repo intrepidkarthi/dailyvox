@@ -22,6 +22,7 @@ struct DailyVoxApp: App {
     let persistenceController = PersistenceController.shared
     @ObservedObject private var lockManager = AppLockManager.shared
     @ObservedObject private var themeManager = ThemeManager.shared
+    @ObservedObject private var settingsPresenter = SettingsPresenter.shared
     @Environment(\.scenePhase) private var scenePhase
     @AppStorage("hasCompletedOnboarding") private var hasCompletedOnboarding = false
 
@@ -70,6 +71,18 @@ struct DailyVoxApp: App {
                 }
             }
             .environment(\.managedObjectContext, persistenceController.container.viewContext)
+            // A new colour theme rebuilds the tree once, so every view that
+            // reads `DS.Palette` picks it up (see ThemeManager.appliedThemeID).
+            .id(themeManager.rebuildKey)
+            .background(SystemAppearanceReader())
+            // Settings hangs here, OUTSIDE the rebuilt tree, so picking a theme
+            // re-themes the app behind the sheet without closing it.
+            .sheet(isPresented: $settingsPresenter.isPresented, onDismiss: {
+                themeManager.applyPendingTheme()
+            }) {
+                SettingsSheet()
+                    .environment(\.managedObjectContext, persistenceController.container.viewContext)
+            }
             .animation(.easeInOut(duration: 0.3), value: hasCompletedOnboarding)
             .preferredColorScheme(themeManager.selectedTheme.colorScheme)
             // The app theme, as a value the tree can carry. The Twin screen
@@ -93,6 +106,12 @@ struct DailyVoxApp: App {
                     // where a day that got journalled elsewhere (Siri, the
                     // widget, an import) gets its reminder withdrawn.
                     ReminderManager.shared.refresh(
+                        in: persistenceController.container.viewContext)
+                    // 1.16 time capsules: hand any that opened to the Twin,
+                    // and re-arm their notifications (a reboot or a restore
+                    // can lose them; the capsule itself opens regardless).
+                    TimeCapsule.releaseOpened(in: persistenceController.container.viewContext)
+                    ReminderManager.shared.rearmCapsules(
                         in: persistenceController.container.viewContext)
                     // Check if launched from Siri shortcut to record
                     checkForSiriRecordingIntent()
