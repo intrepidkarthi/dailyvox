@@ -53,14 +53,17 @@
   {"@context":"https://schema.org","@type":"SoftwareApplication","name":"DailyVox","description":"Free on-device AI voice journal with a Digital Twin personality model. Ask Your Twin, mood predictions, shareable personality cards — all on your iPhone, zero cloud.","url":"https://getdailyvox.com","applicationCategory":"HealthApplication","operatingSystem":"iOS 17.0+, Android 13+","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Organization","name":"DailyVox","url":"https://getdailyvox.com","sameAs":["https://github.com/intrepidkarthi/dailyvox","https://apps.apple.com/app/id6760454642","https://play.google.com/store/apps/details?id=com.dailyvox.app"]},"downloadUrl":["https://apps.apple.com/app/id6760454642","https://play.google.com/store/apps/details?id=com.dailyvox.app"],"softwareVersion":"1.14.0","datePublished":"2026-03-01","sameAs":["https://github.com/intrepidkarthi/dailyvox","https://apps.apple.com/app/id6760454642","https://play.google.com/store/apps/details?id=com.dailyvox.app"]}
   </script>
 
-<link rel="preload" as="image" href="/app/app-113-today.webp" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@500;600;700&amp;family=Funnel+Sans:ital,wght@0,400;0,500;0,600;1,400&amp;family=Reddit+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/brand.css?v=1">
-<script>document.documentElement.classList.add('js')</script>
+<script>(function(d){d.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('mo');setTimeout(function(){if(!window.__dvRun)d.classList.remove('mo')},4000)}})(document.documentElement)</script>
 <style>
-/* Home, Grille day and night. Tokens and fonts: /brand.css. The icon's 4+2 grille
-   is every mark: a full block is 42 slots, one per second of an entry; one row is
-   a divider; gold is only ever sealed, chosen or recording. No gradients. */
+/* Home, Grille day and night, as a scroll page. Tokens and fonts: /brand.css.
+   Scroll moment: scrolling records one entry. The 42-slot grille fills a slot per
+   second as the transcript writes itself, then the gold bolt seals it and a dated
+   line runs forward a year to the morning it opens.
+   One rAF loop drives three pinned stages (record, year, screens); everything else
+   uses quiet reveals. Without JS, or with reduced motion, every stage shows its end
+   state as an ordinary section. Gold is only ever sealed, chosen or recording. */
 :root{
   --wrap:min(1180px,calc(100% - 2*clamp(16px,4vw,48px)));
   /* the shared footer below still reads these names */
@@ -68,12 +71,17 @@
   --ink-dim:var(--g-tx2); --ink-mute:var(--g-tx3); --rule:var(--g-line); --rule-2:var(--g-line);
   --f-display:var(--g-display); --f-body:var(--g-sans); --f-hand:var(--g-sans);
   --display:var(--g-display); --sans:var(--g-sans); --mono:var(--g-mono);
+  /* the page's own ground, captured before a night band redefines --g-bg (the apron) */
+  --pg:var(--g-bg);
+  --ease:cubic-bezier(.16,1,.3,1);
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;overflow-x:clip}
+html.lenis,html.lenis body{height:auto}
+html.lenis{scroll-behavior:auto}
 body{margin:0;background:var(--g-bg);color:var(--g-tx);font:400 18px/1.55 var(--g-sans);
-  -webkit-font-smoothing:antialiased;overflow-x:hidden;overflow-x:clip}
-h1,h2,h3,p{margin:0}
+  -webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,p,figure{margin:0}
 a{color:inherit}
 img{display:block;max-width:100%}
 .wrap{width:var(--wrap);margin-inline:auto}
@@ -81,13 +89,12 @@ img{display:block;max-width:100%}
 .skip:focus{left:12px}
 .mono{font-family:var(--g-mono);font-variant-numeric:tabular-nums;letter-spacing:0}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-
-/* grille marks */
 .g-gr{display:block;height:auto}
 .g-row{width:64px}
+:focus-visible{outline:2px solid var(--g-gold-tx);outline-offset:3px;border-radius:6px}
 
-/* ---------- nav ---------- */
-.nav{background:var(--g-bg);border-bottom:1px solid var(--g-line);position:relative;z-index:20}
+/* ---------- nav: sits over the night stage, scrolls away with it ---------- */
+.nav{position:absolute;top:0;left:0;right:0;z-index:20;background:transparent;border-bottom:1px solid var(--g-line);color:var(--g-tx)}
 .nav-in{display:flex;align-items:center;justify-content:space-between;gap:20px;height:72px}
 .brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font:600 22px/1 var(--g-display);letter-spacing:-.02em}
 .brand img{width:32px;height:32px;border-radius:8px}
@@ -108,70 +115,121 @@ img{display:block;max-width:100%}
 
 /* ---------- buttons ---------- */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;font:600 16px/1 var(--g-sans);
-  height:48px;padding:0 20px;border-radius:10px;border:1px solid var(--g-btn);background:var(--g-btn);color:var(--g-btn-tx);transition:background .15s,border-color .15s}
+  height:48px;padding:0 20px;border-radius:10px;border:1px solid var(--g-btn);background:var(--g-btn);color:var(--g-btn-tx);transition:background .2s,border-color .2s}
 .btn:hover{background:var(--g-btn-hover);border-color:var(--g-btn-hover)}
-.btn.ghost{background:transparent;color:var(--g-tx);border-color:var(--g-line)}
-.btn.ghost:hover{border-color:var(--g-tx);background:transparent}
 .btn.sm{height:40px;padding:0 16px;font-size:14.5px}
 .btn svg{width:20px;height:20px;flex:none}
 .store{height:54px;min-width:170px;justify-content:flex-start;padding:0 18px}
 .store span{display:flex;flex-direction:column;align-items:flex-start;line-height:1.05;font-size:17px}
 .store small{display:block;font:500 11px/1.1 var(--g-sans);margin-bottom:3px;opacity:.85}
-.cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
-:focus-visible{outline:2px solid var(--g-gold-tx);outline-offset:3px;border-radius:6px}
+.cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.next{display:inline-flex;align-items:center;gap:8px;font:500 13px/1 var(--g-mono);color:var(--g-tx2);border:1px solid var(--g-line);border-radius:10px;padding:7px 10px;white-space:nowrap}
 
-/* ---------- hero ---------- */
-.hero{padding:clamp(40px,7vw,96px) 0 clamp(44px,6vw,80px)}
-.hero-in{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(28px,5vw,72px);align-items:center}
-.hero .g-row{margin-bottom:26px}
-.hero h1{font:600 clamp(46px,6.6vw,92px)/.98 var(--g-display);letter-spacing:-.035em;max-width:11ch}
-.hero .sub{margin-top:24px;font-size:clamp(18px,1.45vw,20.5px);line-height:1.55;color:var(--g-tx2);max-width:40ch}
-.hero .sub b{color:var(--g-tx);font-weight:600}
-.fine{margin-top:18px;font-size:14.5px;line-height:1.5;color:var(--g-tx3);max-width:52ch}
-.listed{display:flex;align-items:center;gap:12px;margin-top:22px;font-size:14px;color:var(--g-tx3)}
+/* ---------- stages: tall only when the scroll drives them (html.mo) ---------- */
+.stage{position:relative}
+.pin{position:relative}
+.mo .stage .pin{position:sticky;top:0;height:100svh;overflow:hidden}
+.mo #record{height:440svh}
+.mo #year{height:380svh}
+.mo #screens{height:460svh}
+
+/* ---------- 01 record (night) ---------- */
+#record .pin{padding:clamp(108px,14vh,150px) 0 clamp(40px,6vh,72px)}
+.mo #record .pin{display:flex;align-items:center;padding:72px 0 0}
+.rec-in{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,5vw,80px);align-items:center;width:var(--wrap)}
+#record h1{font:600 clamp(44px,6.4vw,96px)/.96 var(--g-display);letter-spacing:-.035em;max-width:11ch}
+.swap{margin-top:clamp(22px,3.4vh,34px);display:grid;gap:22px}
+.mo .swap{gap:0}
+.mo .swap>*{grid-area:1/1;align-self:start}
+.hello .sub{font-size:clamp(17px,1.4vw,20px);line-height:1.55;color:var(--g-tx2);max-width:42ch}
+.hello .sub b{color:var(--g-tx);font-weight:600}
+.fine{margin-top:16px;font-size:14.5px;line-height:1.5;color:var(--g-tx3);max-width:52ch}
+.listed{display:flex;align-items:center;gap:12px;margin-top:14px;font-size:14px;color:var(--g-tx3)}
 .listed .g-gr{width:30px;flex:none}
 .listed a{color:var(--g-tx);font-weight:600;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--g-line)}
-.listed a:hover{text-decoration-color:var(--g-tx)}
+.entry,.locked{background:var(--g-raise);border:1px solid var(--g-line);border-radius:12px;padding:clamp(18px,2.2vw,26px);max-width:560px}
+.entry .meta,.locked .meta{display:flex;gap:14px;font:400 13px/1 var(--g-mono);color:var(--g-tx3)}
+.entry .meta .rec-dot{display:inline-flex;align-items:center;gap:7px;color:var(--g-gold-tx)}
+.entry .meta .rec-dot::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--g-gold)}
+.entry .tx{margin-top:14px;font-size:clamp(17px,1.5vw,21px);line-height:1.5;color:var(--g-tx)}
+.entry .tx .w{transition:opacity .25s}
+.entry .tx .w.h{opacity:0}
+.locked{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center}
+.locked svg{width:64px}
+.locked strong{display:block;font:600 clamp(22px,2.2vw,28px)/1.1 var(--g-display);letter-spacing:-.02em}
+.locked .meta{margin-top:8px;color:var(--g-gold-tx)}
+.locked p{grid-column:1 / -1;font-size:15px;line-height:1.5;color:var(--g-tx2)}
+.locked p b{color:var(--g-tx);font-weight:500}
+.rec-side{display:flex;flex-direction:column;align-items:flex-start;gap:18px}
+.big-gr{width:min(100%,460px,calc((100svh - 320px) * 1.47))}
+.big-gr rect{fill:var(--g-slot);transition:fill .16s}
+.mo .big-gr rect.on{fill:var(--g-gold)}
+.big-gr rect.off,html:not(.mo) .big-gr.sealed rect{fill:var(--g-slot-off)}
+.big-gr rect.bolt{fill:var(--g-gold)!important;transform-box:fill-box;transform-origin:50% 0}
+.mo .big-gr .bolt{transform:scaleY(0)}
+.mo .entry,.mo .locked{opacity:0;visibility:hidden}
+.readout{display:flex;align-items:center;gap:14px;font:500 15px/1 var(--g-mono);color:var(--g-tx2);font-variant-numeric:tabular-nums}
+.readout i{width:8px;height:8px;border-radius:50%;background:var(--g-slot-off);display:block;transition:background .2s}
+.readout.live i{background:var(--g-gold)}
+.readout b{font-weight:500;color:var(--g-tx)}
+.rec-cap{font-size:14px;line-height:1.5;color:var(--g-tx3);max-width:36ch}
 
-/* the right side: a 42-second entry, slot by slot, beside the real Today screen */
-.rec{display:grid;grid-template-columns:auto auto;gap:clamp(18px,3vw,40px);align-items:center;justify-content:center}
-.rec-gr{display:flex;flex-direction:column;align-items:flex-start;gap:14px}
-.rec-gr .g-gr{width:clamp(120px,13vw,176px)}
-.rec-gr .tc{font:500 15px/1 var(--g-mono);font-variant-numeric:tabular-nums;color:var(--g-tx2);display:flex;gap:10px;align-items:center}
-.rec-gr .tc i{width:8px;height:8px;border-radius:50%;background:var(--g-gold);display:block}
-.rec-gr p{font-size:14px;line-height:1.45;color:var(--g-tx3);max-width:20ch}
-.phone{width:clamp(220px,22vw,292px);border:7px solid var(--g-tx);border-radius:40px;background:var(--g-tx);overflow:hidden}
-.phone img{width:100%;height:auto;border-radius:33px;aspect-ratio:900/1957}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .phone{border-color:#000;background:#000;box-shadow:0 0 0 1px var(--g-line)}}
-:root[data-theme="dark"] .phone{border-color:#000;background:#000;box-shadow:0 0 0 1px var(--g-line)}
-
-/* the recording: slots light up one per tick, the current one gold */
-.js .rec-gr .g-gr rect{fill:var(--g-slot-off)}
-.js .rec-gr .g-gr rect.on{fill:var(--g-slot)}
-.js .rec-gr .g-gr rect.now{fill:var(--g-gold)}
-@media (prefers-reduced-motion:reduce){.js .rec-gr .g-gr rect{fill:var(--g-slot)}}
-
-/* ---------- the capsule band (night in both modes) ---------- */
-.band-night,.end,.sec.g-night{border-top:1px solid var(--g-line)!important;border-bottom:1px solid var(--g-line)}
-.band-night{padding:clamp(40px,6vw,72px) 0}
-.capsule{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
-.capsule .g-gr{width:clamp(120px,14vw,190px)}
-.capsule .next{display:inline-flex;align-items:center;gap:8px;font:500 13px/1 var(--g-mono);color:var(--g-tx2);border:1px solid var(--g-line);border-radius:10px;padding:7px 10px}
-.capsule strong{display:block;margin-top:18px;font-size:15px;font-weight:500;color:var(--g-tx2)}
-.capsule em{display:block;font-style:normal;font:600 clamp(34px,4.6vw,58px)/1.02 var(--g-display);letter-spacing:-.03em;margin-top:4px}
-.capsule .rec-on{display:block;margin-top:8px;font:400 14px/1.3 var(--g-mono);color:var(--g-gold-tx)}
-.capsule p.body{margin-top:18px;font-size:17px;line-height:1.55;color:var(--g-tx2);max-width:58ch}
-.capsule p.body span{color:var(--g-tx)}
+/* ---------- 02 year (night, then the morning rises as the apron) ---------- */
+#year .pin{padding:clamp(56px,8vw,96px) 0 0}
+#year .pin>.wrap{padding-bottom:clamp(48px,7vw,88px)}
+.mo #year .pin>.wrap{padding-bottom:0}
+.mo #year .pin{padding:clamp(28px,6vh,64px) 0 0}
+.yr-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+.h2{font:600 clamp(36px,4.6vw,64px)/1 var(--g-display);letter-spacing:-.03em;max-width:16ch}
+.lede{margin-top:16px;font-size:clamp(17px,1.35vw,19px);line-height:1.55;color:var(--g-tx2);max-width:54ch}
+.lede a,.link{color:var(--g-tx);font-weight:600;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--g-line)}
+.lede a:hover,.link:hover{text-decoration-color:var(--g-tx)}
+.yr-read{text-align:right}
+.yr-read .day{display:block;font:500 clamp(30px,3.4vw,48px)/1 var(--g-mono);letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--g-tx)}
+.yr-read .day small{font-size:.42em;color:var(--g-tx3);letter-spacing:0}
+.yr-read .date{display:block;margin-top:8px;font:400 15px/1 var(--g-mono);color:var(--g-gold-tx)}
+.route{margin-top:clamp(14px,2.4vh,28px)}
+.route svg{display:block;width:100%;height:auto;max-height:46svh;overflow:visible}
+.route .ghost{fill:none;stroke:var(--g-line);stroke-width:2;stroke-dasharray:3 7}
+.route .ln{fill:none;stroke:var(--g-gold);stroke-width:3;stroke-linecap:round}
+.route .tk path{stroke:var(--g-tx3);stroke-width:1.5}
+.route .tk text{font:400 13px var(--g-mono);fill:var(--g-tx3)}
+.route .end-lbl{font:500 14px var(--g-mono);fill:var(--g-tx)}
+.route .end-lbl.g{fill:var(--g-gold-tx)}
+.route .rider circle:first-child{fill:var(--g-gold);opacity:.25}
+.route .rider circle:last-child{fill:var(--g-gold)}
+.route .m{display:none}
+.steps{list-style:none;margin:clamp(14px,2.4vh,28px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,32px)}
+.steps li{border-top:1px solid var(--g-line);padding-top:14px;transition:opacity .4s var(--ease),border-color .4s}
+.steps h3{font:600 clamp(19px,1.7vw,23px)/1.2 var(--g-display);letter-spacing:-.02em}
+.steps p{margin-top:6px;font-size:15.5px;line-height:1.5;color:var(--g-tx2);max-width:40ch}
+.steps .mono{display:block;margin-top:8px;font-size:13px;color:var(--g-tx3)}
+.mo .steps li{opacity:.32}
+.mo .steps li.is-on{opacity:1;border-color:var(--g-gold)}
+.apron{background:var(--pg);color:var(--g-tx)}
+.morning{padding:clamp(56px,8vw,96px) 0;display:flex;justify-content:center}
+.mo #year .apron{position:absolute;inset:0;transform:translate3d(0,100%,0);display:flex;align-items:center;justify-content:center;will-change:transform}
+.mo #year .morning{padding:0}
+.notif{width:min(440px,100%);border-radius:12px;border:1px solid var(--n-line);background:var(--n-raise);color:var(--n-tx);padding:16px 18px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:start;text-align:left}
+.notif img{width:40px;height:40px;border-radius:9px}
+.notif .top{display:flex;justify-content:space-between;gap:12px;font:400 13px/1 var(--g-mono);color:var(--n-tx3)}
+.notif strong{display:block;margin-top:7px;font:600 17px/1.3 var(--g-display);letter-spacing:-.01em}
+.notif p{margin-top:4px;font-size:15px;line-height:1.45;color:var(--n-tx2)}
+.morning-date{font:400 15px/1 var(--g-mono);color:var(--n-gold)}
+.morning-h{margin:14px 0 clamp(22px,4vh,36px);font:600 clamp(40px,5.6vw,84px)/1 var(--g-display);letter-spacing:-.035em;color:var(--n-tx);text-align:center}
+.mo #year .notif{width:min(520px,100%)}
+.apron{--n-raise:#FFFFFF;--n-line:#D8DDE5;--n-tx:#0A0E17;--n-tx2:#3F4756;--n-tx3:#5E6676;--n-gold:#8C6411}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .apron{--n-raise:#131A28;--n-line:#252E42;--n-tx:#ECEFF5;--n-tx2:#AEB6C6;--n-tx3:#8A93A6}}
+:root[data-theme="dark"] .apron{--n-raise:#131A28;--n-line:#252E42;--n-tx:#ECEFF5;--n-tx2:#AEB6C6;--n-tx3:#8A93A6}
+.morning-in{display:flex;flex-direction:column;align-items:center;padding:0 16px}
 
 /* ---------- shared section bits ---------- */
 .sec{padding:clamp(64px,9vw,112px) 0;border-top:1px solid var(--g-line)}
 .sec.sunk{background:var(--g-sunk)}
-.h2{font:600 clamp(36px,4.6vw,60px)/1.02 var(--g-display);letter-spacing:-.03em;max-width:16ch}
-.lede{margin-top:16px;font-size:clamp(17px,1.35vw,19px);line-height:1.55;color:var(--g-tx2);max-width:54ch}
-.lede a,.link{color:var(--g-tx);font-weight:600;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--g-line)}
-.lede a:hover,.link:hover{text-decoration-color:var(--g-tx)}
 .head-row{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;padding-bottom:22px;border-bottom:1px solid var(--g-tx);margin-bottom:clamp(28px,4vw,44px)}
 .card{background:var(--g-raise);border:1px solid var(--g-line);border-radius:12px}
+.phone{width:clamp(220px,22vw,292px);border:1px solid var(--g-line);border-radius:34px;overflow:hidden;background:var(--g-raise)}
+.phone img{width:100%;height:auto;aspect-ratio:1320/2868}
 
 /* ---------- intro ---------- */
 .intro{padding:0 0 clamp(56px,7vw,88px)}
@@ -184,44 +242,64 @@ img{display:block;max-width:100%}
 .chip:hover{border-color:var(--g-tx)}
 .chip svg{width:16px;height:16px;flex:none}
 
-/* ---------- one entry, 42 seconds ---------- */
-.reel{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2.4vw,28px)}
-.reel li{display:flex;flex-direction:column}
-.reel .tcrow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--g-line)}
-.reel .tc{font:500 30px/1 var(--g-mono);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
-.reel .tcrow .g-gr{width:52px}
-.reel h3{margin-top:16px;font:600 22px/1.15 var(--g-display);letter-spacing:-.02em}
-.reel p{margin-top:8px;font-size:15.5px;line-height:1.5;color:var(--g-tx2)}
-.mini{margin-top:20px;border:5px solid var(--g-tx);border-radius:30px;overflow:hidden;background:var(--g-tx)}
-.mini img{width:100%;height:auto;border-radius:25px;aspect-ratio:900/1957}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .mini{border-color:#000;background:#000;box-shadow:0 0 0 1px var(--g-line)}}
-:root[data-theme="dark"] .mini{border-color:#000;background:#000;box-shadow:0 0 0 1px var(--g-line)}
-.mini-cap{margin-top:10px;font:400 13px/1.3 var(--g-mono);color:var(--g-tx3)}
+/* ---------- 03 screens: the sideways reel ---------- */
+#screens{background:var(--g-sunk);border-top:1px solid var(--g-line)}
+#screens .pin{padding:clamp(64px,9vw,112px) 0}
+.mo #screens .pin{display:flex;align-items:center;padding:0}
+.reel-in{display:flex;flex-direction:column;gap:clamp(28px,4vw,44px);width:100%}
+.mo .reel-in{flex-direction:row;align-items:center;gap:0}
+.reel-intro{width:var(--wrap);margin-inline:auto}
+#screens .h2{font-size:clamp(34px,3.6vw,52px)}
+.mo .reel-intro{position:relative;z-index:2;align-self:stretch;display:flex;flex-direction:column;justify-content:center;background:var(--g-sunk);flex:none;width:clamp(300px,30vw,420px);margin:0;padding-left:max(16px,calc((100vw - 1180px)/2));padding-right:clamp(24px,3vw,48px)}
+.reel-count{display:flex;align-items:center;gap:14px;margin-top:22px;font:500 15px/1 var(--g-mono);color:var(--g-tx2);font-variant-numeric:tabular-nums}
+.reel-count b{color:var(--g-tx);font-weight:500}
+.reel-count .bar{position:relative;width:8rem;height:2px;background:var(--g-line)}
+.reel-count .bar>span{position:absolute;inset:0;background:var(--g-tx);transform-origin:left;transform:scaleX(1)}
+.mo .reel-count .bar>span{transform:scaleX(0)}
+.reel-note{margin-top:16px;font-size:14px;line-height:1.5;color:var(--g-tx3);max-width:34ch}
+.track{list-style:none;margin:0;padding:0 16px;display:flex;gap:clamp(16px,2vw,28px);overflow-x:auto;scroll-snap-type:x mandatory;width:var(--wrap);margin-inline:auto;padding-bottom:12px}
+.mo .track{overflow:visible;width:auto;margin:0;padding:0;will-change:transform}
+.shot{flex:none;--cw:clamp(200px,19vw,290px);width:min(var(--cw),calc((100svh - 190px) * .46));scroll-snap-align:start;transform-origin:50% 100%}
+.shot .frame{border:1px solid var(--g-line);border-radius:30px;overflow:hidden;background:var(--g-raise)}
+.shot img{width:100%;height:auto;aspect-ratio:1320/2868}
+.shot figcaption{margin-top:14px}
+.shot figcaption .mono{font-size:13px;color:var(--g-tx3)}
+.shot figcaption b{display:block;margin-top:4px;font:600 18px/1.2 var(--g-display);letter-spacing:-.015em}
+.shot figcaption span:last-child{display:block;margin-top:4px;font-size:14.5px;line-height:1.45;color:var(--g-tx2)}
 
-/* ---------- check it yourself ---------- */
-.check-in{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:start}
-.count{margin-top:24px;font:500 15px/1.3 var(--g-mono);color:var(--g-tx)}
-.ck-note{margin-top:18px;padding-left:16px;border-left:2px solid var(--g-line);font-size:15px;line-height:1.55;color:var(--g-tx2);max-width:46ch}
-.checks ul{list-style:none;margin:0;padding:0}
-.checks li+li{border-top:1px solid var(--g-line)}
-.item{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;padding:22px clamp(18px,2.4vw,26px);cursor:pointer}
-.item input{position:absolute;opacity:0;width:1px;height:1px}
-.box{width:30px;height:14px;margin-top:7px;border:1.5px solid var(--g-tx3);border-radius:7px;transition:background .15s,border-color .15s}
-.item input:checked + .box{background:var(--g-gold);border-color:var(--g-gold)}
-.item input:focus-visible + .box{outline:2px solid var(--g-gold-tx);outline-offset:3px}
-.it{display:block;font:600 19px/1.25 var(--g-display);letter-spacing:-.015em}
-.ip{display:block;margin-top:6px;font-size:15.5px;line-height:1.5;color:var(--g-tx2)}
-.ip a{color:var(--g-tx);text-underline-offset:3px}
-.how-to{display:block;margin-top:8px;font:400 13px/1.4 var(--g-mono);color:var(--g-tx3)}
+/* ---------- private by construction (night) ---------- */
+.priv-in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,72px);align-items:center}
+.plane{margin-top:30px;padding:clamp(18px,2.2vw,24px);max-width:520px}
+.plane-top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-bottom:16px;border-bottom:1px solid var(--g-line)}
+.plane-top label{display:flex;align-items:center;gap:12px;font:600 18px/1.2 var(--g-display);letter-spacing:-.01em;cursor:pointer}
+.plane-top label svg{width:22px;height:22px}
+.sw{position:relative;width:52px;height:30px;border-radius:15px;border:1px solid var(--g-line);background:var(--g-sunk);cursor:pointer;padding:0;flex:none;transition:background .25s var(--ease),border-color .25s}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:var(--g-tx2);transition:transform .3s cubic-bezier(.34,1.56,.64,1),background .25s}
+.sw[aria-checked="true"]{background:var(--g-gold);border-color:var(--g-gold)}
+.sw[aria-checked="true"]::after{transform:translateX(22px);background:#16110A}
+.plane dl{margin:14px 0 0;display:grid;grid-template-columns:auto 1fr;gap:8px 18px;font:400 14px/1.3 var(--g-mono)}
+.plane dt{color:var(--g-tx3)}
+.plane dd{margin:0;color:var(--g-tx)}
+.plane .live-tx{margin-top:16px;padding-top:14px;border-top:1px solid var(--g-line);font-size:17px;line-height:1.5;min-height:3.2em}
+.plane .live-tx .caret{display:inline-block;width:2px;height:1.05em;vertical-align:-.15em;background:var(--g-gold);margin-left:2px}
+.plane .status{margin-top:12px;font-size:15px;color:var(--g-tx2)}
+.plane .status b{color:var(--g-tx);font-weight:600}
+.priv-note{margin-top:18px;font-size:15px;line-height:1.55;color:var(--g-tx2);max-width:52ch}
+.priv-note a{color:var(--g-tx);text-underline-offset:3px}
+.priv-in .phone{justify-self:center}
 
 /* ---------- ask ---------- */
 .ask-in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,72px);align-items:center}
 .chat{margin-top:30px;display:flex;flex-direction:column;gap:12px;max-width:560px}
 .chat .q{align-self:flex-end;background:var(--g-btn);color:var(--g-btn-tx);padding:12px 16px;border-radius:12px 12px 4px 12px;font-size:16px;font-weight:500}
 .chat .a{background:var(--g-raise);border:1px solid var(--g-line);padding:16px 18px;border-radius:12px 12px 12px 4px;font-size:16px;line-height:1.55}
-.src{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.src span{display:inline-flex;align-items:center;gap:7px;font:400 13px/1 var(--g-mono);color:var(--g-tx2);border:1px solid var(--g-line);border-radius:8px;padding:7px 9px}
-.src svg{width:13px;height:13px}
+.cites{position:relative;margin-top:22px;display:flex;gap:12px;flex-wrap:wrap;max-width:560px}
+.cite{flex:1 1 220px;padding:14px 16px;transform-origin:50% 140%}
+.cite .mono{display:block;font-size:13px;color:var(--g-gold-tx)}
+.cite p{margin-top:6px;font-size:15px;line-height:1.45;color:var(--g-tx)}
+.js .cite[data-reveal]{transform:translate3d(-60px,40px,0) rotate(-14deg)}
+.js .cite[data-reveal].is-in{transform:rotate(var(--r,0deg))}
+.cites-cap{margin-top:12px;font:400 13px/1.4 var(--g-mono);color:var(--g-tx3)}
 .ask-note{margin-top:16px;font-size:14px;color:var(--g-tx3)}
 .ask-in .phone{justify-self:center}
 
@@ -258,28 +336,6 @@ img{display:block;max-width:100%}
 .planned p{margin-top:4px;font-size:14.5px;line-height:1.5;color:var(--g-tx2)}
 .planned a{color:var(--g-tx);text-underline-offset:3px}
 
-/* ---------- why voice ---------- */
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--g-tx);margin-top:clamp(28px,4vw,44px)}
-.stat{padding:24px clamp(0px,2vw,24px) 0 0}
-.stat+.stat{padding-left:clamp(16px,2vw,24px);border-left:1px solid var(--g-line)}
-.stat b{display:block;font:600 clamp(48px,6vw,80px)/1 var(--g-display);letter-spacing:-.04em}
-.stat span{display:block;margin-top:8px;font:600 17px/1.2 var(--g-display);letter-spacing:-.01em}
-.stat p{margin-top:8px;font-size:15px;line-height:1.5;color:var(--g-tx2);max-width:30ch}
-
-/* ---------- android (night) ---------- */
-.android-in{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,5vw,72px);align-items:center}
-.android-in .cta-row{align-items:center;gap:18px}
-.perm{padding:20px;max-width:380px;justify-self:center;width:100%}
-.perm-head{display:flex;gap:12px;align-items:center;padding-bottom:14px;border-bottom:1px solid var(--g-line)}
-.perm-head img{width:42px;height:42px;border-radius:10px}
-.perm-head b{display:block;font:600 18px/1.1 var(--g-display)}
-.perm-head small{display:block;font-size:13px;color:var(--g-tx3);margin-top:3px}
-.perm ul{list-style:none;margin:0;padding:0}
-.perm li{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-bottom:1px solid var(--g-line);font-size:15.5px}
-.perm li span{font:400 13px/1 var(--g-mono);color:var(--g-tx2)}
-.perm li.no span{color:var(--g-tx)}
-.perm-cap{display:block;margin-top:12px;font-size:13.5px;color:var(--g-tx3)}
-
 /* ---------- compare ---------- */
 .table-wrap{overflow-x:auto;border:1px solid var(--g-line);border-radius:12px;background:var(--g-raise)}
 .cmp{width:100%;border-collapse:collapse;min-width:720px;font-size:15px}
@@ -301,7 +357,7 @@ img{display:block;max-width:100%}
 .q{border-bottom:1px solid var(--g-line)}
 .q summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0;font:600 19px/1.3 var(--g-display);letter-spacing:-.015em}
 .q summary::-webkit-details-marker{display:none}
-.q summary::after{content:"";flex:none;width:22px;height:9px;border:1.5px solid var(--g-tx3);border-radius:5px;transition:background .15s,border-color .15s}
+.q summary::after{content:"";flex:none;width:22px;height:9px;border:1.5px solid var(--g-tx3);border-radius:5px;transition:background .2s,border-color .2s}
 .q[open] summary::after{background:var(--g-gold);border-color:var(--g-gold)}
 .q p{padding:0 0 22px;font-size:16px;line-height:1.6;color:var(--g-tx2);max-width:64ch}
 
@@ -319,7 +375,7 @@ img{display:block;max-width:100%}
 .sign nav{display:flex;gap:16px;font-size:15px}
 .sign nav a{color:var(--g-tx);text-underline-offset:3px;text-decoration-color:var(--g-line)}
 
-/* ---------- letter (newsletter) ---------- */
+/* ---------- newsletter ---------- */
 .news-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:end}
 .form{display:flex;gap:10px;flex-wrap:wrap}
 .form input{flex:1 1 220px;min-width:0;height:48px;padding:0 14px;border:1px solid var(--g-line);border-radius:10px;background:var(--g-raise);color:var(--g-tx);font:400 16px var(--g-sans)}
@@ -328,48 +384,103 @@ img{display:block;max-width:100%}
 .news-note{margin-top:12px;font-size:14px;color:var(--g-tx3)}
 .ok{margin-top:10px;font-size:15px;color:var(--g-tx)}
 
-/* ---------- end ---------- */
-.end{padding:clamp(64px,9vw,112px) 0}
-.end-in{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
-.end .g-gr{width:clamp(110px,12vw,170px)}
-.end h2{font:600 clamp(40px,5.6vw,76px)/1 var(--g-display);letter-spacing:-.035em}
-.end p{margin-top:16px;font-size:18px;line-height:1.55;color:var(--g-tx2);max-width:46ch}
-.end .sig{margin-top:22px;font-size:15px;color:var(--g-tx3)}
+/* ---------- stored privately: the grille as a lock ---------- */
+.vault{padding:clamp(72px,10vw,128px) 0 clamp(40px,6vw,72px)}
+.vault-in{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,6vw,96px);align-items:start}
+.vault-side{position:sticky;top:clamp(24px,12vh,120px)}
+.vault-side .h2{max-width:10ch}
+.lock-gr{width:clamp(150px,17vw,230px);margin-top:clamp(24px,4vh,40px)}
+.lock-gr rect{fill:var(--g-slot);transition:fill .35s var(--ease)}
+.lock-gr rect.off,.lock-gr.shut rect{fill:var(--g-slot-off)}
+.lock-gr .bolt{fill:var(--g-gold)!important;transform-box:fill-box;transform-origin:50% 0;transition:transform .5s var(--ease)}
+.vault-count{margin-top:16px;font:500 15px/1 var(--g-mono);color:var(--g-tx2)}
+.vault-count b{font-weight:500;color:var(--g-tx)}
+.seven{list-style:none;margin:0;padding:0;counter-reset:f}
+.seven li{padding:clamp(26px,4.5vh,44px) 0;border-top:1px solid var(--g-line);transition:opacity .5s var(--ease)}
+.seven li:last-child{border-bottom:1px solid var(--g-line)}
+.mo .seven li{opacity:.38}
+.mo .seven li.is-shut{opacity:1}
+.seven .row{font:400 13px/1 var(--g-mono);color:var(--g-tx3)}
+.seven h3{margin-top:10px;font:600 clamp(24px,2.6vw,34px)/1.1 var(--g-display);letter-spacing:-.025em}
+.seven p{margin-top:10px;font-size:17px;line-height:1.55;color:var(--g-tx2);max-width:54ch}
+.seven p a{color:var(--g-tx);text-underline-offset:3px}
+.seven p b{color:var(--g-tx);font-weight:600}
+.proof{display:inline-block;white-space:pre-wrap;margin-top:14px;font:400 13.5px/1.4 var(--g-mono);color:var(--g-tx);background:var(--g-sunk);border:1px solid var(--g-line);border-radius:8px;padding:7px 10px;overflow-wrap:anywhere}
+.proof .g{color:var(--g-gold-tx)}
+.seven .next{margin-top:12px}
+.vault-foot{margin-top:28px;font-size:16px;line-height:1.55;color:var(--g-tx2);max-width:60ch}
+.vault-foot a{color:var(--g-tx);font-weight:600;text-underline-offset:3px}
+
+/* ---------- end: fitted wordmark and the store buttons ---------- */
+.end{padding:clamp(56px,8vw,96px) 0 clamp(64px,9vw,112px);border-top:1px solid var(--g-line);overflow:hidden}
+.wm-box{width:var(--wrap);margin-inline:auto;padding-bottom:.2em;line-height:0}
+.wm-box .wordmark{line-height:.8;padding-bottom:.16em}
+.wordmark{display:inline-block;white-space:nowrap;font:700 clamp(64px,17vw,260px)/.8 var(--g-display);letter-spacing:-.045em;color:var(--g-tx)}
+.end-in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(24px,5vw,64px);align-items:end;margin-top:clamp(28px,5vw,56px);padding-top:clamp(22px,3vw,32px);border-top:1px solid var(--g-line)}
+.end h2{font:600 clamp(32px,3.8vw,52px)/1.02 var(--g-display);letter-spacing:-.03em}
+.end p{margin-top:14px;font-size:18px;line-height:1.55;color:var(--g-tx2);max-width:46ch}
+.end .sig{margin-top:18px;font-size:15px;color:var(--g-tx3)}
+.end .cta-row{margin-top:0}
+
+/* ---------- reveals: hidden only once JS has run, and never under reduced motion ---------- */
+.js [data-reveal]{opacity:0;transform:translate3d(0,24px,0);transition:opacity .8s var(--ease),transform .8s var(--ease);transition-delay:calc(var(--i,0) * 70ms)}
+.js [data-reveal].is-in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .js [data-reveal],.js .cite[data-reveal]{opacity:1;transform:rotate(var(--r,0deg));transition:none}
+  .sw,.sw::after,.btn,.q summary::after{transition:none}
+}
 
 /* ---------- responsive ---------- */
-@media (max-width:1020px){
-  .reel{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:44px}
-}
 @media (max-width:900px){
-  .hero-in,.check-in,.ask-in,.twin-in,.android-in,.faq-in,.builder-in,.news-in{grid-template-columns:minmax(0,1fr)}
-  .rec{justify-content:start}
-  .ask-in .phone{justify-self:start}
+  .rec-in,.priv-in,.ask-in,.twin-in,.faq-in,.builder-in,.news-in,.vault-in{grid-template-columns:minmax(0,1fr)}
+  .rec-side{flex-direction:row;align-items:center;flex-wrap:wrap;gap:14px 22px}
+  .big-gr{width:clamp(120px,30vw,200px)}
+  .rec-cap{flex:1 1 180px}
+  .ask-in .phone,.priv-in .phone{justify-self:start}
+  .steps{grid-template-columns:minmax(0,1fr)}
+  .mo .steps{display:grid}
+  .mo .steps li{grid-area:1/1;opacity:0}
+  .mo .steps li.is-on{opacity:1}
+  .vault-side{position:sticky;top:0;z-index:2;background:var(--g-bg);padding:14px 0 12px;margin:0 -16px;padding-inline:16px;border-bottom:1px solid var(--g-line);display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;align-items:center}
+  .vault-side .h2{grid-column:2;grid-row:1;font-size:clamp(26px,7vw,40px);max-width:none}
+  .lock-gr{grid-column:1;grid-row:1 / span 2;width:72px;margin:0}
+  .vault-count{grid-column:2;margin-top:0;font-size:13px}
+  .end-in{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:767px){
+  .route .d{display:none}
+  .route .m{display:block}
+  .route svg{max-height:44svh}
+  .yr-read{text-align:left}
+  .mo .reel-in{flex-direction:column;align-items:stretch;justify-content:center;gap:22px}
+  .mo .reel-intro{width:auto;padding:0 16px}
+  .mo .track{padding-left:16px}
+  .shot{--cw:58vw;width:min(var(--cw),calc((100svh - 330px) * .46))}
+  .reel-note{display:none}
 }
 @media (max-width:640px){
   body{font-size:17px}
-  .hero h1{font-size:clamp(40px,11.5vw,56px)}
-  .rec{grid-template-columns:minmax(0,1fr) auto;gap:16px}
-  .rec-gr .g-gr{width:104px}
-  .rec-gr p{display:none}
-  .phone{width:min(190px,48vw);border-width:5px;border-radius:30px}
-  .phone img{border-radius:25px}
+  #record h1{font-size:clamp(38px,11vw,56px)}
+  .mo #record .pin{align-items:flex-start;padding-top:96px}
+  .entry .tx{font-size:16px}
+  .hello .sub{font-size:16.5px}
+  .fine{font-size:13.5px;margin-top:12px}
+  .listed{display:none}
+  .phone{width:min(220px,60vw);border-radius:28px}
   .store{min-width:0;flex:1 1 150px}
-  .capsule,.end-in{grid-template-columns:minmax(0,1fr)}
-  .capsule .g-gr,.end .g-gr{width:104px}
-  .reel{grid-template-columns:minmax(0,1fr)}
-  .mini{max-width:240px}
   .dims{grid-template-columns:minmax(0,1fr)}
-  .stats{grid-template-columns:minmax(0,1fr)}
-  .stat+.stat{padding-left:0;border-left:0;border-top:1px solid var(--g-line);margin-top:22px}
   .planned{flex-direction:column;gap:10px}
   .fc-days{font-size:11px}
   .sign nav{flex-wrap:wrap}
+  .end .cta-row .store{flex:1 1 100%}
 }
 </style>
+
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="nav">
+<header class="nav g-night">
   <div class="wrap nav-in">
     <a class="brand" href="/"><img src="/apple-touch-icon.png" alt="" width="32" height="32">DailyVox</a>
     <nav class="nav-links" aria-label="Primary">
@@ -393,44 +504,94 @@ img{display:block;max-width:100%}
 </header>
 
 <main id="main">
-<section class="hero" aria-labelledby="hero-h">
-  <div class="wrap hero-in">
-    <div>
-      <svg class="g-gr g-row" viewBox="-1 -1 88 6" aria-hidden="true" focusable="false"><rect x="0" y="0" width="10" height="4" rx="2"/><rect x="14" y="0" width="10" height="4" rx="2"/><rect x="28" y="0" width="10" height="4" rx="2"/><rect x="42" y="0" width="10" height="4" rx="2"/><rect x="62" y="0" width="10" height="4" rx="2"/><rect x="76" y="0" width="10" height="4" rx="2"/></svg>
-      <h1 id="hero-h">Say it tonight. Open it next year.</h1>
-      <p class="sub">DailyVox is a free voice journal for iPhone and Android. Talk for about 42 seconds. <b>Your phone writes it down, remembers the people and the mood, and keeps every word to itself.</b> A year on, On this day brings it back.</p>
-      <div class="cta-row">
-        <a class="btn store" href="https://apps.apple.com/app/id6760454642?ct=home&amp;mt=8">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.1-1.2 2.9-2.4.9-1.4 1.3-2.7 1.3-2.8-.1 0-2.4-.9-2.4-3.9zM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></svg>
-          <span><small>Download on the</small>App Store</span></a>
-        <a class="btn store" href="https://play.google.com/store/apps/details?id=com.dailyvox.app&amp;referrer=utm_source%3Dgetdailyvox.com%26utm_medium%3Dweb%26utm_campaign%3Dhome">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.2 2.4c-.3.3-.4.7-.4 1.2v16.8c0 .5.1.9.4 1.2l9.4-9.6-9.4-9.6zm10.7 8.3L16.9 8.6 6 2.4c-.4-.2-.7-.3-1-.2l9.9 8.5zm0 2.6l-9.9 8.5c.3.1.6 0 1-.2l10.9-6.2-2-2.1zm5.2-3L17.7 9l-2.2 2.9 2.2 3 2.4-1.3c.9-.5.9-1.9 0-2.3z"/></svg>
-          <span><small>Get it on</small>Google Play</span></a>
+<!-- 01 Record. Scrolling records one entry: a slot per second, the transcript
+     writing itself, then the gold bolt seals it. -->
+<section class="stage g-night" id="record" aria-labelledby="hero-h">
+  <div class="pin">
+    <div class="wrap rec-in">
+      <div class="rec-copy">
+        <h1 id="hero-h">Say it tonight. Open it next&nbsp;year.</h1>
+        <div class="swap">
+          <div class="hello">
+            <p class="sub">DailyVox is a free voice journal for iPhone and Android. Talk for about 42 seconds. <b>Your phone writes it down, remembers the people and the mood, and keeps every word to itself.</b> A year on, On this day brings it back.</p>
+            <div class="cta-row">
+              <a class="btn store" href="https://apps.apple.com/app/id6760454642?ct=home&amp;mt=8">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.1-1.2 2.9-2.4.9-1.4 1.3-2.7 1.3-2.8-.1 0-2.4-.9-2.4-3.9zM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></svg>
+                <span><small>Download on the</small>App Store</span></a>
+              <a class="btn store" href="https://play.google.com/store/apps/details?id=com.dailyvox.app&amp;referrer=utm_source%3Dgetdailyvox.com%26utm_medium%3Dweb%26utm_campaign%3Dhome">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.2 2.4c-.3.3-.4.7-.4 1.2v16.8c0 .5.1.9.4 1.2l9.4-9.6-9.4-9.6zm10.7 8.3L16.9 8.6 6 2.4c-.4-.2-.7-.3-1-.2l9.9 8.5zm0 2.6l-9.9 8.5c.3.1.6 0 1-.2l10.9-6.2-2-2.1zm5.2-3L17.7 9l-2.2 2.9 2.2 3 2.4-1.3c.9-.5.9-1.9 0-2.3z"/></svg>
+                <span><small>Get it on</small>Google Play</span></a>
+            </div>
+            <p class="fine">Free, with no ads, no subscription and no account. In English, German, Spanish, French, Italian and Brazilian Portuguese.</p>
+            <p class="listed"><svg class="g-gr" viewBox="-1 -1 88 6" aria-hidden="true" focusable="false"><rect x="0" y="0" width="10" height="4" rx="2"/><rect x="14" y="0" width="10" height="4" rx="2"/><rect x="28" y="0" width="10" height="4" rx="2"/><rect x="42" y="0" width="10" height="4" rx="2"/><rect x="62" y="0" width="10" height="4" rx="2"/><rect x="76" y="0" width="10" height="4" rx="2"/></svg><span>Listed on <a href="https://www.producthunt.com/products/dailyvox">Product Hunt</a> and <a href="/featured">the directories here</a></span></p>
+          </div>
+          <figure class="entry" aria-label="A sample 42-second entry, transcribed on the phone">
+            <p class="meta"><span class="rec-dot">Recording</span><span>Fri 11 Dec 2026</span><span>9:14 pm</span></p>
+            <p class="tx" id="tx">Sarah called on the drive home and I ended up saying the thing I’ve been avoiding out loud for about three weeks: that I’m not actually fine about the move. She didn’t try to fix it. She just let me say it. I sat in the car park for ten minutes after, and it was the first quiet I’ve had all week.</p>
+          </figure>
+          <div class="locked" role="group" aria-label="The same entry, sealed as a time capsule">
+            <svg class="g-gr off" viewBox="-1 -4 88 60" aria-hidden="true" focusable="false"><rect x="0" y="0" width="10" height="4" rx="2"/><rect x="14" y="0" width="10" height="4" rx="2"/><rect x="28" y="0" width="10" height="4" rx="2"/><rect x="42" y="0" width="10" height="4" rx="2"/><rect x="62" y="0" width="10" height="4" rx="2"/><rect x="76" y="0" width="10" height="4" rx="2"/><rect x="0" y="8" width="10" height="4" rx="2"/><rect x="14" y="8" width="10" height="4" rx="2"/><rect x="28" y="8" width="10" height="4" rx="2"/><rect x="42" y="8" width="10" height="4" rx="2"/><rect x="62" y="8" width="10" height="4" rx="2"/><rect x="76" y="8" width="10" height="4" rx="2"/><rect x="0" y="16" width="10" height="4" rx="2"/><rect x="14" y="16" width="10" height="4" rx="2"/><rect x="28" y="16" width="10" height="4" rx="2"/><rect x="42" y="16" width="10" height="4" rx="2"/><rect x="62" y="16" width="10" height="4" rx="2"/><rect x="76" y="16" width="10" height="4" rx="2"/><rect x="0" y="24" width="10" height="4" rx="2"/><rect x="14" y="24" width="10" height="4" rx="2"/><rect x="28" y="24" width="10" height="4" rx="2"/><rect x="42" y="24" width="10" height="4" rx="2"/><rect x="62" y="24" width="10" height="4" rx="2"/><rect x="76" y="24" width="10" height="4" rx="2"/><rect x="0" y="32" width="10" height="4" rx="2"/><rect x="14" y="32" width="10" height="4" rx="2"/><rect x="28" y="32" width="10" height="4" rx="2"/><rect x="42" y="32" width="10" height="4" rx="2"/><rect x="62" y="32" width="10" height="4" rx="2"/><rect x="76" y="32" width="10" height="4" rx="2"/><rect x="0" y="40" width="10" height="4" rx="2"/><rect x="14" y="40" width="10" height="4" rx="2"/><rect x="28" y="40" width="10" height="4" rx="2"/><rect x="42" y="40" width="10" height="4" rx="2"/><rect x="62" y="40" width="10" height="4" rx="2"/><rect x="76" y="40" width="10" height="4" rx="2"/><rect x="0" y="48" width="10" height="4" rx="2"/><rect x="14" y="48" width="10" height="4" rx="2"/><rect x="28" y="48" width="10" height="4" rx="2"/><rect x="42" y="48" width="10" height="4" rx="2"/><rect x="62" y="48" width="10" height="4" rx="2"/><rect x="76" y="48" width="10" height="4" rx="2"/><rect class="bolt" x="54.5" y="-3" width="5" height="58" rx="1"/></svg>
+            <div><strong>Sealed until 11 Dec 2027</strong><span class="meta">Recorded 11 Dec 2026</span></div>
+            <p>Until the day it opens it is a locked card in your Journal, and nothing in DailyVox reads it: not search, Ask, your Twin or your widgets. <b>You can open it early from the Journal. It is hidden, not encrypted.</b></p>
+          </div>
+        </div>
       </div>
-      <p class="fine">Free, with no ads, no subscription and no account. iOS 1.14 and Android 1.3, in English, German, Spanish, French, Italian and Brazilian Portuguese.</p>
-      <p class="listed"><svg class="g-gr" viewBox="-1 -1 88 6" aria-hidden="true" focusable="false"><rect x="0" y="0" width="10" height="4" rx="2"/><rect x="14" y="0" width="10" height="4" rx="2"/><rect x="28" y="0" width="10" height="4" rx="2"/><rect x="42" y="0" width="10" height="4" rx="2"/><rect x="62" y="0" width="10" height="4" rx="2"/><rect x="76" y="0" width="10" height="4" rx="2"/></svg><span>Listed on <a href="https://www.producthunt.com/products/dailyvox">Product Hunt</a> and <a href="/featured">the directories here</a></span></p>
-    </div>
-    <div class="rec">
-      <div class="rec-gr">
-        <svg class="g-gr" viewBox="-1 -1 88 54" role="img" aria-label="A full grille: 42 slots, one per second of a 42-second entry"><rect x="0" y="0" width="10" height="4" rx="2"/><rect x="14" y="0" width="10" height="4" rx="2"/><rect x="28" y="0" width="10" height="4" rx="2"/><rect x="42" y="0" width="10" height="4" rx="2"/><rect x="62" y="0" width="10" height="4" rx="2"/><rect x="76" y="0" width="10" height="4" rx="2"/><rect x="0" y="8" width="10" height="4" rx="2"/><rect x="14" y="8" width="10" height="4" rx="2"/><rect x="28" y="8" width="10" height="4" rx="2"/><rect x="42" y="8" width="10" height="4" rx="2"/><rect x="62" y="8" width="10" height="4" rx="2"/><rect x="76" y="8" width="10" height="4" rx="2"/><rect x="0" y="16" width="10" height="4" rx="2"/><rect x="14" y="16" width="10" height="4" rx="2"/><rect x="28" y="16" width="10" height="4" rx="2"/><rect x="42" y="16" width="10" height="4" rx="2"/><rect x="62" y="16" width="10" height="4" rx="2"/><rect x="76" y="16" width="10" height="4" rx="2"/><rect x="0" y="24" width="10" height="4" rx="2"/><rect x="14" y="24" width="10" height="4" rx="2"/><rect x="28" y="24" width="10" height="4" rx="2"/><rect x="42" y="24" width="10" height="4" rx="2"/><rect x="62" y="24" width="10" height="4" rx="2"/><rect x="76" y="24" width="10" height="4" rx="2"/><rect x="0" y="32" width="10" height="4" rx="2"/><rect x="14" y="32" width="10" height="4" rx="2"/><rect x="28" y="32" width="10" height="4" rx="2"/><rect x="42" y="32" width="10" height="4" rx="2"/><rect x="62" y="32" width="10" height="4" rx="2"/><rect x="76" y="32" width="10" height="4" rx="2"/><rect x="0" y="40" width="10" height="4" rx="2"/><rect x="14" y="40" width="10" height="4" rx="2"/><rect x="28" y="40" width="10" height="4" rx="2"/><rect x="42" y="40" width="10" height="4" rx="2"/><rect x="62" y="40" width="10" height="4" rx="2"/><rect x="76" y="40" width="10" height="4" rx="2"/><rect x="0" y="48" width="10" height="4" rx="2"/><rect x="14" y="48" width="10" height="4" rx="2"/><rect x="28" y="48" width="10" height="4" rx="2"/><rect x="42" y="48" width="10" height="4" rx="2"/><rect x="62" y="48" width="10" height="4" rx="2"/><rect x="76" y="48" width="10" height="4" rx="2"/></svg>
-        <span class="tc"><i aria-hidden="true"></i><span id="tc">0:42</span></span>
-        <p>Forty-two slots, one for every second of an entry. The grille on the icon, counted out.</p>
+      <div class="rec-side">
+        <svg class="g-gr big-gr sealed" viewBox="-1 -4 88 60" role="img" aria-label="The grille on the app icon, counted out: 42 slots, one per second of a 42-second entry. Sealed, the slots dim and a gold bolt runs down the gap between the four and the two."><rect x="0" y="0" width="10" height="4" rx="2"/><rect x="14" y="0" width="10" height="4" rx="2"/><rect x="28" y="0" width="10" height="4" rx="2"/><rect x="42" y="0" width="10" height="4" rx="2"/><rect x="62" y="0" width="10" height="4" rx="2"/><rect x="76" y="0" width="10" height="4" rx="2"/><rect x="0" y="8" width="10" height="4" rx="2"/><rect x="14" y="8" width="10" height="4" rx="2"/><rect x="28" y="8" width="10" height="4" rx="2"/><rect x="42" y="8" width="10" height="4" rx="2"/><rect x="62" y="8" width="10" height="4" rx="2"/><rect x="76" y="8" width="10" height="4" rx="2"/><rect x="0" y="16" width="10" height="4" rx="2"/><rect x="14" y="16" width="10" height="4" rx="2"/><rect x="28" y="16" width="10" height="4" rx="2"/><rect x="42" y="16" width="10" height="4" rx="2"/><rect x="62" y="16" width="10" height="4" rx="2"/><rect x="76" y="16" width="10" height="4" rx="2"/><rect x="0" y="24" width="10" height="4" rx="2"/><rect x="14" y="24" width="10" height="4" rx="2"/><rect x="28" y="24" width="10" height="4" rx="2"/><rect x="42" y="24" width="10" height="4" rx="2"/><rect x="62" y="24" width="10" height="4" rx="2"/><rect x="76" y="24" width="10" height="4" rx="2"/><rect x="0" y="32" width="10" height="4" rx="2"/><rect x="14" y="32" width="10" height="4" rx="2"/><rect x="28" y="32" width="10" height="4" rx="2"/><rect x="42" y="32" width="10" height="4" rx="2"/><rect x="62" y="32" width="10" height="4" rx="2"/><rect x="76" y="32" width="10" height="4" rx="2"/><rect x="0" y="40" width="10" height="4" rx="2"/><rect x="14" y="40" width="10" height="4" rx="2"/><rect x="28" y="40" width="10" height="4" rx="2"/><rect x="42" y="40" width="10" height="4" rx="2"/><rect x="62" y="40" width="10" height="4" rx="2"/><rect x="76" y="40" width="10" height="4" rx="2"/><rect x="0" y="48" width="10" height="4" rx="2"/><rect x="14" y="48" width="10" height="4" rx="2"/><rect x="28" y="48" width="10" height="4" rx="2"/><rect x="42" y="48" width="10" height="4" rx="2"/><rect x="62" y="48" width="10" height="4" rx="2"/><rect x="76" y="48" width="10" height="4" rx="2"/><rect class="bolt" x="54.5" y="-3" width="5" height="58" rx="1"/></svg>
+        <p class="readout" id="readout" aria-hidden="true"><i></i><span id="rd-state">Sealed until</span><b id="rd-val">11 Dec 2027</b></p>
+        <p class="rec-cap"><span class="next">Time capsule, in the next update</span></p>
+        <p class="rec-cap">Forty-two slots, one for every second of an entry: the grille on the app icon, counted out.</p>
       </div>
-      <div class="phone"><img src="/app/app-113-today.webp" width="900" height="1957" fetchpriority="high"
-        alt="The DailyVox Today screen: a 33-day streak, this morning’s entry about Sarah calling on the drive home, a mood card reading Feeling calm, and the question “How are things with Sarah?” above the microphone button."></div>
     </div>
   </div>
 </section>
 
-<section class="band-night g-night" aria-labelledby="cap-h">
-  <div class="wrap capsule">
-    <svg class="g-gr off" viewBox="-1 -3 88 58" role="img" aria-label="A sealed grille: the 42 slots dimmed, a gold bolt down the gap between the four and the two"><rect x="0" y="0" width="10" height="4" rx="2"/><rect x="14" y="0" width="10" height="4" rx="2"/><rect x="28" y="0" width="10" height="4" rx="2"/><rect x="42" y="0" width="10" height="4" rx="2"/><rect x="62" y="0" width="10" height="4" rx="2"/><rect x="76" y="0" width="10" height="4" rx="2"/><rect x="0" y="8" width="10" height="4" rx="2"/><rect x="14" y="8" width="10" height="4" rx="2"/><rect x="28" y="8" width="10" height="4" rx="2"/><rect x="42" y="8" width="10" height="4" rx="2"/><rect x="62" y="8" width="10" height="4" rx="2"/><rect x="76" y="8" width="10" height="4" rx="2"/><rect x="0" y="16" width="10" height="4" rx="2"/><rect x="14" y="16" width="10" height="4" rx="2"/><rect x="28" y="16" width="10" height="4" rx="2"/><rect x="42" y="16" width="10" height="4" rx="2"/><rect x="62" y="16" width="10" height="4" rx="2"/><rect x="76" y="16" width="10" height="4" rx="2"/><rect x="0" y="24" width="10" height="4" rx="2"/><rect x="14" y="24" width="10" height="4" rx="2"/><rect x="28" y="24" width="10" height="4" rx="2"/><rect x="42" y="24" width="10" height="4" rx="2"/><rect x="62" y="24" width="10" height="4" rx="2"/><rect x="76" y="24" width="10" height="4" rx="2"/><rect x="0" y="32" width="10" height="4" rx="2"/><rect x="14" y="32" width="10" height="4" rx="2"/><rect x="28" y="32" width="10" height="4" rx="2"/><rect x="42" y="32" width="10" height="4" rx="2"/><rect x="62" y="32" width="10" height="4" rx="2"/><rect x="76" y="32" width="10" height="4" rx="2"/><rect x="0" y="40" width="10" height="4" rx="2"/><rect x="14" y="40" width="10" height="4" rx="2"/><rect x="28" y="40" width="10" height="4" rx="2"/><rect x="42" y="40" width="10" height="4" rx="2"/><rect x="62" y="40" width="10" height="4" rx="2"/><rect x="76" y="40" width="10" height="4" rx="2"/><rect x="0" y="48" width="10" height="4" rx="2"/><rect x="14" y="48" width="10" height="4" rx="2"/><rect x="28" y="48" width="10" height="4" rx="2"/><rect x="42" y="48" width="10" height="4" rx="2"/><rect x="62" y="48" width="10" height="4" rx="2"/><rect x="76" y="48" width="10" height="4" rx="2"/><rect class="bolt" x="54.5" y="-3" width="5" height="58" rx="1"/></svg>
-    <div>
-      <span class="next">Time capsule, in the next update</span>
-      <strong id="cap-h">Sealed until</strong>
-      <em>11 Dec 2027</em>
-      <span class="rec-on">Recorded 11 Dec 2026</span>
-      <p class="body">Seal tonight's entry until a date you pick: a month, six months, a year. Until the day it opens it is a locked card in your Journal, and nothing in DailyVox reads it: not search, Ask, your Twin or your widgets. <span>You can open it early from the Journal. It is hidden, not encrypted.</span></p>
+<!-- 02 Year. A dated line runs forward a year; the morning it opens rises as the apron. -->
+<section class="stage g-night" id="year" aria-labelledby="year-h">
+  <div class="pin">
+    <div class="wrap">
+      <div class="yr-head">
+        <div>
+          <h2 class="h2" id="year-h">Then it waits a year.</h2>
+          <p class="lede">Seal an entry for a month, six months, a year or a date you pick. You talk tonight; it comes back on the morning you chose.</p>
+        </div>
+        <p class="yr-read" aria-hidden="true"><span class="day"><span id="yr-day">365</span> <small>of 365 days</small></span><span class="date" id="yr-date">Sat 11 Dec 2027</span></p>
+      </div>
+      <div class="route">
+        <svg class="d" viewBox="0 0 1200 420" role="img" aria-label="A line from 11 December 2026, when the entry is recorded and sealed, through the months of 2027 to 11 December 2027, when it opens.">
+          <path class="ghost" d="M70 330 C420 330 560 96 1130 96"/>
+          <path class="ln" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="0" d="M70 330 C420 330 560 96 1130 96"/>
+          <g class="tk"><path d="M132.5 320.4L133.7 334.4"/><text x="135.1" y="355.3">Jan</text><path d="M223.3 307.0L226.2 320.7"/><text x="229.7" y="341.4">Feb</text><path d="M303.8 285.9L308.0 299.3"/><text x="313.0" y="319.5">Mar</text><path d="M391.0 255.4L396.0 268.4"/><text x="402.0" y="288.3">Apr</text><path d="M474.6 222.4L479.8 235.4"/><text x="486.1" y="255.2">May</text><path d="M561.4 188.8L566.3 201.9"/><text x="572.2" y="221.8">Jun</text><path d="M646.8 159.4L651.0 172.7"/><text x="656.1" y="192.9">Jul</text><path d="M736.6 134.0L740.0 147.6"/><text x="744.1" y="168.1">Aug</text><path d="M827.9 114.4L830.3 128.2"/><text x="833.4" y="148.9">Sep</text><path d="M917.1 101.1L918.8 115.0"/><text x="920.8" y="135.8">Oct</text><path d="M1009.8 92.7L1010.7 106.6"/><text x="1011.8" y="127.6">Nov</text><path d="M1099.9 89.2L1100.2 103.2"/><text x="1100.4" y="124.2">Dec</text></g>
+          <text class="end-lbl g" x="70" y="380">11 Dec 2026 sealed</text>
+          <text class="end-lbl" x="1130" y="56" text-anchor="end">11 Dec 2027 opens</text>
+          <g class="rider" transform="translate(1130 96)"><circle r="14"/><circle r="6"/></g>
+        </svg>
+        <svg class="m" viewBox="0 -10 360 570" role="img" aria-label="A line from 11 December 2026, when the entry is recorded and sealed, through the months of 2027 to 11 December 2027, when it opens.">
+          <path class="ghost" d="M60 40 C330 120 30 430 300 520"/>
+          <path class="ln" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="0" d="M60 40 C330 120 30 430 300 520"/>
+          <g class="tk"><path d="M89.6 58.2L95.3 45.5"/><text x="103.0" y="32.1">Jan</text><path d="M130.7 83.9L139.9 73.4"/><text x="152.4" y="63.1">Feb</text><path d="M157.8 117.5L170.1 110.9"/><text x="186.8" y="105.8">Mar</text><path d="M173.0 163.3L186.8 160.9"/><text x="205.5" y="161.7">Apr</text><path d="M176.4 211.1L190.4 211.2"/><text x="209.4" y="215.3">May</text><path d="M174.1 261.4L188.1 262.4"/><text x="207.0" y="267.8">Jun</text><path d="M170.6 310.5L184.6 311.3"/><text x="203.6" y="316.3">Jul</text><path d="M170.0 362.0L184.0 361.3"/><text x="202.9" y="364.4">Aug</text><path d="M177.8 413.7L191.3 409.9"/><text x="209.6" y="408.7">Sep</text><path d="M199.6 460.1L211.0 452.1"/><text x="226.6" y="445.1">Oct</text><path d="M237.3 497.3L245.3 485.8"/><text x="256.2" y="474.2">Nov</text><path d="M282.1 520.9L287.2 507.9"/><text x="294.3" y="494.3">Dec</text></g>
+          <text class="end-lbl g" x="20" y="14">11 Dec 2026 sealed</text>
+          <text class="end-lbl" x="300" y="552" text-anchor="end">11 Dec 2027 opens</text>
+          <g class="rider" transform="translate(300 520)"><circle r="14"/><circle r="6"/></g>
+        </svg>
+      </div>
+      <ol class="steps" aria-live="polite">
+        <li class="is-on"><span class="mono">December</span><h3>Sealed.</h3><p>A locked card in your Journal. Search, Ask, your Twin and your widgets all skip it.</p></li>
+        <li class="is-on"><span class="mono">Any day before</span><h3>Still yours to open.</h3><p>You can open it early from the Journal. It is hidden, not encrypted.</p></li>
+        <li class="is-on"><span class="mono">11 Dec 2027</span><h3>The morning it opens.</h3><p>A notification, and the entry is back on Today, where you left it a year ago.</p></li>
+      </ol>
+    </div>
+    <div class="apron">
+      <div class="morning">
+        <div class="morning-in">
+          <p class="morning-date">Sat 11 Dec 2027</p>
+          <p class="morning-h">The morning it opens.</p>
+          <div class="notif" role="img" aria-label="A notification from DailyVox: A message from you, recorded 11 Dec 2026.">
+            <img src="/apple-touch-icon.png" alt="" width="40" height="40">
+            <div><span class="top"><span>DailyVox</span><span>now</span></span><strong>A message from you, recorded 11 Dec 2026</strong></div>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -450,96 +611,76 @@ img{display:block;max-width:100%}
   </div>
 </section>
 
-<section class="sec" aria-labelledby="how-h">
-  <div class="wrap">
-    <div class="head-row">
-      <div>
-        <h2 class="h2" id="how-h">One entry. Forty-two seconds.</h2>
-        <p class="lede">No prompts to fill in and nothing to type. Here is what happens to a single entry, from the moment you tap the mic.</p>
+<!-- 03 Screens. The real app, one entry's path through it, slid sideways by the scroll. -->
+<section class="stage" id="screens" aria-labelledby="screens-h">
+  <div class="pin">
+    <div class="reel-in">
+      <div class="reel-intro">
+        <h2 class="h2" id="screens-h">One entry, start to seal.</h2>
+        <p class="lede">The real app, from tapping the mic to the morning a sealed entry comes back.</p>
+        <p class="reel-count" aria-hidden="true"><b id="reel-now">01</b> / 06 <span class="bar"><span id="reel-bar"></span></span></p>
+        <p class="reel-note">iPhone screens from the next update, iOS 1.16. The time capsule and Your year arrive with it.</p>
       </div>
+      <ol class="track" id="track">
+        <li class="shot"><figure><div class="frame"><picture><source media="(prefers-color-scheme: dark)" srcset="/img/app/today-dark-320.webp 320w, /img/app/today-dark-640.webp 640w" sizes="(max-width:767px) 58vw, 290px"><img src="/img/app/today-light-320.webp" srcset="/img/app/today-light-320.webp 320w, /img/app/today-light-640.webp 640w" sizes="(max-width:767px) 58vw, 290px" width="320" height="695" loading="lazy" decoding="async" alt="The Today screen on Friday 11 December: a 33-day streak, this morning’s entry about Sarah calling on the drive home, Feeling calm, a row of mood choices and the microphone button."></picture></div>
+          <figcaption><span class="mono">01</span><b>Today</b><span>Your streak, this morning’s entry and the mood you chose.</span></figcaption></figure></li>
+        <li class="shot"><figure><div class="frame"><picture><source media="(prefers-color-scheme: dark)" srcset="/img/app/recording-dark-320.webp 320w, /img/app/recording-dark-640.webp 640w" sizes="(max-width:767px) 58vw, 290px"><img src="/img/app/recording-light-320.webp" srcset="/img/app/recording-light-320.webp 320w, /img/app/recording-light-640.webp 640w" sizes="(max-width:767px) 58vw, 290px" width="320" height="695" loading="lazy" decoding="async" alt="Recording at 0:28 of 0:42, 28 ticks lit on the grille, marked recording, on-device, 0 B out, with Discard, Stop and keep, Pause and Seal it."></picture></div>
+          <figcaption><span class="mono">02</span><b>Recording</b><span>The grille fills as you talk. On the phone, 0 B out.</span></figcaption></figure></li>
+        <li class="shot"><figure><div class="frame"><picture><source media="(prefers-color-scheme: dark)" srcset="/img/app/seal-sheet-dark-320.webp 320w, /img/app/seal-sheet-dark-640.webp 640w" sizes="(max-width:767px) 58vw, 290px"><img src="/img/app/seal-sheet-light-320.webp" srcset="/img/app/seal-sheet-light-320.webp 320w, /img/app/seal-sheet-light-640.webp 640w" sizes="(max-width:767px) 58vw, 290px" width="320" height="695" loading="lazy" decoding="async" alt="The Seal it sheet: 1 month, 6 months, 1 year or pick a date, the note that it is hidden, not encrypted, and the button Seal until June 11, 2027."></picture></div>
+          <figcaption><span class="mono">03</span><b>Seal it</b><span>A month, six months, a year, or a date you pick.</span></figcaption></figure></li>
+        <li class="shot"><figure><div class="frame"><picture><source media="(prefers-color-scheme: dark)" srcset="/img/app/journal-sealed-dark-320.webp 320w, /img/app/journal-sealed-dark-640.webp 640w" sizes="(max-width:767px) 58vw, 290px"><img src="/img/app/journal-sealed-light-320.webp" srcset="/img/app/journal-sealed-light-320.webp 320w, /img/app/journal-sealed-light-640.webp 640w" sizes="(max-width:767px) 58vw, 290px" width="320" height="695" loading="lazy" decoding="async" alt="The Journal: entries by day with word counts, and among them a locked card reading Sealed until June 8, 2027, recorded December 8, 2026."></picture></div>
+          <figcaption><span class="mono">04</span><b>Journal</b><span>Until its day, a sealed entry is a locked card.</span></figcaption></figure></li>
+        <li class="shot"><figure><div class="frame"><picture><source media="(prefers-color-scheme: dark)" srcset="/img/app/capsule-open-day-dark-320.webp 320w, /img/app/capsule-open-day-dark-640.webp 640w" sizes="(max-width:767px) 58vw, 290px"><img src="/img/app/capsule-open-day-light-320.webp" srcset="/img/app/capsule-open-day-light-320.webp 320w, /img/app/capsule-open-day-light-640.webp 640w" sizes="(max-width:767px) 58vw, 290px" width="320" height="695" loading="lazy" decoding="async" alt="Today on the day a capsule opens: A message from you, recorded June 9, 2026, quoted in full, above A week ago you said."></picture></div>
+          <figcaption><span class="mono">05</span><b>The day it opens</b><span>A message from you, back on Today.</span></figcaption></figure></li>
+        <li class="shot"><figure><div class="frame"><picture><source media="(prefers-color-scheme: dark)" srcset="/img/app/your-year-dark-320.webp 320w, /img/app/your-year-dark-640.webp 640w" sizes="(max-width:767px) 58vw, 290px"><img src="/img/app/your-year-light-320.webp" srcset="/img/app/your-year-light-320.webp 320w, /img/app/your-year-light-640.webp 640w" sizes="(max-width:767px) 58vw, 290px" width="320" height="695" loading="lazy" decoding="async" alt="Your year 2026: a calendar of every day, each square coloured by the mood chosen that day."></picture></div>
+          <figcaption><span class="mono">06</span><b>Your year</b><span>Every day, coloured by the mood you chose. Sealed entries are left out.</span></figcaption></figure></li>
+      </ol>
     </div>
-    <ol class="reel">
-      <li>
-        <div class="tcrow"><span class="tc">0:00</span><svg class="g-gr" viewBox="-1 -1 88 54" aria-hidden="true" focusable="false"><rect x="0" y="0" width="10" height="4" rx="2"/><rect x="14" y="0" width="10" height="4" rx="2" class="o"/><rect x="28" y="0" width="10" height="4" rx="2" class="o"/><rect x="42" y="0" width="10" height="4" rx="2" class="o"/><rect x="62" y="0" width="10" height="4" rx="2" class="o"/><rect x="76" y="0" width="10" height="4" rx="2" class="o"/><rect x="0" y="8" width="10" height="4" rx="2" class="o"/><rect x="14" y="8" width="10" height="4" rx="2" class="o"/><rect x="28" y="8" width="10" height="4" rx="2" class="o"/><rect x="42" y="8" width="10" height="4" rx="2" class="o"/><rect x="62" y="8" width="10" height="4" rx="2" class="o"/><rect x="76" y="8" width="10" height="4" rx="2" class="o"/><rect x="0" y="16" width="10" height="4" rx="2" class="o"/><rect x="14" y="16" width="10" height="4" rx="2" class="o"/><rect x="28" y="16" width="10" height="4" rx="2" class="o"/><rect x="42" y="16" width="10" height="4" rx="2" class="o"/><rect x="62" y="16" width="10" height="4" rx="2" class="o"/><rect x="76" y="16" width="10" height="4" rx="2" class="o"/><rect x="0" y="24" width="10" height="4" rx="2" class="o"/><rect x="14" y="24" width="10" height="4" rx="2" class="o"/><rect x="28" y="24" width="10" height="4" rx="2" class="o"/><rect x="42" y="24" width="10" height="4" rx="2" class="o"/><rect x="62" y="24" width="10" height="4" rx="2" class="o"/><rect x="76" y="24" width="10" height="4" rx="2" class="o"/><rect x="0" y="32" width="10" height="4" rx="2" class="o"/><rect x="14" y="32" width="10" height="4" rx="2" class="o"/><rect x="28" y="32" width="10" height="4" rx="2" class="o"/><rect x="42" y="32" width="10" height="4" rx="2" class="o"/><rect x="62" y="32" width="10" height="4" rx="2" class="o"/><rect x="76" y="32" width="10" height="4" rx="2" class="o"/><rect x="0" y="40" width="10" height="4" rx="2" class="o"/><rect x="14" y="40" width="10" height="4" rx="2" class="o"/><rect x="28" y="40" width="10" height="4" rx="2" class="o"/><rect x="42" y="40" width="10" height="4" rx="2" class="o"/><rect x="62" y="40" width="10" height="4" rx="2" class="o"/><rect x="76" y="40" width="10" height="4" rx="2" class="o"/><rect x="0" y="48" width="10" height="4" rx="2" class="o"/><rect x="14" y="48" width="10" height="4" rx="2" class="o"/><rect x="28" y="48" width="10" height="4" rx="2" class="o"/><rect x="42" y="48" width="10" height="4" rx="2" class="o"/><rect x="62" y="48" width="10" height="4" rx="2" class="o"/><rect x="76" y="48" width="10" height="4" rx="2" class="o"/></svg></div>
-        <h3>You talk</h3>
-        <p>Tap the mic and say whatever is on your mind. The dial counts you up to 42 seconds, or keep going.</p>
-        <div class="mini"><img src="/app/app-113-record.webp" width="900" height="1957" loading="lazy" alt="Recording at 0:28 of 0:42 with a live waveform, marked on-device, 0 B out."></div>
-        <span class="mini-cap" aria-hidden="true">0 B out</span>
-      </li>
-      <li>
-        <div class="tcrow"><span class="tc">0:14</span><svg class="g-gr" viewBox="-1 -1 88 54" aria-hidden="true" focusable="false"><rect x="0" y="0" width="10" height="4" rx="2"/><rect x="14" y="0" width="10" height="4" rx="2"/><rect x="28" y="0" width="10" height="4" rx="2"/><rect x="42" y="0" width="10" height="4" rx="2"/><rect x="62" y="0" width="10" height="4" rx="2"/><rect x="76" y="0" width="10" height="4" rx="2"/><rect x="0" y="8" width="10" height="4" rx="2"/><rect x="14" y="8" width="10" height="4" rx="2"/><rect x="28" y="8" width="10" height="4" rx="2"/><rect x="42" y="8" width="10" height="4" rx="2"/><rect x="62" y="8" width="10" height="4" rx="2"/><rect x="76" y="8" width="10" height="4" rx="2"/><rect x="0" y="16" width="10" height="4" rx="2"/><rect x="14" y="16" width="10" height="4" rx="2"/><rect x="28" y="16" width="10" height="4" rx="2" class="o"/><rect x="42" y="16" width="10" height="4" rx="2" class="o"/><rect x="62" y="16" width="10" height="4" rx="2" class="o"/><rect x="76" y="16" width="10" height="4" rx="2" class="o"/><rect x="0" y="24" width="10" height="4" rx="2" class="o"/><rect x="14" y="24" width="10" height="4" rx="2" class="o"/><rect x="28" y="24" width="10" height="4" rx="2" class="o"/><rect x="42" y="24" width="10" height="4" rx="2" class="o"/><rect x="62" y="24" width="10" height="4" rx="2" class="o"/><rect x="76" y="24" width="10" height="4" rx="2" class="o"/><rect x="0" y="32" width="10" height="4" rx="2" class="o"/><rect x="14" y="32" width="10" height="4" rx="2" class="o"/><rect x="28" y="32" width="10" height="4" rx="2" class="o"/><rect x="42" y="32" width="10" height="4" rx="2" class="o"/><rect x="62" y="32" width="10" height="4" rx="2" class="o"/><rect x="76" y="32" width="10" height="4" rx="2" class="o"/><rect x="0" y="40" width="10" height="4" rx="2" class="o"/><rect x="14" y="40" width="10" height="4" rx="2" class="o"/><rect x="28" y="40" width="10" height="4" rx="2" class="o"/><rect x="42" y="40" width="10" height="4" rx="2" class="o"/><rect x="62" y="40" width="10" height="4" rx="2" class="o"/><rect x="76" y="40" width="10" height="4" rx="2" class="o"/><rect x="0" y="48" width="10" height="4" rx="2" class="o"/><rect x="14" y="48" width="10" height="4" rx="2" class="o"/><rect x="28" y="48" width="10" height="4" rx="2" class="o"/><rect x="42" y="48" width="10" height="4" rx="2" class="o"/><rect x="62" y="48" width="10" height="4" rx="2" class="o"/><rect x="76" y="48" width="10" height="4" rx="2" class="o"/></svg></div>
-        <h3>It becomes words</h3>
-        <p>Your phone transcribes what it heard, on the phone. The audio and the text stay in the app.</p>
-        <div class="mini"><img src="/app/app-113-today.webp" width="900" height="1957" loading="lazy" alt="This morning’s entry on the Today screen, transcribed: Sarah called on the drive home."></div>
-        <span class="mini-cap" aria-hidden="true">transcribed here</span>
-      </li>
-      <li>
-        <div class="tcrow"><span class="tc">0:28</span><svg class="g-gr" viewBox="-1 -1 88 54" aria-hidden="true" focusable="false"><rect x="0" y="0" width="10" height="4" rx="2"/><rect x="14" y="0" width="10" height="4" rx="2"/><rect x="28" y="0" width="10" height="4" rx="2"/><rect x="42" y="0" width="10" height="4" rx="2"/><rect x="62" y="0" width="10" height="4" rx="2"/><rect x="76" y="0" width="10" height="4" rx="2"/><rect x="0" y="8" width="10" height="4" rx="2"/><rect x="14" y="8" width="10" height="4" rx="2"/><rect x="28" y="8" width="10" height="4" rx="2"/><rect x="42" y="8" width="10" height="4" rx="2"/><rect x="62" y="8" width="10" height="4" rx="2"/><rect x="76" y="8" width="10" height="4" rx="2"/><rect x="0" y="16" width="10" height="4" rx="2"/><rect x="14" y="16" width="10" height="4" rx="2"/><rect x="28" y="16" width="10" height="4" rx="2"/><rect x="42" y="16" width="10" height="4" rx="2"/><rect x="62" y="16" width="10" height="4" rx="2"/><rect x="76" y="16" width="10" height="4" rx="2"/><rect x="0" y="24" width="10" height="4" rx="2"/><rect x="14" y="24" width="10" height="4" rx="2"/><rect x="28" y="24" width="10" height="4" rx="2"/><rect x="42" y="24" width="10" height="4" rx="2"/><rect x="62" y="24" width="10" height="4" rx="2"/><rect x="76" y="24" width="10" height="4" rx="2"/><rect x="0" y="32" width="10" height="4" rx="2"/><rect x="14" y="32" width="10" height="4" rx="2"/><rect x="28" y="32" width="10" height="4" rx="2"/><rect x="42" y="32" width="10" height="4" rx="2"/><rect x="62" y="32" width="10" height="4" rx="2" class="o"/><rect x="76" y="32" width="10" height="4" rx="2" class="o"/><rect x="0" y="40" width="10" height="4" rx="2" class="o"/><rect x="14" y="40" width="10" height="4" rx="2" class="o"/><rect x="28" y="40" width="10" height="4" rx="2" class="o"/><rect x="42" y="40" width="10" height="4" rx="2" class="o"/><rect x="62" y="40" width="10" height="4" rx="2" class="o"/><rect x="76" y="40" width="10" height="4" rx="2" class="o"/><rect x="0" y="48" width="10" height="4" rx="2" class="o"/><rect x="14" y="48" width="10" height="4" rx="2" class="o"/><rect x="28" y="48" width="10" height="4" rx="2" class="o"/><rect x="42" y="48" width="10" height="4" rx="2" class="o"/><rect x="62" y="48" width="10" height="4" rx="2" class="o"/><rect x="76" y="48" width="10" height="4" rx="2" class="o"/></svg></div>
-        <h3>Your Twin files it</h3>
-        <p>The names, the places and the mood get noted against every entry you have kept before.</p>
-        <div class="mini"><img src="/app/app-113-entry.webp" width="900" height="1957" loading="lazy" alt="An entry about a dinner party with Sarah, James and Emma underlined, and a panel showing mood Grateful and the people mentioned."></div>
-        <span class="mini-cap" aria-hidden="true">Sarah James Emma</span>
-      </li>
-      <li>
-        <div class="tcrow"><span class="tc">0:42</span><svg class="g-gr" viewBox="-1 -1 88 54" aria-hidden="true" focusable="false"><rect x="0" y="0" width="10" height="4" rx="2"/><rect x="14" y="0" width="10" height="4" rx="2"/><rect x="28" y="0" width="10" height="4" rx="2"/><rect x="42" y="0" width="10" height="4" rx="2"/><rect x="62" y="0" width="10" height="4" rx="2"/><rect x="76" y="0" width="10" height="4" rx="2"/><rect x="0" y="8" width="10" height="4" rx="2"/><rect x="14" y="8" width="10" height="4" rx="2"/><rect x="28" y="8" width="10" height="4" rx="2"/><rect x="42" y="8" width="10" height="4" rx="2"/><rect x="62" y="8" width="10" height="4" rx="2"/><rect x="76" y="8" width="10" height="4" rx="2"/><rect x="0" y="16" width="10" height="4" rx="2"/><rect x="14" y="16" width="10" height="4" rx="2"/><rect x="28" y="16" width="10" height="4" rx="2"/><rect x="42" y="16" width="10" height="4" rx="2"/><rect x="62" y="16" width="10" height="4" rx="2"/><rect x="76" y="16" width="10" height="4" rx="2"/><rect x="0" y="24" width="10" height="4" rx="2"/><rect x="14" y="24" width="10" height="4" rx="2"/><rect x="28" y="24" width="10" height="4" rx="2"/><rect x="42" y="24" width="10" height="4" rx="2"/><rect x="62" y="24" width="10" height="4" rx="2"/><rect x="76" y="24" width="10" height="4" rx="2"/><rect x="0" y="32" width="10" height="4" rx="2"/><rect x="14" y="32" width="10" height="4" rx="2"/><rect x="28" y="32" width="10" height="4" rx="2"/><rect x="42" y="32" width="10" height="4" rx="2"/><rect x="62" y="32" width="10" height="4" rx="2"/><rect x="76" y="32" width="10" height="4" rx="2"/><rect x="0" y="40" width="10" height="4" rx="2"/><rect x="14" y="40" width="10" height="4" rx="2"/><rect x="28" y="40" width="10" height="4" rx="2"/><rect x="42" y="40" width="10" height="4" rx="2"/><rect x="62" y="40" width="10" height="4" rx="2"/><rect x="76" y="40" width="10" height="4" rx="2"/><rect x="0" y="48" width="10" height="4" rx="2"/><rect x="14" y="48" width="10" height="4" rx="2"/><rect x="28" y="48" width="10" height="4" rx="2"/><rect x="42" y="48" width="10" height="4" rx="2"/><rect x="62" y="48" width="10" height="4" rx="2"/><rect x="76" y="48" width="10" height="4" rx="2"/></svg></div>
-        <h3>A new star</h3>
-        <p>Every entry becomes a star in your sky. The people you mention most sit closest to the centre.</p>
-        <div class="mini"><img src="/app/app-113-sky.webp" width="900" height="1957" loading="lazy" alt="Your sky: a constellation of 35 stars, one per entry, with Sarah, Mike, Emma and James joined to a bright centre."></div>
-        <span class="mini-cap" aria-hidden="true">star 35</span>
-      </li>
-    </ol>
   </div>
 </section>
 
-<section class="sec sunk" aria-labelledby="check-h">
-  <div class="wrap check-in">
+<!-- Private by construction: flip airplane mode; the entry keeps transcribing. -->
+<section class="sec g-night" id="private" aria-labelledby="priv-h" style="border-top:0">
+  <div class="wrap priv-in">
     <div>
-      <h2 class="h2" id="check-h">Don't take our word for it.</h2>
-      <p class="lede">Privacy claims are cheap. These four you can check yourself in a couple of minutes, without asking us anything.</p>
-      <p class="count" id="count" aria-live="polite">0 of 4 checked yourself</p>
-      <p class="ck-note">One exception you control: on iPhone, if you switch on iCloud sync, your journal travels through your own iCloud account. It's off unless you turn it on.</p>
+      <h2 class="h2" id="priv-h" data-reveal>Private by construction.</h2>
+      <p class="lede" data-reveal style="--i:1">Recording, transcription and your Twin run on the phone. There’s no DailyVox account and no DailyVox server, so there is nowhere for an entry to go. Try it: turn the network off.</p>
+      <div class="card plane" data-reveal style="--i:2">
+        <div class="plane-top">
+          <label for="plane"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 3.5c0-.8.7-1.5 1.5-1.5s1.5.7 1.5 1.5v6l7.5 4.5v2l-7.5-2.3v4.8l2.2 1.6v1.7L12 20.9l-3.7.9v-1.7l2.2-1.6v-4.8L3 16v-2l7.5-4.5z"/></svg>Airplane mode</label>
+          <button class="sw" id="plane" role="switch" aria-checked="false"><span class="sr">Airplane mode</span></button>
+        </div>
+        <dl>
+          <dt>Wi-Fi</dt><dd id="pl-wifi">on</dd>
+          <dt>Mobile data</dt><dd id="pl-cell">on</dd>
+          <dt>Speech</dt><dd>on this phone</dd>
+        </dl>
+        <p class="live-tx" id="pl-tx" aria-hidden="true">Long day. The team finally shipped, and I could not stop smiling on the train home. Mom called while I was making dinner.</p>
+        <p class="status" id="pl-status" aria-live="polite">Transcribing on this phone.</p>
+      </div>
+      <p class="priv-note" data-reveal style="--i:3">On Android the app doesn’t request the internet permission at all, so the system gives an entry no route off the phone. Don’t take our word for it: <a href="https://github.com/intrepidkarthi/dailyvox/blob/main/android/app/src/main/AndroidManifest.xml">read the app’s manifest</a>, or <a href="/blog/dailyvox-on-android">why it can’t reach the internet</a>. Transcription uses the phone’s own speech model for your language.</p>
     </div>
-    <div class="card checks">
-      <ul>
-        <li><label class="item"><input type="checkbox" class="ck"><span class="box" aria-hidden="true"></span>
-          <span><strong class="it">The App Store label reads "Data Not Collected"</strong>
-          <span class="ip">Apple asks every developer to declare what an app collects. For DailyVox the answer is nothing.</span>
-          <span class="how-to">App Store › DailyVox › App Privacy</span></span></label></li>
-        <li><label class="item"><input type="checkbox" class="ck"><span class="box" aria-hidden="true"></span>
-          <span><strong class="it">The Android app has no internet permission</strong>
-          <span class="ip">An Android app without that permission cannot send anything anywhere. The system won't let it.</span>
-          <span class="how-to">Settings › Apps › DailyVox › Permissions</span></span></label></li>
-        <li><label class="item"><input type="checkbox" class="ck"><span class="box" aria-hidden="true"></span>
-          <span><strong class="it">There's no account to make</strong>
-          <span class="ip">No sign-up screen, no email, no password. There is no DailyVox server for an account to live on.</span>
-          <span class="how-to">open the app and start talking</span></span></label></li>
-        <li><label class="item"><input type="checkbox" class="ck"><span class="box" aria-hidden="true"></span>
-          <span><strong class="it">The app's code is public</strong>
-          <span class="ip">The app is MIT-licensed <a href="https://github.com/intrepidkarthi/dailyvox">on GitHub</a>. One honest caveat: the Twin engine it uses is a separate, proprietary package, so that part isn't published.</span>
-          <span class="how-to">read the source</span></span></label></li>
-      </ul>
-    </div>
+    <div class="phone" data-reveal style="--i:2"><img src="/img/app/privacy-check-dark-320.webp" srcset="/img/app/privacy-check-dark-320.webp 320w, /img/app/privacy-check-dark-640.webp 640w" sizes="(max-width:640px) 60vw, 292px" width="320" height="695" loading="lazy" decoding="async" alt="The Privacy check screen from the next update, read from the iPhone: speech recognition on this iPhone only, the on-device English model installed, iCloud Sync off, entries in this iPhone’s storage, and no analytics, tracking or third-party SDKs."></div>
   </div>
 </section>
 
-<section class="sec" aria-labelledby="ask-h">
+<!-- Ask your Twin: the cited entries arc in under the answer. -->
+<section class="sec" aria-labelledby="ask-h" style="border-top:0">
   <div class="wrap ask-in">
     <div>
-      <h2 class="h2" id="ask-h">Ask your Twin. It shows its sources.</h2>
-      <p class="lede">Your Twin is built only from what you've said. Ask it something and every answer names the entries it came from, so you can always read the original.</p>
+      <h2 class="h2" id="ask-h" data-reveal>Ask your Twin. It shows its sources.</h2>
+      <p class="lede" data-reveal style="--i:1">Your Twin is built only from what you’ve said. Ask it something and every answer names the entries it came from, so you can always read the original.</p>
       <div class="chat" aria-label="An example question and answer">
-        <p class="q">How have things been with Sarah lately?</p>
-        <div class="a">You've mentioned Sarah four times this month, mostly warmly. Last week she called on your drive home and you said it was the first time in weeks you'd been honest about the move.
-          <div class="src">
-            <span><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M3 1.5h5.5L11 4v8.5H3z"/><path d="M5 7h4M5 9.5h4"/></svg>Oct 21 entry</span>
-            <span><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M3 1.5h5.5L11 4v8.5H3z"/><path d="M5 7h4M5 9.5h4"/></svg>Oct 14 entry</span>
-            <span><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M3 1.5h5.5L11 4v8.5H3z"/><path d="M5 7h4M5 9.5h4"/></svg>Sep 18 entry</span>
-          </div>
-        </div>
+        <p class="q" data-reveal style="--i:2">What do I keep avoiding saying out loud?</p>
+        <div class="a" data-reveal style="--i:3">From your journal, the closest I have to that is Dec 11: “Sarah called on the drive home and I ended up saying the thing I’ve been avoiding out loud for about three weeks, that I’m not actually fine about the move.” Also close, Dec 9: “Didn’t want to record tonight.”</div>
+      </div>
+      <div class="cites" aria-label="The entries the answer cites">
+        <article class="card cite" data-reveal style="--i:4;--r:-2.5deg"><span class="mono">Fri 11 Dec 2026</span><p>Sarah called on the drive home and I ended up saying the thing I’ve been avoiding…</p></article>
+        <article class="card cite" data-reveal style="--i:6;--r:2deg"><span class="mono">Wed 9 Dec 2026</span><p>Didn’t want to record tonight. Nothing happened, and I nearly skipped it.</p></article>
       </div>
       <p class="ask-note">A mirror, not an oracle.</p>
     </div>
-    <div class="phone"><img src="/app/app-113-entry.webp" width="900" height="1957" loading="lazy" alt="A journal entry about a dinner party, with the people Sarah, James and Emma underlined, what your Twin filed, and an Ask about this button."></div>
+    <div class="phone" data-reveal style="--i:2"><picture><source media="(prefers-color-scheme: dark)" srcset="/img/app/ask-cited-dark-320.webp 320w, /img/app/ask-cited-dark-640.webp 640w" sizes="(max-width:767px) 58vw, 290px"><img src="/img/app/ask-cited-light-320.webp" srcset="/img/app/ask-cited-light-320.webp 320w, /img/app/ask-cited-light-640.webp 640w" sizes="(max-width:767px) 58vw, 290px" width="320" height="695" loading="lazy" decoding="async" alt="Ask your Twin, answers with receipts, 0 network calls: the question What do I keep avoiding saying out loud?, an answer quoting two entries, and the cited entries below it."></picture></div>
   </div>
 </section>
 
@@ -599,41 +740,6 @@ img{display:block;max-width:100%}
     </div>
   </div>
 </section>
-
-<section class="sec" aria-labelledby="voice-h">
-  <div class="wrap">
-    <h2 class="h2" id="voice-h">Typing filters. Speaking doesn't.</h2>
-    <p class="lede">When you type, you edit. When you speak, you think out loud. A voice entry keeps more of who you actually are: unfiltered, unpolished, real.</p>
-    <div class="stats">
-      <div class="stat"><b>3.8×</b><span>faster than typing</span><p>Speaking runs about 150 words a minute; typing, about 40.</p></div>
-      <div class="stat"><b>0</b><span>blank pages</span><p>No cursor and no prompt to fill. Press record and talk.</p></div>
-      <div class="stat"><b>42 sec</b><span>is all it takes</span><p>Enough for an entry that means something, and you can talk for as long as you like.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="sec g-night" aria-labelledby="android-h" style="border-top:0">
-  <div class="wrap android-in">
-    <div>
-      <h2 class="h2" id="android-h">Now on Android.</h2>
-      <p class="lede">Same journal, same Twin, same rule. The Android app requests no internet permission at all, so an entry has no route off the phone. You can check it in Android's own Settings › Apps › DailyVox › Permissions, without trusting a word of this page.</p>
-      <div class="cta-row">
-        <a class="btn store" href="https://play.google.com/store/apps/details?id=com.dailyvox.app&amp;referrer=utm_source%3Dgetdailyvox.com%26utm_medium%3Dweb%26utm_campaign%3Dhome"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.2 2.4c-.3.3-.4.7-.4 1.2v16.8c0 .5.1.9.4 1.2l9.4-9.6-9.4-9.6zm10.7 8.3L16.9 8.6 6 2.4c-.4-.2-.7-.3-1-.2l9.9 8.5zm0 2.6l-9.9 8.5c.3.1.6 0 1-.2l10.9-6.2-2-2.1zm5.2-3L17.7 9l-2.2 2.9 2.2 3 2.4-1.3c.9-.5.9-1.9 0-2.3z"/></svg><span><small>Get it on</small>Google Play</span></a>
-        <a class="link" href="/blog/dailyvox-on-android">Why it can't reach the internet</a>
-      </div>
-    </div>
-    <div class="card perm" role="img" aria-label="Android's permission screen for DailyVox: microphone allowed, notifications allowed, internet not requested.">
-      <div class="perm-head"><img src="/apple-touch-icon.png" alt="" width="42" height="42"><div><b>DailyVox</b><small>App permissions</small></div></div>
-      <ul aria-hidden="true">
-        <li>Microphone <span>allowed</span></li>
-        <li>Notifications <span>allowed</span></li>
-        <li class="no">Internet <span>not requested</span></li>
-      </ul>
-      <span class="perm-cap" aria-hidden="true">That's the whole list.</span>
-    </div>
-  </div>
-</section>
-
 <section class="sec" aria-labelledby="cmp-h" style="border-top:0">
   <div class="wrap">
     <div class="head-row"><div>
@@ -658,7 +764,6 @@ img{display:block;max-width:100%}
     <p class="foot">* Recording, transcription and the Twin run on the phone. Optional iCloud sync on iPhone needs a connection. The app's source is MIT-licensed on GitHub; the Twin engine it uses is a separate, proprietary package. More side-by-sides on the <a href="/compare">compare page</a>.</p>
   </div>
 </section>
-
 <section class="sec sunk" aria-labelledby="faq-h">
   <div class="wrap faq-in">
     <div>
@@ -685,7 +790,6 @@ img{display:block;max-width:100%}
   {"@type":"Question","name":"Can I export my journal data?","acceptedAnswer":{"@type":"Answer","text":"Yes. PDF, JSON, Markdown, CSV, or an AES-256 encrypted backup. Your journal is yours, and you can always take it with you."}}
 ]}
 </script>
-
 <section class="sec" aria-labelledby="builder-h">
   <div class="wrap builder-in">
     <figure class="photo">
@@ -703,7 +807,6 @@ img{display:block;max-width:100%}
     </div>
   </div>
 </section>
-
 <section class="sec sunk" id="dm-news" aria-labelledby="news-h">
   <div class="wrap news-in">
     <div>
@@ -722,54 +825,261 @@ img{display:block;max-width:100%}
   </div>
 </section>
 
+<!-- Stored privately. The grille as a lock: a row closes for each fact as it scrolls past. -->
+<section class="vault g-night" id="stored" aria-labelledby="stored-h">
+  <div class="wrap vault-in">
+    <div class="vault-side">
+      <h2 class="h2" id="stored-h">Stored privately.</h2>
+      <svg class="g-gr lock-gr shut" viewBox="-1 -4 88 60" role="img" aria-label="A lock made of the grille: seven rows of six slots, one row for each fact, and a gold bolt down the gap."><rect x="0" y="0" width="10" height="4" rx="2"/><rect x="14" y="0" width="10" height="4" rx="2"/><rect x="28" y="0" width="10" height="4" rx="2"/><rect x="42" y="0" width="10" height="4" rx="2"/><rect x="62" y="0" width="10" height="4" rx="2"/><rect x="76" y="0" width="10" height="4" rx="2"/><rect x="0" y="8" width="10" height="4" rx="2"/><rect x="14" y="8" width="10" height="4" rx="2"/><rect x="28" y="8" width="10" height="4" rx="2"/><rect x="42" y="8" width="10" height="4" rx="2"/><rect x="62" y="8" width="10" height="4" rx="2"/><rect x="76" y="8" width="10" height="4" rx="2"/><rect x="0" y="16" width="10" height="4" rx="2"/><rect x="14" y="16" width="10" height="4" rx="2"/><rect x="28" y="16" width="10" height="4" rx="2"/><rect x="42" y="16" width="10" height="4" rx="2"/><rect x="62" y="16" width="10" height="4" rx="2"/><rect x="76" y="16" width="10" height="4" rx="2"/><rect x="0" y="24" width="10" height="4" rx="2"/><rect x="14" y="24" width="10" height="4" rx="2"/><rect x="28" y="24" width="10" height="4" rx="2"/><rect x="42" y="24" width="10" height="4" rx="2"/><rect x="62" y="24" width="10" height="4" rx="2"/><rect x="76" y="24" width="10" height="4" rx="2"/><rect x="0" y="32" width="10" height="4" rx="2"/><rect x="14" y="32" width="10" height="4" rx="2"/><rect x="28" y="32" width="10" height="4" rx="2"/><rect x="42" y="32" width="10" height="4" rx="2"/><rect x="62" y="32" width="10" height="4" rx="2"/><rect x="76" y="32" width="10" height="4" rx="2"/><rect x="0" y="40" width="10" height="4" rx="2"/><rect x="14" y="40" width="10" height="4" rx="2"/><rect x="28" y="40" width="10" height="4" rx="2"/><rect x="42" y="40" width="10" height="4" rx="2"/><rect x="62" y="40" width="10" height="4" rx="2"/><rect x="76" y="40" width="10" height="4" rx="2"/><rect x="0" y="48" width="10" height="4" rx="2"/><rect x="14" y="48" width="10" height="4" rx="2"/><rect x="28" y="48" width="10" height="4" rx="2"/><rect x="42" y="48" width="10" height="4" rx="2"/><rect x="62" y="48" width="10" height="4" rx="2"/><rect x="76" y="48" width="10" height="4" rx="2"/><rect class="bolt" x="54.5" y="-3" width="5" height="58" rx="1"/></svg>
+      <p class="vault-count mono" aria-hidden="true"><b id="vault-n">7</b> of 7 closed</p>
+    </div>
+    <div>
+      <ol class="seven">
+        <li><span class="row">row 1</span><h3>Transcribed on the phone.</h3>
+          <p>Your phone’s own speech recognition turns your voice into words, on the device. Recording, transcription and your Twin keep working in airplane mode.</p>
+          <code class="proof">network: not needed to record or transcribe</code></li>
+        <li><span class="row">row 2</span><h3>No account. No server.</h3>
+          <p>No sign-up, no email, no password. There is no DailyVox server for an account to live on, so your journal lives on your phone.</p>
+          <code class="proof">DailyVox account: none   DailyVox server: none</code></li>
+        <li><span class="row">row 3</span><h3>Data Not Collected.</h3>
+          <p>Apple asks every developer to declare what an app collects. The iPhone app’s App Store label reads “Data Not Collected”.</p>
+          <code class="proof">App Store › DailyVox › App Privacy: Data Not Collected</code></li>
+        <li><span class="row">row 4</span><h3>No internet permission on Android.</h3>
+          <p>The Android app never asks for it, and an Android app without it cannot send anything anywhere. Check it in the <a href="https://github.com/intrepidkarthi/dailyvox/blob/main/android/app/src/main/AndroidManifest.xml">app’s manifest on GitHub</a>, or record an entry in airplane mode.</p>
+          <code class="proof">INTERNET permission: not requested</code></li>
+        <li><span class="row">row 5</span><h3>Encrypted backups. A locked app.</h3>
+          <p>The encrypted backups you make use AES-256-GCM. On iPhone you can lock the app with Face ID or Touch ID.</p>
+          <code class="proof">backup: AES-256-GCM   app lock: Face ID, Touch ID</code></li>
+        <li><span class="row">row 6</span><h3>iCloud sync is optional, and off by default.</h3>
+          <p>On iPhone you can turn on iCloud sync, and then your words, moods and check-ins travel through your own iCloud account. Plainly: <b>that copy is not end-to-end encrypted.</b> Recordings don’t sync.</p>
+          <code class="proof">iCloud sync: off by default   end-to-end encrypted: <span class="g">no</span></code></li>
+        <li><span class="row">row 7</span><h3>A time capsule is hidden, not encrypted.</h3>
+          <p>A sealed entry stays out of search, Ask, your Twin and your widgets until its day. <b>You can open it early from the Journal, and anyone who can open your journal can open it.</b></p>
+          <code class="proof">sealed: hidden, <span class="g">not encrypted</span></code><br><span class="next">Time capsule, in the next update</span></li>
+      </ol>
+      <p class="vault-foot">The app’s source is MIT-licensed <a href="https://github.com/intrepidkarthi/dailyvox">on GitHub</a>. One honest caveat: the Twin engine it uses is a separate, proprietary package, so that part isn’t published.</p>
+    </div>
+  </div>
+</section>
+
 <section class="end g-night" id="get" aria-labelledby="end-h">
+  <div class="wm-box" aria-hidden="true"><span class="wordmark" id="wordmark">DailyVox</span></div>
   <div class="wrap end-in">
-    <svg class="g-gr" viewBox="-1 -1 88 54" aria-hidden="true" focusable="false"><rect x="0" y="0" width="10" height="4" rx="2"/><rect x="14" y="0" width="10" height="4" rx="2"/><rect x="28" y="0" width="10" height="4" rx="2"/><rect x="42" y="0" width="10" height="4" rx="2"/><rect x="62" y="0" width="10" height="4" rx="2"/><rect x="76" y="0" width="10" height="4" rx="2"/><rect x="0" y="8" width="10" height="4" rx="2"/><rect x="14" y="8" width="10" height="4" rx="2"/><rect x="28" y="8" width="10" height="4" rx="2"/><rect x="42" y="8" width="10" height="4" rx="2"/><rect x="62" y="8" width="10" height="4" rx="2"/><rect x="76" y="8" width="10" height="4" rx="2"/><rect x="0" y="16" width="10" height="4" rx="2"/><rect x="14" y="16" width="10" height="4" rx="2"/><rect x="28" y="16" width="10" height="4" rx="2"/><rect x="42" y="16" width="10" height="4" rx="2"/><rect x="62" y="16" width="10" height="4" rx="2"/><rect x="76" y="16" width="10" height="4" rx="2"/><rect x="0" y="24" width="10" height="4" rx="2"/><rect x="14" y="24" width="10" height="4" rx="2"/><rect x="28" y="24" width="10" height="4" rx="2"/><rect x="42" y="24" width="10" height="4" rx="2"/><rect x="62" y="24" width="10" height="4" rx="2"/><rect x="76" y="24" width="10" height="4" rx="2"/><rect x="0" y="32" width="10" height="4" rx="2"/><rect x="14" y="32" width="10" height="4" rx="2"/><rect x="28" y="32" width="10" height="4" rx="2"/><rect x="42" y="32" width="10" height="4" rx="2"/><rect x="62" y="32" width="10" height="4" rx="2"/><rect x="76" y="32" width="10" height="4" rx="2"/><rect x="0" y="40" width="10" height="4" rx="2"/><rect x="14" y="40" width="10" height="4" rx="2"/><rect x="28" y="40" width="10" height="4" rx="2"/><rect x="42" y="40" width="10" height="4" rx="2"/><rect x="62" y="40" width="10" height="4" rx="2"/><rect x="76" y="40" width="10" height="4" rx="2"/><rect x="0" y="48" width="10" height="4" rx="2"/><rect x="14" y="48" width="10" height="4" rx="2"/><rect x="28" y="48" width="10" height="4" rx="2"/><rect x="42" y="48" width="10" height="4" rx="2"/><rect x="62" y="48" width="10" height="4" rx="2"/><rect x="76" y="48" width="10" height="4" rx="2"/></svg>
     <div>
       <h2 id="end-h">Your diary stays yours.</h2>
       <p>Free on iPhone and Android. No account, no ads, nothing to pay for later.</p>
-      <div class="cta-row">
-        <a class="btn store" href="https://apps.apple.com/app/id6760454642?ct=home&amp;mt=8">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.1-1.2 2.9-2.4.9-1.4 1.3-2.7 1.3-2.8-.1 0-2.4-.9-2.4-3.9zM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></svg>
-          <span><small>Download on the</small>App Store</span></a>
-        <a class="btn store" href="https://play.google.com/store/apps/details?id=com.dailyvox.app&amp;referrer=utm_source%3Dgetdailyvox.com%26utm_medium%3Dweb%26utm_campaign%3Dhome">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.2 2.4c-.3.3-.4.7-.4 1.2v16.8c0 .5.1.9.4 1.2l9.4-9.6-9.4-9.6zm10.7 8.3L16.9 8.6 6 2.4c-.4-.2-.7-.3-1-.2l9.9 8.5zm0 2.6l-9.9 8.5c.3.1.6 0 1-.2l10.9-6.2-2-2.1zm5.2-3L17.7 9l-2.2 2.9 2.2 3 2.4-1.3c.9-.5.9-1.9 0-2.3z"/></svg>
-          <span><small>Get it on</small>Google Play</span></a>
-      </div>
-      <p class="sig">I've kept a diary for twenty years. I built this one so nobody else could read it. Karthik</p>
+      <p class="sig">I’ve kept a diary for twenty years. I built this one so nobody else could read it. Karthik</p>
+    </div>
+    <div class="cta-row">
+      <a class="btn store" href="https://apps.apple.com/app/id6760454642?ct=home&amp;mt=8">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.1-1.2 2.9-2.4.9-1.4 1.3-2.7 1.3-2.8-.1 0-2.4-.9-2.4-3.9zM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></svg>
+        <span><small>Download on the</small>App Store</span></a>
+      <a class="btn store" href="https://play.google.com/store/apps/details?id=com.dailyvox.app&amp;referrer=utm_source%3Dgetdailyvox.com%26utm_medium%3Dweb%26utm_campaign%3Dhome">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.2 2.4c-.3.3-.4.7-.4 1.2v16.8c0 .5.1.9.4 1.2l9.4-9.6-9.4-9.6zm10.7 8.3L16.9 8.6 6 2.4c-.4-.2-.7-.3-1-.2l9.9 8.5zm0 2.6l-9.9 8.5c.3.1.6 0 1-.2l10.9-6.2-2-2.1zm5.2-3L17.7 9l-2.2 2.9 2.2 3 2.4-1.3c.9-.5.9-1.9 0-2.3z"/></svg>
+        <span><small>Get it on</small>Google Play</span></a>
     </div>
   </div>
 </section>
 </main>
 
+
+<script defer src="https://cdn.jsdelivr.net/npm/lenis@1.3.11/dist/lenis.min.js" integrity="sha384-kdY9hFBPoAPpxcrLihsO3APivFOxtQwSeYdzFD5CIIfLurwhdMrEHhkQxZJDkxgk" crossorigin="anonymous"></script>
 <script>
+/* One loop for the page (Scrolltide engine pattern): Lenis advances, then each stage
+   reads its own progress and writes styles. Beats are windows of progress. */
 (function(){
+  var d = document, de = d.documentElement;
+  var $ = function(s, r){ return (r || d).querySelector(s); };
+  var $$ = function(s, r){ return [].slice.call((r || d).querySelectorAll(s)); };
+
   /* mobile menu */
-  var b=document.getElementById('menuBtn'), d=document.getElementById('drawer');
-  b.addEventListener('click',function(){var o=d.classList.toggle('open');b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Open menu')});
-  d.addEventListener('click',function(e){if(e.target.tagName==='A'){d.classList.remove('open');b.setAttribute('aria-expanded','false')}});
+  var mb = $('#menuBtn'), dr = $('#drawer');
+  mb.addEventListener('click', function(){ var o = dr.classList.toggle('open'); mb.setAttribute('aria-expanded', o); mb.setAttribute('aria-label', o ? 'Close menu' : 'Open menu'); });
+  dr.addEventListener('click', function(e){ if(e.target.tagName === 'A'){ dr.classList.remove('open'); mb.setAttribute('aria-expanded', 'false'); } });
 
-  /* the hero grille records once: a slot per tick, the current one gold, the clock counting to 0:42 */
-  var gr=document.querySelector('.rec-gr .g-gr'), tc=document.getElementById('tc');
-  if(gr && !matchMedia('(prefers-reduced-motion: reduce)').matches){
-    var rs=[].slice.call(gr.querySelectorAll('rect')), i=0;
-    tc.textContent='0:00';
-    var t=setInterval(function(){
-      if(i>0) rs[i-1].classList.replace('now','on');
-      if(i>=rs.length){ clearInterval(t); tc.textContent='0:42'; return; }
-      rs[i].classList.add('now'); i++;
-      tc.textContent='0:'+(i<10?'0':'')+i;
-    }, 70);
-  } else if(gr){ [].forEach.call(gr.querySelectorAll('rect'),function(r){r.classList.add('on')}); }
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var clamp = function(v, a, b){ return Math.min(b == null ? 1 : b, Math.max(a || 0, v)); };
+  var range = function(v, a, b){ return clamp((v - a) / (b - a)); };
+  var eo = function(t){ return 1 - Math.pow(1 - t, 3); };
 
-  /* the checklist counts what you've checked */
-  var cks=[].slice.call(document.querySelectorAll('.ck')), c=document.getElementById('count');
-  cks.forEach(function(k){k.addEventListener('change',function(){
-    var n=cks.filter(function(x){return x.checked}).length;
-    c.textContent = n===4 ? 'All four checked. That is the whole point.' : n+' of 4 checked yourself';
-  })});
+  /* reveals: once, never replayed; everything is visible without JS */
+  var rv = $$('[data-reveal]');
+  if('IntersectionObserver' in window && !reduce){
+    var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('is-in'); io.unobserve(e.target); } }); }, {rootMargin:'0px 0px -10% 0px'});
+    rv.forEach(function(el){ io.observe(el); });
+  } else rv.forEach(function(el){ el.classList.add('is-in'); });
+
+  /* the closing wordmark, fitted to its box by measurement */
+  var wm = $('#wordmark');
+  function fit(){ var p = wm.parentElement; wm.style.fontSize = '100px'; var n = wm.offsetWidth; if(n) wm.style.fontSize = (100 * p.clientWidth / n) + 'px'; }
+  fit(); if(d.fonts) d.fonts.ready.then(fit); addEventListener('resize', fit);
+
+  /* airplane mode: the network goes, the transcript keeps coming */
+  var sw = $('#plane'), plTx = $('#pl-tx'), plSt = $('#pl-status'), full = plTx.textContent, words = full.split(' ');
+  sw.addEventListener('click', function(){
+    var on = sw.getAttribute('aria-checked') !== 'true';
+    sw.setAttribute('aria-checked', on);
+    $('#pl-wifi').textContent = $('#pl-cell').textContent = on ? 'off' : 'on';
+    plSt.innerHTML = on ? '<b>Airplane mode on.</b> Still transcribing, on this phone.' : 'Transcribing on this phone.';
+    if(on) restart();
+  });
+  var typer = null, wi = 0;
+  function step(){
+    wi = wi >= words.length + 6 ? 0 : wi + 1;
+    plTx.innerHTML = words.slice(0, Math.min(wi, words.length)).join(' ') + '<span class="caret"></span>';
+  }
+  function restart(){ if(typer){ wi = 0; step(); } }
+  if(!reduce && 'IntersectionObserver' in window){
+    new IntersectionObserver(function(es){ es.forEach(function(e){
+      clearInterval(typer); typer = null;
+      if(e.isIntersecting){ typer = setInterval(step, 190); }
+      else plTx.textContent = full;
+    }); }).observe(plTx);
+  }
+
+  if(reduce || !de.classList.contains('mo')) return;   /* static end states from here on */
+  window.__dvRun = 1;
+
+  /* ---------- the engine (after the deferred Lenis build has run) ---------- */
+  function boot(){
+  var lenis = window.Lenis ? new Lenis({ lerp: 0.09, smoothWheel: true, wheelMultiplier: 0.9 }) : null;
+  $$('a[href^="#"]').forEach(function(a){ a.addEventListener('click', function(e){
+    var t = $(a.getAttribute('href')); if(!t || !lenis) return; e.preventDefault(); lenis.scrollTo(t, { duration: 1.4 });
+  }); });
+  var subs = [];
+  function drive(sec, fn){
+    var last = -1;
+    subs.push(function(vh){
+      var r = sec.getBoundingClientRect();
+      if(r.bottom < -2 || r.top > vh + 2) return;
+      var p = clamp(-r.top / Math.max(1, r.height - vh));
+      if(Math.abs(p - last) < 0.00005) return;
+      last = p; fn(p, vh);
+    });
+  }
+  function loop(t){ if(lenis) lenis.raf(t); var vh = innerHeight; for(var i = 0; i < subs.length; i++) subs[i](vh); requestAnimationFrame(loop); }
+
+  /* ---------- 01 record ----------
+     0.03-0.09  the welcome copy steps aside
+     0.06-0.12  the entry card arrives
+     0.10-0.60  42 seconds: a slot per second, the transcript writes itself
+     0.66-0.80  the gold bolt slides down the gap; each row dims behind it
+     0.72-0.82  the entry turns into its locked card */
+  (function(){
+    var sec = $('#record'), hello = $('.hello', sec), entry = $('.entry', sec), locked = $('.locked', sec);
+    var gr = $('.big-gr', sec), bolt = $('.bolt', gr), slots = $$('rect:not(.bolt)', gr);
+    var ro = $('#readout'), st = $('#rd-state'), val = $('#rd-val');
+    var tx = $('#tx'), ws = tx.textContent.split(' ');
+    tx.innerHTML = ws.map(function(w){ return '<span class="w h">' + w + '</span>'; }).join(' ');
+    var spans = $$('.w', tx), shown = -1, lit = -2, sealedRows = -1, mode = '';
+    function show(el, o, y){ el.style.opacity = o; el.style.transform = 'translate3d(0,' + y + 'px,0)'; el.style.visibility = o < 0.01 ? 'hidden' : 'visible'; }
+    drive(sec, function(p){
+      var hOut = range(p, 0.03, 0.09);
+      show(hello, 1 - hOut, -18 * hOut);
+      var eIn = eo(range(p, 0.06, 0.12)), eOut = range(p, 0.72, 0.8);
+      show(entry, eIn * (1 - eOut), 16 * (1 - eIn) - 12 * eOut);
+      var lIn = eo(range(p, 0.74, 0.82));
+      show(locked, lIn, 16 * (1 - lIn));
+
+      var s = 42 * range(p, 0.10, 0.60);
+      var n = Math.round(spans.length * s / 42);
+      if(n !== shown){ shown = n; spans.forEach(function(w, i){ w.classList.toggle('h', i >= n); }); }
+
+      var b = eo(range(p, 0.66, 0.80));
+      bolt.style.transform = 'scaleY(' + b + ')';
+      var rows = Math.min(7, Math.floor(b * 7 + 0.5));
+      var L = p < 0.085 ? -1 : Math.floor(s);
+      if(L !== lit || rows !== sealedRows){
+        lit = L; sealedRows = rows;
+        slots.forEach(function(r, i){
+          var sealed = Math.floor(i / 6) < rows;
+          r.classList.toggle('on', L >= 0 && i < L && !sealed);
+          r.classList.toggle('off', (L >= 0 && i >= L) || sealed);
+        });
+      }
+      var m = p < 0.085 ? 'ready' : p < 0.6 ? 'rec' : p < 0.7 ? 'saved' : 'sealed';
+      if(m === 'rec') val.textContent = '0:' + ('0' + Math.floor(s)).slice(-2);
+      if(m !== mode){
+        mode = m; ro.classList.toggle('live', m === 'rec');
+        st.textContent = { ready: 'Tap to record', rec: 'Recording on this phone', saved: 'Saved', sealed: 'Sealed until' }[m];
+        if(m === 'ready') val.textContent = '0:00';
+        if(m === 'saved') val.textContent = '0:42';
+        if(m === 'sealed') val.textContent = '11 Dec 2027';
+      }
+    });
+  })();
+
+  /* ---------- 02 year ----------
+     0.06-0.80  the line draws Dec 2026 to Dec 2027; the rider and the day counter follow it
+     0.84-0.96  the morning rises (the apron), with the notification on it */
+  (function(){
+    var sec = $('#year'), apron = $('.apron', sec), dayEl = $('#yr-day'), dateEl = $('#yr-date');
+    var steps = $$('.steps li', sec), svgs = $$('.route svg', sec), cur = -1, lastDay = -1;
+    var W = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'], M = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    var parts = svgs.map(function(s){ var ln = $('.ln', s); return { svg: s, ln: ln, rider: $('.rider', s), len: ln.getTotalLength() }; });
+    drive(sec, function(p){
+      var u = range(p, 0.06, 0.80);
+      parts.forEach(function(o){
+        if(!o.svg.getBoundingClientRect().width) return;
+        o.ln.style.strokeDashoffset = String(1 - u);
+        var pt = o.ln.getPointAtLength(o.len * u);
+        o.rider.setAttribute('transform', 'translate(' + pt.x.toFixed(1) + ' ' + pt.y.toFixed(1) + ')');
+      });
+      var day = Math.round(u * 365);
+      if(day !== lastDay){
+        lastDay = day; dayEl.textContent = day;
+        var dt = new Date(2026, 11, 11 + day);
+        dateEl.textContent = W[dt.getDay()] + ' ' + dt.getDate() + ' ' + M[dt.getMonth()] + ' ' + dt.getFullYear();
+      }
+      var a = u < 0.3 ? 0 : u < 0.97 ? 1 : 2;
+      if(a !== cur){ cur = a; steps.forEach(function(li, i){ li.classList.toggle('is-on', i === a); }); }
+      var up = eo(range(p, 0.84, 0.96));
+      apron.style.transform = 'translate3d(0,' + ((1 - up) * 100).toFixed(2) + '%,0)';
+    });
+  })();
+
+  /* ---------- 03 screens: the reel ---------- */
+  (function(){
+    var sec = $('#screens'), track = $('#track'), cards = $$('.shot', track), bar = $('#reel-bar'), now = $('#reel-now'), cur = -1;
+    drive(sec, function(p){
+      var vw = innerWidth, phone = vw < 768, focus = phone ? 0.42 : 0.62;
+      var k = range(p, 0.05, 0.95);
+      var travel = Math.max(0, track.offsetLeft + track.scrollWidth - vw * (phone ? 1 : 0.94));
+      track.style.transform = 'translate3d(' + (-k * travel).toFixed(1) + 'px,0,0)';
+      var best = 1e9, near = 0;
+      var rects = cards.map(function(c){ return c.getBoundingClientRect(); });
+      rects.forEach(function(r, i){
+        var off = (r.left + r.width / 2 - vw * focus) / vw, a = clamp(Math.abs(off) * 1.6);
+        cards[i].style.opacity = String(1 - a * 0.55);
+        cards[i].style.transform = 'scale(' + (1 - a * 0.07).toFixed(4) + ')';
+        if(Math.abs(off) < best){ best = Math.abs(off); near = i; }
+      });
+      bar.style.transform = 'scaleX(' + k.toFixed(4) + ')';
+      if(near !== cur){ cur = near; now.textContent = ('0' + (near + 1)).slice(-2); }
+    });
+  })();
+
+  /* ---------- stored privately: a row of the lock closes as each fact passes ---------- */
+  (function(){
+    var gr = $('.lock-gr'), bolt = $('.bolt', gr), slots = $$('rect:not(.bolt)', gr), lis = $$('.seven li'), nEl = $('#vault-n'), shut = -1;
+    gr.classList.remove('shut');
+    subs.push(function(vh){
+      var n = 0;
+      for(var i = 0; i < lis.length; i++){ if(lis[i].getBoundingClientRect().top < vh * 0.62) n++; }
+      if(n === shut) return; shut = n;
+      slots.forEach(function(r, i){ r.classList.toggle('off', Math.floor(i / 6) < n); });
+      bolt.style.transform = 'scaleY(' + (n / 7) + ')';
+      lis.forEach(function(li, i){ li.classList.toggle('is-shut', i < n); });
+      nEl.textContent = n;
+    });
+  })();
+
+  requestAnimationFrame(loop);
+  }
+  if(d.readyState === 'loading') d.addEventListener('DOMContentLoaded', boot); else boot();
 })();
 </script>
+
 
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@700;800&amp;display=swap">
 <style>
