@@ -28,6 +28,7 @@ struct PrivacyCheckView: View {
 
     var body: some View {
         Form {
+            Group {
             Section {
                 Text("Read from this iPhone just now. Nothing on this page is a promise you have to take on trust: each line says where it comes from.")
                     .font(.dv(.footnote))
@@ -115,6 +116,8 @@ struct PrivacyCheckView: View {
             } footer: {
                 Text("Delete everything removes every entry, check-in, recording and photo from this iPhone, and from your iCloud if Sync is on.")
             }
+        }
+            .grilleRowBackground()
         }
         .scrollContentBackground(.hidden)
         .background(themeManager.backgroundColor.ignoresSafeArea())

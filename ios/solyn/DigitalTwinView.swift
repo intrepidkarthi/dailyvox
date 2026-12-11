@@ -691,7 +691,7 @@ struct DigitalTwinView: View {
 
                     Image(systemName: "bubble.left.and.bubble.right.fill")
                         .font(.dv(.footnote))
-                        .foregroundStyle(.white)
+                        .foregroundStyle(themeManager.onAccent)
                 }
 
                 VStack(alignment: .leading, spacing: 2) {
@@ -750,7 +750,7 @@ struct DigitalTwinView: View {
                 Spacer()
                 Text(twin.summary.maturityLevel.displayName)
                     .font(.dv(.caption, weight: .bold))
-                    .foregroundColor(themeManager.accentColor)
+                    .foregroundColor(themeManager.linkColor)
             }
         }
         // No extra horizontal padding: the parent VStack already carries the
@@ -924,7 +924,7 @@ struct DigitalTwinView: View {
                                 .padding(.horizontal, 10)
                                 .padding(.vertical, 5)
                                 .background(themeManager.accentColor.opacity(Double(min(count, 10)) / 15.0 + 0.1))
-                                .foregroundColor(.white)
+                                .foregroundColor(themeManager.onAccent)
                                 .cornerRadius(12)
                         }
                     }
@@ -1254,7 +1254,7 @@ struct DigitalTwinView: View {
         VStack(alignment: .leading, spacing: 8) {
             HStack {
                 Image(systemName: icon)
-                    .foregroundColor(themeManager.accentColor)
+                    .foregroundColor(themeManager.linkColor)
                 Text(title)
                     .font(.dv(.headline))
                     .foregroundColor(themeManager.textColor)
@@ -1273,7 +1273,7 @@ struct DigitalTwinView: View {
     private func sectionHeader(_ title: String, icon: String) -> some View {
         HStack {
             Image(systemName: icon)
-                .foregroundColor(themeManager.accentColor)
+                .foregroundColor(themeManager.linkColor)
             Text(title)
                 .font(.dv(.headline))
                 .foregroundColor(themeManager.textColor)
@@ -1397,7 +1397,7 @@ struct DigitalTwinView: View {
         VStack(spacing: 4) {
             Text(value)
                 .font(.dv(.title3, weight: .bold))
-                .foregroundColor(themeManager.accentColor)
+                .foregroundColor(themeManager.linkColor)
             Text(label)
                 .font(.dv(.caption2))
                 .foregroundColor(themeManager.secondaryTextColor)
@@ -1426,7 +1426,7 @@ struct DigitalTwinView: View {
                 Label("Written entries", systemImage: "square.and.pencil")
             }
             .font(.dv(.caption))
-            .foregroundColor(themeManager.accentColor)
+            .foregroundColor(themeManager.linkColor)
         }
         .padding(24)
         .background(themeManager.cardBackgroundColor)

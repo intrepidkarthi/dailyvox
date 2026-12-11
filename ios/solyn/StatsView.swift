@@ -692,7 +692,7 @@ struct StatsView: View {
         return VStack(alignment: .leading, spacing: 12) {
             HStack {
                 Image(systemName: "calendar")
-                    .foregroundColor(theme.accentColor)
+                    .foregroundColor(theme.linkColor)
                 Text("Weekly reflection")
                     .font(.dv(.headline, design: .rounded))
             }
@@ -715,13 +715,13 @@ struct StatsView: View {
             HStack {
                 Image(systemName: "target")
                     .font(.dv(.title2))
-                    .foregroundColor(theme.accentColor)
+                    .foregroundColor(theme.linkColor)
                 Text("Weekly Goal")
                     .font(.dv(.headline, design: .rounded))
                 Spacer()
                 Text("\(count)/\(goalManager.weeklyTarget)")
                     .font(.dv(.subheadline, weight: .medium))
-                    .foregroundColor(theme.accentColor)
+                    .foregroundColor(theme.linkColor)
             }
 
             ZStack {
@@ -736,7 +736,7 @@ struct StatsView: View {
                 VStack(spacing: 2) {
                     Text("\(Int(progress * 100))%")
                         .font(.dv(.title2, weight: .bold))
-                        .foregroundColor(theme.accentColor)
+                        .foregroundColor(theme.linkColor)
                     Text("\(remaining) days left")
                         .font(.dv(.caption2))
                         .foregroundColor(.secondary)

@@ -104,6 +104,7 @@ struct SettingsView: View {
 
     var body: some View {
         Form {
+            Group {
             // Spec §2.8 puts the Data Shield ledger first: the strongest claim
             // this app makes, itemised, and every line checkable in Android or
             // iOS Settings rather than taken on trust.
@@ -133,6 +134,8 @@ struct SettingsView: View {
             #if DEBUG
             developerSection
             #endif
+        }
+            .grilleRowBackground()
         }
         .scrollContentBackground(.hidden)
         .background(themeManager.backgroundColor.ignoresSafeArea())
@@ -274,7 +277,7 @@ struct SettingsView: View {
                 HStack(spacing: DS.Space.sm) {
                     Image(systemName: "checklist")
                         .font(.dv(.body))
-                        .foregroundColor(theme.accentColor)
+                        .foregroundColor(theme.linkColor)
                         .frame(width: 28)
                     VStack(alignment: .leading, spacing: 2) {
                         Text("Privacy check")
@@ -297,12 +300,12 @@ struct SettingsView: View {
             LabeledContent("Transcription") {
                 Text("ON DEVICE")
                     .font(.dv(size: 12, weight: .semibold, design: .monospaced))
-                    .foregroundColor(theme.accentColor)
+                    .foregroundColor(theme.linkColor)
             }
             LabeledContent("DailyVox servers") {
                 Text("NONE EXIST")
                     .font(.dv(size: 12, weight: .semibold, design: .monospaced))
-                    .foregroundColor(theme.accentColor)
+                    .foregroundColor(theme.linkColor)
             }
             LabeledContent("Encryption at rest") {
                 Text("AES-256")
@@ -364,7 +367,7 @@ struct SettingsView: View {
                 HStack(spacing: DS.Space.sm) {
                     Image(systemName: "paintpalette")
                         .font(.dv(.body))
-                        .foregroundColor(theme.accentColor)
+                        .foregroundColor(theme.linkColor)
                         .frame(width: 28)
                     VStack(alignment: .leading, spacing: 2) {
                         Text("Appearance")
@@ -1183,7 +1186,7 @@ struct SettingsView: View {
                             .frame(width: 36, height: 36)
                         Image(systemName: "square.and.arrow.down")
                             .font(.dv(.subheadline))
-                            .foregroundColor(theme.accentColor)
+                            .foregroundColor(theme.linkColor)
                     }
                     VStack(alignment: .leading, spacing: 2) {
                         Text("Import Backup")
@@ -1615,7 +1618,7 @@ struct ThemeButton: View {
                     
                     Image(systemName: theme.icon)
                         .font(.dv(.subheadline, weight: .medium))
-                        .foregroundColor(.white)
+                        .foregroundColor(theme.onAccent)
                 }
                 .overlay {
                     if isSelected {

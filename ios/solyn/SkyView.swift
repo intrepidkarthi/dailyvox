@@ -146,8 +146,11 @@ struct SkyView: View {
         context.fill(
             Circle().path(in: CGRect(x: centre.x - glowR, y: centre.y - glowR,
                                      width: glowR * 2, height: glowR * 2)),
-            // Flat: one faint disc with a hard edge, no radial fade.
-            with: .color(p.core.opacity(0.08 * coreGlow)))
+            // Flat: one faint disc with a hard edge, no radial fade. Grille:
+            // the raised night surface, still, no breathing gold.
+            with: ThemeRuntime.isGrille
+                ? .color(Color(hex: ThemeRuntime.palette.navySurface).opacity(0.85))
+                : .color(p.core.opacity(0.08 * coreGlow)))
 
         // Two dashed orbit rings, counter-rotating. The dash PHASE carries the
         // rotation: rotating a circle is a no-op, so a rotation transform would

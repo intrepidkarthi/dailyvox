@@ -154,7 +154,7 @@ struct BackupExportView: View {
                 
                 HStack(spacing: 8) {
                     Image(systemName: "lock.fill")
-                        .foregroundColor(theme.accentColor)
+                        .foregroundColor(theme.linkColor)
                         .font(.dv(.caption))
                     Text("File saved to your device only")
                         .font(.dv(.caption))
@@ -303,7 +303,7 @@ struct ImportBackupView: View {
                             .frame(width: 80, height: 80)
                         Image(systemName: "doc.badge.plus")
                             .font(.dv(size: 32))
-                            .foregroundColor(theme.accentColor)
+                            .foregroundColor(theme.linkColor)
                     }
                     
                     Text("Import JSON Backup")
@@ -330,7 +330,7 @@ struct ImportBackupView: View {
                 
                 HStack(spacing: 8) {
                     Image(systemName: "arrow.triangle.merge")
-                        .foregroundColor(theme.accentColor)
+                        .foregroundColor(theme.linkColor)
                         .font(.dv(.caption))
                     Text("Existing entries are preserved")
                         .font(.dv(.caption))

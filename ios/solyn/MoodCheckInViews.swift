@@ -95,7 +95,7 @@ struct MoodCheckInCard: View {
                         Image(systemName: "chevron.forward").font(.dv(.caption2, weight: .semibold))
                     }
                     .font(.dv(.caption, design: .rounded, weight: .semibold))
-                    .foregroundColor(theme.accentColor)
+                    .foregroundColor(theme.linkColor)
                     .frame(minHeight: 32)
                     .contentShape(Rectangle())
                 }
@@ -253,7 +253,7 @@ struct YourYearView: View {
             Button { dismiss() } label: {
                 Text("Done")
                     .font(.dv(.body, design: .rounded, weight: .semibold))
-                    .foregroundColor(theme.accentColor)
+                    .foregroundColor(theme.linkColor)
                     .frame(minHeight: 44)
             }
             .buttonStyle(.plain)
