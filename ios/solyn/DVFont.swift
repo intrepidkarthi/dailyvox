@@ -9,16 +9,12 @@ import SwiftUI
 import UIKit
 import CoreText
 
-/// Nunito, Inter and DM Mono, shipped with the app.
+/// Funnel Display, Funnel Sans and Reddit Mono, shipped with the app
+/// (the Grille brand, 2026-12-11; all three SIL Open Font License, see
+/// Fonts/OFL.txt and Fonts/OFL-RedditMono.txt).
 ///
-/// The app was 100% SF before this: `DesignSystem.swift` mapped every role onto
-/// `.system(design: .rounded)`, which is a *description* of Nunito rather than
-/// Nunito. The spec is explicit in two places — "bundle all three; never fall
-/// back to Roboto/SF" (§1) and "no Roboto anywhere ... Nunito/Inter/DM Mono
-/// only" (§8.2) — and Android has shipped exactly these three files since the
-/// port. These are byte-identical copies of the Android resources, so the two
-/// platforms are not merely using the same typeface names, they are rasterising
-/// the same outlines.
+/// Display for headings, Sans for every line of UI and body, Mono for data
+/// only: dates, times, durations. They replaced Nunito, Inter and DM Mono.
 ///
 /// That rule covers Latin text. Scripts the three faces have no glyphs for
 /// (Devanagari for Hindi, and later others) fall back to the system face for
@@ -26,26 +22,23 @@ import CoreText
 ///
 /// ## Variable fonts
 ///
-/// Nunito and Inter are variable, and their DEFAULT instances are not what the
-/// spec asks for: Nunito's default weight is 200 (ExtraLight) and Inter's is
-/// 400. `Font.custom("Nunito-ExtraLight", size:).weight(.bold)` does not move
-/// the `wght` axis — SwiftUI either ignores the weight or synthesises a smear —
-/// so every weight here is produced by setting the axis on a `UIFontDescriptor`
-/// and handing the resulting `UIFont` to SwiftUI. That is the only way to get a
-/// real Nunito 800 out of this file.
+/// All three are variable, and their DEFAULT instances are not what screens
+/// ask for: both Funnel faces default to 300 (Light). `Font.custom(...)
+/// .weight(.bold)` does not move the `wght` axis, so every weight here is
+/// produced by setting the axis on a `UIFontDescriptor` and handing the
+/// resulting `UIFont` to SwiftUI.
 enum DVFont {
 
     // Variation-axis identifiers are the four-character tags read as big-endian
-    // UInt32: 'wght' and 'opsz'.
+    // UInt32: 'wght'.
     private static let wghtAxis = 0x77676874
-    private static let opszAxis = 0x6F70737A
 
     /// PostScript names, which are what `UIFontDescriptor` matches on. They are
     /// the DEFAULT instance's names, not the family's — see the note above.
     enum Face {
-        static let nunito = "Nunito-ExtraLight"  // i18n-ignore: font name
-        static let inter  = "Inter-Regular"  // i18n-ignore: font name
-        static let mono   = "DMMono-Medium"  // i18n-ignore: font name
+        static let display = "FunnelDisplay-Light"  // i18n-ignore: font name
+        static let sans    = "FunnelSans-Light"  // i18n-ignore: font name
+        static let mono    = "RedditMono-Regular"  // i18n-ignore: font name
     }
 
     /// Registered lazily as well as via `UIAppFonts`.
@@ -57,7 +50,7 @@ enum DVFont {
     /// `registerIfNeeded` makes that impossible to do quietly.
     private static let registered: Bool = {
         var ok = true
-        for file in ["Nunito-Variable", "Inter-Variable", "DMMono-Medium"] {  // i18n-ignore: font name
+        for file in ["FunnelDisplay-Variable", "FunnelSans-Variable", "RedditMono-Variable"] {  // i18n-ignore: font name
             guard let url = Bundle.main.url(forResource: file, withExtension: "ttf") else { continue }
             var error: Unmanaged<CFError>?
             if !CTFontManagerRegisterFontsForURL(url as CFURL, .process, &error) {
@@ -75,7 +68,7 @@ enum DVFont {
     /// rather than quietly falling back to the system face.
     static var isAvailable: Bool {
         _ = registered
-        return [Face.nunito, Face.inter, Face.mono].allSatisfy {
+        return [Face.display, Face.sans, Face.mono].allSatisfy {
             UIFont(name: $0, size: 12) != nil
         }
     }
@@ -99,7 +92,7 @@ enum DVFont {
     /// Where glyphs the three bundled faces do not have come from.
     ///
     /// The "never fall back to SF" rule above is about LATIN text, and it
-    /// stands: every Latin glyph still comes from Nunito, Inter or DM Mono.
+    /// stands: every Latin glyph still comes from Funnel or Reddit Mono.
     /// But none of the three has a single Devanagari (or Tamil, CJK, Arabic…)
     /// glyph, and bundling Noto for each script would multiply the app's size.
     /// So for scripts the bundled faces do not cover, the rule is relaxed on
@@ -107,7 +100,7 @@ enum DVFont {
     /// script, which for Hindi is Kohinoor Devanagari.
     ///
     /// Listed explicitly, with the requested weight, rather than left to the
-    /// default cascade: that is what makes a bold Nunito heading in Hindi come
+    /// default cascade: that is what makes a bold Funnel heading in Hindi come
     /// out bold, not the fallback's regular. Anything not listed still falls
     /// through to the system's default cascade.
     static func cascade(weight: CGFloat) -> [UIFontDescriptor] {
@@ -137,8 +130,8 @@ enum DVFont {
     }
 
     /// SwiftUI `Font.Weight` has no numeric value, so the axis mapping is
-    /// spelled out. Nunito's usable range is 200–1000 and Inter's 100–900; both
-    /// are clamped by CoreText, so one table serves both.
+    /// spelled out. Funnel runs 300–800 and Reddit Mono 200–900; the values
+    /// are clamped to each face's range in `varied`.
     static func axisWeight(_ w: Font.Weight) -> CGFloat {
         switch w {
         case .ultraLight: return 200
@@ -182,32 +175,47 @@ enum DVFont {
             .scaledFont(for: font, maximumPointSize: base * maxScale)
     }
 
-    /// Nunito — display, screen titles, big numbers, buttons, nav, chips.
-    /// Extra `wght` on every Nunito face. The Sticker theme sets it to 100 so
-    /// its headings read as chunky sticker lettering without a new font file
-    /// (Nunito runs to 1000). Set by `ThemeManager`; 0 everywhere else,
-    /// including the widgets.
-    static var nunitoWeightBoost: CGFloat = 0
+    /// Extra `wght` on every display face. The Sticker theme sets it so its
+    /// headings read as chunky sticker lettering without a new font file.
+    /// Set by `ThemeManager`; 0 everywhere else, including the widgets.
+    static var displayWeightBoost: CGFloat = 0
 
-    static func nunito(_ size: CGFloat, _ weight: Font.Weight = .bold) -> UIFont {
-        let boost = nunitoWeightBoost
-        return scaled(varied(Face.nunito, size: size,
-                             axes: [wghtAxis: min(1000, axisWeight(weight) + boost)]), base: size)
+    /// Below this size a "display" request is drawn in Funnel Sans: the
+    /// display cut is for headings, and small labels read better in the UI
+    /// face.
+    static let displayMinimumSize: CGFloat = 17
+
+    /// Funnel Display: screen titles, big numbers, headings.
+    static func display(_ size: CGFloat, _ weight: Font.Weight = .semibold) -> UIFont {
+        let w = min(800, max(300, axisWeight(weight) + displayWeightBoost))
+        return scaled(varied(Face.display, size: size, axes: [wghtAxis: w]), base: size)
     }
 
-    /// Inter — body and UI. `opsz` is pinned to the point size so small text
-    /// gets the wider, more open optical cut Inter ships for it.
-    static func inter(_ size: CGFloat, _ weight: Font.Weight = .regular) -> UIFont {
-        scaled(varied(Face.inter, size: size,
-                      axes: [wghtAxis: axisWeight(weight),
-                             opszAxis: min(max(size, 14), 32)]),
-               base: size)
+    /// Funnel Sans: every line of UI and body text.
+    static func sans(_ size: CGFloat, _ weight: Font.Weight = .regular) -> UIFont {
+        let w = min(800, max(300, axisWeight(weight)))
+        return scaled(varied(Face.sans, size: size, axes: [wghtAxis: w]), base: size)
     }
 
-    /// DM Mono — data labels, timestamps, privacy facts. Static, single weight,
-    /// so a requested weight is honoured only as far as the file allows.
-    static func mono(_ size: CGFloat) -> UIFont {
-        scaled(varied(Face.mono, size: size, axes: [:]), base: size)
+    /// Reddit Mono: dates, times, durations. Tabular by construction.
+    static func mono(_ size: CGFloat, _ weight: Font.Weight = .regular) -> UIFont {
+        let w = min(900, max(200, axisWeight(weight)))
+        return scaled(varied(Face.mono, size: size, axes: [wghtAxis: w]), base: size)
+    }
+
+    /// The face for a SwiftUI `design`: `.rounded` was always the heading
+    /// face and `.monospaced` the data face, so call sites keep their
+    /// meaning. A heading below `displayMinimumSize` is set in Sans.
+    static func font(size: CGFloat, weight: Font.Weight, design: Font.Design) -> UIFont {
+        switch design {
+        case .rounded:
+            return size >= displayMinimumSize ? display(size, weight) : sans(size, weight)
+        case .monospaced:
+            // Data lines are quiet: no heavier than medium.
+            return mono(size, weight == .regular ? .regular : .medium)
+        default:
+            return sans(size, weight)
+        }
     }
 }
 
@@ -219,16 +227,12 @@ extension Font {
     ///
     /// Same signature on purpose: converting the app was then a rename at every
     /// call site rather than a judgement at every call site, and the compiler
-    /// checked the whole sweep. `design` keeps its meaning — `.rounded` was
-    /// always standing in for Nunito and `.monospaced` for DM Mono.
+    /// checked the whole sweep. `design` keeps its meaning — `.rounded` is the
+    /// heading face (Funnel Display) and `.monospaced` the data face (Reddit Mono).
     static func dv(size: CGFloat,
                    weight: Font.Weight = .regular,
                    design: Font.Design = .default) -> Font {
-        switch design {
-        case .rounded:    return Font(DVFont.nunito(size, weight))
-        case .monospaced: return Font(DVFont.mono(size))
-        default:          return Font(DVFont.inter(size, weight))
-        }
+        Font(DVFont.font(size: size, weight: weight, design: design))
     }
 
     /// Drop-in for the text-style forms — `.font(.dv(.caption))`,

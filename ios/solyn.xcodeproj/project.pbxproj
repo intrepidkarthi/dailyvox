@@ -88,9 +88,9 @@
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				DVFont.swift,
-				"Fonts/DMMono-Medium.ttf",
-				"Fonts/Inter-Variable.ttf",
-				"Fonts/Nunito-Variable.ttf",
+				"Fonts/FunnelDisplay-Variable.ttf",
+				"Fonts/FunnelSans-Variable.ttf",
+				"Fonts/RedditMono-Variable.ttf",
 				RecordingControlIntents.swift,
 				SealedFilter.swift,
 				solyn.xcdatamodeld,
