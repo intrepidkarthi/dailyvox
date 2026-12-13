@@ -142,6 +142,7 @@ img{display:block;max-width:100%}
 .portrait.night{stroke:var(--g-gold);width:min(100%,900px);height:auto;margin:0 auto 32px 0}
 .portrait.morning{stroke:#0A0E17}
 #journey .sheet,.jline,.timer,.jread,.jnotif{display:none}
+.mo #journey .sheet{z-index:0}.mo #journey .lift{z-index:1}.mo .jnotif{z-index:2}
 .jcopy{width:var(--wrap);margin-inline:auto;display:grid;gap:clamp(40px,6vw,72px)}
 .jcopy .c{max-width:620px}
 .jstep{font:500 12px/1 var(--g-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--g-tx3);margin-bottom:14px;display:flex;gap:10px}
@@ -163,6 +164,7 @@ img{display:block;max-width:100%}
 .mo #journey .sheet{display:block;position:absolute;inset:0;background:#FFFFFF;transform:translate3d(0,100%,0);will-change:transform}
 .mo #journey .portrait.morning{position:absolute;left:0;top:0}
 .mo #journey .portrait path{stroke-dashoffset:clamp(0,calc(1 - (var(--k,0) * 1.7 - var(--d))),1)}
+.mo .lift{position:absolute;inset:0;will-change:transform}
 .mo .jline{display:block;position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .mo .timer{display:block;position:absolute;left:0;top:0;font:700 clamp(120px,24vw,340px)/.8 var(--g-display);letter-spacing:-.06em;color:#131A28;font-variant-numeric:tabular-nums;white-space:nowrap;pointer-events:none}
 #jEntry{fill:none;stroke:var(--g-gold);stroke-linecap:round;stroke-linejoin:round}
@@ -179,7 +181,7 @@ img{display:block;max-width:100%}
 .jnotif .pl::after{content:"";border-left:13px solid #0A0E17;border-top:8px solid transparent;border-bottom:8px solid transparent;margin-left:4px}
 .jnotif strong{display:block;font:600 17px/1.2 var(--g-display);letter-spacing:-.01em}
 .jnotif span{display:block;font:400 12px/1.4 var(--g-mono);color:#5E6676;margin-top:3px}
-.mo .jcopy{position:absolute;left:clamp(16px,4vw,48px);right:clamp(16px,4vw,48px);bottom:clamp(28px,6svh,64px);width:auto;margin:0;display:block;pointer-events:none}
+.mo .jcopy{z-index:3;position:absolute;left:clamp(16px,4vw,48px);right:clamp(16px,4vw,48px);bottom:clamp(28px,6svh,64px);width:auto;margin:0;display:block;pointer-events:none}
 .mo .jcopy .c{position:absolute;left:0;bottom:0;opacity:0;visibility:hidden;will-change:opacity,transform}
 .mo .jcopy .c.on{pointer-events:auto}
 .mo #journey.day .jcopy h2,.mo #journey.day .jread{color:#0A0E17}
@@ -388,6 +390,17 @@ img{display:block;max-width:100%}
 
 /* ---------- end: fitted wordmark and the store buttons ---------- */
 .end{padding:clamp(56px,8vw,96px) 0 clamp(64px,9vw,112px);border-top:1px solid var(--g-line);overflow:hidden}
+.end{position:relative}
+.end-line{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;z-index:0}
+.end-line .yr{fill:none;stroke:var(--g-tx);stroke-width:1;opacity:.13}
+.end-line .st{fill:var(--g-tx);opacity:.5}
+.end-line .ln{fill:none;stroke:var(--g-gold);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.end-line .now{fill:var(--g-gold)}
+.end .wm-box,.end .end-in,.end-now{position:relative;z-index:1}
+.end .end-now{max-width:none;margin-top:0}
+.end-now{margin-bottom:clamp(18px,3vw,32px);font:500 11.5px/1.6 var(--g-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--g-tx3);font-variant-numeric:tabular-nums}
+.end-now b{color:var(--g-gold);font-weight:500}
+
 .wm-box{width:var(--wrap);margin-inline:auto;padding-bottom:.2em;line-height:0}
 .wm-box .wordmark{line-height:.8;padding-bottom:.16em}
 .wordmark{display:inline-block;white-space:nowrap;font:700 clamp(64px,17vw,260px)/.8 var(--g-display);letter-spacing:-.045em;color:var(--g-tx)}
@@ -469,6 +482,7 @@ img{display:block;max-width:100%}
      entries, and comes back one morning. -->
 <section class="stage g-night" id="journey" aria-labelledby="hero-h">
   <div class="pin">
+    <div class="lift" id="jLift">
     <svg class="portrait night" id="pNight" viewBox="0 0 1344 756" preserveAspectRatio="xMinYMin meet" aria-hidden="true" focusable="false">
 <path pathLength="1" vector-effect="non-scaling-stroke" d="M426 0 419 18 416 28 417 38 421 48 424 51 433 56 455 63 464 62 476 56 480 57 487 60 489 63 493 87 497 101 497 107 494 111 491 113 483 109 477 109 469 118 454 115 426 121 412 122 404 126 383 143 380 148 381 154 390 160 395 167 389 174 389 181 388 186 390 190 386 193 377 188 369 189 359 184 355 187 351 193 343 198 340 198 332 189 331 186 332 157 330 154 330 151 334 141 341 142 344 139 348 130 352 125 352 122 350 119 344 116 343 117 340 114 337 115 333 112 332 107 334 103 334 99 330 92 331 82 328 78 323 76 323 73 327 71 327 69 324 66 325 59 322 49 315 41 311 30 307 27 305 22 300 20 296 16 287 0" style="--d:0.0" stroke-width="1.8"/>
 <path pathLength="1" vector-effect="non-scaling-stroke" d="M543 0 545 13 543 21 535 32 527 37 523 35 527 24 525 16 521 12 511 7 509 5 508 0" style="--d:0.0" stroke-width="1.8"/>
@@ -702,6 +716,25 @@ img{display:block;max-width:100%}
 <path pathLength="1" vector-effect="non-scaling-stroke" d="M13 727 14 732 16 734 21 735 26 743 28 741 24 735 24 731 19 727 13 727" style="--d:0.7" stroke-width="0.6"/>
 <path pathLength="1" vector-effect="non-scaling-stroke" d="M165 727 159 728 159 731 163 736 158 741 158 745 159 746 163 745 164 743 163 737 167 735 169 732 169 729 165 727" style="--d:0.7" stroke-width="0.6"/>
     </svg>
+    
+    <div class="timer" id="jTimer" aria-hidden="true">0:00</div>
+    <svg class="jline" id="jLine" aria-hidden="true" focusable="false">
+      <g class="sky"><path id="jSky"/><g id="jStars"></g></g>
+      <circle id="jRing"/>
+      <path id="jRingPath" fill="none"/>
+      <text id="jRingText"><textPath href="#jRingPath">SEALED · OPENS 11 DEC 2027 · SEALED · OPENS 11 DEC 2027 · SEALED · OPENS 11 DEC 2027 ·</textPath></text>
+      <path id="jEntry"/>
+      <path id="jTextPath" fill="none"/>
+      <text id="jWords"><textPath id="jTp" href="#jTextPath">Okay. Long day. <tspan class="nm">Maya</tspan> got the job in Lisbon, and I’m happier for her than I expected. <tspan class="nm">Dad</tspan> called. His scan came back clear. I want to remember tonight exactly like this.</textPath></text>
+      <circle id="jStar" r="0"/>
+    </svg>
+
+    <p class="jread" id="jr0"><b>● Rec</b>&nbsp; <span id="jrt">0:00</span> / 0:42 · on this phone</p>
+    <p class="jread" id="jr1">Mood · <b>hopeful</b> &nbsp; People · <b>Maya, Dad</b></p>
+    <p class="jread" id="jr2">Kept on this phone · <b>0 B</b> out</p>
+    <p class="jread" id="jr4">Entry <b id="jCnt">1</b> of 365</p>
+    <p class="jread" id="jr5">Sat 11 Dec 2027 · 7:12 am</p>
+    </div>
     <div class="sheet" aria-hidden="true">
       <svg class="portrait morning" id="pMorning" viewBox="0 0 1344 756" preserveAspectRatio="xMinYMin meet" aria-hidden="true" focusable="false">
 <path pathLength="1" vector-effect="non-scaling-stroke" d="M1301 0 1299 8 1291 16 1290 24 1292 30 1281 36 1279 46 1277 48 1277 54 1274 56 1257 41 1245 45 1241 48 1237 47 1236 40 1233 36 1232 29 1233 7 1236 0" style="--d:0.0" stroke-width="1.8"/>
@@ -926,23 +959,6 @@ img{display:block;max-width:100%}
 <path pathLength="1" vector-effect="non-scaling-stroke" d="M909 290 899 324 898 333 911 336 921 341 926 348 927 357 918 431 903 484 902 494 904 501 909 500 922 488 933 481 939 478 954 479 965 475 982 471 1003 465 1018 463 1044 456 1065 443 1080 437 1086 432 1087 430 1072 361 1068 352 1057 335 1053 333 1029 338 985 341 970 341 948 337 937 333 922 319 915 309 911 292 909 290" style="--d:0.7" stroke-width="0.6"/>
       </svg>
     </div>
-    <div class="timer" id="jTimer" aria-hidden="true">0:00</div>
-    <svg class="jline" id="jLine" aria-hidden="true" focusable="false">
-      <g class="sky"><path id="jSky"/><g id="jStars"></g></g>
-      <circle id="jRing"/>
-      <path id="jRingPath" fill="none"/>
-      <text id="jRingText"><textPath href="#jRingPath">SEALED · OPENS 11 DEC 2027 · SEALED · OPENS 11 DEC 2027 · SEALED · OPENS 11 DEC 2027 ·</textPath></text>
-      <path id="jEntry"/>
-      <path id="jTextPath" fill="none"/>
-      <text id="jWords"><textPath id="jTp" href="#jTextPath">Okay. Long day. <tspan class="nm">Maya</tspan> got the job in Lisbon, and I’m happier for her than I expected. <tspan class="nm">Dad</tspan> called. His scan came back clear. I want to remember tonight exactly like this.</textPath></text>
-      <circle id="jStar" r="0"/>
-    </svg>
-
-    <p class="jread" id="jr0"><b>● Rec</b>&nbsp; <span id="jrt">0:00</span> / 0:42 · on this phone</p>
-    <p class="jread" id="jr1">Mood · <b>hopeful</b> &nbsp; People · <b>Maya, Dad</b></p>
-    <p class="jread" id="jr2">Kept on this phone · <b>0 B</b> out</p>
-    <p class="jread" id="jr4">Entry <b id="jCnt">1</b> of 365</p>
-    <p class="jread" id="jr5">Sat 11 Dec 2027 · 7:12 am</p>
     <div class="jnotif" id="jNotif" aria-hidden="true"><span class="pl"></span><div><strong>A message from you</strong><span>Recorded Fri 11 Dec 2026 · 0:42</span></div></div>
 
     <div class="jcopy">
@@ -1237,6 +1253,8 @@ img{display:block;max-width:100%}
 </section>
 
 <section class="end g-night" id="get" aria-labelledby="end-h">
+  <svg class="end-line" id="endLine" aria-hidden="true" focusable="false"><path class="yr" id="endYr"/><g id="endSt"></g><path class="ln" id="endLn"/><circle class="now" id="endNow" r="4.5"/></svg>
+  <p class="end-now wrap" aria-hidden="true"><b>●</b> <span id="endClock">21:14</span> where you are · <span id="endWhen">tonight’s</span> 42 seconds are still yours</p>
   <div class="wm-box" aria-hidden="true"><span class="wordmark" id="wordmark">DailyVox</span></div>
   <div class="wrap end-in">
     <div>
@@ -1287,6 +1305,49 @@ img{display:block;max-width:100%}
   var wm = $('#wordmark');
   function fit(){ var p = wm.parentElement; wm.style.fontSize = '100px'; var n = wm.offsetWidth; if(n) wm.style.fontSize = (100 * p.clientWidth / n) + 'px'; }
   fit(); if(d.fonts) d.fonts.ready.then(fit); addEventListener('resize', fit);
+
+  /* the closing line: it threads behind the wordmark, breathes while on screen, and answers the pointer */
+  (function(){
+    var sec = $('#get'), svg = $('#endLine'); if(!svg) return;
+    var ln = $('#endLn'), yr = $('#endYr'), st = $('#endSt'), now = $('#endNow'), wm = $('#wordmark'), clk = $('#endClock');
+    var fmt = new Intl.DateTimeFormat(undefined, { hour: 'numeric', minute: '2-digit' });
+    var when = $('#endWhen');
+    function tickClock(){ var n = new Date(), h = n.getHours(); clk.textContent = fmt.format(n); when.textContent = h >= 4 && h < 17 ? 'today’s' : 'tonight’s'; }
+    tickClock(); setInterval(tickClock, 30000);
+    var W = 0, H = 0, Y = 0, X0 = 0, X1 = 0, on = false, raf = 0, energy = 0, lastX = null;
+    function layout(){
+      W = sec.clientWidth; H = sec.clientHeight; svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+      var s = sec.getBoundingClientRect(), r = wm.getBoundingClientRect();
+      Y = r.top - s.top + r.height * .52; X0 = 0; X1 = r.right - s.left + Math.min(40, W * .03);
+      var seed = 365, rnd = function(){ seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+      var x = W * .86, y = Math.max(24, r.top - s.top - 40), a = Math.PI, d = '', top = 18, bot = Math.max(top + 30, r.top - s.top - 8);
+      st.textContent = '';
+      for(var i = 0; i < 150; i++){
+        a += (rnd() - .5) * .9; x += Math.cos(a) * 9; y += Math.sin(a) * 4;
+        if(x < W * .5 || x > W * .98) a = Math.PI - a; if(y < top || y > bot) a = -a;
+        d += (i ? 'L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1);
+        if(i % 3 === 0){ var c = document.createElementNS('http://www.w3.org/2000/svg', 'circle'); c.setAttribute('cx', x.toFixed(1)); c.setAttribute('cy', y.toFixed(1)); c.setAttribute('r', i % 9 ? .9 : 1.5); c.setAttribute('class', 'st'); st.appendChild(c); }
+      }
+      yr.setAttribute('d', d); draw(0);
+    }
+    function draw(t){
+      var n = 260, d = '';
+      for(var i = 0; i < n; i++){
+        var u = i / (n - 1), x = X0 + u * (X1 - X0);
+        var env = Math.pow(Math.sin(u * Math.PI), 1.4) * (.35 + .65 * Math.abs(Math.sin(u * 6.5 + t * .0005)));
+        var v = reduce ? 0 : env * (14 + energy * 46) * Math.sin(u * 150 - t * .0045);
+        d += (i ? 'L' : 'M') + x.toFixed(1) + ' ' + (Y + v).toFixed(1);
+      }
+      ln.setAttribute('d', d); now.setAttribute('cx', X1 + 10); now.setAttribute('cy', Y);
+      energy *= .96;
+    }
+    function loop(t){ if(!on) return; draw(t); raf = requestAnimationFrame(loop); }
+    sec.addEventListener('pointermove', function(e){ if(lastX !== null) energy = Math.min(1, energy + Math.abs(e.clientX - lastX) / 400); lastX = e.clientX; });
+    layout(); addEventListener('resize', layout); if(d.fonts) d.fonts.ready.then(layout);
+    if(!reduce && 'IntersectionObserver' in window){
+      new IntersectionObserver(function(es){ on = es[0].isIntersecting; cancelAnimationFrame(raf); if(on) raf = requestAnimationFrame(loop); }).observe(sec);
+    }
+  })();
 
   /* airplane mode: the network goes, the transcript keeps coming */
   var sw = $('#plane'), plTx = $('#pl-tx'), plSt = $('#pl-status'), full = plTx.textContent, words = full.split(' ');
@@ -1348,7 +1409,7 @@ img{display:block;max-width:100%}
     var NS = 'http://www.w3.org/2000/svg', N = 420, YEAR = 365, B = [0, .14, .28, .44, .56, .75, 1];
     var lerp = function(a, b, t){ return a + (b - a) * t; };
     var io3 = function(t){ return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
-    var W, H, mob, A, M, O, T, LX, RX, WY, MY, RR, TL = 1200, sky = [], dots = [], env = [], lastP = -1;
+    var LIFT = 56, lift = $('#jLift'), W, H, mob, A, M, O, T, LX, RX, WY, MY, RR, TL = 1200, sky = [], dots = [], env = [], lastP = -1;
 
     /* a voice-like envelope: phrases with pauses between them */
     (function(){ var s = 42, r = function(){ s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }, ph = 0;
@@ -1362,18 +1423,18 @@ img{display:block;max-width:100%}
       return { x: box.x + (ax - vb[0]) / vb[2] * box.w, y: box.y + (ay - vb[1]) / vb[3] * box.h };
     }
     function layout(){
-      W = innerWidth; H = innerHeight; mob = W < 768;
+      W = innerWidth; H = innerHeight; mob = W < 768; LIFT = mob ? 60 : 56;
       svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
       if(mob){
         var h = Math.min(H * .32, 300), w = h * 300 / 756;
         A = place(pN, { x: W * .04, y: 76, w: w * 1.55, h: h }, [300, 0, 465, 756], 765, 330);
-        M = place(pM, { x: W - w * 1.55 - W * .04, y: 76, w: w * 1.55, h: h }, [580, 0, 465, 756], 722, 340);
+        M = place(pM, { x: W - w * 1.55 - W * .04, y: 76 - LIFT, w: w * 1.55, h: h }, [580, 0, 465, 756], 722, 340); M.y += LIFT;
         LX = W * .05; RX = W * .95; WY = 76 + h + 26; MY = WY;
         O = { x: W * .5, y: WY + 6 }; T = { x: W * .76, y: H * .12 }; RR = W * .3;
       } else {
         var pw = Math.min(W * .6, H * .62 * 1344 / 756), ph = pw * 756 / 1344;
         A = place(pN, { x: 0, y: 72, w: pw, h: ph }, [0, 0, 1344, 756], 765, 330);
-        M = place(pM, { x: W - pw, y: 72, w: pw, h: ph }, [0, 0, 1344, 756], 722, 340);
+        M = place(pM, { x: W - pw, y: 72 - LIFT, w: pw, h: ph }, [0, 0, 1344, 756], 722, 340); M.y += LIFT;
         LX = A.x + 10; RX = W * .95; WY = A.y; MY = M.y;
         O = { x: W * .68, y: H * .4 }; T = { x: W * .82, y: H * .18 }; RR = Math.min(W, H) * .22;
       }
@@ -1410,6 +1471,7 @@ img{display:block;max-width:100%}
 
     function render(p){
       if(Math.abs(p - lastP) < 1e-5) return; lastP = p;
+      lift.style.transform = 'translate3d(0,' + (-Math.min(LIFT, Math.max(0, -sec.getBoundingClientRect().top))).toFixed(1) + 'px,0)';
       var rec = range(p, .03, .13), rot = (p - .29) * 9, tick = -1, P, tOp = 0, sw = 2, sr = 0;
 
       /* copy: one step at a time */
@@ -1478,8 +1540,8 @@ img{display:block;max-width:100%}
       put(R.r1, LX, WY + (mob ? 28 : 46), range(p, .22, .25) * (1 - range(p, .27, .29)));
       put(R.r2, O.x - 100, O.y + RR + 24, range(p, .36, .4) * (1 - range(p, .43, .45)));
       put(R.r4, T.x - 150, T.y + 18, range(p, .66, .7) * (1 - range(p, .74, .76)));
-      put(R.r5, W * .05, mob ? H * .1 : 96, range(p, .8, .84));
-      put(notif, W * .05, MY + (mob ? 30 : 40), range(p, .93, .97));
+      put(R.r5, W * .05, (mob ? H * .1 : 96) + LIFT - 56, range(p, .8, .84));
+      put(notif, W * .05, MY - LIFT + (mob ? 30 : 40), range(p, .93, .97));
     }
 
     layout();
@@ -1576,30 +1638,12 @@ img{display:block;max-width:100%}
 .sf-base a{color:inherit}
 .sf-base a:hover{color:var(--g-tx)}
 
-/* ---------- footer band: the line, one more time ----------
-   A night band over the links. A year of entries as faint stars, and one gold line
-   that breathes like a voice while the band is on screen. Still without motion. */
-.sf-band{position:relative;overflow:hidden;background:#0A0E17;color:#ECEFF5;height:clamp(220px,26vw,340px)}
-.sf-band svg{position:absolute;inset:0;width:100%;height:100%;display:block}
-.sf-band .st{fill:#ECEFF5;opacity:.55}
-.sf-band .yr{fill:none;stroke:#ECEFF5;stroke-width:1;opacity:.14}
-.sf-band .ln{fill:none;stroke:#E2AE45;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.sf-band .now{fill:#E2AE45}
-.sf-band p{position:absolute;left:clamp(16px,4vw,48px);bottom:clamp(18px,2.6vw,30px);margin:0;font:500 11px/1.6 var(--g-mono);letter-spacing:.16em;text-transform:uppercase;color:#8A93A6}
-.sf-band p b{color:#E2AE45;font-weight:500}
-.sf-band .say{position:absolute;left:clamp(16px,4vw,48px);top:clamp(22px,3.2vw,40px);margin:0;font:600 clamp(30px,4.4vw,64px)/.95 var(--g-display);letter-spacing:-.04em;color:#ECEFF5;text-transform:none;bottom:auto}
-.sf-band .say em{font:italic 400 1.06em/.9 "Instrument Serif",Georgia,serif;color:#E2AE45;letter-spacing:-.01em}
 @media (max-width:900px){.sf-grid{grid-template-columns:1fr 1fr;gap:28px}.sf-brand{grid-column:1 / -1}}
 @media (max-width:520px){.sf-grid{gap:26px 18px}.sf-col img{max-width:150px!important}}
 
 </style>
 
 <footer class="dv-footer sf">
-  <div class="sf-band" aria-hidden="true">
-    <svg id="sfBand" preserveAspectRatio="none"><path class="yr" id="sfYr"/><g id="sfSt"></g><path class="ln" id="sfLn"/><circle class="now" id="sfNow" r="4"/></svg>
-    <p class="say">One line a night. <em>Kept.</em></p>
-    <p><b>●</b> Made in Bengaluru · Spoken everywhere</p>
-  </div>
   <div class="sf-links">
     <div class="sf-wrap">
       <div class="sf-grid">
@@ -1739,37 +1783,7 @@ img{display:block;max-width:100%}
   </div>
 </footer>
 
-<script>
-/* Footer band: a year of entries as faint stars, and tonight's line breathing like a voice. */
-(function(){
-  var svg = document.getElementById('sfBand'); if(!svg) return;
-  var band = svg.parentNode, ln = document.getElementById('sfLn'), yr = document.getElementById('sfYr'), st = document.getElementById('sfSt'), now = document.getElementById('sfNow');
-  var still = matchMedia('(prefers-reduced-motion: reduce)').matches, on = false, W = 0, H = 0, raf = 0;
-  function layout(){
-    W = band.clientWidth; H = band.clientHeight; svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
-    var s = 365, r = function(){ s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }, x = W * .9, y = H * (W < 600 ? .45 : .3), a = Math.PI, pts = [], d = '';
-    for(var i = 0; i < 160; i++){ a += (r() - .5) * .9; x += Math.cos(a) * 9; y += Math.sin(a) * 5;
-      if(x < W * .45 || x > W * .97){ a = Math.PI - a; } var top = W < 600 ? .36 : .1, bot = W < 600 ? .56 : .5; if(y < H * top || y > H * bot){ a = -a; } pts.push([x, y]); }
-    st.textContent = '';
-    pts.forEach(function(p, i){ d += (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1);
-      if(i % 3 === 0){ var c = document.createElementNS('http://www.w3.org/2000/svg', 'circle'); c.setAttribute('cx', p[0].toFixed(1)); c.setAttribute('cy', p[1].toFixed(1)); c.setAttribute('r', i % 9 ? .9 : 1.5); c.setAttribute('class', 'st'); st.appendChild(c); } });
-    yr.setAttribute('d', d); draw(0);
-  }
-  function draw(t){
-    var y0 = H * .68, x1 = W * .94, d = '', n = 220;
-    for(var i = 0; i < n; i++){ var u = i / (n - 1), x = W * .04 + u * (x1 - W * .04);
-      var env = Math.pow(Math.sin(u * Math.PI), 1.6) * (.4 + .6 * Math.abs(Math.sin(u * 7 + t * .0006)));
-      var v = still ? 0 : env * H * .07 * Math.sin(u * 140 - t * .004);
-      d += (i ? 'L' : 'M') + x.toFixed(1) + ' ' + (y0 + v).toFixed(1); }
-    ln.setAttribute('d', d); now.setAttribute('cx', x1 + 10); now.setAttribute('cy', y0);
-  }
-  function loop(t){ if(!on) return; draw(t); raf = requestAnimationFrame(loop); }
-  layout(); addEventListener('resize', layout);
-  if(!still && 'IntersectionObserver' in window){
-    new IntersectionObserver(function(es){ on = es[0].isIntersecting; cancelAnimationFrame(raf); if(on) raf = requestAnimationFrame(loop); }).observe(band);
-  }
-})();
-</script>
+
 
 </body>
 </html>
