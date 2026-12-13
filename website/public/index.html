@@ -102,15 +102,16 @@ img{display:block;max-width:100%}
 .nav-links a{text-decoration:none;font-weight:500;font-size:15.5px;color:var(--g-tx2)}
 .nav-links a:hover{color:var(--g-tx)}
 .nav-cta{display:flex;align-items:center;gap:10px}
-.menu-btn{display:none;background:none;border:1px solid var(--g-line);border-radius:10px;width:44px;height:44px;align-items:center;justify-content:center;cursor:pointer;color:var(--g-tx)}
+.menu-btn{display:inline-flex;background:none;border:1px solid var(--g-line);border-radius:999px;width:44px;height:40px;align-items:center;justify-content:center;cursor:pointer;color:var(--g-tx)}
+.nav-cta .btn{background:transparent;border-color:var(--g-line);color:var(--g-tx);border-radius:999px}
+.nav-cta .btn:hover{border-color:var(--g-gold);background:transparent}
 .drawer{display:none}
+.drawer.open{display:block;position:absolute;left:0;right:0;top:72px;background:var(--g-bg);border-bottom:1px solid var(--g-line);padding:8px 0 22px}
+.drawer a{display:block;padding:12px 0;font:600 21px/1.2 var(--g-display);letter-spacing:-.015em;text-decoration:none;border-bottom:1px solid var(--g-line)}
+.drawer .btn{margin-top:18px;border-bottom:0}
 @media (max-width:960px){
   .nav-links{display:none}
-  .menu-btn{display:inline-flex}
   .nav-cta .btn{display:none}
-  .drawer.open{display:block;position:absolute;left:0;right:0;top:72px;background:var(--g-bg);border-bottom:1px solid var(--g-line);padding:8px 0 22px}
-  .drawer a{display:block;padding:12px 0;font:600 21px/1.2 var(--g-display);letter-spacing:-.015em;text-decoration:none;border-bottom:1px solid var(--g-line)}
-  .drawer .btn{margin-top:18px;border-bottom:0}
 }
 
 /* ---------- buttons ---------- */
@@ -235,6 +236,7 @@ main{position:relative}
 
 /* ---------- intro ---------- */
 .intro{padding:0 0 clamp(56px,7vw,88px)}
+.intro .intro-tx{display:grid;gap:22px}
 .intro .card{padding:clamp(22px,3vw,34px);display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
 .intro p{font-size:clamp(17px,1.35vw,19px);line-height:1.6;color:var(--g-tx2);max-width:72ch}
 .intro p strong{color:var(--g-tx);font-weight:600}
@@ -482,11 +484,10 @@ main{position:relative}
   <div class="wrap nav-in">
     <a class="brand" href="/"><img src="/apple-touch-icon.png" alt="" width="32" height="32">DailyVox</a>
     <nav class="nav-links" aria-label="Primary">
-      <a href="/technology">Technology</a><a href="/roadmap">Roadmap</a><a href="/research">Research</a>
-      <a href="/about">About</a><a href="/blog">Journal</a><a href="/faq">FAQ</a>
+      <a href="#screens">How it works</a><a href="/privacy">Privacy</a>
     </nav>
     <div class="nav-cta">
-      <a class="btn sm" href="#get">Download free</a>
+      <a class="btn sm" href="#get">Get the app</a>
       <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="drawer">
         <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 7h16M3 15h16"/></svg>
       </button>
@@ -1014,9 +1015,9 @@ main{position:relative}
 
 <!-- what DailyVox is, in one plain paragraph: the page's keyword-bearing
      description and its door into the /ai-journaling-app cluster -->
-<section class="intro" aria-label="What DailyVox is" style="padding-top:clamp(56px,7vw,88px)">
+<section class="intro" aria-label="What DailyVox is" style="padding-top:clamp(72px,9vw,120px)">
   <div class="wrap">
-    <div class="card">
+    <div class="intro-tx">
       <p>DailyVox is a free voice journal for iPhone and Android with on-device AI. Speak for forty-two seconds, or as long as you like. The app transcribes your voice on the phone and builds a Digital Twin, a private model of your personality and the people in your life. It lives on your phone, and <strong>it's yours.</strong> <a href="/ai-journaling-app">See how the on-device AI journaling app works</a>.</p>
       <div class="chips">
         <a class="chip" href="#twin"><svg class="g-gr" viewBox="-1 -1 88 6" aria-hidden="true" focusable="false" width="16" height="4" style="width:16px"><rect x="0" y="0" width="10" height="4" rx="2"/><rect x="14" y="0" width="10" height="4" rx="2"/><rect x="28" y="0" width="10" height="4" rx="2"/><rect x="42" y="0" width="10" height="4" rx="2"/><rect x="62" y="0" width="10" height="4" rx="2"/><rect x="76" y="0" width="10" height="4" rx="2"/></svg>What is a Digital Twin?</a>
@@ -1156,28 +1157,10 @@ main{position:relative}
     </div>
   </div>
 </section>
-<section class="sec" aria-labelledby="cmp-h" style="border-top:0">
+<section class="sec" aria-labelledby="cmp-h">
   <div class="wrap">
-    <div class="head-row"><div>
-      <h2 class="h2" id="cmp-h">How it compares.</h2>
-      <p class="lede">DailyVox next to the journals people usually ask about.</p>
-    </div></div>
-    <div class="table-wrap" tabindex="0" role="region" aria-label="DailyVox compared with Day One, Reflectly, Apple Journal and Rosebud">
-      <table class="cmp">
-        <thead><tr><th scope="col">Feature</th><th scope="col">DailyVox</th><th scope="col">Day One</th><th scope="col">Reflectly</th><th scope="col">Apple Journal</th><th scope="col">Rosebud</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">Price</th><td>Free</td><td>$49.99/yr</td><td>$59.99/yr</td><td>Free</td><td>$12.99/mo</td></tr>
-          <tr><th scope="row">Voice journaling</th><td><span class="yes"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 7.5l3 3 6-7"/></svg>on the phone</span></td><td>Cloud</td><td>Limited</td><td>Basic</td><td><span class="yes"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 7.5l3 3 6-7"/></svg>Yes</span></td></tr>
-          <tr><th scope="row">On-device AI</th><td><span class="yes"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 7.5l3 3 6-7"/></svg>Yes</span></td><td>Partial</td><td>No</td><td>Partial</td><td>No</td></tr>
-          <tr><th scope="row">A Twin you can ask, with predictions</th><td><span class="yes"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 7.5l3 3 6-7"/></svg>Yes</span></td><td>No</td><td>No</td><td>No</td><td>No</td></tr>
-          <tr><th scope="row">Works offline</th><td><span class="yes"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 7.5l3 3 6-7"/></svg>Yes*</span></td><td>Partial</td><td>No</td><td><span class="yes"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 7.5l3 3 6-7"/></svg>Yes</span></td><td>No</td></tr>
-          <tr><th scope="row">Data collected</th><td>None</td><td>Yes</td><td>Yes</td><td>Minimal</td><td>Yes</td></tr>
-          <tr><th scope="row">Account required</th><td>No</td><td>Yes</td><td>Yes</td><td>No</td><td>Yes</td></tr>
-          <tr><th scope="row">App source public</th><td><a href="https://github.com/intrepidkarthi/dailyvox">Yes, MIT</a></td><td>No</td><td>No</td><td>No</td><td>No</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="foot">* Recording, transcription and the Twin run on the phone. Optional iCloud sync on iPhone needs a connection. The app's source is MIT-licensed on GitHub; the Twin engine it uses is a separate, proprietary package. More side-by-sides on the <a href="/compare">compare page</a>.</p>
+    <h2 class="h2" id="cmp-h">How it compares.</h2>
+    <p class="lede">Day One, Reflectly and Rosebud ask for an account and cost $50 to $156 a year. <b>DailyVox is free, needs no account and collects no data.</b> It is voice first, works offline, and its source is public. <a href="/compare">See the full comparison</a>.</p>
   </div>
 </section>
 <section class="sec sunk" aria-labelledby="faq-h">
@@ -1220,23 +1203,6 @@ main{position:relative}
         <div><b>Karthikeyan NG</b><small>creator, engineer, 20-year diary writer</small></div>
         <nav aria-label="Karthik elsewhere"><a href="/about">Read the full story</a><a href="mailto:hello@getdailyvox.com">Email</a><a href="https://github.com/intrepidkarthi">GitHub</a></nav>
       </div>
-    </div>
-  </div>
-</section>
-<section class="sec sunk" id="dm-news" aria-labelledby="news-h">
-  <div class="wrap news-in">
-    <div>
-      <h2 class="h2" id="news-h">The DailyVox Letter.</h2>
-      <p class="lede">Monthly notes on on-device AI, new Twin features and voice-journaling research. No spam, and you can unsubscribe any time.</p>
-    </div>
-    <div>
-      <form class="form" id="dmNewsForm" action="https://getdailyvox.com/newsletter/subscribe" method="post">
-        <label for="dm-news-email" class="sr">Email address</label>
-        <input id="dm-news-email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
-        <button type="submit" class="btn">Subscribe</button>
-      </form>
-      <p class="ok" role="status" aria-live="polite" id="dmNewsOk"></p>
-      <p class="news-note">We don't track opens or clicks, and your email is never shared.</p>
     </div>
   </div>
 </section>
@@ -1482,8 +1448,8 @@ main{position:relative}
       svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
       var nm, mm, ph;
       if(mob){
-        ph = Math.min(H * .36, 320); var pw = ph * 465 / 756;
-        nm = place(pN, { x: W * .3 - pw * (724 - 300) / 465, y: 76, w: pw, h: ph }, [300, 0, 465, 756]);
+        ph = Math.min(H * .36, 320); var pw = ph * 465 / 756, pn = ph * 380 / 756;
+        nm = place(pN, { x: Math.max(8, W * .36 - pn * (724 - 400) / 380), y: 76, w: pn, h: ph }, [400, 0, 380, 756]);
         mm = place(pM, { x: W - pw - W * .04, y: 76 - LIFT, w: pw, h: ph }, [580, 0, 465, 756]);
       } else {
         var w = Math.min(W * .6, H * .62 * 1344 / 756); ph = w * 756 / 1344;
@@ -1776,6 +1742,15 @@ main{position:relative}
 .sf-listed-links a{color:var(--g-tx2);text-decoration:none}
 .sf-listed-links a:hover{color:var(--g-tx);text-decoration:underline;text-underline-offset:4px}
 
+/* the letter, one line in the footer */
+.sf-news{margin-top:22px;display:grid;gap:8px;max-width:340px}
+.sf-news label{font:500 11px/1.4 var(--g-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--g-tx3)}
+.sf-news div{display:flex;border-bottom:1px solid var(--g-line)}
+.sf-news input{flex:1;min-width:0;background:transparent;border:0;color:var(--g-tx);font:400 15px/1 var(--g-sans);padding:10px 0}
+.sf-news input:focus{outline:none}
+.sf-news div:focus-within{border-color:var(--g-gold)}
+.sf-news button{background:none;border:0;color:var(--g-gold);font:600 14px/1 var(--g-sans);cursor:pointer;padding:10px 0 10px 12px}
+.sf-news p{margin:0;font-size:12.5px;color:var(--g-tx3)}
 /* listings, folded: the links stay in the page for the directories that check it */
 .sf-listed summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;font:500 12px/1 var(--g-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--g-tx3)}
 .sf-listed summary::-webkit-details-marker{display:none}
@@ -1808,6 +1783,11 @@ main{position:relative}
           <a href="/" class="sf-mark"><img src="/apple-touch-icon.png" alt="" width="30" height="30"><span>DailyVox</span></a>
           <p>A private voice journal that lives on your phone. Free, with the app’s code on GitHub.</p>
           <p class="sf-madeline"><span>Made in Bengaluru, India<small>for people who would rather talk than type</small></span></p>
+          <form class="sf-news" id="dmNewsForm" action="https://getdailyvox.com/newsletter/subscribe" method="post">
+            <label for="dm-news-email">The DailyVox Letter, once a month</label>
+            <div><input id="dm-news-email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required><button type="submit">Subscribe</button></div>
+            <p>No tracking of opens or clicks. Your email is never shared.</p>
+          </form>
         </div>
         <nav class="sf-col" aria-label="Product">
           <h4>Product</h4>
