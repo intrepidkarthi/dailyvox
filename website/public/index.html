@@ -1397,7 +1397,7 @@ main{position:relative}
       last = p; fn(p, vh);
     });
   }
-  function loop(t){ if(lenis) lenis.raf(t); var vh = innerHeight; for(var i = 0; i < subs.length; i++) subs[i](vh); requestAnimationFrame(loop); }
+  function loop(t){ requestAnimationFrame(loop); if(lenis) lenis.raf(t); var vh = innerHeight; for(var i = 0; i < subs.length; i++){ try { subs[i](vh); } catch(err){ if(!subs[i]._warned){ subs[i]._warned = 1; console.error(err); } } } }
 
   /* ---------- 01 the entry ----------
      One line, one phone, one clock. Every caption arrives as its event completes.
@@ -1545,7 +1545,7 @@ main{position:relative}
         P = mix(line(A.x, RX, A.y), coil, m);
         tOp = 1 - range(p, .3, .32); front = 1;
         bl = io3(range(p, .43, .49));
-        if(bl > 0){ var cut = Math.round(N * bl); offP = P.slice(0, cut + 1); P = P.slice(cut); if(P.length < 2) P = [P[0], P[0]]; }
+        if(bl > 0){ var cut = Math.min(N - 1, Math.round(N * bl)); offP = P.slice(0, cut + 1); P = P.slice(cut); if(P.length < 2){ var lp = offP[offP.length - 1]; P = [lp, lp]; } }
       } else if(p < .85){
         var c = io3(range(p, .53, .57)), tr = io3(range(p, .56, .62));
         offP = mix(coil, all(C.x, C.y), c); P = [[C.x, C.y], [C.x, C.y]];
