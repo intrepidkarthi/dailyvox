@@ -1018,11 +1018,11 @@ main{position:relative}
         </div>
       </div>
       <div class="c"><p class="jstep"><span>02</span> Written</p><h2>Your phone <em>writes</em> it down.</h2><p class="sub">Transcribed on the phone, in six languages. The people you mention and the mood you were in are noted with it.</p></div>
-      <div class="c"><p class="jstep"><span>03</span> Kept</p><h2>It stays <em>in your phone.</em></h2><p class="sub">No account, no ads, no DailyVox server. On iPhone, iCloud sync only if you turn it on.</p></div>
+      <div class="c"><p class="jstep"><span>03</span> Kept</p><h2>Folded away, <em>in your phone.</em></h2><p class="sub">The entry becomes a private message that lives on your phone. No account, no ads, no DailyVox server. On iPhone, iCloud sync only if you turn it on.</p></div>
       <div class="c"><p class="jstep"><span>04</span> Sealed</p><h2>Seal it for <em>a year.</em></h2><p class="sub">Pick a month, a year or a date. Until then search, Ask and your Twin skip it. Hidden, not encrypted; you can open it early.</p></div>
-      <div class="c"><p class="jstep"><span>05</span> A year</p><h2>Every night becomes <em>a star.</em></h2><p class="sub">You keep talking and the sky fills in. The sealed one waits, in gold.</p></div>
-      <div class="c"><p class="jstep"><span>06</span> One morning</p><h2>The day comes. <em>It opens.</em></h2><p class="sub">On the morning you chose, a notification: a message from you.</p></div>
-      <div class="c"><p class="jstep"><span>07</span> Your voice</p><h2>And you <em>hear it.</em></h2><p class="sub">Your own voice, from a year ago. Tonight, you say something new.</p><p class="next">Time capsule, in the next update</p></div>
+      <div class="c"><p class="jstep"><span>05</span> A year</p><h2>Every night becomes <em>a star.</em></h2><p class="sub">Your message waits as a gold star. Every night you keep talking adds another one to your sky.</p></div>
+      <div class="c"><p class="jstep"><span>06</span> One morning</p><h2>The day comes. <em>It opens.</em></h2><p class="sub">On the morning you chose, your star comes home and the message opens.</p></div>
+      <div class="c"><p class="jstep"><span>07</span> Your voice</p><h2>And you <em>hear it.</em></h2><p class="sub">Leo’s first steps, in your own voice, exactly as you said it a year ago. Tonight, you say something new.</p><p class="next">Time capsule, in the next update</p></div>
     </div>
   </div>
 </section>
@@ -1316,13 +1316,13 @@ main{position:relative}
   function sfWaves(){
     var svg = $('#sfWaves'); if(!svg) return;
     var NS = 'http://www.w3.org/2000/svg', box = svg.parentNode, lines = [], W = 0, H = 0, on = false, raf = 0;
-    var spec = [[0, 1, '#E2AE45', 1.8, .95], [1, .78, '#ECEFF5', 1, .3], [2, .6, '#ECEFF5', 1, .21], [3, .46, '#ECEFF5', 1, .15], [4, .34, '#ECEFF5', 1, .1], [5, .24, '#ECEFF5', 1, .07]];
+    var spec = [[0, 1, '#E2AE45', 1.5, .42], [1, .8, '#ECEFF5', 1, .14], [2, .64, '#ECEFF5', 1, .11], [3, .5, '#ECEFF5', 1, .08], [4, .38, '#ECEFF5', 1, .06], [5, .28, '#ECEFF5', 1, .045], [6, .2, '#ECEFF5', 1, .035]];
     spec.forEach(function(s){ var p = d.createElementNS(NS, 'path'); p.setAttribute('stroke', s[2]); p.setAttribute('stroke-width', s[3]); p.style.opacity = s[4]; svg.appendChild(p); lines.push({ el: p, k: s[0], a: s[1] }); });
     function size(){ W = box.clientWidth; H = box.clientHeight; svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); draw(0); }
     function draw(t){
       var breath = .65 + .35 * Math.sin(t * .00075);          /* about one slow breath every eight seconds */
       lines.forEach(function(L){
-        var y0 = H * .3 + L.k * H * .12, amp = H * .24 * L.a * breath, dd = '', n = 200;
+        var y0 = H * .36 + L.k * H * .085, amp = H * .075 * L.a * breath, dd = '', n = 220;
         for(var i = 0; i < n; i++){
           var u = i / (n - 1), x = u * W;
           var env = .3 + .7 * (.5 + .5 * Math.sin(u * 3.4 - t * .00022 + L.k * .35)) * Math.sin(Math.PI * u);
@@ -1559,6 +1559,16 @@ main{position:relative}
     }
 
     function path(P){ var s = 'M' + P[0][0].toFixed(1) + ' ' + P[0][1].toFixed(1); for(var i = 1; i < P.length; i++) s += 'L' + P[i][0].toFixed(1) + ' ' + P[i][1].toFixed(1); return s; }
+    function resample(pts, n){
+      var L = [0]; for(var i = 1; i < pts.length; i++) L.push(L[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
+      var tot = L[L.length - 1] || 1, o = [], j = 1;
+      for(var k = 0; k < n; k++){ var d0 = tot * k / (n - 1); while(j < L.length - 1 && L[j] < d0) j++; var a = pts[j - 1], b = pts[j], f = (d0 - L[j - 1]) / ((L[j] - L[j - 1]) || 1); o.push([lerp(a[0], b[0], f), lerp(a[1], b[1], f)]); }
+      return o;
+    }
+    /* the message, folded: an envelope drawn in one stroke; k opens the flap */
+    function envelope(cx, cy, w, h, k, n){ var x0 = cx - w / 2, x1 = cx + w / 2, y0 = cy - h / 2, y1 = cy + h / 2, ay = lerp(y0 + h * .55, y0 - h * .5, k || 0);
+      return resample([[x0, y0], [x1, y0], [x1, y1], [x0, y1], [x0, y0], [cx, ay], [x1, y0]], n || N); }
+    function starPts(cx, cy, r, n){ var o = []; for(var i = 0; i <= 8; i++){ var a = -Math.PI / 2 + i * Math.PI / 4, q = i % 2 ? r * .3 : r; o.push([cx + Math.cos(a) * q, cy + Math.sin(a) * q]); } return resample(o, n || N); }
     function mix(P, Q, t){ return P.map(function(p, i){ return [lerp(p[0], Q[i][0], t), lerp(p[1], Q[i][1], t)]; }); }
     function all(x, y){ var o = []; for(var i = 0; i < N; i++) o.push([x, y]); return o; }
     /* a line from (l,y) to (r,y); amp(t) shapes the wave; it only exists up to `grow` */
@@ -1601,7 +1611,7 @@ main{position:relative}
       sec.classList.toggle('day', isDay);
 
       /* the line */
-      var P, tOp = 0, sw = 2, sr = 0, front = 0, offP = null, gl = range(p, .085, .1) * (1 - range(p, .52, .58)), bl = 0, ringO = 0, ringGap = 0, sx = T.x, sy = T.y;
+      var TPATH = null, P, tOp = 0, sw = 2, sr = 0, front = 0, offP = null, gl = range(p, .085, .1) * (1 - range(p, .52, .58)), bl = 0, ringO = 0, ringGap = 0, sx = T.x, sy = T.y;
       if(p < .3){
         var rec = range(p, .09, .19), s = range(p, .2, .26);
         P = line(A.x, RX, A.y, function(t){ return clamp((t - s) * 7); }, p < .2 ? rec : 1);
@@ -1610,32 +1620,45 @@ main{position:relative}
         if(ticker) tp.setAttribute('startOffset', lerp(0, Math.min(0, (RX - A.x) - TL - 8), range(p, .22, .3)).toFixed(1));
         else tp.setAttribute('startOffset', '0');
       } else if(p < .53){
-        var m = io3(range(p, .31, .4));
-        P = mix(line(A.x, RX, A.y), coil, m);
-        tOp = 1 - range(p, .3, .32); front = 1;
+        /* kept: the line folds itself into a sealed envelope, which tucks into the phone */
+        var EW = mob ? 56 : 84, EH = EW * .64, E1x = A.x + EW * .9, E1y = A.y + EH * .25;
+        var fold = io3(range(p, .31, .38)), tuck = io3(range(p, .38, .42));
+        var cx1 = lerp(E1x, C.x, tuck), cy1 = lerp(E1y, C.y, tuck), s1 = lerp(1, .36, tuck);
+        P = mix(line(A.x, RX, A.y), envelope(cx1, cy1, EW * s1, EH * s1, 0), fold);
+        tOp = 1 - range(p, .3, .32); front = 1; sw = lerp(2, 1.6, tuck);
         bl = io3(range(p, .43, .49));
-        if(bl > 0){ var cut = Math.min(N - 1, Math.round(N * bl)); offP = P.slice(0, cut + 1); P = P.slice(cut); if(P.length < 2){ var lp = offP[offP.length - 1]; P = [lp, lp]; } }
-      } else if(p < .85){
-        var c = io3(range(p, .53, .57)), tr = io3(range(p, .56, .62));
-        offP = mix(coil, all(C.x, C.y), c); P = [[C.x, C.y], [C.x, C.y]];
-        if(c >= 1) offP = null;
-        sx = lerp(C.x, T.x, tr); sy = lerp(C.y, T.y, tr); sr = range(p, .55, .57) * 4.2;
+      } else if(p < .74){
+        /* a year: the sealed message leaves the phone and becomes the gold star */
+        var EWb = mob ? 56 : 84, rise = io3(range(p, .53, .62)), mm2 = io3(range(p, .57, .62)), Rs = mob ? 8 : 11;
+        var cx2 = lerp(C.x, T.x, rise), cy2 = lerp(C.y, T.y, rise), s2 = lerp(.36, .5, rise);
+        P = mix(envelope(cx2, cy2, EWb * s2, EWb * .64 * s2, 0), starPts(cx2, cy2, Rs), mm2);
+        sx = T.x; sy = T.y; sr = 3.4 * range(p, .6, .63); sw = 1.4;
         bl = 1 - range(p, .53, .56);
-        ringO = range(p, .61, .63) * (1 - range(p, .82, .845)); ringGap = io3(range(p, .78, .82));
+      } else if(p < .85){
+        /* one morning: the star comes down, turns back into the envelope, and the flap opens */
+        var EWc = mob ? 58 : 92, EHc = EWc * .64, Ex = Math.max(EWc * .7 + 12, M.x - (mob ? W * .44 : W * .32)), Ey = M.y, Rs3 = mob ? 8 : 11;
+        var down3 = io3(range(p, .77, .83)), mm3 = io3(range(p, .77, .81)), fl = io3(range(p, .82, .85));
+        var cx3 = lerp(T.x, Ex, down3), cy3 = lerp(T.y, Ey, down3);
+        P = mix(starPts(cx3, cy3, Rs3), envelope(cx3, cy3, EWc, EHc, fl), mm3);
+        sx = T.x; sy = T.y; sr = 3.4 * (1 - range(p, .77, .79)); sw = lerp(1.4, 2, mm3);
       } else {
-        var u = io3(range(p, .85, .89)), ph = range(p, .89, .95), v2 = io3(range(p, .96, 1));
-        var flat2 = line(LX2, M.x - 8, M.y, function(t){ var dd = ph - t; return ph > 0 && ph < 1 && dd > 0 && dd < .22 ? Math.sin(dd / .22 * Math.PI) : 0; });
-        P = mix(all(T.x, T.y), flat2, u);
+        /* your voice: the same message pours out of the open envelope into the morning phone */
+        var EWd = mob ? 58 : 92, EHd = EWd * .64, Ex4 = Math.max(EWd * .7 + 12, M.x - (mob ? W * .44 : W * .32)), Ey4 = M.y;
+        var g4 = io3(range(p, .85, .89)), ph = range(p, .89, .95), v2 = io3(range(p, .96, 1)), NE = Math.round(N * .42), FS = Ex4 + EWd / 2 + 6;
+        var envO = envelope(Ex4, Ey4, EWd, EHd, 1, NE);
+        var flow = line(FS, M.x - 8, M.y, function(t){ var dd = ph - t; return ph > 0 && ph < 1 && dd > 0 && dd < .22 ? Math.sin(dd / .22 * Math.PI) : 0; }, g4).slice(0, N - NE);
+        flow = resample(flow, N - NE);
+        P = envO.concat(flow);
         if(v2 > 0){ var down = []; for(var i = 0; i < N; i++){ var t = i / (N - 1); down.push([SX, lerp(M.y, H + LIFT + 80, t)]); } P = mix(P, down, v2); }
-        sr = 4.2 * (1 - u); sw = lerp(.8, 2, u);
-        tOp = range(p, .89, .9) * (1 - range(p, .955, .965)); front = ph;
-        if(ticker) tp.setAttribute('startOffset', lerp(0, Math.min(0, (M.x - 8 - LX2) - TL - 8), ph).toFixed(1));
+        TPATH = flow; sw = 2;
+        tOp = range(p, .89, .9) * (1 - range(p, .955, .965)); front = ph * (M.x - 8 - FS) / Math.max(1, RX - A.x);
+        if(ticker) tp.setAttribute('startOffset', lerp(0, Math.min(0, (M.x - 8 - FS) - TL - 8), ph).toFixed(1));
         else tp.setAttribute('startOffset', '0');
       }
       entry.setAttribute('d', path(P)); entry.setAttribute('stroke-width', sw.toFixed(2));
       entry.style.stroke = isDay ? '#B5821F' : '';
       coilOff.setAttribute('d', offP && offP.length > 1 ? path(offP) : ''); coilOff.setAttribute('stroke-width', '2');
-      tpath.setAttribute('d', path(P.map(function(q){ return [q[0], q[1] - (mob ? 9 : 13)]; })));
+      tpath.setAttribute('d', path((TPATH || P).map(function(q){ return [q[0], q[1] - (mob ? 9 : 13)]; })));
       words.style.opacity = tOp; words.style.fill = isDay ? '#0A0E17' : ''; land(front, 1);
       glow.setAttribute('d', 'M' + G0.x.toFixed(1) + ' ' + G0.y.toFixed(1) + 'L' + G1.x.toFixed(1) + ' ' + G1.y.toFixed(1));
       glow.setAttribute('stroke-width', (sc * 5).toFixed(2)); glow.style.opacity = gl;
@@ -1813,7 +1836,9 @@ main{position:relative}
 .sf-listed-links a:hover{color:var(--g-tx);text-decoration:underline;text-underline-offset:4px}
 
 /* the footer ends in calm water: the voice line, and its reflections slowly breathing */
-.sf-waves{position:relative;height:clamp(120px,14vw,190px);overflow:hidden;background:var(--g-bg)}
+.sf-links{position:relative;overflow:hidden}
+.sf-links>.sf-wrap{position:relative;z-index:1}
+.sf-waves{position:absolute;inset:0;z-index:0;pointer-events:none}
 .sf-waves svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 .sf-waves path{fill:none;stroke-linecap:round}
 /* the letter, one line in the footer */
@@ -1851,6 +1876,7 @@ main{position:relative}
 
 <footer class="dv-footer sf">
   <div class="sf-links">
+    <div class="sf-waves" aria-hidden="true"><svg id="sfWaves"></svg></div>
     <div class="sf-wrap">
       <div class="sf-grid">
         <div class="sf-brand">
@@ -1993,7 +2019,6 @@ main{position:relative}
       </div>
     </div>
   </div>
-  <div class="sf-waves" aria-hidden="true"><svg id="sfWaves"></svg></div>
 </footer>
 
 
