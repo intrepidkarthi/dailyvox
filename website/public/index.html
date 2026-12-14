@@ -271,6 +271,7 @@ main{position:relative}
 .shot{flex:none;--cw:clamp(200px,19vw,290px);width:min(var(--cw),calc((100svh - 190px) * .46));scroll-snap-align:start;transform-origin:50% 100%}
 .shot .frame{border:1px solid var(--g-line);border-radius:30px;overflow:hidden;background:var(--g-raise)}
 .shot img{width:100%;height:auto;aspect-ratio:1320/2868}
+.shot video{display:block;width:100%;height:auto;aspect-ratio:1206/2622;object-fit:cover;background:var(--g-raise)}
 .shot figcaption{margin-top:14px}
 .shot figcaption .mono{font-size:13px;color:var(--g-tx3)}
 .shot figcaption b{display:block;margin-top:4px;font:600 18px/1.2 var(--g-display);letter-spacing:-.015em}
@@ -1052,17 +1053,17 @@ main{position:relative}
         <p class="reel-note">iPhone screens from the next update, iOS 1.16. The time capsule and Your year arrive with it.</p>
       </div>
       <ol class="track" id="track">
-        <li class="shot"><figure><div class="frame"><picture><source media="(prefers-color-scheme: dark)" srcset="/img/app/today-dark-320.webp 320w, /img/app/today-dark-640.webp 640w" sizes="(max-width:767px) 58vw, 290px"><img src="/img/app/today-light-320.webp" srcset="/img/app/today-light-320.webp 320w, /img/app/today-light-640.webp 640w" sizes="(max-width:767px) 58vw, 290px" width="320" height="695" loading="lazy" decoding="async" alt="The Today screen on Friday 11 December: a 33-day streak, this morning’s entry about Sarah calling on the drive home, Feeling calm, a row of mood choices and the microphone button."></picture></div>
+        <li class="shot"><figure><div class="frame"><video class="appvid" muted playsinline loop preload="none" width="320" height="695" poster="/video/app/today-poster.webp" aria-label="The Today screen on Friday 11 December: a 33-day streak, this morning’s entry about Sarah calling on the drive home, Feeling calm, a row of mood choices and the microphone button."><source src="/video/app/today.webm" type="video/webm"><source src="/video/app/today.mp4" type="video/mp4"></video></div>
           <figcaption><span class="mono">01</span><b>Today</b><span>Your streak, this morning’s entry and the mood you chose.</span></figcaption></figure></li>
-        <li class="shot"><figure><div class="frame"><picture><source media="(prefers-color-scheme: dark)" srcset="/img/app/recording-dark-320.webp 320w, /img/app/recording-dark-640.webp 640w" sizes="(max-width:767px) 58vw, 290px"><img src="/img/app/recording-light-320.webp" srcset="/img/app/recording-light-320.webp 320w, /img/app/recording-light-640.webp 640w" sizes="(max-width:767px) 58vw, 290px" width="320" height="695" loading="lazy" decoding="async" alt="Recording at 0:28 of 0:42, 28 ticks lit on the grille, marked recording, on-device, 0 B out, with Discard, Stop and keep, Pause and Seal it."></picture></div>
+        <li class="shot"><figure><div class="frame"><video class="appvid" muted playsinline loop preload="none" width="320" height="695" poster="/video/app/recording-poster.webp" aria-label="Recording at 0:28 of 0:42, 28 ticks lit on the grille, marked recording, on-device, 0 B out, with Discard, Stop and keep, Pause and Seal it."><source src="/video/app/recording.webm" type="video/webm"><source src="/video/app/recording.mp4" type="video/mp4"></video></div>
           <figcaption><span class="mono">02</span><b>Recording</b><span>The grille fills as you talk. On the phone, 0 B out.</span></figcaption></figure></li>
-        <li class="shot"><figure><div class="frame"><picture><source media="(prefers-color-scheme: dark)" srcset="/img/app/seal-sheet-dark-320.webp 320w, /img/app/seal-sheet-dark-640.webp 640w" sizes="(max-width:767px) 58vw, 290px"><img src="/img/app/seal-sheet-light-320.webp" srcset="/img/app/seal-sheet-light-320.webp 320w, /img/app/seal-sheet-light-640.webp 640w" sizes="(max-width:767px) 58vw, 290px" width="320" height="695" loading="lazy" decoding="async" alt="The Seal it sheet: 1 month, 6 months, 1 year or pick a date, the note that it is hidden, not encrypted, and the button Seal until June 11, 2027."></picture></div>
+        <li class="shot"><figure><div class="frame"><video class="appvid" muted playsinline loop preload="none" width="320" height="695" poster="/video/app/seal-poster.webp" aria-label="The Seal it sheet: 1 month, 6 months, 1 year or pick a date, the note that it is hidden, not encrypted, and the button Seal until June 11, 2027."><source src="/video/app/seal.webm" type="video/webm"><source src="/video/app/seal.mp4" type="video/mp4"></video></div>
           <figcaption><span class="mono">03</span><b>Seal it</b><span>A month, six months, a year, or a date you pick.</span></figcaption></figure></li>
-        <li class="shot"><figure><div class="frame"><picture><source media="(prefers-color-scheme: dark)" srcset="/img/app/journal-sealed-dark-320.webp 320w, /img/app/journal-sealed-dark-640.webp 640w" sizes="(max-width:767px) 58vw, 290px"><img src="/img/app/journal-sealed-light-320.webp" srcset="/img/app/journal-sealed-light-320.webp 320w, /img/app/journal-sealed-light-640.webp 640w" sizes="(max-width:767px) 58vw, 290px" width="320" height="695" loading="lazy" decoding="async" alt="The Journal: entries by day with word counts, and among them a locked card reading Sealed until June 8, 2027, recorded December 8, 2026."></picture></div>
+        <li class="shot"><figure><div class="frame"><video class="appvid" muted playsinline loop preload="none" width="320" height="695" poster="/video/app/journal-poster.webp" aria-label="The Journal: entries by day with word counts, and among them a locked card reading Sealed until June 8, 2027, recorded December 8, 2026."><source src="/video/app/journal.webm" type="video/webm"><source src="/video/app/journal.mp4" type="video/mp4"></video></div>
           <figcaption><span class="mono">04</span><b>Journal</b><span>Until its day, a sealed entry is a locked card.</span></figcaption></figure></li>
         <li class="shot"><figure><div class="frame"><picture><source media="(prefers-color-scheme: dark)" srcset="/img/app/capsule-open-day-dark-320.webp 320w, /img/app/capsule-open-day-dark-640.webp 640w" sizes="(max-width:767px) 58vw, 290px"><img src="/img/app/capsule-open-day-light-320.webp" srcset="/img/app/capsule-open-day-light-320.webp 320w, /img/app/capsule-open-day-light-640.webp 640w" sizes="(max-width:767px) 58vw, 290px" width="320" height="695" loading="lazy" decoding="async" alt="Today on the day a capsule opens: A message from you, recorded June 9, 2026, quoted in full, above A week ago you said."></picture></div>
           <figcaption><span class="mono">05</span><b>The day it opens</b><span>A message from you, back on Today.</span></figcaption></figure></li>
-        <li class="shot"><figure><div class="frame"><picture><source media="(prefers-color-scheme: dark)" srcset="/img/app/your-year-dark-320.webp 320w, /img/app/your-year-dark-640.webp 640w" sizes="(max-width:767px) 58vw, 290px"><img src="/img/app/your-year-light-320.webp" srcset="/img/app/your-year-light-320.webp 320w, /img/app/your-year-light-640.webp 640w" sizes="(max-width:767px) 58vw, 290px" width="320" height="695" loading="lazy" decoding="async" alt="Your year 2026: a calendar of every day, each square coloured by the mood chosen that day."></picture></div>
+        <li class="shot"><figure><div class="frame"><video class="appvid" muted playsinline loop preload="none" width="320" height="695" poster="/video/app/year-poster.webp" aria-label="Your year 2026: a calendar of every day, each square coloured by the mood chosen that day."><source src="/video/app/year.webm" type="video/webm"><source src="/video/app/year.mp4" type="video/mp4"></video></div>
           <figcaption><span class="mono">06</span><b>Your year</b><span>Every day, coloured by the mood you chose. Sealed entries are left out.</span></figcaption></figure></li>
       </ol>
     </div>
@@ -1397,6 +1398,18 @@ main{position:relative}
     b.addEventListener('click', function(e){ e.preventDefault(); var o = pop.hidden; pop.hidden = !o; b.setAttribute('aria-expanded', String(o)); if(o) links[0].focus(); });
     d.addEventListener('click', function(e){ if(!pop.hidden && !pop.contains(e.target) && e.target !== b){ pop.hidden = true; b.setAttribute('aria-expanded', 'false'); } });
     d.addEventListener('keydown', function(e){ if(e.key === 'Escape' && !pop.hidden){ pop.hidden = true; b.setAttribute('aria-expanded', 'false'); b.focus(); } });
+  })();
+
+  /* the reel's phones play real footage of the app, only while they are on screen */
+  (function(){
+    var vids = $$('video.appvid'); if(!vids.length) return;
+    if(reduce || !('IntersectionObserver' in window)) return;   /* posters only */
+    var io = new IntersectionObserver(function(es){ es.forEach(function(e){
+      var v = e.target;
+      if(e.isIntersecting && e.intersectionRatio > .4){ if(v.preload !== 'auto') v.preload = 'auto'; var pr = v.play(); if(pr && pr.catch) pr.catch(function(){}); }
+      else v.pause();
+    }); }, { threshold: [0, .4, .8] });
+    vids.forEach(function(v){ io.observe(v); });
   })();
 
   /* airplane mode: the network goes, the transcript keeps coming */
