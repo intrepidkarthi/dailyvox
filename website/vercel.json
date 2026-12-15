@@ -238,6 +238,51 @@
       "source": "/blog/voice-cloning-blind-test",
       "destination": "/blog/what-is-a-good-free-alternative-to-day-one-journal",
       "statusCode": 301
+    },
+    {
+      "source": "/blog/digital-clone-device-future",
+      "destination": "/blog/how-digital-twin-learns-personality",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/voice-journal-for-adhd",
+      "destination": "/blog/adhd-voice-journaling-protocol",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/guided-journaling-app",
+      "destination": "/blog/best-ai-journaling-app",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/best-voice-journaling-app-for-a-daily-reflection-habit",
+      "destination": "/blog/page/3",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/voice-journal-app-that-finds-patterns-in-your-thoughts",
+      "destination": "/blog/page/3",
+      "statusCode": 301
+    },
+    {
+      "source": "/compare-journal-apps",
+      "destination": "/compare",
+      "permanent": true
+    },
+    {
+      "source": "/guide",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/guide/:path*",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/blog/one-time-purchase-mood-tracker-apps",
+      "destination": "/blog/free-mood-tracker-app",
+      "statusCode": 301
     }
   ],
   "headers": [

@@ -79,3 +79,5 @@ Use voice. Speaking takes a fraction of the time required to type on a virtual k
 
 **How do I make sure I do not lose my travel entries if an app shuts down?**
 Pick apps that let you export raw files or run on public standards. Day One allows JSON and PDF exports. DailyVox is open-source, so the underlying code is public, and entries live on your device. Avoid platforms that trap your entries inside closed systems without an export button.
+
+Related reading: [Backpacking Journal App That Works Offline](/blog/backpacking-journal-app).

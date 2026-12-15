@@ -14,14 +14,16 @@
   <title>The Constellation Update: Why Every Journal Entry Is Now a Star</title>
   <meta name="description" content="DailyVox v1.3 introduces the constellation metaphor — every voice entry becomes a star in your inner sky. Here's why we chose it for your Digital Twin.">
   <meta name="keywords" content="dailyvox constellation, digital twin visualization, voice journal constellation, journal entry star, dailyvox v1.3, constellation metaphor journaling, on-device ai visualization, voice journal design">
-  <meta name="theme-color" content="#FAF8F5">
+  <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0A0E17" media="(prefers-color-scheme: dark)">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://getdailyvox.com/blog/constellation-update">
   <meta property="og:title" content="The Constellation Update: Why Every Journal Entry Is Now a Star">
   <meta property="og:description" content="DailyVox v1.3 introduces the constellation metaphor — every voice entry becomes a star in your inner sky. Here's why we chose it for your Digital Twin.">
-  <meta property="og:image" content="https://getdailyvox.com/og-image.png?v=114">
+  <meta property="og:image" content="https://getdailyvox.com/og-image.png?v=1211">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://getdailyvox.com/blog/constellation-update">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@500;600;700&amp;family=Funnel+Sans:ital,wght@0,400;0,500;0,600;1,400&amp;family=Reddit+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/brand.css?v=1">
   <link rel="stylesheet" href="../style.css">
   <link rel="icon" href="/app-icon.png">
   <script type="application/ld+json">
@@ -64,7 +66,7 @@
         "name": "What do the star colors mean in DailyVox?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Star colors in DailyVox represent your mood at the time of each journal entry. Warm Gold (#D4A547) indicates positive mood and achievement moments. Sage Green (#5B7C6B) represents calm entries and is the core Twin color. Cool Blue (#7BA4C7) signals reflective, contemplative entries. Soft Coral (#C4736B) indicates stressed or anxious entries. The mood is detected automatically by on-device AI using Apple's NaturalLanguage framework — you never have to manually tag your mood."
+          "text": "Star colors in DailyVox represent your mood at the time of each journal entry. Warm Gold indicates positive mood and achievement moments. Sage Green represents calm entries and is the core Twin color. Cool Blue signals reflective, contemplative entries. Soft Coral indicates stressed or anxious entries. The mood is detected automatically by on-device AI using Apple's NaturalLanguage framework — you never have to manually tag your mood."
         }
       },
       {
@@ -105,40 +107,6 @@
     ]
   }
   </script>
-<style>/* ── Shared site footer ────────────────────────────────────────────────────
-   Eleven different footers existed across eighteen pages — three class names,
-   link counts from 3 to 21, and several missing Research, Changelog and the
-   demo entirely. This is the one footer, namespaced dv-f- so it cannot collide
-   with whatever each page already defines, and using each page's own custom
-   properties with hard fallbacks so it inherits the local palette. */
-.dv-footer{background:var(--paper-2,#F2EDE8);border-top:1px solid var(--rule,rgba(26,26,46,.09));
-  margin-top:0;padding:clamp(38px,6vh,62px) 0 clamp(22px,3vh,32px);
-  font-family:var(--sans,'Inter',system-ui,sans-serif);color:var(--ink,#1A1A2E)}
-.dv-f-wrap{width:min(1180px,calc(100% - 2*clamp(18px,4vw,48px)));margin-inline:auto}
-.dv-f-grid{display:grid;grid-template-columns:1.5fr repeat(4,1fr);gap:clamp(20px,3vw,40px)}
-.dv-f-brand p{margin:12px 0 0;font-size:14px;line-height:1.55;max-width:30ch;
-  color:var(--ink-mute,#5C6A64)}
-.dv-f-mark{display:inline-flex;align-items:center;gap:9px;text-decoration:none;
-  font:800 19px/1 var(--display,'Nunito',system-ui,sans-serif);color:var(--ink,#1A1A2E)}
-.dv-f-mark img{border-radius:7px;display:block}
-.dv-f-col{display:flex;flex-direction:column;gap:9px}
-.dv-f-col h4{margin:0 0 4px;font:600 10.5px/1 var(--mono,'DM Mono',ui-monospace,monospace);
-  letter-spacing:.13em;text-transform:uppercase;color:var(--ink-mute,#5C6A64)}
-.dv-f-col a{font-size:14px;line-height:1.45;text-decoration:none;
-  color:var(--ink-dim,rgba(26,26,46,.72))}
-.dv-f-col a:hover{color:var(--uv-text,#3F5A4D);text-decoration:underline}
-.dv-f-base{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
-  margin-top:clamp(26px,4vh,44px);padding-top:18px;
-  border-top:1px solid var(--rule,rgba(26,26,46,.09));
-  font:500 12.5px/1.5 var(--mono,'DM Mono',ui-monospace,monospace);
-  color:var(--ink-mute,#5C6A64)}
-.dv-f-base a{color:inherit}
-@media (max-width:900px){.dv-f-grid{grid-template-columns:1fr 1fr;gap:26px}
-  .dv-f-brand{grid-column:1 / -1}}
-.dv-f-agent{margin:16px 0 0;font-size:12px;line-height:1.5;max-width:92ch;
-  color:var(--ink-mute,#5C6A64)}
-.dv-f-agent a{color:var(--uv-text,#3F5A4D)}
-@media (max-width:520px){.dv-f-grid{grid-template-columns:1fr}}</style>
 </head>
 <body>
   <nav>
@@ -232,12 +200,12 @@
         <p>The color palette was chosen to balance warmth with depth:</p>
 
         <ul>
-          <li><strong>Warm Gold (#D4A547)</strong> — positive mood stars, achievement moments. The color of candlelight and autumn afternoons.</li>
-          <li><strong>Sage Green (#5B7C6B)</strong> — calm entries, the core Twin color, primary accent throughout the app. The color of a forest after rain.</li>
-          <li><strong>Soft Coral (#C4736B)</strong> — stressed or anxious entries. Not red (too alarming), not orange (too energetic). A muted warmth that acknowledges difficulty without dramatizing it.</li>
-          <li><strong>Cool Blue (#7BA4C7)</strong> — reflective, contemplative entries. The color of a winter morning sky, when you're thinking clearly but quietly.</li>
-          <li><strong>Ivory (#F4EEE0)</strong> — star highlights, text on dark backgrounds. Not pure white (too harsh), but a warm off-white that feels natural against the deep sky.</li>
-          <li><strong>Deep Navy (#1A1A2E)</strong> — the night sky itself. The canvas on which everything sits.</li>
+          <li><strong>Warm Gold</strong> — positive mood stars, achievement moments. The color of candlelight and autumn afternoons.</li>
+          <li><strong>Sage Green</strong> — calm entries, the core Twin color, primary accent throughout the app. The color of a forest after rain.</li>
+          <li><strong>Soft Coral</strong> — stressed or anxious entries. Not red (too alarming), not orange (too energetic). A muted warmth that acknowledges difficulty without dramatizing it.</li>
+          <li><strong>Cool Blue</strong> — reflective, contemplative entries. The color of a winter morning sky, when you're thinking clearly but quietly.</li>
+          <li><strong>Ivory</strong> — star highlights, text on dark backgrounds. Not pure white (too harsh), but a warm off-white that feels natural against the deep sky.</li>
+          <li><strong>Deep Navy</strong> — the night sky itself. The canvas on which everything sits.</li>
         </ul>
 
         <p>The background is never pure black. It's a deep warm navy with hints of purple — like the sky just after sunset, when the first stars appear. We spent weeks adjusting this color. Pure black felt cold and sterile. Dark grey felt like a chalkboard. The deep navy-purple feels like an actual sky — one that has warmth and depth and the suggestion of something vast beyond the screen.</p>
@@ -332,7 +300,7 @@
         <p>We chose the constellation because it honestly represents what a Digital Twin does. Stars are permanent — once you speak, that star exists forever. Patterns only emerge with time, just like a Digital Twin needs many entries to truly know you. Every star is unique, the sky belongs only to you, and the metaphor doesn't pretend the AI is something it isn't. Unlike garden metaphors (which punish you for missing days) or virtual pets (which create guilt), a constellation simply waits for you. Your stars are always there when you return.</p>
 
         <h3>What do the star colors mean?</h3>
-        <p>Star colors represent your mood at the time of each journal entry, detected automatically by on-device AI. Warm Gold (#D4A547) indicates positive mood and achievement moments. Sage Green (#5B7C6B) represents calm entries. Cool Blue (#7BA4C7) signals reflective, contemplative entries. Soft Coral (#C4736B) indicates stressed or anxious entries. You never have to manually tag your mood — the AI determines it from the content and sentiment of your words using Apple's NaturalLanguage framework, running entirely on your iPhone's Neural Engine.</p>
+        <p>Star colors represent your mood at the time of each journal entry, detected automatically by on-device AI. Warm Gold indicates positive mood and achievement moments. Sage Green represents calm entries. Cool Blue signals reflective, contemplative entries. Soft Coral indicates stressed or anxious entries. You never have to manually tag your mood — the AI determines it from the content and sentiment of your words using Apple's NaturalLanguage framework, running entirely on your iPhone's Neural Engine.</p>
 
         <h3>How does the constellation relate to the Digital Twin?</h3>
         <p>The constellation is the visual face of the <a href="/blog/how-digital-twin-learns-personality">Digital Twin</a>. While the Twin is a set of four AI models (Mind, Heart, Voice, and Forecast) that learn your personality from your journal entries, the constellation is how you see that learning happen in real time. Each star represents data the Twin has absorbed. Connection lines show relationships the Twin has detected. Nebula clouds mark life areas the Twin has identified. The core star at the center pulses with the Twin's confidence level — the more entries you make, the stronger it glows.</p>
@@ -352,12 +320,12 @@
           <li><a href="/technology">DailyVox Technology: On-Device AI Architecture</a></li>
         </ul>
 
-        <div style="margin-top:32px;padding:28px;background:rgba(91,124,107,0.04);border:1px solid rgba(91,124,107,0.12);border-radius:12px;text-align:center;">
+        <div style="margin-top:32px;padding:28px;background:var(--g-sunk);border:1px solid var(--g-line);border-radius:12px;text-align:center;">
   <h3 style="font-size:17px;margin-bottom:8px;">The DailyVox Letter</h3>
-  <p style="font-size:14px;color:rgba(26,26,46,0.6);margin-bottom:16px;">Monthly updates on on-device AI, voice journaling research, and Digital Twin features. No spam.</p>
+  <p style="font-size:14px;color:var(--g-tx2);margin-bottom:16px;">Monthly updates on on-device AI, voice journaling research, and Digital Twin features. No spam.</p>
   <form action="https://buttondown.com/api/emails/embed-subscribe/dailyvox" method="post" target="_blank" style="display:flex;gap:8px;max-width:400px;margin:0 auto;">
-    <input type="email" name="email" placeholder="your@email.com" required style="flex:1;padding:10px 14px;border:1px solid rgba(26,26,46,0.16);border-radius:6px;font-size:14px;outline:none;">
-    <button type="submit" style="padding:10px 18px;background:#5B7C6B;color:#FAF8F5;border:none;border-radius:6px;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;">Subscribe →</button>
+    <input type="email" name="email" placeholder="your@email.com" required style="flex:1;padding:10px 14px;border:1px solid var(--g-line);border-radius:6px;font-size:14px;outline:none;">
+    <button type="submit" style="padding:10px 18px;background:var(--g-inv);color:var(--g-inv-tx);border:none;border-radius:6px;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;">Subscribe →</button>
   </form>
 </div>
 

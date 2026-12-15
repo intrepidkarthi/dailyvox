@@ -442,4 +442,46 @@ final class DailyQuestionTests: XCTestCase {
         XCTAssertEqual(snap.mood, .sad)
         XCTAssertEqual(snap.suggestedMood, .sad)
     }
+
+    // MARK: - Agreeing with the greeting
+
+    /// The two evening-only questions are the ones about tonight and tomorrow.
+    func testEveningOnlyIndicesPointAtTonightAndTomorrow() throws {
+        let lang = Bundle.main.preferredLocalizations.first ?? "en"
+        try XCTSkipUnless(lang.hasPrefix("en"), "app is running in \(lang)")
+        let pool = DailyQuestions.everyday
+        XCTAssertEqual(DailyQuestions.eveningOnly.keys.sorted(), [26, 27])
+        XCTAssertTrue(pool[26].contains("tonight"))
+        XCTAssertTrue(pool[27].contains("tomorrow"))
+        XCTAssertTrue(pool[24].contains("in the middle of"))
+        XCTAssertTrue(pool[20].contains("looking forward"))
+        for (i, j) in DailyQuestions.eveningOnly {
+            XCTAssertNil(DailyQuestions.eveningOnly[j], "stand-in \(j) for \(i) must itself be neutral")
+        }
+        // No other everyday question names the evening.
+        for (i, q) in pool.enumerated() where DailyQuestions.eveningOnly[i] == nil {
+            XCTAssertFalse(q.lowercased().contains("tonight"), q)
+            XCTAssertFalse(q.lowercased().contains("tomorrow"), q)
+        }
+    }
+
+    func testNoEveningQuestionUnderAMorningOrAfternoonGreeting() {
+        let pool = DailyQuestions.everyday
+        for (i, j) in DailyQuestions.eveningOnly {
+            let q = DailyQuestion(text: pool[i], kind: .everyday)
+            for hour in [5, 8, 11, 12, 16] {
+                XCTAssertEqual(DailyQuestions.agreeing(q, hour: hour).text, pool[j], "hour \(hour)")
+            }
+            for hour in [17, 20, 21, 23, 0, 4] {
+                XCTAssertEqual(DailyQuestions.agreeing(q, hour: hour), q, "hour \(hour)")
+            }
+        }
+    }
+
+    func testOtherQuestionsAreLeftAlone() {
+        let plain = DailyQuestion(text: DailyQuestions.everyday[3], kind: .everyday)
+        XCTAssertEqual(DailyQuestions.agreeing(plain, hour: 9), plain)
+        let person = DailyQuestion(text: DailyQuestions.everyday[26], kind: .person("Sarah"))
+        XCTAssertEqual(DailyQuestions.agreeing(person, hour: 9), person)
+    }
 }

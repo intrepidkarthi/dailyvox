@@ -74,6 +74,8 @@ It does not use generative language models, which is its greatest strength. You 
 
 Best for: Habit tracking and people who dislike typing or speaking long entries.
 
+Related reading: [Journaling apps that call you: what exists and what it costs you](/blog/journaling-app-that-calls-you).
+
 ## Frequently Asked Questions
 
 ### Is an AI journal safe for private thoughts?

@@ -199,9 +199,16 @@ struct StatsView: View {
     private func streakCard(_ streakStatus: Streak.Status) -> some View {
         VStack(spacing: 16) {
             HStack {
-                Image(systemName: "flame.fill")
-                    .font(.dv(.title2))
-                    .foregroundColor(DS.Palette.terracotta)
+                // The colour theme's streak mark (paper boat, mug, leaf,
+                // ribbon…) where it has one; the flame otherwise.
+                let decor = ThemeManager.shared.appliedThemeID.decor
+                if decor.streak != .none && !ThemeManager.shared.isNight {
+                    StreakMark(mark: decor.streak, colors: decor.motifColors.map { Color(hex: $0) })
+                } else {
+                    Image(systemName: "flame.fill")
+                        .font(.dv(.title2))
+                        .foregroundColor(DS.Palette.terracotta)
+                }
                 Text("Writing Streak")
                     .font(.dv(.headline, design: .rounded))
                 Spacer()
@@ -485,12 +492,8 @@ struct StatsView: View {
                         Color.clear.frame(height: maxH)
                         if let mood = item.mood {
                             RoundedRectangle(cornerRadius: 4, style: .continuous)
-                                .fill(
-                                    LinearGradient(
-                                        colors: [mood.color, mood.color.opacity(0.75)],
-                                        startPoint: .top, endPoint: .bottom
-                                    )
-                                )
+                                // Flat: the mood's own hue, no fade.
+                                .fill(mood.color)
                                 // A suggested mood is drawn lighter: it counts,
                                 // but it is the words' reading, not the user's.
                                 .opacity(item.suggested ? 0.45 : 1)

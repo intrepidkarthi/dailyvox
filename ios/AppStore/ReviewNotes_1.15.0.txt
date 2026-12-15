@@ -1,0 +1,43 @@
+DailyVox 1.15.0 (build 50) — notes for review
+
+WHAT CHANGED IN THIS BUILD: COLOUR THEMES
+
+Settings (the "..." button at the top right of the Speak screen) > Appearance opens a page with a small live preview, a Mode control (Auto, Light, Dark, Sunset) and theme cards. Tapping a card re-colours the app at once; nothing is downloaded and nothing leaves the device.
+
+Six themes are always offered: Default, Sticker, High contrast, Mist, Paper notebook and Winter. Default is the app as it was in 1.14.0 and stays the default; nobody's look changes on upgrade.
+
+CHRISTMAS IS SEASONAL. The Christmas card appears in the picker only from December 1 to January 6, by the device's local date. Outside those dates it is not shown; that is intended, not a defect. Someone who chose it keeps it after January 6 until they pick another theme, and then it leaves the picker until next December 1. Its decoration is a string of lights, a gift bow and a star: flat shapes, no religious imagery. To see it outside the season, set the device date to any day from December 1 to January 6.
+
+Mood colours do not change with the theme, and share cards and PDF exports keep the original look. All themes are flat colour; no images, fonts or code are downloaded. The Auto mode follows the iPhone's own light/dark setting.
+
+Everything from 1.14.0 is unchanged: the app in English, German, Spanish, French, Italian and Portuguese (Brazil), Settings > "Language you speak", and the "share your sky" Story card offered at nights 7, 21 and 42 (Settings > Sharing turns it off). Features that read English text only (suggested mood, reflections, mood trends, topic themes, personality reads, search by meaning) stay quiet for entries in other languages; that is intended.
+
+SPEECH IS TRANSCRIBED ON THE DEVICE, ALWAYS
+
+Recognition is on-device only (requiresOnDeviceRecognition). If the device has no on-device model for the chosen language, the recording is kept, no transcript in another language is written, and the app explains how to install the model; the user can type instead. That is intended behaviour, not a defect.
+
+ICLOUD SYNC
+
+Off by default for new installs (Settings > iCloud Sync). When on, entries sync through the user's own private iCloud database via CloudKit; DailyVox has no server. The Settings text says the data is encrypted by Apple and end-to-end only with Advanced Data Protection.
+
+No analytics, no advertising identifiers, no third-party SDKs, no accounts. PrivacyInfo.xcprivacy declares no tracking and no collected data.
+
+HEALTH AND THE "BODY" SHARE CARD (UNCHANGED)
+
+HealthKit data is read only with permission, reviewed by the user before it is kept, and never leaves the device. The Body share card appears only after a snapshot is kept, has its own switch that is off each time the share sheet opens, and never shows heart-rate variability or resting heart rate.
+
+PERMISSIONS USED (ALL OPTIONAL EXCEPT MICROPHONE AND SPEECH)
+
+Microphone: recording entries.
+Speech recognition: on-device transcription only.
+Notifications: the local daily reminder.
+Face ID: optional app lock.
+HealthKit: optional body context, reviewed by the user.
+Motion: optional "at rest / in motion" tag beside an entry.
+Photo library and Apple Music: optional "Your Day" notes (off by default), turned into one-line labels on the device. Photos and audio are never uploaded.
+
+No new permissions or entitlements were added in this build.
+
+TEST ACCOUNT
+
+None required. The app has no accounts and no server. Launch and record.
