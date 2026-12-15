@@ -6,6 +6,10 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -42,7 +46,7 @@ import java.time.format.FormatStyle
 /**
  * Time capsule UI (1.5): the "Seal it" choice, the locked Journal card, the
  * open-early confirmation, the note after sealing and the opened capsule on
- * Today. Flat, theme-following, no emoji: the lock is drawn.
+ * Today. Flat, theme-following, no emoji: the lock and the letter are drawn.
  */
 
 /** A medium localized date, in the reader's own order (B-13). */
@@ -140,6 +144,11 @@ private fun SealSheet(
     val pal = com.dailyvox.app.ui.theme.LocalDvPalette.current
     val tok = currentGrilleTokens()
     var chosen by remember { mutableStateOf(Sealed.Span.ONE_YEAR) }
+    // Tapping Seal closes the letter and stamps it before the sheet goes, so
+    // the seal is seen landing; reduced motion shows it sealed and goes.
+    var sealing by remember { mutableStateOf(false) }
+    val still = letterStill()
+    val scope = rememberCoroutineScope()
     val sheet = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     ModalBottomSheet(
         onDismissRequest = onDismiss,
@@ -153,7 +162,12 @@ private fun SealSheet(
                 .clip(RoundedCornerShape(2.dp)).background(tok.line))
         },
     ) {
-        Column(Modifier.fillMaxWidth().padding(horizontal = 20.dp).padding(bottom = 20.dp)) {
+        Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState())
+            .padding(horizontal = 20.dp).padding(bottom = 20.dp)) {
+            SealedLetter(
+                state = if (sealing) LetterState.Sealed else LetterState.Open,
+                modifier = Modifier.align(Alignment.CenterHorizontally).padding(top = 2.dp, bottom = 10.dp).width(150.dp),
+            )
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(stringResource(R.string.seal_action),
                      fontFamily = com.dailyvox.app.ui.theme.FunnelDisplay, fontWeight = FontWeight.SemiBold,
@@ -174,10 +188,11 @@ private fun SealSheet(
                     label = stringResource(label),
                     until = capsuleDate(Sealed.openingDay(span, today)),
                     on = span == chosen,
-                    onClick = { chosen = span },
+                    onClick = { if (!sealing) chosen = span },
                 )
             }
-            SealChoice(stringResource(R.string.seal_pick_date), until = null, on = false, onClick = onPick)
+            SealChoice(stringResource(R.string.seal_pick_date), until = null, on = false,
+                       onClick = { if (!sealing) onPick() })
             Spacer(Modifier.height(16.dp))
             val until = capsuleDate(Sealed.openingDay(chosen, today))
             Row(
@@ -186,7 +201,13 @@ private fun SealSheet(
                     .heightIn(min = 52.dp)
                     .clip(RoundedCornerShape(10.dp))
                     .background(pal.action)
-                    .clickable { onSeal(Sealed.opensOn(chosen, today, zone)) }
+                    .clickable {
+                        if (sealing) return@clickable
+                        val at = Sealed.opensOn(chosen, today, zone)
+                        sealing = true
+                        // Flap 450ms, stamp lands at +330ms, then ~600ms to see it.
+                        scope.launch { delay(if (still) 350L else 1400L); onSeal(at) }
+                    }
                     .semantics(mergeDescendants = true) { role = Role.Button },
                 horizontalArrangement = Arrangement.Center,
                 verticalAlignment = Alignment.CenterVertically,
@@ -284,9 +305,8 @@ fun SealedCard(entry: Entry, onClick: () -> Unit) {
             .padding(horizontal = 16.dp, vertical = 16.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        // The capsule's mark: 42 slots dimmed to the line colour, and the gold
-        // bolt down the gap between the four and the two.
-        GrilleMark(width = 60.dp, sealed = true, tokens = tok)
+        // The capsule's mark: the letter, closed with the 42 wax seal.
+        SealedLetter(LetterState.Sealed, Modifier.width(58.dp), compact = true)
         Spacer(Modifier.width(16.dp))
         Column(Modifier.weight(1f)) {
             if (lead != null) {
@@ -370,10 +390,13 @@ fun CapsuleCard(opened: Resurface.Opened, goldText: Color, onOpen: (Entry) -> Un
             }
             .padding(horizontal = 18.dp, vertical = 16.dp),
     ) {
-        // The capsule has opened: the 4+2 row is gold.
+        // The capsule has opened: the seal melts, the flap lifts, the note
+        // rises (once each time the card appears).
+        SealedLetter(
+            LetterState.Opening,
+            Modifier.align(Alignment.CenterHorizontally).padding(bottom = 10.dp).width(150.dp),
+        )
         Row(verticalAlignment = Alignment.CenterVertically) {
-            GrilleRow(width = 26.dp, color = tok.gold)
-            Spacer(Modifier.width(10.dp))
             Text(label, fontSize = 13.sp, lineHeight = 18.sp, fontWeight = FontWeight.SemiBold,
                  color = if (isGrille()) tok.goldText else goldText)
         }
