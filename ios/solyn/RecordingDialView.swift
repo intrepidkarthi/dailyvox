@@ -365,9 +365,7 @@ struct RecordingDialView: View {
             if let onSeal {
                 dialAction(label: String(localized: "Seal it", comment: "Typed-entry sheet and recording dial: control that saves the entry as a time capsule, opened on a later date. Two short words."),
                            action: onSeal) {
-                    Image(systemName: "lock.fill")
-                        .font(.dv(size: 15, weight: .semibold))
-                        .foregroundColor(DS.Palette.navyText.opacity(0.8))
+                    SealedLetterView(state: .sealed, width: 26, animated: false)
                 }
                 .accessibilityHint(Text("Stops recording and saves it sealed until a date you choose."))
                 .accessibilityIdentifier("dialSeal")

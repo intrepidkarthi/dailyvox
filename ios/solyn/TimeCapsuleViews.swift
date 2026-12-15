@@ -243,9 +243,10 @@ struct SealedEntryView: View {
             WarmBackground()
             VStack(spacing: 18) {
                 Spacer()
-                GrilleMark(rows: 7, dimmed: true, bolt: true,
-                           slotOff: Color(hex: theme.isNight ? ThemeRuntime.palette.skySlotOff : ThemeRuntime.palette.slotOff))
-                    .frame(width: 112)
+                // The sealed letter, as on its Journal card: the flap down,
+                // the gold wax seal with the 42. Static; "Open early" swaps
+                // this page for the entry itself.
+                SealedLetterView(state: .sealed, width: 140, animated: false)
                     .padding(.bottom, 6)
                 Text(SealedCopy.sealedUntil(entry))
                     .font(.dv(.title2, design: .rounded, weight: .bold))

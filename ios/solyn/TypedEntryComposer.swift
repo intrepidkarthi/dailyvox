@@ -153,8 +153,8 @@ struct TypedEntryComposer: View {
                 choosingSeal = true
             } label: {
                 HStack(spacing: 8) {
-                    Image(systemName: binding.wrappedValue == nil ? "lock.open" : "lock.fill")
-                        .font(.dv(.subheadline, weight: .semibold))
+                    // The sealed letter, small: the same mark as the Journal card.
+                    SealedLetterView(state: .sealed, width: 26, animated: false)
                     if let opens = binding.wrappedValue {
                         Text("Sealed until \(LocaleFormat.date(opens, template: LocaleFormat.monthDayYear))",
                              comment: "Time capsule: shown in place of a sealed entry's words, on its locked card and in readable exports. The placeholder is the date it opens, already written out for the locale. About 30 characters.")

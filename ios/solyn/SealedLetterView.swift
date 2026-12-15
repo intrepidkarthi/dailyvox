@@ -124,9 +124,10 @@ struct SealedLetterView: View {
     private var scale: CGFloat { width / LetterGeometry.width }
     private var height: CGFloat { (LetterGeometry.height + headroom) * scale }
     /// The small card's seal is a little larger than the comp scales to, so
-    /// the 42 still reads at 58 points.
-    private var sealRadiusUnits: CGFloat { width < 100 ? 7.5 / scale : 17 }
-    private var lineWidth: CGFloat { width < 100 ? 1.5 : min(2.6, 2 * scale + 0.2) }
+    /// the 42 still reads at 58 points; at icon size (the Seal it buttons) it
+    /// is held to the flap so it never covers the envelope.
+    private var sealRadiusUnits: CGFloat { width < 100 ? min(7.5 / scale, 24) : 17 }
+    private var lineWidth: CGFloat { width < 40 ? 1.2 : width < 100 ? 1.5 : min(2.6, 2 * scale + 0.2) }
     private var moves: Bool { animated && !reduceMotion }
 
     var body: some View {
