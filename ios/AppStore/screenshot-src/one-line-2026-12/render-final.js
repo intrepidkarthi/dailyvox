@@ -1,0 +1,4 @@
+const {chromium}=require('/private/tmp/claude-501/-Users-karthikeyanng-CascadeProjects-voicetotext/e9bdd006-5e1d-49bc-bcdd-6fe246ac6fa8/scratchpad/store/../shot/node_modules/playwright');const jobs=require('/private/tmp/claude-501/-Users-karthikeyanng-CascadeProjects-voicetotext/e9bdd006-5e1d-49bc-bcdd-6fe246ac6fa8/scratchpad/store/final-jobs.json');
+(async()=>{const b=await chromium.launch({executablePath:'/Users/karthikeyanng/Library/Caches/ms-playwright/chromium_headless_shell-1259/chrome-headless-shell-mac-arm64/chrome-headless-shell',args:['--allow-file-access-from-files']});
+for(const [h,o,W,H] of jobs){const p=await b.newPage({viewport:{width:W,height:H}});await p.goto('file://'+h,{waitUntil:'networkidle'});await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(200);await p.screenshot({path:o});await p.close()}
+await b.close()})();

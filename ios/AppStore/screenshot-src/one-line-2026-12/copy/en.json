@@ -1,0 +1,14 @@
+{"frames":[
+ ["01 · Tonight","Say it<br>tonight.<br><em>Open it<br>next year.</em>","A voice diary. Talk for 42 seconds."],
+ ["02 · 42 seconds","Talk.<br>It writes<br><em>itself down.</em>","Transcribed on your phone, in six languages."],
+ ["03 · Time capsule","Seal it<br>for <em>a year.</em>","A month, a year, or the day you choose."],
+ ["04 · A year","Every night<br>becomes<br><em>a star.</em>",""],
+ ["05 · One morning","It opens.<br><em>You hear it.</em>","Your own voice, from a year ago."],
+ ["Ask your Twin","Answers<br>with <em>receipts.</em>","It replies only from what you said, and shows which entries."],
+ ["Your year","One mood<br><em>a day.</em>","Every day, coloured by the mood you chose."],
+ ["Private","Nothing<br><em>leaves.</em>","No account. Transcribed on this phone. Check it yourself."],
+ ["Can’t talk?","Type it<br><em>instead.</em>","Typed entries count the same."],
+ ["Free","Free.<br><em>No ads.</em><br>No account.","In six languages."]
+],
+"languages":[["EN","English"],["DE","Deutsch"],["ES","Español"],["FR","Français"],["IT","Italiano"],["PT","Português"]],
+"slugs":["say_it_tonight","it_writes_itself_down","seal_it_for_a_year","every_night_a_star","it_opens","answers_with_receipts","one_mood_a_day","nothing_leaves","type_it_instead","free_no_ads"]}
