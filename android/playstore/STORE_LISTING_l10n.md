@@ -92,7 +92,7 @@ WAS NOCH DRIN IST
 • Widget und Kachel in den Schnelleinstellungen für eine Aufnahme mit einem Tipp
 • Optionale Erinnerung am Abend
 • App-Sperre mit Fingerabdruck, Gesicht oder Geräte-PIN
-• Export als PDF oder lesbares JSON und ein verschlüsseltes Backup, das sich auch auf einem iPhone öffnen lässt
+• Export als PDF oder lesbares JSON und ein verschlüsseltes Backup
 
 VORERST NUR AUF ENGLISCH
 
@@ -172,7 +172,7 @@ QUÉ MÁS TRAE
 • Widget y un botón en Ajustes rápidos para grabar con un toque
 • Recordatorio opcional por la noche
 • Bloqueo de la app con huella, cara o PIN del dispositivo
-• Exporta en PDF o JSON legible, y una copia cifrada que también se abre en un iPhone
+• Exporta en PDF o JSON legible, y una copia cifrada
 
 POR AHORA SOLO EN INGLÉS
 
@@ -252,7 +252,7 @@ ET AUSSI
 • Widget et vignette dans les Réglages rapides pour enregistrer d'un geste
 • Rappel facultatif le soir
 • Verrouillage de l'app par empreinte, visage ou code de l'appareil
-• Export en PDF ou en JSON lisible, et une sauvegarde chiffrée qui s'ouvre aussi sur un iPhone
+• Export en PDF ou en JSON lisible, et une sauvegarde chiffrée
 
 EN ANGLAIS POUR L'INSTANT
 
@@ -332,7 +332,7 @@ COS'ALTRO C'È
 • Widget e un riquadro nelle Impostazioni rapide per registrare con un tocco
 • Promemoria facoltativo la sera
 • Blocco dell'app con impronta, volto o PIN del dispositivo
-• Esporta in PDF o JSON leggibile, e un backup cifrato che si apre anche su iPhone
+• Esporta in PDF o JSON leggibile, e un backup cifrato
 
 PER ORA SOLO IN INGLESE
 
@@ -412,7 +412,7 @@ O QUE MAIS TEM
 • Widget e um bloco nas Configurações rápidas para gravar com um toque
 • Lembrete opcional à noite
 • Bloqueio do app com digital, rosto ou PIN do aparelho
-• Exporte em PDF ou JSON legível, e um backup criptografado que também abre no iPhone
+• Exporte em PDF ou JSON legível, e um backup criptografado
 
 POR ENQUANTO, SÓ EM INGLÊS
 

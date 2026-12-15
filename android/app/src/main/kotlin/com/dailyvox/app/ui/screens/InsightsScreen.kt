@@ -1,5 +1,6 @@
 package com.dailyvox.app.ui.screens
 
+import com.dailyvox.app.ui.theme.drawStreakMotif
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
@@ -18,7 +19,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.unit.dp
@@ -26,10 +26,8 @@ import androidx.compose.ui.unit.sp
 import com.dailyvox.app.data.Entry
 import com.dailyvox.app.data.toChatEntry
 import com.dailyvox.twin.Insights
-import com.dailyvox.app.ui.theme.Gold
 import androidx.compose.ui.text.font.FontWeight
 import com.dailyvox.app.ui.components.*
-import com.dailyvox.app.ui.theme.StarGold
 import com.dailyvox.app.R
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.ui.res.pluralStringResource
@@ -87,10 +85,10 @@ fun InsightsScreen(
         // The weekly recap lives here every day of the week, and on Today
         // only on recap day.
         recap?.let {
-            val n = MaterialTheme.colorScheme.background == com.dailyvox.app.ui.theme.NightBackground
+            val n = com.dailyvox.app.ui.theme.LocalDvPalette.current.isNight
             com.dailyvox.app.ui.components.RecapCard(
                 it,
-                if (n) com.dailyvox.app.ui.theme.NightGoldText else com.dailyvox.app.ui.theme.DayGoldText,
+                com.dailyvox.app.ui.theme.LocalDvPalette.current.rewardText,
                 onOpenEntry,
             )
             Spacer(Modifier.height(12.dp))
@@ -104,9 +102,8 @@ fun InsightsScreen(
         // B6 streak card: giant gold numeral, a 7-day bar strip, and the three
         // totals in DM Mono. The number is the reward, so it is gold — and gold
         // TEXT on cream must use the AA-safe tone, not the accent itself.
-        val night = MaterialTheme.colorScheme.background == com.dailyvox.app.ui.theme.NightBackground
-        val goldText = if (night) com.dailyvox.app.ui.theme.NightGoldText
-                       else com.dailyvox.app.ui.theme.DayGoldText
+        val night = com.dailyvox.app.ui.theme.LocalDvPalette.current.isNight
+        val goldText = com.dailyvox.app.ui.theme.LocalDvPalette.current.rewardText
         val zone = remember { java.time.ZoneId.systemDefault() }
         val today = com.dailyvox.app.system.Streak.localDay(System.currentTimeMillis(), zone)
         val byDay = remember(entries, zone) {
@@ -151,8 +148,17 @@ fun InsightsScreen(
                         },
                         fontSize = 13.sp, fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.padding(bottom = 3.dp),
+                        modifier = Modifier.padding(bottom = 3.dp).weight(1f, fill = false),
                     )
+                    // The theme's streak mark: a paper boat, a mug, a leaf, a ribbon.
+                    val markTheme = com.dailyvox.app.ui.theme.LocalThemeId.current
+                    if (com.dailyvox.app.ui.theme.hasStreakMotif(markTheme) &&
+                        com.dailyvox.app.ui.theme.decorated(markTheme, com.dailyvox.app.ui.theme.LocalDvPalette.current)) {
+                        Spacer(Modifier.weight(1f))
+                        androidx.compose.foundation.Canvas(Modifier.size(40.dp)) {
+                            drawStreakMotif(markTheme, center, size.width * .8f)
+                        }
+                    }
                 }
             }
             Spacer(Modifier.height(12.dp))
@@ -162,6 +168,9 @@ fun InsightsScreen(
             Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                 (6 downTo 0).forEach { back ->
                     val e = byDay[today.minusDays(back.toLong())]?.firstOrNull()
+            // Through the gate, as the curve reads it: a valence the sentiment
+            // lexicon took from another language is not a mood, it is grey.
+            val v = e?.let { com.dailyvox.app.system.ReadingLanguage.valence(it) }
                     Box(
                         Modifier
                             .weight(1f)
@@ -174,7 +183,7 @@ fun InsightsScreen(
                                 // beside it, and as a rendering fault rather
                                 // than a bad day.
                                 when (e) {
-                                    null -> Gold.copy(alpha = 0.18f)
+                                    null -> com.dailyvox.app.ui.theme.LocalDvPalette.current.reward.copy(alpha = 0.18f)
                                     else -> valenceColor(e.valence)
                                         .copy(alpha = 0.5f + ((e.valence ?: 0f) + 1f) / 2f * 0.5f)
                                 }
@@ -243,7 +252,7 @@ fun InsightsScreen(
                     if (filled > 0f) {
                         Box(
                             Modifier.fillMaxHeight().fillMaxWidth(filled)
-                                .background(com.dailyvox.app.ui.theme.Gold)
+                                .background(com.dailyvox.app.ui.theme.LocalDvPalette.current.reward)
                         )
                     }
                 }
@@ -259,7 +268,16 @@ fun InsightsScreen(
         Spacer(Modifier.height(20.dp))
         MonoLabel(stringResource(R.string.insights_last_30))
         Spacer(Modifier.height(4.dp))
-        Text(stringResource(R.string.insights_last_30_note),
+        // "Brighter stars were better days" is a mood claim, and mood is read
+        // only where the sentiment gate reads the entry's language (English
+        // today). With no read entry in the window the stars carry no mood,
+        // so the note says only what they do show: the nights spoken. Same
+        // rule as the strip below and the mood curve: quiet, never a guess.
+        val moodRead = remember(entries) {
+            val since = System.currentTimeMillis() - 30L * 86_400_000
+            entries.any { it.createdAt >= since && com.dailyvox.app.system.ReadingLanguage.valence(it) != null }
+        }
+        Text(stringResource(if (moodRead) R.string.insights_last_30_note else R.string.insights_last_30_note_unread),
              fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
         Spacer(Modifier.height(10.dp))
         NightStrip(entries)
@@ -325,7 +343,7 @@ fun InsightsScreen(
                             Box(
                                 Modifier.size(28.dp)
                                     .clip(RoundedCornerShape(9.dp))
-                                    .background(Gold.copy(alpha = 0.16f)),
+                                    .background(com.dailyvox.app.ui.theme.LocalDvPalette.current.reward.copy(alpha = 0.16f)),
                                 contentAlignment = Alignment.Center,
                             ) {
                                 Text("\u2726", fontSize = 13.sp, color = goldText)
@@ -378,6 +396,9 @@ private fun NightStrip(entries: List<Entry>) {
     ) {
         (29 downTo 0).forEach { back ->
             val e = byDay[today.minusDays(back.toLong())]?.firstOrNull()
+            // Through the gate, as the curve reads it: a valence the sentiment
+            // lexicon took from another language is not a mood, it is grey.
+            val v = e?.let { com.dailyvox.app.system.ReadingLanguage.valence(it) }
             Box(
                 Modifier
                     .weight(1f)
@@ -386,7 +407,7 @@ private fun NightStrip(entries: List<Entry>) {
                     .background(
                         when {
                             e == null -> MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.16f)
-                            else -> valenceColor(e.valence).copy(alpha = 0.45f + ((e.valence ?: 0f) + 1f) / 2f * 0.55f)
+                            else -> valenceColor(v).copy(alpha = 0.45f + ((v ?: 0f) + 1f) / 2f * 0.55f)
                         }
                     )
             )
@@ -426,7 +447,7 @@ private fun MoodCurve(entries: List<Entry>) {
         val fill = Path().apply {
             addPath(line); lineTo(px(ys.size - 1), h); lineTo(0f, h); close()
         }
-        drawPath(fill, Brush.verticalGradient(listOf(accent.copy(alpha = 0.22f), Color.Transparent)))
+        drawPath(fill, accent.copy(alpha = 0.12f))   // flat wash, no gradient
         drawPath(line, accent, style = androidx.compose.ui.graphics.drawscope.Stroke(2.5f))
         drawLine(MaterialTheme.run { accent.copy(alpha = 0.18f) },
                  Offset(0f, py(0f)), Offset(w, py(0f)), strokeWidth = 1f)
