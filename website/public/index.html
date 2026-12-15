@@ -1324,7 +1324,6 @@ main{position:relative}
     var boat = d.createElementNS(NS, 'g');
     boat.innerHTML = '<rect x="-17" y="-11" width="34" height="22" rx="6" fill="#131A28" stroke="#E2AE45" stroke-width="1.6"/><path d="M-13 -8 L0 2 L13 -8" fill="none" stroke="#E2AE45" stroke-width="1.4" stroke-linejoin="round"/><circle cy="2" r="4.6" fill="#E2AE45"/><g fill="#5A3F08"><rect x="-3.2" y="-.6" width="2.3" height=".9" rx=".45"/><rect x="-3.2" y="1" width="2.3" height=".9" rx=".45"/><rect x="-3.2" y="2.6" width="2.3" height=".9" rx=".45"/><rect x=".8" y="1" width="2.3" height=".9" rx=".45"/></g>';
     svg.appendChild(boat);
-    var cap = d.createElement('p'); cap.className = 'sf-tide'; cap.textContent = 'Drifting toward next year.'; box.appendChild(cap);
     function size(){ W = box.clientWidth; H = box.clientHeight; svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); draw(0); }
     function draw(t){
       var breath = .65 + .35 * Math.sin(t * .00075);          /* about one slow breath every eight seconds */
@@ -1342,7 +1341,7 @@ main{position:relative}
       /* the sealed letter bobs along the gold line, drifting toward next year */
       var u = ((t * .000022) % 1.08) - .04, yy = lines[0].y(Math.max(0, Math.min(1, u))), yy2 = lines[0].y(Math.max(0, Math.min(1, u + .01)));
       var ang = Math.atan2(yy2 - yy, W * .01) * 57.3 + Math.sin(t * .0016) * 4;
-      boat.setAttribute('transform', 'translate(' + (u * W).toFixed(1) + ' ' + (yy - 9).toFixed(1) + ') rotate(' + ang.toFixed(2) + ')');
+      boat.setAttribute('transform', 'translate(' + (u * W).toFixed(1) + ' ' + (yy - 13).toFixed(1) + ') rotate(' + ang.toFixed(2) + ') scale(1.35)');
     }
     function loop(t){ if(!on) return; draw(t); raf = requestAnimationFrame(loop); }
     size(); addEventListener('resize', size);
