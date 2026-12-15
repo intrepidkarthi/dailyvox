@@ -54,6 +54,20 @@ enum ScreenshotScene: String {
         ScreenshotSeed.current?.cannedAsk ?? "What do I keep avoiding saying out loud?"
     }
 
+    /// `-ScreenshotDate 2026-12-15`: the date the theme picker believes it
+    /// is, so seasonal themes can be captured out of season.
+    static var pinnedDate: Date? {
+        let args = ProcessInfo.processInfo.arguments
+        guard args.contains("-ScreenshotMode"),
+              let i = args.firstIndex(of: "-ScreenshotDate"), i + 1 < args.count
+        else { return nil }
+        let f = DateFormatter()
+        f.calendar = Calendar(identifier: .gregorian)
+        f.locale = Locale(identifier: "en_US_POSIX")
+        f.dateFormat = "yyyy-MM-dd"
+        return f.date(from: args[i + 1]).map { $0.addingTimeInterval(12 * 3600) }
+    }
+
     static var current: ScreenshotScene? {
         let args = ProcessInfo.processInfo.arguments
         guard args.contains("-ScreenshotMode"),

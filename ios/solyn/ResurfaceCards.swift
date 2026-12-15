@@ -141,6 +141,10 @@ struct WeeklyRecapCard: View {
     let title: String
     /// Where the quoted line's entry is looked up to open it.
     let entries: FetchedResults<DiaryEntry>
+    /// The short form, for a Today screen without room for the whole card:
+    /// the title, the week and the count. The name and the quote are in
+    /// Insights' recap.
+    var compact: Bool = false
     @Environment(\.dvTheme) private var theme
 
     var body: some View {
@@ -164,14 +168,14 @@ struct WeeklyRecapCard: View {
                 .foregroundColor(theme.textColor)
                 .fixedSize(horizontal: false, vertical: true)
 
-            if let mention = recap.topMention {
+            if !compact, let mention = recap.topMention {
                 Text("You mentioned \(mention.name) ^[\(mention.count) time](inflect: true).")
                     .font(.dv(.subheadline, design: .rounded, weight: .semibold))
                     .foregroundColor(theme.textColor.opacity(0.85))
                     .fixedSize(horizontal: false, vertical: true)
             }
 
-            if let line = recap.line {
+            if !compact, let line = recap.line {
                 ResurfacedEntryLink(entryID: line.entryID, entries: entries) {
                     quote(line)
                 }
