@@ -149,6 +149,12 @@ img{display:block;max-width:100%}
 .jstep span{color:var(--g-gold)}
 #journey h1,#journey h2{font:600 clamp(40px,5.4vw,82px)/.95 var(--g-display);letter-spacing:-.04em;max-width:12ch;text-wrap:balance}
 #journey h1 .ln{display:inline}
+#journey h1{max-width:13.5ch}
+#journey h1 .l1{white-space:nowrap}
+#journey h1 .hmic{position:relative;display:inline-block;height:1.12em;aspect-ratio:492/600;margin-left:.12em;vertical-align:-.12em}
+#journey h1 .hmic img{display:block;width:100%;height:100%}
+#journey h1 .hmic .mic-sh{position:absolute;inset:0;background:url(/img/mic/mic-shine-sprite.webp) 0 0/1800% 100% no-repeat;opacity:0}
+#journey h1 .hmic.go .mic-sh{opacity:1;animation:micSh 2.2s steps(17) forwards}
 #journey h1 em,#journey h2 em{font:italic 400 1.05em/.9 "Instrument Serif",Georgia,serif;letter-spacing:-.01em;color:var(--g-gold)}
 #journey .sub{margin-top:18px;font-size:clamp(16px,1.3vw,19px);line-height:1.55;color:var(--g-tx2);max-width:40ch}
 #journey .next{margin-top:16px;display:inline-block;font:500 11.5px/1 var(--g-mono);letter-spacing:.06em;color:var(--g-tx3);border:1px solid var(--g-line);border-radius:999px;padding:7px 11px}
@@ -1001,7 +1007,7 @@ main{position:relative}
       <p class="jread" id="jrSaved"><b>✓ Saved</b>&nbsp; 0:42 · on this phone</p>
       <p class="jread jtag" id="jtMaya">Person</p>
       <p class="jread jtag" id="jtMood">Mood · <b>joyful</b></p>
-      <p class="jread" id="jrKept">Inside this phone · <b>0 B</b> out</p>
+      <p class="jread" id="jrKept">Kept on this phone · <b>0 B</b> out</p>
       <p class="jread" id="jrSealed"><b>■ Sealed</b> until 11 Dec 2027</p>
       <p class="jread" id="jrNights"><b id="jCnt">0</b> nights since</p>
     </div>
@@ -1010,7 +1016,7 @@ main{position:relative}
     <div class="jcopy">
       <div class="c c0">
         <p class="jstep"><span>01</span> Tonight</p>
-        <h1 id="hero-h"><span class="ln">Say it tonight.</span> <span class="ln"><em>Open it next&nbsp;year.</em></span></h1>
+        <h1 id="hero-h"><span class="ln l1">Say it tonight.<span class="hmic" aria-hidden="true"><img src="/img/mic/mic-still.webp" alt="" width="492" height="600"><span class="mic-sh"></span></span></span> <span class="ln"><em>Open it next&nbsp;year.</em></span></h1>
         <p class="sub">A free voice diary for iPhone and Android. On your phone, and nowhere else.</p>
         <div class="get">
           <a class="btn getbtn" id="getBtn" href="#get">Get DailyVox</a>
@@ -1315,6 +1321,9 @@ main{position:relative}
   function fit(){ var p = wm.parentElement; wm.style.fontSize = '100px'; var n = wm.offsetWidth; if(n) wm.style.fontSize = (100 * p.clientWidth / n) + 'px'; }
   fit(); if(d.fonts) d.fonts.ready.then(fit); addEventListener('resize', fit);
 
+  /* the hero mic catches the light now and then */
+  (function(){ var m = $('#journey .hmic'); if(!m || reduce) return; var go = function(){ m.classList.remove('go'); void m.offsetWidth; m.classList.add('go'); }; setTimeout(go, 1600); setInterval(go, 6500); })();
+
   /* the footer's waves: one gold line and its fading reflections, moving like still water */
   function sfWaves(){
     var svg = $('#sfWaves'); if(!svg) return;
@@ -1491,7 +1500,7 @@ main{position:relative}
     var lerp = function(a, b, t){ return a + (b - a) * t; };
     var io3 = function(t){ return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
     var DAYS = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'], MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-    var TN = '', TD = '', W, H, mob, LIFT, SX, sc, A, G0, G1, B0, B1, C, T, RX, M, LX2, coil, sky = [], dots = [], env = [], wordEls = [], wordF = [], ticker = false, TL = 0, lastP = -1, intro = 1, lastClock = '';
+    var LW = 120, LX = 0, LY = 0, TN = '', TD = '', W, H, mob, LIFT, SX, sc, A, G0, G1, B0, B1, C, T, RX, M, LX2, coil, sky = [], dots = [], env = [], wordEls = [], wordF = [], ticker = false, TL = 0, lastP = -1, intro = 1, lastClock = '';
 
     /* the snippet that rides the line, and the words that get tagged */
     var SNIP = ['Leo*', 'took', 'his', 'first', 'steps', 'tonight.', 'Remember', 'how', 'he', 'laughed.'];
@@ -1530,6 +1539,7 @@ main{position:relative}
       coil = [];
       for(var i = 0; i < N; i++){ var t = i / (N - 1), iy = lerp(112, 592, t), env2 = Math.sin(t * Math.PI), o = Math.sin(t * Math.PI * 2 * 24) * 15 * Math.min(1, env2 * 4);
         var q = nm(ex(iy) + 24 + o, iy + o * .27); coil.push([q.x, q.y]); }
+      LW = mob ? 96 : Math.min(170, W * .12); LX = mob ? W * .52 : Math.min(W * .6, A.x + W * .2); LY = mob ? A.y + 70 : A.y + H * .12;
       RX = W * .95; M = mm(722, 340); M.y += LIFT; LX2 = W * .05;
       T = { x: mob ? W * .78 : W * .8, y: mob ? H * .16 : H * .2 };
       words.style.fontSize = (mob ? 15 : Math.round(Math.min(26, Math.max(19, W / 60)))) + 'px';
@@ -1630,7 +1640,7 @@ main{position:relative}
       sec.classList.toggle('day', isDay);
 
       /* the line */
-      var SEAL = null, NOTE = null, TPATH = null, P, tOp = 0, sw = 2, sr = 0, front = 0, offP = null, gl = range(p, .085, .1) * (1 - range(p, .52, .58)), bl = 0, ringO = 0, ringGap = 0, sx = T.x, sy = T.y;
+      var SEAL = null, NOTE = null, TPATH = null, P, tOp = 0, sw = 2, sr = 0, front = 0, offP = null, gl = range(p, .085, .1) * (1 - range(p, .28, .32)), bl = 0, ringO = 0, ringGap = 0, sx = T.x, sy = T.y;
       if(p < .3){
         var rec = range(p, .09, .19), s = range(p, .2, .26);
         P = line(A.x, RX, A.y, function(t){ return clamp((t - s) * 7); }, p < .2 ? rec : 1);
@@ -1639,22 +1649,22 @@ main{position:relative}
         if(ticker) tp.setAttribute('startOffset', lerp(0, Math.min(0, (RX - A.x) - TL - 8), range(p, .22, .3)).toFixed(1));
         else tp.setAttribute('startOffset', '0');
       } else if(p < .53){
-        /* kept: the line folds itself into a sealed envelope, which tucks into the phone */
-        var EW = mob ? 56 : 84, EH = EW * .64, E1x = A.x + EW * .9, E1y = A.y + EH * .25;
-        var fold = io3(range(p, .31, .38)), tuck = io3(range(p, .38, .42));
-        var cx1 = lerp(E1x, C.x, tuck), cy1 = lerp(E1y, C.y, tuck), s1 = lerp(1, .36, tuck);
-        P = mix(line(A.x, RX, A.y), envelope(cx1, cy1, EW * s1, EH * s1, 0), fold);
-        tOp = 1 - range(p, .3, .32); front = 1; sw = lerp(2, 1.6, tuck);
-        SEAL = { x: cx1, y: cy1 + EH * s1 * .12, s: s1 * (EW / 84) * 1.15, o: range(p, .36, .38) };
-        bl = io3(range(p, .43, .49));
+        /* kept: the line folds into a letter, flap open; sealed: the flap closes and the wax seal stamps down */
+        var EW = LW, EH = EW * .64, cx1 = LX, cy1 = LY;
+        var fold = io3(range(p, .31, .38)), close = io3(range(p, .43, .46)), stamp = range(p, .46, .49);
+        P = mix(line(A.x, RX, A.y), envelope(cx1, cy1, EW, EH, 1 - close), fold);
+        tOp = 1 - range(p, .3, .32); front = 1; sw = 2;
+        var sq = stamp < .5 ? lerp(2.2, .85, io3(stamp * 2)) : lerp(.85, 1, io3((stamp - .5) * 2));
+        SEAL = { x: cx1, y: cy1 + EH * .12, s: (EW / 84) * 1.15 * sq, o: range(p, .46, .47) };
+        bl = 0;
       } else if(p < .74){
         /* a year: the sealed message leaves the phone and becomes the gold star */
         var EWb = mob ? 56 : 84, rise = io3(range(p, .53, .62)), mm2 = io3(range(p, .57, .62)), Rs = mob ? 8 : 11;
-        var cx2 = lerp(C.x, T.x, rise), cy2 = lerp(C.y, T.y, rise), s2 = lerp(.36, .5, rise);
+        var cx2 = lerp(LX, T.x, rise), cy2 = lerp(LY, T.y, rise), s2 = lerp(LW / EWb, .5, rise);
         P = mix(envelope(cx2, cy2, EWb * s2, EWb * .64 * s2, 0), starPts(cx2, cy2, Rs), mm2);
         sx = T.x; sy = T.y; sr = 3.4 * range(p, .6, .63); sw = 1.4;
         SEAL = { x: cx2, y: cy2 + EWb * .64 * s2 * .12, s: s2 * 1.15, o: 1 - range(p, .56, .58) };
-        bl = 1 - range(p, .53, .56);
+        bl = 0;
       } else if(p < .85){
         /* one morning: the star comes down, turns back into the envelope, and the flap opens */
         var EWc = mob ? 58 : 92, EHc = EWc * .64, Ex = Math.max(EWc * .7 + 12, M.x - (mob ? W * .44 : W * .32)), Ey = M.y, Rs3 = mob ? 8 : 11;
@@ -1731,8 +1741,8 @@ main{position:relative}
       tagAt(R.maya, 0, range(p, .265, .28) * (1 - range(p, .3, .32)));
       var lastIdx = 0; wordEls.forEach(function(s){ lastIdx += s.textContent.length; });
       tagAt(R.mood, Math.max(0, lastIdx - 6), range(p, .275, .29) * (1 - range(p, .3, .32)));
-      put(R.kept, C.x + 50 * sc + 10, C.y - 8, range(p, .38, .4) * (1 - range(p, .42, .44)));
-      put(R.sealed, B0.x + 18, lerp(B0.y, B1.y, .45), range(p, .48, .5) * (1 - range(p, .53, .55)));
+      put(R.kept, LX - LW / 2, LY + LW * .32 + 18, range(p, .38, .4) * (1 - range(p, .42, .44)));
+      put(R.sealed, LX - LW / 2, LY + LW * .32 + 18, range(p, .48, .5) * (1 - range(p, .53, .55)));
       put(R.nights, T.x - (mob ? 110 : 140), T.y + 24, range(p, .6, .62) * (1 - range(p, .73, .75)));
       var nIn = eo(range(p, .79, .83)), nOut = range(p, .875, .89);
       notif.style.transform = 'translate3d(' + (mob ? 16 : W * .05).toFixed(1) + 'px,' + ((mob ? 90 : 120) - 20 * (1 - nIn)).toFixed(1) + 'px,0)';
