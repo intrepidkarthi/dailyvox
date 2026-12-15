@@ -38,7 +38,8 @@ struct WidgetDataFetcher {
         let startOfDay = calendar.startOfDay(for: Date())
         let endOfDay = calendar.date(byAdding: .day, value: 1, to: startOfDay)!
         
-        request.predicate = NSPredicate(format: "date >= %@ AND date < %@", startOfDay as NSDate, endOfDay as NSDate)
+        // A sealed time capsule's words and mood never reach the Home Screen.
+        request.predicate = SealedFilter.readable(NSPredicate(format: "date >= %@ AND date < %@", startOfDay as NSDate, endOfDay as NSDate))
         request.sortDescriptors = [NSSortDescriptor(key: "updatedAt", ascending: false)]
         request.fetchLimit = 1
         
@@ -80,7 +81,7 @@ struct WidgetDataFetcher {
         let today = calendar.startOfDay(for: Date())
         let weekAgo = calendar.date(byAdding: .day, value: -7, to: today)!
         
-        request.predicate = NSPredicate(format: "date >= %@", weekAgo as NSDate)
+        request.predicate = SealedFilter.readable(NSPredicate(format: "date >= %@", weekAgo as NSDate))
         
         do {
             let entries = try context.fetch(request)

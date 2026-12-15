@@ -20,6 +20,9 @@ struct PastEntry: Equatable {
     /// The entry's stored `transcriptLocale`, nil when unknown (then the
     /// language is read from the text). Only the recap's mention reads it.
     var language: String? = nil
+    /// The time-capsule date, for an entry that was sealed. Snapshots never
+    /// include one that is still sealed; this says when one opened.
+    var opensOn: Date? = nil
 }
 
 extension PastEntry {
@@ -27,13 +30,19 @@ extension PastEntry {
     /// deleted — still in a fetched-results array, or already detached from
     /// its context — is never one of them: bringing back words someone chose
     /// to throw away would be the worst thing this feature could do.
-    static func snapshots<S: Sequence>(of entries: S) -> [PastEntry] where S.Element == DiaryEntry {
+    ///
+    /// Nor is a sealed time capsule (`SealedFilter`): "A week ago", "On this
+    /// day", the recap and the reminders' quote all read from here, so this
+    /// one guard keeps a capsule out of every one of them until it opens.
+    static func snapshots<S: Sequence>(of entries: S, now: Date = Date()) -> [PastEntry] where S.Element == DiaryEntry {
         entries.compactMap { entry in
             guard !entry.isDeleted, entry.managedObjectContext != nil,
+                  entry.isReadable(at: now),
                   let id = entry.id, let date = entry.date,
                   let text = entry.text, !text.isEmpty
             else { return nil }
-            return PastEntry(id: id, date: date, text: text, language: entry.transcriptLocale)
+            return PastEntry(id: id, date: date, text: text, language: entry.transcriptLocale,
+                             opensOn: entry.opensOn)
         }
     }
 }
@@ -50,6 +59,9 @@ struct Resurfaced: Equatable {
         case yearsAgo(Int)
         /// A line from the week a recap covers.
         case fromWeek
+        /// A time capsule that has opened (1.16). `date` is when it was
+        /// recorded.
+        case capsule
     }
 
     let entryID: UUID
@@ -161,6 +173,35 @@ enum Resurfacing {
             n += 1
         }
         return n
+    }
+
+    // MARK: - Opened time capsules
+
+    /// Time capsules that have opened and not yet been read from Today, newest
+    /// opening first. Each shows for `TimeCapsule.todayDays` days from the day
+    /// it opens; after that it is an ordinary entry in the Journal.
+    ///
+    /// The words are quoted like any resurfaced line, but a capsule too short
+    /// to excerpt still comes back — it is a message you sent yourself, not a
+    /// line picked for being quotable.
+    static func openedCapsules(in entries: [PastEntry], now: Date, read: Set<UUID> = [],
+                               calendar: Calendar = .current,
+                               days: Int = TimeCapsule.todayDays,
+                               limit: Int = excerptLimit) -> [Resurfaced] {
+        entries
+            .compactMap { entry -> (PastEntry, Date)? in
+                guard let opens = entry.opensOn, opens <= now, !read.contains(entry.id),
+                      let until = calendar.date(byAdding: .day, value: days, to: opens), now < until
+                else { return nil }
+                return (entry, opens)
+            }
+            .sorted { $0.1 != $1.1 ? $0.1 > $1.1 : $0.0.id.uuidString < $1.0.id.uuidString }
+            .map { entry, _ in
+                let trimmed = entry.text.trimmingCharacters(in: .whitespacesAndNewlines)
+                let quote = excerpt(from: trimmed, limit: limit)
+                    ?? (trimmed.count > limit ? String(trimmed.prefix(limit - 1)) + "\u{2026}" : trimmed)
+                return Resurfaced(entryID: entry.id, date: entry.date, excerpt: quote, kind: .capsule)
+            }
     }
 
     // MARK: - A week ago

@@ -55,11 +55,10 @@ struct BodyTwinReviewView: View {
                 } label: {
                     Text("Keep all \(queue.count)")
                         .font(.dv(.callout, design: .rounded, weight: .semibold))
-                        .foregroundColor(.white)
+                        .foregroundColor(DS.Palette.onSage)
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, 16)
-                        .background(LinearGradient(colors: [DS.Palette.sage, DS.Palette.sage.opacity(0.85)],
-                                                   startPoint: .leading, endPoint: .trailing))
+                        .background(DS.Palette.sage)
                         .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
                 }
                 .padding(.horizontal, 16).padding(.vertical, 8)
@@ -113,7 +112,7 @@ struct BodyTwinReviewView: View {
                 } label: {
                     Text("Keep")
                         .font(.dv(.subheadline, design: .rounded, weight: .semibold))
-                        .foregroundColor(.white)
+                        .foregroundColor(DS.Palette.onSage)
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, 10)
                         .background(Capsule().fill(DS.Palette.sage))

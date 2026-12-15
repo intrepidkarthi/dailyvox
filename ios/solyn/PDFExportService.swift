@@ -110,7 +110,8 @@ struct PDFExportService {
         authorName: String? = nil,
         authorDescription: String? = nil
     ) throws -> URL {
-        let filteredEntries = entries.filter { entry in
+        // A sealed time capsule is left out until it opens.
+        let filteredEntries = entries.readable().filter { entry in
             guard let date = entry.date else { return false }
             return dateRange.contains(date)
         }.sorted { (lhs, rhs) in

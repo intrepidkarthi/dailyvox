@@ -28,13 +28,7 @@ struct EmptyStateView: View {
 
                 Image(systemName: icon)
                     .font(.dv(size: 48))
-                    .foregroundStyle(
-                        LinearGradient(
-                            colors: [.accentColor, .accentColor.opacity(0.7)],
-                            startPoint: .topLeading,
-                            endPoint: .bottomTrailing
-                        )
-                    )
+                    .foregroundStyle(Color.accentColor)
             }
 
             VStack(spacing: 8) {
@@ -54,7 +48,7 @@ struct EmptyStateView: View {
                 Button(action: action) {
                     Text(actionTitle)
                         .font(.dv(.subheadline, weight: .semibold))
-                        .foregroundColor(.white)
+                        .foregroundColor(ThemeManager.shared.onAccent)
                         .padding(.horizontal, 24)
                         .padding(.vertical, 12)
                         .background(Color.accentColor)

@@ -104,6 +104,7 @@ struct SettingsView: View {
 
     var body: some View {
         Form {
+            Group {
             // Spec §2.8 puts the Data Shield ledger first: the strongest claim
             // this app makes, itemised, and every line checkable in Android or
             // iOS Settings rather than taken on trust.
@@ -133,6 +134,8 @@ struct SettingsView: View {
             #if DEBUG
             developerSection
             #endif
+        }
+            .grilleRowBackground()
         }
         .scrollContentBackground(.hidden)
         .background(themeManager.backgroundColor.ignoresSafeArea())
@@ -269,6 +272,24 @@ struct SettingsView: View {
     @ViewBuilder
     private var dataShieldSection: some View {
         Section {
+            // 1.16: the page of live facts behind this ledger.
+            NavigationLink(value: SettingsRoute.privacyCheck) {
+                HStack(spacing: DS.Space.sm) {
+                    Image(systemName: "checklist")
+                        .font(.dv(.body))
+                        .foregroundColor(theme.linkColor)
+                        .frame(width: 28)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("Privacy check")
+                            .foregroundColor(theme.textColor)
+                        Text("Facts read from this iPhone, now")
+                            .font(.dsCaption)
+                            .foregroundColor(theme.secondaryTextColor)
+                    }
+                }
+                .frame(minHeight: 44)
+            }
+            .accessibilityIdentifier("privacyCheckRow")
             LabeledContent("Your words, off this phone") {
                 Text(iCloudSyncEnabled && PersistenceController.isCloudAvailable
                      ? "YOUR ICLOUD ONLY" : "NEVER")
@@ -279,12 +300,12 @@ struct SettingsView: View {
             LabeledContent("Transcription") {
                 Text("ON DEVICE")
                     .font(.dv(size: 12, weight: .semibold, design: .monospaced))
-                    .foregroundColor(theme.accentColor)
+                    .foregroundColor(theme.linkColor)
             }
             LabeledContent("DailyVox servers") {
                 Text("NONE EXIST")
                     .font(.dv(size: 12, weight: .semibold, design: .monospaced))
-                    .foregroundColor(theme.accentColor)
+                    .foregroundColor(theme.linkColor)
             }
             LabeledContent("Encryption at rest") {
                 Text("AES-256")
@@ -326,7 +347,7 @@ struct SettingsView: View {
     /// far below it and is read on its own.
     private var privacyFooter: String {
         iCloudSyncEnabled && PersistenceController.isCloudAvailable
-            ? String(localized: "Your thoughts are yours alone. iCloud Sync is on, so they are copied to your own iCloud account, encrypted with your Apple ID.", comment: "Settings > Privacy & Security: section footer while iCloud Sync is on. 'iCloud Sync' is the name of the setting above; 'Apple ID' is Apple's term in the target language.")
+            ? String(localized: "iCloud Sync is on, so your entries are copied to your own iCloud account. Encrypted by Apple; end-to-end only with Advanced Data Protection.", comment: "Settings > Privacy & Security: section footer while iCloud Sync is on. 'iCloud Sync' is the name of the setting above; 'Advanced Data Protection' is Apple's feature name in the target language. Keep the claim exact: without Advanced Data Protection, Apple holds the keys.")
             : String(localized: "Your thoughts are yours alone. iCloud Sync is off, so nothing leaves this device.", comment: "Settings > Privacy & Security: section footer while iCloud Sync is off. 'iCloud Sync' is the name of the setting above.")
     }
 
@@ -338,26 +359,32 @@ struct SettingsView: View {
         return base + " " + String(localized: "iCloud Sync is ON, so your entries are copied to your own iCloud account \u{2014} Apple's, not ours. Turn it off below and this device stops talking to anything.", comment: "Settings > Data Shield: section footer, the sentence after the transcription promise while iCloud Sync is on. 'iCloud Sync' is the setting's name; ON is emphasised in upper case.")
     }
 
+    /// One row. The choices live on their own page, so Settings stays a list
+    /// of settings rather than a gallery.
     private var appearanceSection: some View {
         Section {
-            LazyVGrid(columns: Array(repeating: GridItem(.flexible()), count: horizontalSizeClass == .regular ? 6 : 4), spacing: 12) {
-                ForEach(AppTheme.allCases) { theme in
-                    ThemeButton(
-                        theme: theme,
-                        isSelected: themeManager.selectedTheme == theme
-                    ) {
-                        withAnimation(.easeInOut(duration: 0.2)) {
-                            themeManager.selectedTheme = theme
-                            HapticManager.shared.themeChanged()
-                        }
+            NavigationLink(value: SettingsRoute.appearance) {
+                HStack(spacing: DS.Space.sm) {
+                    Image(systemName: "paintpalette")
+                        .font(.dv(.body))
+                        .foregroundColor(theme.linkColor)
+                        .frame(width: 28)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("Appearance")
+                            .foregroundColor(theme.textColor)
+                        Text(verbatim: "\(themeManager.themeID.displayName) · \(themeManager.selectedTheme.label)")
+                            .font(.dsCaption)
+                            .foregroundColor(theme.secondaryTextColor)
                     }
+                    Spacer()
+                    ThemeDots(palette: themeManager.themeID.palette)
                 }
+                .frame(minHeight: 44)
             }
-            .padding(.vertical, 8)
-        } header: {
-            Text("Appearance")
-        } footer: {
-            Text("Choose a soft color theme that suits your style.")
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel("Appearance")
+            .accessibilityValue(String(localized: "\(themeManager.themeID.displayName) theme, \(themeManager.selectedTheme.label) mode", comment: "Settings: VoiceOver value of the Appearance row. First placeholder: the colour theme's name ('Winter'). Second: the light/dark mode's name ('Auto', 'Light', 'Dark' or 'Sunset')."))
+            .accessibilityAddTraits(.isButton)
         }
     }
 
@@ -774,11 +801,17 @@ struct SettingsView: View {
         } header: {
             Text("iCloud Sync")
         } footer: {
+            // 1.16: this said "Only you can access it." Without Advanced Data
+            // Protection Apple holds the keys, so that was not true; it now
+            // says what the 1.13 sync details already said.
             Text(iCloudSyncEnabled
                  ? (PersistenceController.isCloudAvailable
-                    ? "Your data syncs securely through your personal iCloud account. Only you can access it."
-                    : "Sign in to iCloud in iOS Settings to enable sync.")
-                 : "Sync is off. Your entries are stored only on this device.")
+                    ? String(localized: "Your entries sync through your personal iCloud account. Encrypted by Apple; end-to-end only with Advanced Data Protection.",
+                             comment: "Settings > iCloud Sync: section footer when sync is on and iCloud is available. 'Advanced Data Protection' is Apple's feature name in the target language. Keep the claim exact: without it, Apple holds the keys.")
+                    : String(localized: "Sign in to iCloud in iOS Settings to enable sync.",
+                             comment: "Settings > iCloud Sync: section footer when the user is not signed in to iCloud."))
+                 : String(localized: "Sync is off. Your entries are stored only on this device.",
+                          comment: "Settings > iCloud Sync: section footer when sync is off."))
         }
     }
 
@@ -1153,7 +1186,7 @@ struct SettingsView: View {
                             .frame(width: 36, height: 36)
                         Image(systemName: "square.and.arrow.down")
                             .font(.dv(.subheadline))
-                            .foregroundColor(theme.accentColor)
+                            .foregroundColor(theme.linkColor)
                     }
                     VStack(alignment: .leading, spacing: 2) {
                         Text("Import Backup")
@@ -1273,6 +1306,16 @@ struct SettingsView: View {
 
     /// Deletes every entry (propagating to iCloud) plus all on-device media.
     private func deleteAllData() {
+        Self.deleteEverything(in: viewContext)
+        calculateStorage()
+    }
+
+    /// Every entry and every mood check-in (propagating to iCloud), the
+    /// derived indexes, pending reminders and all on-device media. Shared by
+    /// Storage and the Privacy check page.
+    static func deleteEverything(in viewContext: NSManagedObjectContext) {
+        // 1.16: check-ins are journal data too.
+        for checkIn in MoodCheckIns.everything(in: viewContext) { viewContext.delete(checkIn) }
         let fetch: NSFetchRequest<DiaryEntry> = DiaryEntry.fetchRequest()
         if let all = try? viewContext.fetch(fetch) {
             let deletedIds = all.compactMap { $0.id }
@@ -1288,11 +1331,12 @@ struct SettingsView: View {
             // still put its words on the lock screen.
             ReminderManager.shared.refresh(in: viewContext)
         }
+        try? viewContext.save()
+        ReminderManager.shared.rearmCapsules(in: viewContext)
         Self.clearDirectory(name: "Recordings")  // i18n-ignore: folder name on disk
         Self.clearDirectory(name: "Photos")  // i18n-ignore: folder name on disk
         HapticManager.shared.entryDeleted()
         WidgetCenter.shared.reloadAllTimelines()
-        calculateStorage()
     }
 
     private static func clearDirectory(name: String) {
@@ -1574,7 +1618,7 @@ struct ThemeButton: View {
                     
                     Image(systemName: theme.icon)
                         .font(.dv(.subheadline, weight: .medium))
-                        .foregroundColor(.white)
+                        .foregroundColor(theme.onAccent)
                 }
                 .overlay {
                     if isSelected {
