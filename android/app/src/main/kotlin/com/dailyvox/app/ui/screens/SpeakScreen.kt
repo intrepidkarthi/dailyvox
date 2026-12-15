@@ -976,7 +976,9 @@ private fun ReflectionCard(
                 .padding(horizontal = 12.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            com.dailyvox.app.ui.components.LockGlyph(com.dailyvox.app.ui.theme.LocalDvPalette.current.link, 14.dp)
+            // The sealed letter, small: the same mark as the Journal card.
+            com.dailyvox.app.ui.components.SealedLetter(
+                com.dailyvox.app.ui.components.LetterState.Sealed, Modifier.width(21.dp), compact = true)
             Spacer(Modifier.width(6.dp))
             Text(stringResource(R.string.seal_action), fontSize = 14.sp, fontWeight = FontWeight.SemiBold,
                  color = com.dailyvox.app.ui.theme.LocalDvPalette.current.link)
@@ -1190,7 +1192,9 @@ private fun TypedComposer(
                 .padding(horizontal = 12.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            com.dailyvox.app.ui.components.LockGlyph(if (seal != null) scheme.onSurface else com.dailyvox.app.ui.theme.LocalDvPalette.current.link, 14.dp)
+            // The sealed letter, small: the same mark as the Journal card.
+            com.dailyvox.app.ui.components.SealedLetter(
+                com.dailyvox.app.ui.components.LetterState.Sealed, Modifier.width(21.dp), compact = true)
             Spacer(Modifier.width(6.dp))
             Text(
                 if (seal != null) stringResource(R.string.sealed_until, com.dailyvox.app.ui.components.capsuleDate(seal))

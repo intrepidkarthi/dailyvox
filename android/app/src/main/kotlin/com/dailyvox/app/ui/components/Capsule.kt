@@ -46,7 +46,7 @@ import java.time.format.FormatStyle
 /**
  * Time capsule UI (1.5): the "Seal it" choice, the locked Journal card, the
  * open-early confirmation, the note after sealing and the opened capsule on
- * Today. Flat, theme-following, no emoji: the lock and the letter are drawn.
+ * Today. Flat, theme-following, no emoji: the letter is drawn.
  */
 
 /** A medium localized date, in the reader's own order (B-13). */
@@ -58,24 +58,6 @@ fun capsuleDate(day: LocalDate): String {
 
 @Composable
 fun capsuleDate(opensOn: Long): String = capsuleDate(Sealed.openingDayOf(opensOn, ZoneId.systemDefault()))
-
-/** A small padlock, drawn: body and shackle, in [color]. */
-@Composable
-fun LockGlyph(color: Color, size: Dp = 16.dp) {
-    Canvas(Modifier.size(size)) {
-        val w = this.size.width; val h = this.size.height
-        val stroke = w * 0.12f
-        drawArc(
-            color = color, startAngle = 180f, sweepAngle = 180f, useCenter = false,
-            topLeft = Offset(w * 0.25f, h * 0.08f), size = Size(w * 0.5f, h * 0.56f),
-            style = Stroke(stroke),
-        )
-        drawRoundRect(
-            color = color, topLeft = Offset(w * 0.14f, h * 0.42f), size = Size(w * 0.72f, h * 0.52f),
-            cornerRadius = CornerRadius(w * 0.12f),
-        )
-    }
-}
 
 /**
  * "Seal it until…": 1 month, 6 months, 1 year, or a picked date. [onSeal]
@@ -344,7 +326,7 @@ fun JustSealedCard(opensOn: Long, onDone: () -> Unit) {
             modifier = Modifier.semantics(mergeDescendants = true) {
                 liveRegion = androidx.compose.ui.semantics.LiveRegionMode.Polite
             }) {
-            GrilleMark(width = 30.dp, sealed = true)
+            SealedLetter(LetterState.Sealed, Modifier.width(30.dp), compact = true)
             Spacer(Modifier.width(12.dp))
             Text(stringResource(R.string.sealed_until, capsuleDate(opensOn)), fontSize = 15.sp,
                  fontWeight = FontWeight.Bold, color = scheme.onSurface)
