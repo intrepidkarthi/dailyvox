@@ -202,6 +202,19 @@ enum TimeCapsule {
     static func markRead(_ id: UUID) {
         readOnToday.insert(id)
     }
+
+    private static let letterOpenedKey = "timeCapsule.letterOpened.v1"
+
+    /// Capsules whose letter has already opened on Today. The seal melts and
+    /// the note rises once per capsule; after that the card shows it open.
+    static var letterOpened: Set<UUID> {
+        get { Set((UserDefaults.standard.stringArray(forKey: letterOpenedKey) ?? []).compactMap(UUID.init)) }
+        set { UserDefaults.standard.set(newValue.map(\.uuidString), forKey: letterOpenedKey) }
+    }
+
+    static func markLetterOpened(_ id: UUID) {
+        letterOpened.insert(id)
+    }
 }
 
 // MARK: - Notifications

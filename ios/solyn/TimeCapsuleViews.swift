@@ -24,6 +24,10 @@ struct SealSheet: View {
     let onDismiss: () -> Void
 
     @Environment(\.dvTheme) private var theme
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    /// Set by the Seal button: the letter closes and is stamped, then the
+    /// sheet seals and goes.
+    @State private var sealing = false
     // A screenshot run shows the year-long seal the store copy talks about.
     @State private var choice: Choice = ScreenshotScene.current == .seal ? .oneYear : .sixMonths
     @State private var pickedDay: Date = Calendar.current.date(byAdding: .month, value: 3, to: Date()) ?? Date()
@@ -66,6 +70,9 @@ struct SealSheet: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 18) {
+                    // The letter, open; sealing closes it and stamps the wax.
+                    SealedLetterView(state: sealing ? .sealed : .open, width: 150)
+                        .frame(maxWidth: .infinity)
                     HStack(spacing: 10) {
                         Text("Seal it", comment: "Typed-entry sheet and recording dial: control that saves the entry as a time capsule, opened on a later date. Two short words.")
                             .font(.dv(.title2, design: .rounded, weight: .bold))
@@ -132,8 +139,13 @@ struct SealSheet: View {
                         .fixedSize(horizontal: false, vertical: true)
 
                     Button {
-                        HapticManager.shared.entrySaved()
-                        onSeal(opensOn)
+                        guard !sealing else { return }
+                        let date = opensOn
+                        sealing = true
+                        // Flap 0.45s, then the stamp; the sheet goes once the
+                        // stamp has been seen. The letter plays the haptic.
+                        let wait = reduceMotion ? 0.5 : 1.05
+                        DispatchQueue.main.asyncAfter(deadline: .now() + wait) { onSeal(date) }
                     } label: {
                         HStack(spacing: 10) {
                             // The bolt that seals it. On a gold button it
@@ -148,6 +160,7 @@ struct SealSheet: View {
                         .background(RoundedRectangle(cornerRadius: DS.Radius.button == 999 ? 14 : DS.Radius.button, style: .continuous).fill(sealFill))
                     }
                     .buttonStyle(.plain)
+                    .disabled(sealing)
                     .accessibilityIdentifier("sealConfirm")
 
                     Button(action: onDismiss) {
@@ -163,6 +176,9 @@ struct SealSheet: View {
             .background(theme.backgroundColor.ignoresSafeArea())
             .toolbar(.hidden, for: .navigationBar)
         }
+        // Mid-stamp, a swipe would dismiss as "unsealed" and then seal anyway.
+        .interactiveDismissDisabled(sealing)
+        .allowsHitTesting(!sealing)
     }
 }
 
@@ -176,11 +192,8 @@ struct SealedEntryRow: View {
 
     var body: some View {
         HStack(spacing: DS.Space.md) {
-            // The sealed grille: the 42 slots dimmed to the line colour and
-            // the gold bolt down the gap between the four and the two.
-            GrilleMark(rows: 7, dimmed: true, bolt: true,
-                       slotOff: Color(hex: theme.isNight ? ThemeRuntime.palette.skySlotOff : ThemeRuntime.palette.slotOff))
-                .frame(width: 58)
+            // The sealed letter: the flap down, the gold wax seal with the 42.
+            SealedLetterView(state: .sealed, width: 58)
             VStack(alignment: .leading, spacing: 4) {
                 Text(SealedCopy.sealedUntil(entry))
                     .font(.dv(size: 17, weight: .semibold, design: .rounded))

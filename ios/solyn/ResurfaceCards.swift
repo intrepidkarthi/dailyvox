@@ -100,14 +100,37 @@ extension Resurfaced {
 struct PastLineCard: View {
     let item: Resurfaced
     @Environment(\.dvTheme) private var theme
+    /// An opened capsule's letter plays its opening the first time it is
+    /// seen, and is simply open after that. Decided once, when the card is
+    /// made, so marking it played does not stop the animation under way.
+    @State private var playsLetter: Bool
+
+    init(item: Resurfaced) {
+        self.item = item
+        let isCapsule: Bool
+        if case .capsule = item.kind { isCapsule = true } else { isCapsule = false }
+        _playsLetter = State(initialValue: isCapsule && !TimeCapsule.letterOpened.contains(item.entryID))
+    }
+
+    private var isCapsule: Bool {
+        if case .capsule = item.kind { return true }
+        return false
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: DS.Space.sm) {
-            HStack(spacing: 6) {
-                Image(systemName: icon)
-                    .font(.dv(.caption, weight: .semibold))
+            HStack(spacing: isCapsule ? 12 : 6) {
+                if isCapsule {
+                    // The letter: its seal melts, the flap lifts, the note rises.
+                    SealedLetterView(state: .opening, width: 48, animated: playsLetter)
+                        .onAppear { TimeCapsule.markLetterOpened(item.entryID) }
+                } else {
+                    Image(systemName: icon)
+                        .font(.dv(.caption, weight: .semibold))
+                }
                 Text(item.label)
                     .font(.dv(.caption, design: .rounded, weight: .bold))
+                    .fixedSize(horizontal: false, vertical: true)
                 Spacer(minLength: 0)
                 Image(systemName: "chevron.forward")
                     .font(.dv(.caption2, weight: .semibold))
