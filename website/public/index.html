@@ -990,6 +990,9 @@ main{position:relative}
         <path id="jTextPath" fill="none"/>
         <text id="jWords"><textPath id="jTp" href="#jTextPath"></textPath></text>
         <circle id="jRing" r="11"/>
+        <g id="jSealG" opacity="0"><circle r="10" fill="#E2AE45"/><circle r="10" fill="none" stroke="#8C6411" stroke-width="1.4" stroke-dasharray="2.4 1.8"/>
+          <g fill="#5A3F08"><rect x="-6.5" y="-6" width="5" height="1.9" rx=".95"/><rect x="-6.5" y="-2.6" width="5" height="1.9" rx=".95"/><rect x="-6.5" y=".8" width="5" height="1.9" rx=".95"/><rect x="-6.5" y="4.2" width="5" height="1.9" rx=".95"/><rect x="1.5" y="-2.6" width="5" height="1.9" rx=".95"/><rect x="1.5" y=".8" width="5" height="1.9" rx=".95"/></g></g>
+        <g id="jNoteG" opacity="0"><rect x="-26" y="-20" width="52" height="40" rx="4" fill="#ECEFF5" stroke="#E2AE45" stroke-width="1"/><path d="M-18 -9h30M-18 -2h36M-18 5h22" stroke="#B5821F" stroke-width="1.8" stroke-linecap="round"/><text x="0" y="16" text-anchor="middle" font-family="Instrument Serif, Georgia, serif" font-style="italic" font-size="7.5" fill="#8C6411">Leo, first steps</text></g>
         <circle id="jStar" r="0"/>
         <path id="jGlint"/>
       </svg>
@@ -1318,6 +1321,10 @@ main{position:relative}
     var NS = 'http://www.w3.org/2000/svg', box = svg.parentNode, lines = [], W = 0, H = 0, on = false, raf = 0;
     var spec = [[0, 1, '#E2AE45', 1.5, .42], [1, .8, '#ECEFF5', 1, .14], [2, .64, '#ECEFF5', 1, .11], [3, .5, '#ECEFF5', 1, .08], [4, .38, '#ECEFF5', 1, .06], [5, .28, '#ECEFF5', 1, .045], [6, .2, '#ECEFF5', 1, .035]];
     spec.forEach(function(s){ var p = d.createElementNS(NS, 'path'); p.setAttribute('stroke', s[2]); p.setAttribute('stroke-width', s[3]); p.style.opacity = s[4]; svg.appendChild(p); lines.push({ el: p, k: s[0], a: s[1] }); });
+    var boat = d.createElementNS(NS, 'g');
+    boat.innerHTML = '<rect x="-17" y="-11" width="34" height="22" rx="6" fill="#131A28" stroke="#E2AE45" stroke-width="1.6"/><path d="M-13 -8 L0 2 L13 -8" fill="none" stroke="#E2AE45" stroke-width="1.4" stroke-linejoin="round"/><circle cy="2" r="4.6" fill="#E2AE45"/><g fill="#5A3F08"><rect x="-3.2" y="-.6" width="2.3" height=".9" rx=".45"/><rect x="-3.2" y="1" width="2.3" height=".9" rx=".45"/><rect x="-3.2" y="2.6" width="2.3" height=".9" rx=".45"/><rect x=".8" y="1" width="2.3" height=".9" rx=".45"/></g>';
+    svg.appendChild(boat);
+    var cap = d.createElement('p'); cap.className = 'sf-tide'; cap.textContent = 'Drifting toward next year.'; box.appendChild(cap);
     function size(){ W = box.clientWidth; H = box.clientHeight; svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); draw(0); }
     function draw(t){
       var breath = .65 + .35 * Math.sin(t * .00075);          /* about one slow breath every eight seconds */
@@ -1330,7 +1337,12 @@ main{position:relative}
           dd += (i ? 'L' : 'M') + x.toFixed(1) + ' ' + (y0 + v * amp).toFixed(1);
         }
         L.el.setAttribute('d', dd);
+        if(L.k === 0) L.y = function(u){ var env = .3 + .7 * (.5 + .5 * Math.sin(u * 3.4 - t * .00022)) * Math.sin(Math.PI * u); return y0 + (Math.sin(u * 11 + t * .00035) * .6 + Math.sin(u * 29 - t * .0005) * .4) * env * amp; };
       });
+      /* the sealed letter bobs along the gold line, drifting toward next year */
+      var u = ((t * .000022) % 1.08) - .04, yy = lines[0].y(Math.max(0, Math.min(1, u))), yy2 = lines[0].y(Math.max(0, Math.min(1, u + .01)));
+      var ang = Math.atan2(yy2 - yy, W * .01) * 57.3 + Math.sin(t * .0016) * 4;
+      boat.setAttribute('transform', 'translate(' + (u * W).toFixed(1) + ' ' + (yy - 9).toFixed(1) + ') rotate(' + ang.toFixed(2) + ')');
     }
     function loop(t){ if(!on) return; draw(t); raf = requestAnimationFrame(loop); }
     size(); addEventListener('resize', size);
@@ -1566,8 +1578,16 @@ main{position:relative}
       return o;
     }
     /* the message, folded: an envelope drawn in one stroke; k opens the flap */
-    function envelope(cx, cy, w, h, k, n){ var x0 = cx - w / 2, x1 = cx + w / 2, y0 = cy - h / 2, y1 = cy + h / 2, ay = lerp(y0 + h * .55, y0 - h * .5, k || 0);
-      return resample([[x0, y0], [x1, y0], [x1, y1], [x0, y1], [x0, y0], [cx, ay], [x1, y0]], n || N); }
+    /* the message, folded: a soft rounded letter drawn in one stroke; k opens the flap */
+    function envelope(cx, cy, w, h, k, n){
+      var x0 = cx - w / 2, x1 = cx + w / 2, y0 = cy - h / 2, y1 = cy + h / 2, r = Math.min(w, h) * .2, o = [];
+      function arc(ax, ay, a0, a1){ for(var i = 0; i <= 6; i++){ var a = a0 + (a1 - a0) * i / 6; o.push([ax + Math.cos(a) * r, ay + Math.sin(a) * r]); } }
+      o.push([x0 + r, y0]); o.push([x1 - r, y0]); arc(x1 - r, y0 + r, -Math.PI / 2, 0); o.push([x1, y1 - r]); arc(x1 - r, y1 - r, 0, Math.PI / 2);
+      o.push([x0 + r, y1]); arc(x0 + r, y1 - r, Math.PI / 2, Math.PI); o.push([x0, y0 + r]); arc(x0 + r, y0 + r, Math.PI, Math.PI * 1.5);
+      var ay = lerp(y0 + h * .58, y0 - h * .55, k || 0);
+      o.push([x0 + r * .6, y0 + r * .25]); o.push([cx - w * .12, lerp(y0 + h * .5, y0 - h * .45, k || 0)]); o.push([cx, ay]); o.push([cx + w * .12, lerp(y0 + h * .5, y0 - h * .45, k || 0)]); o.push([x1 - r * .6, y0 + r * .25]);
+      return resample(o, n || N);
+    }
     function starPts(cx, cy, r, n){ var o = []; for(var i = 0; i <= 8; i++){ var a = -Math.PI / 2 + i * Math.PI / 4, q = i % 2 ? r * .3 : r; o.push([cx + Math.cos(a) * q, cy + Math.sin(a) * q]); } return resample(o, n || N); }
     function mix(P, Q, t){ return P.map(function(p, i){ return [lerp(p[0], Q[i][0], t), lerp(p[1], Q[i][1], t)]; }); }
     function all(x, y){ var o = []; for(var i = 0; i < N; i++) o.push([x, y]); return o; }
@@ -1611,7 +1631,7 @@ main{position:relative}
       sec.classList.toggle('day', isDay);
 
       /* the line */
-      var TPATH = null, P, tOp = 0, sw = 2, sr = 0, front = 0, offP = null, gl = range(p, .085, .1) * (1 - range(p, .52, .58)), bl = 0, ringO = 0, ringGap = 0, sx = T.x, sy = T.y;
+      var SEAL = null, NOTE = null, TPATH = null, P, tOp = 0, sw = 2, sr = 0, front = 0, offP = null, gl = range(p, .085, .1) * (1 - range(p, .52, .58)), bl = 0, ringO = 0, ringGap = 0, sx = T.x, sy = T.y;
       if(p < .3){
         var rec = range(p, .09, .19), s = range(p, .2, .26);
         P = line(A.x, RX, A.y, function(t){ return clamp((t - s) * 7); }, p < .2 ? rec : 1);
@@ -1626,6 +1646,7 @@ main{position:relative}
         var cx1 = lerp(E1x, C.x, tuck), cy1 = lerp(E1y, C.y, tuck), s1 = lerp(1, .36, tuck);
         P = mix(line(A.x, RX, A.y), envelope(cx1, cy1, EW * s1, EH * s1, 0), fold);
         tOp = 1 - range(p, .3, .32); front = 1; sw = lerp(2, 1.6, tuck);
+        SEAL = { x: cx1, y: cy1 + EH * s1 * .12, s: s1 * (EW / 84) * 1.15, o: range(p, .36, .38) };
         bl = io3(range(p, .43, .49));
       } else if(p < .74){
         /* a year: the sealed message leaves the phone and becomes the gold star */
@@ -1633,6 +1654,7 @@ main{position:relative}
         var cx2 = lerp(C.x, T.x, rise), cy2 = lerp(C.y, T.y, rise), s2 = lerp(.36, .5, rise);
         P = mix(envelope(cx2, cy2, EWb * s2, EWb * .64 * s2, 0), starPts(cx2, cy2, Rs), mm2);
         sx = T.x; sy = T.y; sr = 3.4 * range(p, .6, .63); sw = 1.4;
+        SEAL = { x: cx2, y: cy2 + EWb * .64 * s2 * .12, s: s2 * 1.15, o: 1 - range(p, .56, .58) };
         bl = 1 - range(p, .53, .56);
       } else if(p < .85){
         /* one morning: the star comes down, turns back into the envelope, and the flap opens */
@@ -1641,6 +1663,9 @@ main{position:relative}
         var cx3 = lerp(T.x, Ex, down3), cy3 = lerp(T.y, Ey, down3);
         P = mix(starPts(cx3, cy3, Rs3), envelope(cx3, cy3, EWc, EHc, fl), mm3);
         sx = T.x; sy = T.y; sr = 3.4 * (1 - range(p, .77, .79)); sw = lerp(1.4, 2, mm3);
+        var melt = range(p, .815, .835);
+        SEAL = { x: cx3, y: cy3 + EHc * .12 + melt * 10, s: (EWc / 84) * 1.15 * (1 - melt * .4), o: range(p, .8, .81) * (1 - melt), sy: 1 - melt * .6 };
+        NOTE = { x: cx3, y: cy3 - EHc * .2 - io3(range(p, .835, .85)) * EHc * .55, s: EWc / 84, o: range(p, .833, .845) };
       } else {
         /* your voice: the same message pours out of the open envelope into the morning phone */
         var EWd = mob ? 58 : 92, EHd = EWd * .64, Ex4 = Math.max(EWd * .7 + 12, M.x - (mob ? W * .44 : W * .32)), Ey4 = M.y;
@@ -1651,6 +1676,7 @@ main{position:relative}
         P = envO.concat(flow);
         if(v2 > 0){ var down = []; for(var i = 0; i < N; i++){ var t = i / (N - 1); down.push([SX, lerp(M.y, H + LIFT + 80, t)]); } P = mix(P, down, v2); }
         TPATH = flow; sw = 2;
+        NOTE = { x: Ex4, y: Ey4 - EHd * .75, s: EWd / 84, o: 1 - range(p, .9, .93) };
         tOp = range(p, .89, .9) * (1 - range(p, .955, .965)); front = ph * (M.x - 8 - FS) / Math.max(1, RX - A.x);
         if(ticker) tp.setAttribute('startOffset', lerp(0, Math.min(0, (M.x - 8 - FS) - TL - 8), ph).toFixed(1));
         else tp.setAttribute('startOffset', '0');
@@ -1664,6 +1690,9 @@ main{position:relative}
       glow.setAttribute('stroke-width', (sc * 5).toFixed(2)); glow.style.opacity = gl;
       bolt.setAttribute('d', 'M' + B0.x.toFixed(1) + ' ' + B0.y.toFixed(1) + 'L' + lerp(B0.x, B1.x, Math.min(1, bl)).toFixed(1) + ' ' + lerp(B0.y, B1.y, Math.min(1, bl)).toFixed(1));
       bolt.setAttribute('stroke-width', (sc * 9).toFixed(2)); bolt.style.opacity = bl > 0 ? 1 : 0;
+      var sg = $('#jSealG'), ng = $('#jNoteG');
+      if(SEAL && SEAL.o > .01){ sg.setAttribute('opacity', SEAL.o.toFixed(3)); sg.setAttribute('transform', 'translate(' + SEAL.x.toFixed(1) + ' ' + SEAL.y.toFixed(1) + ') scale(' + SEAL.s.toFixed(3) + ' ' + (SEAL.s * (SEAL.sy || 1)).toFixed(3) + ')'); } else sg.setAttribute('opacity', 0);
+      if(NOTE && NOTE.o > .01){ ng.setAttribute('opacity', NOTE.o.toFixed(3)); ng.setAttribute('transform', 'translate(' + NOTE.x.toFixed(1) + ' ' + NOTE.y.toFixed(1) + ') scale(' + NOTE.s.toFixed(3) + ')'); } else ng.setAttribute('opacity', 0);
       star.setAttribute('cx', sx.toFixed(1)); star.setAttribute('cy', sy.toFixed(1)); star.setAttribute('r', sr.toFixed(2));
       var gL = sr * 3.2, gk = gL * .17;
       $('#jGlint').setAttribute('d', gL > .5 ? 'M' + sx + ' ' + (sy - gL) + 'Q' + (sx + gk) + ' ' + (sy - gk) + ' ' + (sx + gL) + ' ' + sy + 'Q' + (sx + gk) + ' ' + (sy + gk) + ' ' + sx + ' ' + (sy + gL) + 'Q' + (sx - gk) + ' ' + (sy + gk) + ' ' + (sx - gL) + ' ' + sy + 'Q' + (sx - gk) + ' ' + (sy - gk) + ' ' + sx + ' ' + (sy - gL) + 'Z' : '');
@@ -1839,6 +1868,8 @@ main{position:relative}
 .sf-links{position:relative;overflow:hidden}
 .sf-links>.sf-wrap{position:relative;z-index:1}
 .sf-waves{position:absolute;inset:0;z-index:0;pointer-events:none}
+.sf-tide{position:absolute;right:clamp(16px,4vw,48px);top:30%;margin:0;font:italic 400 clamp(18px,1.8vw,24px)/1 "Instrument Serif",Georgia,serif;color:var(--g-tx3);opacity:.7}
+@media (max-width:767px){.sf-tide{display:none}}
 .sf-waves svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 .sf-waves path{fill:none;stroke-linecap:round}
 /* the letter, one line in the footer */
