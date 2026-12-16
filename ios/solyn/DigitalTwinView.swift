@@ -39,6 +39,8 @@ struct DigitalTwinView: View {
 
     @FetchRequest(
         sortDescriptors: [NSSortDescriptor(keyPath: \DiaryEntry.date, ascending: false)],
+        // Sealed time capsules are not read here until they open.
+        predicate: SealedFilter.readablePredicate(),
         animation: .default)
     private var entries: FetchedResults<DiaryEntry>
 
@@ -210,16 +212,7 @@ struct DigitalTwinView: View {
             ZStack {
                 // Dark celestial background
                 RoundedRectangle(cornerRadius: 24, style: .continuous)
-                    .fill(
-                        LinearGradient(
-                            colors: [
-                                DS.Palette.navy,
-                                DS.Palette.navy
-                            ],
-                            startPoint: .top,
-                            endPoint: .bottom
-                        )
-                    )
+                    .fill(DS.Palette.navy)
                     .frame(height: isIPad ? 260 : 200)
 
                 // Scattered dim stars
@@ -693,22 +686,12 @@ struct DigitalTwinView: View {
             HStack(spacing: 12) {
                 ZStack {
                     Circle()
-                        .fill(
-                            RadialGradient(
-                                colors: [
-                                    themeManager.accentColor.opacity(0.7),
-                                    themeManager.accentColor.opacity(0.3)
-                                ],
-                                center: .center,
-                                startRadius: 2,
-                                endRadius: 16
-                            )
-                        )
+                        .fill(themeManager.accentColor.opacity(0.55))
                         .frame(width: 32, height: 32)
 
                     Image(systemName: "bubble.left.and.bubble.right.fill")
                         .font(.dv(.footnote))
-                        .foregroundStyle(.white)
+                        .foregroundStyle(themeManager.onAccent)
                 }
 
                 VStack(alignment: .leading, spacing: 2) {
@@ -736,11 +719,11 @@ struct DigitalTwinView: View {
 
     private var orbColor: Color {
         let valence = twin.emotionalSignature.baselineValence
-        if valence > 0.3 { return DS.Palette.forest }
-        if valence > 0.1 { return DS.Palette.sage }
-        if valence > -0.1 { return DS.Palette.terracotta }
-        if valence > -0.3 { return DS.Palette.gold }
-        return DS.Palette.coral
+        if valence > 0.3 { return DS.Brand.forest }
+        if valence > 0.1 { return DS.Brand.sage }
+        if valence > -0.1 { return DS.Brand.terracotta }
+        if valence > -0.3 { return DS.Brand.gold }
+        return DS.Brand.coral
     }
 
     // MARK: - Maturity Badge
@@ -754,13 +737,7 @@ struct DigitalTwinView: View {
                         .frame(height: 8)
 
                     RoundedRectangle(cornerRadius: 4)
-                        .fill(
-                            LinearGradient(
-                                colors: [themeManager.accentColor, DS.Palette.gold, themeManager.accentColor.opacity(0.6)],
-                                startPoint: .leading,
-                                endPoint: .trailing
-                            )
-                        )
+                        .fill(themeManager.accentColor)
                         .frame(width: geo.size.width * twin.summary.maturityLevel.progress, height: 8)
                 }
             }
@@ -773,7 +750,7 @@ struct DigitalTwinView: View {
                 Spacer()
                 Text(twin.summary.maturityLevel.displayName)
                     .font(.dv(.caption, weight: .bold))
-                    .foregroundColor(themeManager.accentColor)
+                    .foregroundColor(themeManager.linkColor)
             }
         }
         // No extra horizontal padding: the parent VStack already carries the
@@ -947,7 +924,7 @@ struct DigitalTwinView: View {
                                 .padding(.horizontal, 10)
                                 .padding(.vertical, 5)
                                 .background(themeManager.accentColor.opacity(Double(min(count, 10)) / 15.0 + 0.1))
-                                .foregroundColor(.white)
+                                .foregroundColor(themeManager.onAccent)
                                 .cornerRadius(12)
                         }
                     }
@@ -998,13 +975,7 @@ struct DigitalTwinView: View {
             .padding(16)
             .background(
                 RoundedRectangle(cornerRadius: 16, style: .continuous)
-                    .fill(
-                        LinearGradient(
-                            colors: [DS.Palette.sage.opacity(0.4), DS.Palette.terracotta.opacity(0.3)],
-                            startPoint: .leading,
-                            endPoint: .trailing
-                        )
-                    )
+                    .fill(DS.Palette.sage.opacity(0.4))
                     .overlay(
                         RoundedRectangle(cornerRadius: 16, style: .continuous)
                             .stroke(DS.Palette.sage.opacity(0.3), lineWidth: 1)
@@ -1283,7 +1254,7 @@ struct DigitalTwinView: View {
         VStack(alignment: .leading, spacing: 8) {
             HStack {
                 Image(systemName: icon)
-                    .foregroundColor(themeManager.accentColor)
+                    .foregroundColor(themeManager.linkColor)
                 Text(title)
                     .font(.dv(.headline))
                     .foregroundColor(themeManager.textColor)
@@ -1302,7 +1273,7 @@ struct DigitalTwinView: View {
     private func sectionHeader(_ title: String, icon: String) -> some View {
         HStack {
             Image(systemName: icon)
-                .foregroundColor(themeManager.accentColor)
+                .foregroundColor(themeManager.linkColor)
             Text(title)
                 .font(.dv(.headline))
                 .foregroundColor(themeManager.textColor)
@@ -1323,13 +1294,7 @@ struct DigitalTwinView: View {
                         .fill(DS.Palette.inkMute.opacity(0.2))
 
                     RoundedRectangle(cornerRadius: 4)
-                        .fill(
-                            LinearGradient(
-                                colors: [themeManager.accentColor, DS.Palette.gold],
-                                startPoint: .leading,
-                                endPoint: .trailing
-                            )
-                        )
+                        .fill(themeManager.accentColor)
                         .frame(width: geo.size.width * max(0.05, min(1, value)))
                 }
             }
@@ -1432,7 +1397,7 @@ struct DigitalTwinView: View {
         VStack(spacing: 4) {
             Text(value)
                 .font(.dv(.title3, weight: .bold))
-                .foregroundColor(themeManager.accentColor)
+                .foregroundColor(themeManager.linkColor)
             Text(label)
                 .font(.dv(.caption2))
                 .foregroundColor(themeManager.secondaryTextColor)
@@ -1461,7 +1426,7 @@ struct DigitalTwinView: View {
                 Label("Written entries", systemImage: "square.and.pencil")
             }
             .font(.dv(.caption))
-            .foregroundColor(themeManager.accentColor)
+            .foregroundColor(themeManager.linkColor)
         }
         .padding(24)
         .background(themeManager.cardBackgroundColor)
@@ -1485,11 +1450,11 @@ struct DigitalTwinView: View {
     // MARK: - Helpers
 
     private func sentimentColor(_ sentiment: Double) -> Color {
-        if sentiment > 0.3 { return DS.Palette.forest }
-        if sentiment > 0.1 { return DS.Palette.sage }
-        if sentiment > -0.1 { return DS.Palette.inkMute }
-        if sentiment > -0.3 { return DS.Palette.gold }
-        return DS.Palette.coral
+        if sentiment > 0.3 { return DS.Brand.forest }
+        if sentiment > 0.1 { return DS.Brand.sage }
+        if sentiment > -0.1 { return DS.Brand.inkMute }
+        if sentiment > -0.3 { return DS.Brand.gold }
+        return DS.Brand.coral
     }
 
     private func sentimentLabel(_ sentiment: Double) -> String {

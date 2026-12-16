@@ -1,0 +1,92 @@
+{
+ "frames": [
+  [
+   "01 · Ce soir",
+   "Dis-le<br>ce soir.<br><em>Ouvre-le<br>l'an prochain.</em>",
+   "Un journal vocal. Parle 42 secondes."
+  ],
+  [
+   "02 · 42 secondes",
+   "Parle.<br>Ça s'écrit<br><em>tout seul.</em>",
+   "Transcrit sur ton téléphone, en six langues."
+  ],
+  [
+   "03 · Capsule temporelle",
+   "Scelle-le<br>pour<br><em>un an.</em>",
+   "Un mois, un an ou le jour de ton choix."
+  ],
+  [
+   "04 · Une année",
+   "Chaque nuit<br>devient<br><em>une étoile.</em>",
+   ""
+  ],
+  [
+   "05 · Un matin",
+   "Il s'ouvre.<br><em>Tu l'entends.</em>",
+   "Ta propre voix, d'il y a un an."
+  ],
+  [
+   "Demande à ton Twin",
+   "Des réponses<br>avec <em>preuves.</em>",
+   "Il ne répond qu'avec ce que tu as dit, et montre les entrées."
+  ],
+  [
+   "Ton année",
+   "Une humeur<br><em>par jour.</em>",
+   "Chaque jour, de la couleur de l'humeur choisie."
+  ],
+  [
+   "Privé",
+   "Rien<br><em>ne sort.</em>",
+   "Sans compte. Transcrit sur ce téléphone. Vérifie toi-même."
+  ],
+  [
+   "Pas le temps de parler ?",
+   "Écris-le<br><em>plutôt.</em>",
+   "Les entrées écrites comptent pareil."
+  ],
+  [
+   "Gratuit",
+   "Gratuit.<br><em>Sans pub.</em><br>Sans compte.",
+   "En six langues."
+  ]
+ ],
+ "languages": [
+  [
+   "EN",
+   "English"
+  ],
+  [
+   "DE",
+   "Deutsch"
+  ],
+  [
+   "ES",
+   "Español"
+  ],
+  [
+   "FR",
+   "Français"
+  ],
+  [
+   "IT",
+   "Italiano"
+  ],
+  [
+   "PT",
+   "Português"
+  ]
+ ],
+ "slugs": [
+  "say_it_tonight",
+  "it_writes_itself_down",
+  "seal_it_for_a_year",
+  "every_night_a_star",
+  "it_opens",
+  "answers_with_receipts",
+  "one_mood_a_day",
+  "nothing_leaves",
+  "type_it_instead",
+  "free_no_ads"
+ ]
+}

@@ -35,7 +35,8 @@ struct AddDiaryEntryIntent: AppIntent {
         let endOfDay = calendar.date(byAdding: .day, value: 1, to: startOfDay)!
 
         let request: NSFetchRequest<DiaryEntry> = DiaryEntry.fetchRequest()
-        request.predicate = NSPredicate(format: "date >= %@ AND date < %@", startOfDay as NSDate, endOfDay as NSDate)
+        // Never appended to a sealed time capsule: that is its own entry.
+        request.predicate = SealedFilter.readable(NSPredicate(format: "date >= %@ AND date < %@", startOfDay as NSDate, endOfDay as NSDate))
         request.fetchLimit = 1
 
         let existingEntry = try? context.fetch(request).first
@@ -103,7 +104,8 @@ struct GetTodayEntryIntent: AppIntent {
         let endOfDay = calendar.date(byAdding: .day, value: 1, to: startOfDay)!
 
         let request: NSFetchRequest<DiaryEntry> = DiaryEntry.fetchRequest()
-        request.predicate = NSPredicate(format: "date >= %@ AND date < %@", startOfDay as NSDate, endOfDay as NSDate)
+        // Siri never reads out a sealed time capsule.
+        request.predicate = SealedFilter.readable(NSPredicate(format: "date >= %@ AND date < %@", startOfDay as NSDate, endOfDay as NSDate))
         request.sortDescriptors = [NSSortDescriptor(keyPath: \DiaryEntry.updatedAt, ascending: false)]
         request.fetchLimit = 1
 

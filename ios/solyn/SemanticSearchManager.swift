@@ -68,6 +68,8 @@ final class SemanticSearchManager: ObservableObject {
         for entry in entries {
             guard let id = (entry.value(forKey: "id") as? UUID)?.uuidString,
                   !indexedIds.contains(id),
+                  // A sealed time capsule is indexed when it opens, not before.
+                  !SealedFilter.isSealed(opensOn: entry.value(forKey: SealedFilter.attribute) as? Date),
                   let text = entry.value(forKey: "text") as? String, !text.isEmpty
             else { continue }
             let date = (entry.value(forKey: "date") as? Date) ?? Date(timeIntervalSince1970: 0)

@@ -1,0 +1,92 @@
+{
+ "frames": [
+  [
+   "01 · Esta noche",
+   "Dilo<br>esta noche.<br><em>Ábrelo el<br>año que viene.</em>",
+   "Un diario de voz. Habla 42 segundos."
+  ],
+  [
+   "02 · 42 segundos",
+   "Habla.<br>Se escribe<br><em>solo.</em>",
+   "Transcrito en tu móvil, en seis idiomas."
+  ],
+  [
+   "03 · Cápsula del tiempo",
+   "Séllalo<br>durante<br><em>un año.</em>",
+   "Un mes, un año o el día que elijas."
+  ],
+  [
+   "04 · Un año",
+   "Cada noche<br>se vuelve<br><em>una estrella.</em>",
+   ""
+  ],
+  [
+   "05 · Una mañana",
+   "Se abre.<br><em>Lo escuchas.</em>",
+   "Tu propia voz, de hace un año."
+  ],
+  [
+   "Pregunta a tu Twin",
+   "Respuestas<br>con <em>pruebas.</em>",
+   "Solo responde con lo que dijiste, y muestra qué entradas."
+  ],
+  [
+   "Tu año",
+   "Un ánimo<br><em>al día.</em>",
+   "Cada día, del color del ánimo que elegiste."
+  ],
+  [
+   "Privado",
+   "Nada<br><em>sale.</em>",
+   "Sin cuenta. Transcrito en este móvil. Compruébalo tú."
+  ],
+  [
+   "¿No puedes hablar?",
+   "Escríbelo<br><em>en su lugar.</em>",
+   "Las entradas escritas cuentan igual."
+  ],
+  [
+   "Gratis",
+   "Gratis.<br><em>Sin anuncios.</em><br>Sin cuenta.",
+   "En seis idiomas."
+  ]
+ ],
+ "languages": [
+  [
+   "EN",
+   "English"
+  ],
+  [
+   "DE",
+   "Deutsch"
+  ],
+  [
+   "ES",
+   "Español"
+  ],
+  [
+   "FR",
+   "Français"
+  ],
+  [
+   "IT",
+   "Italiano"
+  ],
+  [
+   "PT",
+   "Português"
+  ]
+ ],
+ "slugs": [
+  "say_it_tonight",
+  "it_writes_itself_down",
+  "seal_it_for_a_year",
+  "every_night_a_star",
+  "it_opens",
+  "answers_with_receipts",
+  "one_mood_a_day",
+  "nothing_leaves",
+  "type_it_instead",
+  "free_no_ads"
+ ]
+}
