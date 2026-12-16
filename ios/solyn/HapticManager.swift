@@ -64,6 +64,11 @@ final class HapticManager {
         notification.notificationOccurred(.success)
     }
     
+    /// The wax seal stamped onto a time capsule: soft, like wax.
+    func sealStamped() {
+        impactSoft.impactOccurred(intensity: 0.9)
+    }
+
     /// Haptic when entry is deleted
     func entryDeleted() {
         notification.notificationOccurred(.warning)
@@ -142,6 +147,7 @@ final class HapticManager {
     func recordingStarted() {}
     func recordingStopped() {}
     func entrySaved() {}
+    func sealStamped() {}
     func entryDeleted() {}
     func entryStarred() {}
     func buttonTap() {}

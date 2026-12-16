@@ -48,7 +48,17 @@ struct EntryDetailView: View {
         _selectedMood = State(initialValue: Mood(rawValue: moodString) ?? .none)
     }
 
+    /// A sealed time capsule shows only its locked page, whichever way it
+    /// was reached: the words are not drawn until it opens (`SealedFilter`).
     var body: some View {
+        if entry.isSealed {
+            SealedEntryView(entry: entry)
+        } else {
+            detailBody
+        }
+    }
+
+    private var detailBody: some View {
         ZStack {
             WarmBackground()
 
@@ -243,7 +253,7 @@ struct EntryDetailView: View {
                     Text("ADD MOOD")
                         .font(.dv(size: 9.5, weight: .semibold, design: .monospaced))
                         .tracking(1.1)
-                        .foregroundColor(theme.accentColor)
+                        .foregroundColor(theme.linkColor)
                 } else if entry.isMoodSuggested {
                     // Read from the words, not chosen: says so, and is quieter.
                     Text("SOUNDS \(selectedMood.displayName.uppercased())?")
@@ -605,7 +615,7 @@ struct EntryDetailView: View {
             }) {
                 HStack {
                     Image(systemName: "brain.head.profile")
-                        .foregroundColor(theme.accentColor)
+                        .foregroundColor(theme.linkColor)
                     Text("AI Insights")
                         .font(.dv(.subheadline, weight: .medium))
                     Spacer()
@@ -658,7 +668,7 @@ struct EntryDetailView: View {
                     // Intent
                     HStack {
                         Image(systemName: "quote.bubble")
-                            .foregroundColor(theme.accentColor)
+                            .foregroundColor(theme.linkColor)
                         VStack(alignment: .leading, spacing: 2) {
                             Text("Intent")
                                 .font(.dv(.caption))

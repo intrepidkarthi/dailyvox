@@ -50,6 +50,9 @@ enum ThemeGroup: String, CaseIterable, Identifiable {
 enum ThemeID: String, CaseIterable, Identifiable {
     case standard = "default"
     case sticker
+    /// The brand look from 1.16 (2026-12-11): white by day, blue-black by
+    /// night, the icon's 4+2 grille as every mark. The default theme.
+    case grille
     case highContrast
     case mist
     case lotus
@@ -72,7 +75,8 @@ enum ThemeID: String, CaseIterable, Identifiable {
 
     var displayName: String {
         switch self {
-        case .standard: return String(localized: "theme.name.standard", defaultValue: "Default", comment: "Settings > Appearance: name of a colour theme (the original DailyVox look), under its card. Short; the card is about 11 characters wide and wraps to two lines.")
+        case .grille: return String(localized: "theme.name.grille", defaultValue: "Grille", comment: "Settings > Appearance: name of the DailyVox colour theme (white by day, blue-black by night; named after the slots of the microphone grille in the app icon), under its card. A brand name: keep it as Grille unless your language needs another word. Short; the card is about 11 characters wide.")
+        case .standard: return String(localized: "theme.name.classic", defaultValue: "Classic", comment: "Settings > Appearance: name of a colour theme (the original DailyVox look before 1.16: cream paper, green buttons), under its card. Short; the card is about 11 characters wide and wraps to two lines.")
         case .sticker: return String(localized: "theme.name.sticker", defaultValue: "Sticker", comment: "Settings > Appearance: name of a colour theme (bold, playful, with outlined cards like die-cut stickers), under its card. Short; the card is about 11 characters wide and wraps to two lines.")
         case .highContrast: return String(localized: "theme.name.highContrast", defaultValue: "High contrast", comment: "Settings > Appearance: name of a colour theme (black and white, for legibility), under its card. Short; the card is about 11 characters wide and wraps to two lines.")
         case .mist: return String(localized: "theme.name.mist", defaultValue: "Mist", comment: "Settings > Appearance: name of a colour theme (soft blue-grey, like morning mist), under its card. Short; the card is about 11 characters wide and wraps to two lines.")
@@ -96,20 +100,28 @@ enum ThemeID: String, CaseIterable, Identifiable {
 
     var group: ThemeGroup {
         switch self {
-        case .standard, .sticker, .highContrast: return .bold
+        case .grille, .standard, .sticker, .highContrast: return .bold
         case .mist, .lotus, .sandalwood, .hush, .paperNotebook: return .calm
         case .spring, .summer, .monsoon, .autumn, .winter: return .seasons
         case .christmas, .diwali, .holi, .pongal, .ramadan, .eid: return .festivals
         }
     }
 
-    /// The day set. High contrast is the one theme whose night set is a
-    /// separate design rather than its sky colours, see `palette(isNight:)`.
+    /// The day set. High contrast and Grille are the themes whose night set
+    /// is a separate design rather than their sky colours, see
+    /// `palette(isNight:)`.
     var palette: ThemePalette { ThemePalette.table[self] ?? .standard }
 
+    /// True when light and dark are two designed token sets.
+    var hasNightSet: Bool { self == .highContrast || self == .grille }
+
     func palette(isNight: Bool) -> ThemePalette {
-        if self == .highContrast && isNight { return .highContrastNight }
-        return palette
+        guard isNight else { return palette }
+        switch self {
+        case .highContrast: return .highContrastNight
+        case .grille: return .grilleNight
+        default: return palette
+        }
     }
 }
 
@@ -150,7 +162,7 @@ extension ThemeID {
     /// this and nothing else; the other cases above are approved designs kept
     /// for later releases and cannot be reached.
     static let released: [ThemeID] = [
-        .standard, .sticker, .highContrast,
+        .grille, .standard, .sticker, .highContrast,
         .mist, .paperNotebook,
         .winter,
         .christmas,
@@ -176,13 +188,25 @@ extension ThemeID {
         }
     }
 
+    /// What a new install, and anything unreadable, is drawn in.
+    static let fallback: ThemeID = .grille
+
     /// A stored theme, read back. Anything this release does not ship (a
     /// later release's theme after a downgrade, a hand-edited value, junk)
-    /// is Default. A seasonal theme out of season is kept: it is not taken
-    /// away from someone who chose it.
+    /// is the fallback, Grille. A seasonal theme out of season is kept: it is
+    /// not taken away from someone who chose it.
     static func fromStored(_ raw: String?) -> ThemeID {
-        guard let raw, let theme = ThemeID(rawValue: raw), theme.isReleased else { return .standard }
+        guard let raw, let theme = ThemeID(rawValue: raw), theme.isReleased else { return fallback }
         return theme
+    }
+
+    /// The one-time move to Grille (1.16). Someone on the old default, whether
+    /// they never opened the picker (nothing stored) or it was stored as
+    /// "default", moves to Grille; anyone who chose another theme keeps it.
+    /// Runs once: choosing the old look again afterwards is respected.
+    static func migratedToGrille(stored raw: String?, alreadyMigrated: Bool) -> ThemeID {
+        if !alreadyMigrated && (raw == nil || raw == ThemeID.standard.rawValue) { return .grille }
+        return fromStored(raw)
     }
 }
 
@@ -229,6 +253,27 @@ struct ThemePalette: Equatable {
     var tintGold: UInt32
     var tintTerra: UInt32
     var tintCoral: UInt32
+    // Grille roles (1.16). Optional so the older themes derive them.
+    /// Hairlines and card borders.
+    var lineHex: UInt32? = nil
+    /// A dimmed grille slot on paper.
+    var slotOffHex: UInt32? = nil
+    /// Hairlines on the sky.
+    var skyLineHex: UInt32? = nil
+    /// A dimmed grille slot on the sky (record dial, Twin).
+    var skySlotOffHex: UInt32? = nil
+    /// Recording's colour, when it is not the theme's coral.
+    var recordingHex: UInt32? = nil
+    /// Cards are flat, edged with `line`, no shadow.
+    var flatCards: Bool = false
+
+    /// Hairlines: the theme's own, or ink faded into paper.
+    var line: UInt32 { lineHex ?? ContrastMath.mix(ink, ivory, 0.16) }
+    var slotOff: UInt32 { slotOffHex ?? line }
+    var skySlotOff: UInt32 { skySlotOffHex ?? ContrastMath.mix(navyText, navy, 0.18) }
+    /// Hairlines on the sky.
+    var skyLine: UInt32 { skyLineHex ?? ContrastMath.mix(navyText, navy, 0.12) }
+    var recording: UInt32 { recordingHex ?? coral }
 
     /// The app as it shipped before themes. Every other theme starts from this
     /// and changes what it needs to.
@@ -249,6 +294,36 @@ struct ThemePalette: Equatable {
         return p
     }
 
+    /// Grille, DAY (brand spec GRILLE.md). White paper, blue-black ink; the
+    /// action colour is the ink, gold is kept for sealed, chosen and
+    /// recording. No green, no cream, no terracotta: the roles that carried
+    /// them take the greys.
+    static let grille = ThemePalette.theme {
+        $0.ivory = 0xFFFFFF; $0.ivory2 = 0xFFFFFF
+        $0.ink = 0x0A0E17; $0.inkSoft = 0x3F4756; $0.inkMute = 0x5E6676
+        $0.sage = 0x0A0E17; $0.sageDeep = 0x3F4756; $0.sagePositive = 0x0A0E17; $0.forest = 0xAEB6C6
+        $0.gold = 0xE2AE45; $0.goldDay = 0x8C6411; $0.goldNight = 0xE2AE45
+        $0.navy = 0x0A0E17; $0.navySurface = 0x131A28; $0.navyText = 0xECEFF5; $0.starBlue = 0xAEB6C6
+        $0.terracotta = 0x3F4756; $0.coral = 0xC8372D
+        $0.tintSage = 0xF1F3F6; $0.tintGold = 0xF1F3F6; $0.tintTerra = 0xF1F3F6; $0.tintCoral = 0xF1F3F6
+        $0.lineHex = 0xD8DDE5; $0.slotOffHex = 0xD8DDE5; $0.skySlotOffHex = 0x2A3449; $0.skyLineHex = 0x252E42
+        $0.recordingHex = 0xE2AE45; $0.flatCards = true
+    }
+
+    /// Grille, NIGHT. Blue-black paper, raised cards a step lighter, the
+    /// near-white ink as the action colour with dark text on it.
+    static let grilleNight = ThemePalette.theme {
+        $0.ivory = 0x0A0E17; $0.ivory2 = 0x131A28
+        $0.ink = 0xECEFF5; $0.inkSoft = 0xAEB6C6; $0.inkMute = 0x8A93A6
+        $0.sage = 0xECEFF5; $0.sageDeep = 0xAEB6C6; $0.sagePositive = 0xECEFF5; $0.forest = 0xECEFF5
+        $0.gold = 0xE2AE45; $0.goldDay = 0xE2AE45; $0.goldNight = 0xE2AE45
+        $0.navy = 0x0A0E17; $0.navySurface = 0x131A28; $0.navyText = 0xECEFF5; $0.starBlue = 0xAEB6C6
+        $0.terracotta = 0xAEB6C6; $0.coral = 0xF0766B
+        $0.tintSage = 0x192132; $0.tintGold = 0x192132; $0.tintTerra = 0x192132; $0.tintCoral = 0x192132
+        $0.lineHex = 0x252E42; $0.slotOffHex = 0x2A3449; $0.skySlotOffHex = 0x2A3449; $0.skyLineHex = 0x252E42
+        $0.recordingHex = 0xE2AE45; $0.flatCards = true
+    }
+
     static let highContrastNight = ThemePalette.theme {
         $0.ivory = 0x000000; $0.ivory2 = 0x000000
         $0.ink = 0xFFFFFF; $0.inkSoft = 0xFFFFFF; $0.inkMute = 0xEDEDED
@@ -265,6 +340,8 @@ struct ThemePalette: Equatable {
     /// streak colour, `navy`/`navySurface`/`navyText` its record and sky screens.
     static let table: [ThemeID: ThemePalette] = [
         .standard: .standard,
+
+        .grille: .grille,
 
         .sticker: theme {
             $0.ivory = 0xF4F5F1; $0.ivory2 = 0xFFFFFF
@@ -452,8 +529,9 @@ extension ThemePalette {
     /// while the words are being written down.
     func recordFill(_ state: RecordButtonState, isNight: Bool) -> UInt32 {
         switch state {
-        case .idle: return isNight ? gold : sage
-        case .recording: return coral
+        // Grille: the ink acts by night too; gold only once it records.
+        case .idle: return isNight && !flatCards ? gold : sage
+        case .recording: return recording
         case .processing: return gold
         }
     }
@@ -477,10 +555,13 @@ enum ThemeRuntime {
     static var palette: ThemePalette {
         let manager = ThemeManager.shared
         let id = manager.appliedThemeID
-        // Only High contrast has a separately designed night set, so only it
-        // pays for the sunset calculation behind `isNight`.
-        return id == .highContrast ? id.palette(isNight: manager.isNight) : id.palette
+        // Only the themes with a separately designed night set pay for the
+        // sunset calculation behind `isNight`.
+        return id.hasNightSet ? id.palette(isNight: manager.isNight) : id.palette
     }
+
+    /// The Grille marks and flat cards are in force.
+    static var isGrille: Bool { ThemeManager.shared.appliedThemeID == .grille }
 }
 
 // MARK: - Colour helpers
@@ -503,6 +584,15 @@ enum ContrastMath {
         return 0.2126 * channel((hex >> 16) & 0xFF)
             + 0.7152 * channel((hex >> 8) & 0xFF)
             + 0.0722 * channel(hex & 0xFF)
+    }
+
+    /// `a` laid over `b` at `amount` opacity, as one opaque colour.
+    static func mix(_ a: UInt32, _ b: UInt32, _ amount: Double) -> UInt32 {
+        func ch(_ v: UInt32, _ shift: UInt32) -> Double { Double((v >> shift) & 0xFF) }
+        func blend(_ shift: UInt32) -> UInt32 {
+            UInt32((ch(a, shift) * amount + ch(b, shift) * (1 - amount)).rounded())
+        }
+        return (blend(16) << 16) | (blend(8) << 8) | blend(0)
     }
 
     static func ratio(_ a: UInt32, _ b: UInt32) -> Double {

@@ -18,15 +18,25 @@ struct ResurfaceSnapshot: Equatable {
     var weekAgo: Resurfaced?
     var onThisDay: [Resurfaced] = []
     var recap: WeeklyRecap?
+    /// Time capsules that opened recently (1.16), newest first.
+    var capsules: [Resurfaced] = []
 
     static let empty = ResurfaceSnapshot()
 
     /// At most this many "on this day" cards, nearest first. Today is a
     /// screen for speaking; the past gets a corner of it, not the page.
     static let onThisDayLimit = 2
+    /// At most this many opened capsules at once.
+    static let capsuleLimit = 2
 
     static func make(from entries: [PastEntry], now: Date,
-                     calendar: Calendar = .current) -> ResurfaceSnapshot {
+                     calendar: Calendar = .current,
+                     readCapsules: Set<UUID> = []) -> ResurfaceSnapshot {
+        let capsules = Array(Resurfacing.openedCapsules(in: entries, now: now, read: readCapsules,
+                                                        calendar: calendar).prefix(capsuleLimit))
+        let capsuleIDs = Set(capsules.map(\.entryID))
+        // An opened capsule shows as itself, never again as "a week ago".
+        let entries = entries.filter { !capsuleIDs.contains($0.id) }
         let weekAgo = Resurfacing.weekAgo(in: entries, now: now, calendar: calendar)
         let onThisDay = Resurfacing.onThisDay(in: entries, now: now, calendar: calendar)
             .filter { $0.entryID != weekAgo?.entryID }
@@ -35,7 +45,8 @@ struct ResurfaceSnapshot: Equatable {
             Resurfacing.recap(of: entries, week: $0, calendar: calendar,
                               candidates: Resurfacing.engineCandidates)
         }
-        return ResurfaceSnapshot(weekAgo: weekAgo, onThisDay: Array(onThisDay), recap: recap)
+        return ResurfaceSnapshot(weekAgo: weekAgo, onThisDay: Array(onThisDay), recap: recap,
+                                 capsules: capsules)
     }
 }
 
@@ -74,6 +85,10 @@ extension Resurfaced {
         case .fromWeek:
             return String(localized: "From your week",
                           comment: "Label above the one verbatim line quoted in the weekly recap.")
+        case .capsule:
+            let recorded = LocaleFormat.date(date, template: LocaleFormat.monthDayYear)
+            return String(localized: "A message from you, recorded \(recorded)",
+                          comment: "Time capsule: notification title on the day a sealed entry opens. The placeholder is the date it was recorded, already written out for the locale. About 45 characters.")
         }
     }
 }
@@ -85,14 +100,37 @@ extension Resurfaced {
 struct PastLineCard: View {
     let item: Resurfaced
     @Environment(\.dvTheme) private var theme
+    /// An opened capsule's letter plays its opening the first time it is
+    /// seen, and is simply open after that. Decided once, when the card is
+    /// made, so marking it played does not stop the animation under way.
+    @State private var playsLetter: Bool
+
+    init(item: Resurfaced) {
+        self.item = item
+        let isCapsule: Bool
+        if case .capsule = item.kind { isCapsule = true } else { isCapsule = false }
+        _playsLetter = State(initialValue: isCapsule && !TimeCapsule.letterOpened.contains(item.entryID))
+    }
+
+    private var isCapsule: Bool {
+        if case .capsule = item.kind { return true }
+        return false
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: DS.Space.sm) {
-            HStack(spacing: 6) {
-                Image(systemName: icon)
-                    .font(.dv(.caption, weight: .semibold))
+            HStack(spacing: isCapsule ? 12 : 6) {
+                if isCapsule {
+                    // The letter: its seal melts, the flap lifts, the note rises.
+                    SealedLetterView(state: .opening, width: 48, animated: playsLetter)
+                        .onAppear { TimeCapsule.markLetterOpened(item.entryID) }
+                } else {
+                    Image(systemName: icon)
+                        .font(.dv(.caption, weight: .semibold))
+                }
                 Text(item.label)
                     .font(.dv(.caption, design: .rounded, weight: .bold))
+                    .fixedSize(horizontal: false, vertical: true)
                 Spacer(minLength: 0)
                 Image(systemName: "chevron.forward")
                     .font(.dv(.caption2, weight: .semibold))
@@ -128,6 +166,7 @@ struct PastLineCard: View {
         switch item.kind {
         case .daysAgo, .fromWeek: return "clock.arrow.circlepath"
         case .monthsAgo, .yearsAgo: return "calendar"
+        case .capsule: return "envelope.open"
         }
     }
 }

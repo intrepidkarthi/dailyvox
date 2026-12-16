@@ -1,0 +1,92 @@
+{
+ "frames": [
+  [
+   "01 · Heute Abend",
+   "Sag es<br>heute.<br><em>Öffne es<br>nächstes Jahr.</em>",
+   "Ein Sprachtagebuch. 42 Sekunden reden."
+  ],
+  [
+   "02 · 42 Sekunden",
+   "Sprich.<br>Es schreibt<br><em>sich selbst.</em>",
+   "Auf deinem Handy transkribiert, in sechs Sprachen."
+  ],
+  [
+   "03 · Zeitkapsel",
+   "Versiegle<br>es für<br><em>ein Jahr.</em>",
+   "Einen Monat, ein Jahr oder ein Tag deiner Wahl."
+  ],
+  [
+   "04 · Ein Jahr",
+   "Jede Nacht<br>wird<br><em>ein Stern.</em>",
+   ""
+  ],
+  [
+   "05 · Eines Morgens",
+   "Es öffnet sich.<br><em>Du hörst es.</em>",
+   "Deine eigene Stimme, von vor einem Jahr."
+  ],
+  [
+   "Frag deinen Twin",
+   "Antworten<br>mit <em>Belegen.</em>",
+   "Er antwortet nur aus dem, was du gesagt hast, und zeigt die Einträge."
+  ],
+  [
+   "Dein Jahr",
+   "Eine Stimmung<br><em>pro Tag.</em>",
+   "Jeder Tag in der Farbe deiner Stimmung."
+  ],
+  [
+   "Privat",
+   "Nichts<br><em>verlässt es.</em>",
+   "Kein Konto. Auf diesem Handy transkribiert. Prüf es selbst."
+  ],
+  [
+   "Kannst nicht reden?",
+   "Dann<br><em>tipp es.</em>",
+   "Getippte Einträge zählen genauso."
+  ],
+  [
+   "Kostenlos",
+   "Kostenlos.<br><em>Ohne Werbung.</em><br>Ohne Konto.",
+   "In sechs Sprachen."
+  ]
+ ],
+ "languages": [
+  [
+   "EN",
+   "English"
+  ],
+  [
+   "DE",
+   "Deutsch"
+  ],
+  [
+   "ES",
+   "Español"
+  ],
+  [
+   "FR",
+   "Français"
+  ],
+  [
+   "IT",
+   "Italiano"
+  ],
+  [
+   "PT",
+   "Português"
+  ]
+ ],
+ "slugs": [
+  "say_it_tonight",
+  "it_writes_itself_down",
+  "seal_it_for_a_year",
+  "every_night_a_star",
+  "it_opens",
+  "answers_with_receipts",
+  "one_mood_a_day",
+  "nothing_leaves",
+  "type_it_instead",
+  "free_no_ads"
+ ]
+}

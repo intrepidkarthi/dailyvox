@@ -281,16 +281,7 @@ struct TwinProfileCardContent: View {
         .padding(20)
         .background(
             RoundedRectangle(cornerRadius: 20, style: .continuous)
-                .fill(
-                    LinearGradient(
-                        colors: [
-                            DS.Palette.navy,
-                            DS.Palette.navy
-                        ],
-                        startPoint: .topLeading,
-                        endPoint: .bottomTrailing
-                    )
-                )
+                .fill(DS.Palette.navy)
                 .overlay(
                     RoundedRectangle(cornerRadius: 20, style: .continuous)
                         .stroke(DS.Palette.gold.opacity(0.2), lineWidth: 1)
@@ -324,13 +315,7 @@ struct TwinProfileCardContent: View {
                     RoundedRectangle(cornerRadius: 3)
                         .fill(Color.white.opacity(0.08))
                     RoundedRectangle(cornerRadius: 3)
-                        .fill(
-                            LinearGradient(
-                                colors: [DS.Palette.gold, DS.Palette.terracotta],
-                                startPoint: .leading,
-                                endPoint: .trailing
-                            )
-                        )
+                        .fill(DS.Palette.gold)
                         .frame(width: geo.size.width * max(0.05, min(1, trait.value)))
                 }
             }
@@ -436,16 +421,7 @@ private struct TwinProfileCardExport: View {
         .padding(28)
         .background(
             RoundedRectangle(cornerRadius: 24, style: .continuous)
-                .fill(
-                    LinearGradient(
-                        colors: [
-                            DS.Palette.navy,
-                            DS.Palette.navy
-                        ],
-                        startPoint: .topLeading,
-                        endPoint: .bottomTrailing
-                    )
-                )
+                .fill(DS.Palette.navy)
                 .overlay(
                     RoundedRectangle(cornerRadius: 24, style: .continuous)
                         .stroke(DS.Palette.gold.opacity(0.2), lineWidth: 1)
@@ -479,7 +455,7 @@ private struct TwinProfileCardExport: View {
                     RoundedRectangle(cornerRadius: 3)
                         .fill(Color.white.opacity(0.08))
                     RoundedRectangle(cornerRadius: 3)
-                        .fill(LinearGradient(colors: [DS.Palette.gold, DS.Palette.terracotta], startPoint: .leading, endPoint: .trailing))
+                        .fill(DS.Palette.gold)
                         .frame(width: geo.size.width * max(0.05, min(1, trait.value)))
                 }
             }
