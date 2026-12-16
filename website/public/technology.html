@@ -951,7 +951,7 @@
     "operatingSystem": "iOS 17.0 or later, Android 13 or later",
     "url": "https://getdailyvox.com",
     "downloadUrl": ["https://apps.apple.com/app/id6760454642", "https://play.google.com/store/apps/details?id=com.dailyvox.app"],
-    "softwareVersion": "1.15.0",
+    "softwareVersion": "1.16.0",
     "datePublished": "2026-03-23",
     "dateModified": "2026-10-02",
     "image": "https://getdailyvox.com/app-icon.png",
@@ -981,6 +981,9 @@
       "On-device mood detection (9 categories)",
       "AES-256-GCM encrypted backups",
       "Face ID / Touch ID lock",
+      "Time capsules: seal an entry until a chosen date (hidden, not encrypted)",
+      "One-tap mood check-in and a Your year mood calendar",
+      "Privacy check: facts read from the phone in Settings",
       "iCloud sync (optional, via CloudKit)",
       "Export to PDF, JSON, Markdown, CSV",
       "100% offline — no internet required",
@@ -1285,7 +1288,7 @@
           <span class="sec-tag">port.mapping[]</span>
         </div>
 
-        <p>DailyVox is live on iPhone, and on Android through <a href="https://play.google.com/store/apps/details?id=com.dailyvox.app">Google Play</a> — version 1.4, for Android 13 or newer. The Android app is native, not a wrapper around the iOS one. It is Kotlin and Jetpack Compose, built against the same Twin engine contracts, because the promise that has to survive the port is the one people actually chose the app for: <strong>nothing leaves the phone.</strong></p>
+        <p>DailyVox is live on iPhone, and on Android through <a href="https://play.google.com/store/apps/details?id=com.dailyvox.app">Google Play</a> — version 1.5, for Android 13 or newer. The Android app is native, not a wrapper around the iOS one. It is Kotlin and Jetpack Compose, built against the same Twin engine contracts, because the promise that has to survive the port is the one people actually chose the app for: <strong>nothing leaves the phone.</strong></p>
 
         <p>That promise turned out to be the hard part, and not for the reason you would guess. Apple hands you a whole on-device AI stack for free. Android does not — there is no system sentiment API, no system name recogniser, and the strong open NER models inherit training corpora that restrict commercial use. So every gap had to be closed with something measurable rather than something convenient.</p>
 
@@ -1351,7 +1354,7 @@
 
         <p>Android's on-device recogniser needs an offline speech pack, and DailyVox itself <em>cannot download</em> one — it holds no internet permission of any kind, which is the entire point. On a phone without the pack, the app offers to have the phone's own speech service download it. It does not quietly transcribe over a network instead. You can check the permission yourself in Android Settings › Apps › DailyVox › Permissions, and Android's automatic backup is disabled, so the journal is not copied to Google Drive.</p>
 
-        <p>There is also no free-form conversational Twin on Android. A model small enough to ship to every phone in the target audience would guess, and a Twin that guesses about your own life is worse than one that stays quiet. Ask answers from your own entries, names the entries it used, and says when it does not know — which works on every supported device rather than only the newest ones. Android 1.4 also has no health data and no photo attachments.</p>
+        <p>There is also no free-form conversational Twin on Android. A model small enough to ship to every phone in the target audience would guess, and a Twin that guesses about your own life is worse than one that stays quiet. Ask answers from your own entries, names the entries it used, and says when it does not know — which works on every supported device rather than only the newest ones. Android 1.5 also has no health data and no photo attachments.</p>
       </section>
 
       <!-- §04 Twin Engine -->
@@ -1674,6 +1677,15 @@
             </div>
           </div>
           <div class="rd-item">
+            <div class="rd-dot rd-done">✓</div>
+            <div class="rd-body">
+              <div class="rd-tag rd-done-txt">Shipped · iOS 1.16 · Android 1.5</div>
+              <h3>Time capsules, Your year and Privacy check</h3>
+              <p>Seal it puts an entry away for 1 month, 6 months, 1 year or a picked date. Until then it is a sealed letter in the Journal, and search, Ask, the Twin, mood trends, the weekly recap, widgets and Your year all skip it through one filter. It is hidden, not encrypted, and Open early asks for a confirmation. A one-tap mood check-in, with no recording, fills Your year: one square per day, coloured only by moods you chose, never a suggested one. Settings › Privacy check shows facts read from the phone when the page opens: on-device speech, where entries live, sync or cloud backup, and the permissions the app holds. On Android, Speak leads with the typing box when voice can't work. On iPhone, the iCloud footers now say what is true: encrypted by Apple, end-to-end only with Advanced Data Protection.</p>
+              <div class="rd-tags"><span>Time Capsules</span><span>Mood Check-in</span><span>Your Year</span><span>Privacy Check</span><span>iOS + Android</span></div>
+            </div>
+          </div>
+          <div class="rd-item">
             <div class="rd-dot rd-next">○</div>
             <div class="rd-body">
               <div class="rd-tag rd-next-txt">v2.0 · Apple Intelligence Native (iOS 27)</div>
@@ -1846,7 +1858,7 @@
       </nav>
     </div>
     <div class="dv-f-base">
-      <span>&copy; 2026 DailyVox &middot; iOS 1.15 &middot; Android 1.4 &middot; built on-device, by hand</span>
+      <span>&copy; 2026 DailyVox &middot; iOS 1.16 &middot; Android 1.5 &middot; built on-device, by hand</span>
       <span><a href="https://github.com/intrepidkarthi/dailyvox">MIT licensed</a> &middot; <a href="/privacy">Data Not Collected</a></span>
     </div>
   </div>
