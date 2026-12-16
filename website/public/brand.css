@@ -1,0 +1,99 @@
+/* DailyVox brand: Grille, day and night (chosen 2026-12-11)
+   ---------------------------------------------------------------------------
+   One stylesheet, linked from every page before the page's own CSS. It holds
+   the two token sets, the three typefaces and the shared footer. Pages read
+   only the --g-* roles (their old local names are aliases of these), so the
+   whole site follows the visitor's light or dark setting.
+
+   The icon's mic grille (four slots, a gap, two slots: the hidden 42) is every
+   mark. Gold means one thing in both modes: sealed, chosen or recording.
+   No gradients, no green outside the app icon, no cream grounds.
+   Fonts: Funnel Display (headings), Funnel Sans (UI and body), Reddit Mono
+   (dates, times and durations only). All SIL Open Font License, Google Fonts. */
+
+:root{
+  /* day */
+  --g-bg:#FFFFFF; --g-raise:#FFFFFF; --g-sunk:#F1F3F6;
+  --g-tx:#0A0E17; --g-tx2:#3F4756; --g-tx3:#5E6676;
+  --g-line:#D8DDE5; --g-slot:#0A0E17; --g-slot-off:#D8DDE5;
+  --g-btn:#0A0E17; --g-btn-tx:#FFFFFF; --g-btn-hover:#3F4756;
+  --g-gold:#E2AE45; --g-gold-tx:#8C6411;
+  --g-dot:#8E96A3; --g-scrim:rgba(10,14,23,.42);
+  /* an inverted band (the night ground shown inside a day page) */
+  --g-inv:#0A0E17; --g-inv-tx:#FFFFFF; --g-inv-tx2:#AEB6C6; --g-inv-line:#252E42;
+
+  --g-display:"Funnel Display", ui-sans-serif, system-ui, sans-serif;
+  --g-sans:"Funnel Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --g-mono:"Reddit Mono", ui-monospace, Menlo, monospace;
+  --g-r-card:12px; --g-r-btn:10px;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --g-bg:#0A0E17; --g-raise:#131A28; --g-sunk:#192132;
+    --g-tx:#ECEFF5; --g-tx2:#AEB6C6; --g-tx3:#8A93A6;
+    --g-line:#252E42; --g-slot:#ECEFF5; --g-slot-off:#2A3449;
+    --g-btn:#E2AE45; --g-btn-tx:#16110A; --g-btn-hover:#ECEFF5;
+    --g-gold:#E2AE45; --g-gold-tx:#E2AE45;
+    --g-dot:#7E8798; --g-scrim:rgba(0,0,0,.5);
+    --g-inv:#192132; --g-inv-tx:#ECEFF5; --g-inv-tx2:#AEB6C6; --g-inv-line:#2A3449;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --g-bg:#0A0E17; --g-raise:#131A28; --g-sunk:#192132;
+  --g-tx:#ECEFF5; --g-tx2:#AEB6C6; --g-tx3:#8A93A6;
+  --g-line:#252E42; --g-slot:#ECEFF5; --g-slot-off:#2A3449;
+  --g-btn:#E2AE45; --g-btn-tx:#16110A; --g-btn-hover:#ECEFF5;
+  --g-gold:#E2AE45; --g-gold-tx:#E2AE45;
+  --g-dot:#7E8798; --g-scrim:rgba(0,0,0,.5);
+  --g-inv:#192132; --g-inv-tx:#ECEFF5; --g-inv-tx2:#AEB6C6; --g-inv-line:#2A3449;
+  color-scheme:dark;
+}
+
+html{background:var(--g-bg)}
+body{background:var(--g-bg);color:var(--g-tx);font-family:var(--g-sans);-webkit-font-smoothing:antialiased}
+::selection{background:var(--g-tx);color:var(--g-bg)}
+:focus-visible{outline:2px solid var(--g-gold-tx);outline-offset:2px}
+h1,h2,h3{font-family:var(--g-display)}
+time,.g-mono{font-family:var(--g-mono);font-variant-numeric:tabular-nums}
+
+/* grille marks: slots take the slot colour, the sealing bolt takes gold */
+.g-gr{display:block}
+.g-gr rect{fill:var(--g-slot)}
+.g-gr.off rect{fill:var(--g-slot-off)}
+.g-gr rect.o{fill:var(--g-slot-off)}
+.g-gr rect.bolt{fill:var(--g-gold)}
+
+/* a night band inside any page, in either mode (the comp's capsule band) */
+.g-night{
+  --g-bg:#0A0E17; --g-raise:#131A28; --g-sunk:#192132;
+  --g-tx:#ECEFF5; --g-tx2:#AEB6C6; --g-tx3:#8A93A6;
+  --g-line:#252E42; --g-slot:#ECEFF5; --g-slot-off:#2A3449;
+  --g-btn:#E2AE45; --g-btn-tx:#16110A; --g-btn-hover:#ECEFF5;
+  --g-gold:#E2AE45; --g-gold-tx:#E2AE45; --g-dot:#7E8798;
+  --g-inv:#192132; --g-inv-tx:#ECEFF5; --g-inv-tx2:#AEB6C6; --g-inv-line:#2A3449;
+  background:var(--g-bg); color:var(--g-tx);
+}
+
+/* ── Shared site footer (dv-f-) ──────────────────────────────────────────── */
+.dv-footer{background:var(--g-bg);border-top:1px solid var(--g-line);margin-top:0;
+  padding:clamp(38px,6vh,62px) 0 clamp(22px,3vh,32px);font-family:var(--g-sans);color:var(--g-tx)}
+.dv-f-wrap{width:min(1180px,calc(100% - 2*clamp(16px,4vw,48px)));margin-inline:auto}
+.dv-f-grid{display:grid;grid-template-columns:1.5fr repeat(4,1fr);gap:clamp(20px,3vw,40px)}
+.dv-f-brand p{margin:12px 0 0;font-size:14px;line-height:1.55;max-width:30ch;color:var(--g-tx3)}
+.dv-f-mark{display:inline-flex;align-items:center;gap:9px;text-decoration:none;
+  font:600 19px/1 var(--g-display);letter-spacing:-.02em;color:var(--g-tx)}
+.dv-f-mark img{border-radius:7px;display:block}
+.dv-f-col{display:flex;flex-direction:column;gap:9px}
+.dv-f-col h4{margin:0 0 4px;font:600 14px/1.2 var(--g-display);letter-spacing:-.01em;text-transform:none;color:var(--g-tx)}
+.dv-f-col a{font-size:14px;line-height:1.45;text-decoration:none;color:var(--g-tx2)}
+.dv-f-col a:hover{color:var(--g-tx);text-decoration:underline;text-underline-offset:3px}
+.dv-f-base{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  margin-top:clamp(26px,4vh,44px);padding-top:18px;border-top:1px solid var(--g-line);
+  font:400 12.5px/1.5 var(--g-mono);color:var(--g-tx3)}
+.dv-f-base a{color:inherit}
+.dv-f-agent{margin:16px 0 0;font-size:12px;line-height:1.5;max-width:92ch;color:var(--g-tx3)}
+.dv-f-agent a{color:var(--g-tx)}
+@media (max-width:900px){.dv-f-grid{grid-template-columns:1fr 1fr;gap:26px}.dv-f-brand{grid-column:1 / -1}}
+@media (max-width:520px){.dv-f-grid{grid-template-columns:1fr}}

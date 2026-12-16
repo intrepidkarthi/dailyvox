@@ -81,7 +81,7 @@ C["de"] = dict(
     og_title="DailyVox: Sprich, und dein Handy schreibt mit",
     og_desc="Ein privates Sprachtagebuch, jetzt auf Deutsch. Jeder Abend, an dem du sprichst, wird ein Stern an deinem Himmel.",
     skip="Zum Inhalt springen", lang_label="Sprache", nav_support="Hilfe", nav_download="Laden",
-    eyebrow="Neu auf Deutsch · iOS 1.14 · Android 1.3",
+    eyebrow="Neu auf Deutsch · iOS 1.15 · Android 1.4",
     h1='Sprich. Dein Handy <span class="accent">schreibt mit.</span>',
     deck="DailyVox ist ein privates Sprachtagebuch für iPhone und Android. Du sprichst, dein Handy schreibt mit, und jeder Abend, an dem du sprichst, wird ein Stern an deinem Himmel. Alles bleibt auf deinem Handy.",
     btn_ios="Im App Store laden →", btn_play="Bei Google Play laden →",
@@ -198,7 +198,7 @@ C["es"] = dict(
     og_title="DailyVox: habla y tu móvil lo escribe",
     og_desc="Un diario de voz privado, ahora en español. Cada noche que hablas se convierte en una estrella de tu cielo.",
     skip="Ir al contenido", lang_label="Idioma", nav_support="Ayuda", nav_download="Descargar",
-    eyebrow="Ahora en español · iOS 1.14 · Android 1.3",
+    eyebrow="Ahora en español · iOS 1.15 · Android 1.4",
     h1='Habla. Tu móvil <span class="accent">lo escribe.</span>',
     deck="DailyVox es un diario de voz privado para iPhone y Android. Tú hablas, tu móvil lo escribe, y cada noche que hablas se convierte en una estrella de tu cielo. Todo se queda en tu móvil.",
     btn_ios="Descargar en el App Store →", btn_play="Disponible en Google Play →",
@@ -314,7 +314,7 @@ C["fr"] = dict(
     og_title="DailyVox : parle, ton téléphone écrit",
     og_desc="Un journal intime vocal et privé, désormais en français. Chaque soir où tu parles devient une étoile dans ton ciel.",
     skip="Aller au contenu", lang_label="Langue", nav_support="Aide", nav_download="Télécharger",
-    eyebrow="Désormais en français · iOS 1.14 · Android 1.3",
+    eyebrow="Désormais en français · iOS 1.15 · Android 1.4",
     h1='Parle. Ton téléphone <span class="accent">écrit.</span>',
     deck="DailyVox est un journal intime vocal et privé pour iPhone et Android. Tu parles, ton téléphone écrit, et chaque soir où tu parles devient une étoile dans ton ciel. Tout reste sur ton téléphone.",
     btn_ios="Télécharger dans l'App Store →", btn_play="Disponible sur Google Play →",
@@ -430,7 +430,7 @@ C["it"] = dict(
     og_title="DailyVox: parla e il tuo telefono scrive",
     og_desc="Un diario vocale privato, ora in italiano. Ogni sera in cui parli diventa una stella nel tuo cielo.",
     skip="Vai al contenuto", lang_label="Lingua", nav_support="Assistenza", nav_download="Scarica",
-    eyebrow="Ora in italiano · iOS 1.14 · Android 1.3",
+    eyebrow="Ora in italiano · iOS 1.15 · Android 1.4",
     h1='Parla. Il tuo telefono <span class="accent">scrive.</span>',
     deck="DailyVox è un diario vocale privato per iPhone e Android. Tu parli, il tuo telefono scrive, e ogni sera in cui parli diventa una stella nel tuo cielo. Tutto resta sul tuo telefono.",
     btn_ios="Scarica dall'App Store →", btn_play="Disponibile su Google Play →",
@@ -546,7 +546,7 @@ C["pt-br"] = dict(
     og_title="DailyVox: fale e o seu celular escreve",
     og_desc="Um diário por voz privado, agora em português. Cada noite em que você fala vira uma estrela no seu céu.",
     skip="Pular para o conteúdo", lang_label="Idioma", nav_support="Ajuda", nav_download="Baixar",
-    eyebrow="Agora em português · iOS 1.14 · Android 1.3",
+    eyebrow="Agora em português · iOS 1.15 · Android 1.4",
     h1='Fale. O seu celular <span class="accent">escreve.</span>',
     deck="O DailyVox é um diário por voz privado para iPhone e Android. Você fala, o seu celular escreve, e cada noite em que você fala vira uma estrela no seu céu. Tudo fica no seu celular.",
     btn_ios="Baixar na App Store →", btn_play="Disponível no Google Play →",
@@ -669,10 +669,12 @@ GTAG = """<!-- Google tag (gtag.js) -->
   gtag('config', 'G-R544S4KDBQ');
 </script>"""
 
-FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">\n'
-         '  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
-         '  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800'
-         '&family=Inter:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">')
+# Grille brand: Funnel Display / Funnel Sans / Reddit Mono, tokens in /brand.css
+FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">'
+         '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
+         '<link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@500;600;700'
+         '&amp;family=Funnel+Sans:ital,wght@0,400;0,500;0,600;1,400&amp;family=Reddit+Mono:wght@400;500&amp;display=swap" rel="stylesheet">\n'
+         '  <link rel="stylesheet" href="/brand.css?v=1">')
 
 # A flat constellation: one dot per night, a few joined. No gradients, no glow.
 SKY_STARS = [(160, 160, 7), (112, 98, 4), (214, 92, 4.5), (244, 176, 3.5), (205, 238, 4), (118, 222, 3.5),
@@ -687,11 +689,11 @@ def sky_svg():
         f'<line x1="{SKY_STARS[a][0]}" y1="{SKY_STARS[a][1]}" x2="{SKY_STARS[b][0]}" y2="{SKY_STARS[b][1]}"/>'
         for a, b in SKY_LINES)
     dots = "".join(
-        (f'<circle cx="{x}" cy="{y}" r="{r}" fill="#EDCB86"/>' if i < 6 else
-         f'<circle cx="{x}" cy="{y}" r="{r}" fill="#F1EDE2" opacity=".7"/>')
+        (f'<circle cx="{x}" cy="{y}" r="{r}" fill="#ECEFF5"/>' if i < 6 else
+         f'<circle cx="{x}" cy="{y}" r="{r}" fill="#ECEFF5" opacity=".5"/>')
         for i, (x, y, r) in enumerate(SKY_STARS))
     return (f'<svg viewBox="0 0 320 320" width="320" height="320" aria-hidden="true" focusable="false">'
-            f'<g stroke="#EDCB86" stroke-opacity=".45" stroke-width="1.2">{lines}</g>{dots}</svg>')
+            f'<g stroke="#8A93A6" stroke-opacity=".6" stroke-width="1.2">{lines}</g>{dots}</svg>')
 
 
 def plain(s):
@@ -719,7 +721,7 @@ def head(lang, page, title, desc, og_title, og_desc, ld):
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{e(title)}</title>
   <meta name="description" content="{e(desc)}">
-  <meta name="theme-color" content="#FAF8F5">
+  <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0A0E17" media="(prefers-color-scheme: dark)">
   <meta name="robots" content="index,follow">
   <link rel="canonical" href="{url(lang, page)}">
 {alts}
@@ -730,14 +732,14 @@ def head(lang, page, title, desc, og_title, og_desc, ld):
 {og_alt}
   <meta property="og:title" content="{e(og_title)}">
   <meta property="og:description" content="{e(og_desc)}">
-  <meta property="og:image" content="{SITE}/og-image.png?v=1111">
+  <meta property="og:image" content="{SITE}/og-image.png?v=1211">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="DailyVox">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{e(og_title)}">
   <meta name="twitter:description" content="{e(og_desc)}">
-  <meta name="twitter:image" content="{SITE}/og-image.png?v=1111">
+  <meta name="twitter:image" content="{SITE}/og-image.png?v=1211">
   <link rel="icon" type="image/x-icon" href="/favicon.ico">
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">

@@ -4,8 +4,8 @@
   "description": "A personal AI voice journal with an on-device Digital Twin.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#5B7C6B",
-  "theme_color": "#5B7C6B",
+  "background_color": "#FFFFFF",
+  "theme_color": "#FFFFFF",
   "icons": [
     {
       "src": "/app-icon.png",
