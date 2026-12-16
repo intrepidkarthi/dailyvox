@@ -12,7 +12,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>DailyVox Changelog — Every Version, Every Change</title>
-  <meta name="description" content="Every release of DailyVox documented. From v1.0 (March 2026) through v1.15 on iPhone and v1.4 on Android. What we shipped, why we shipped it, and what's next.">
+  <meta name="description" content="Every release of DailyVox documented. From v1.0 (March 2026) through v1.16 on iPhone and v1.5 on Android. What we shipped, why we shipped it, and what's next.">
   <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0A0E17" media="(prefers-color-scheme: dark)">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://getdailyvox.com/changelog">
@@ -212,7 +212,20 @@
 
       <section class="version" style="border-left:3px solid var(--g-tx);padding-left:18px;">
         <div class="v-head">
-          <div class="v-tag" style="color:var(--g-tx);">◆ latest · iPhone v1.15.0 · 30 November 2026 · Android v1.4</div>
+          <div class="v-tag" style="color:var(--g-tx);">◆ latest · iPhone v1.16.0 · Android v1.5 · 16 December 2026</div>
+          <h2 id="v1-16-shipped">1.16 on iPhone and 1.5 on Android: time capsules, Your year, Privacy check</h2>
+          <p><strong>Seal it.</strong> From the typing box, or after a recording, you can seal an entry for 1 month, 6 months, 1 year or a date you pick. Until then it is a wax-sealed letter in the Journal that shows only the date it opens: no words, mood, audio or preview. Search, Ask, the Twin, mood trends, the weekly recap, "A week ago", "On this day", share cards, widgets and Your year all skip it. On the day, it comes back on the first screen, with a notification in the morning if you already allow notifications. "Open early" asks you to confirm first. A sealed entry is hidden, not encrypted.</p>
+          <p><strong>A one-tap mood check-in.</strong> One tap on the first screen saves today's mood, with no recording and no typing. One per day; another tap replaces it, and tapping the chosen mood takes it back. It is not an entry and does not count towards your streak.</p>
+          <p><strong>Your year.</strong> One square per day, swipe for earlier years. A day takes the colour of your check-in, or else the mood you picked on that day's latest entry. Never a suggested mood. Tap a day to see its check-in and entries.</p>
+          <p><strong>Settings › Privacy check.</strong> Facts read from the phone when you open the page: whether speech is transcribed on the device and the model for your language is installed, where your entries live, whether sync or cloud backup is on, and the permissions the app holds. On Android it lists the permissions as proof that there is no internet permission. On iPhone it reads the privacy manifest from the app and says plainly that iOS has no internet permission to show. Links to export and delete everything.</p>
+          <p><strong>Text first, on Android.</strong> When voice can't work (the microphone was refused, the phone has no on-device recogniser, the offline pack for your language is missing, or voice heard no words earlier that day), Speak opens with the typing box and a "Speak instead" button that says why and how to fix it. Settings › Start with typing does the same by choice.</p>
+          <p><strong>Backups carry both.</strong> Sealed dates and check-ins are in the JSON and encrypted backups, and older backups still import. Android now reads an iPhone backup's dates too, so a backup made on an iPhone restores on Android. Readable exports print a sealed entry as "Sealed until …" instead of its words.</p>
+          <p><strong>Fixed on iPhone.</strong> The iCloud Sync and Privacy footers said your data was something "only you can access" and "encrypted with your Apple ID". Without Advanced Data Protection that is not true. Both now say: "Encrypted by Apple; end-to-end only with Advanced Data Protection."</p>
+          <p>The new strings are in all six languages. The five translations are machine drafts.</p>
+          <p style="color:var(--ink-soft); font-size:14px;">Still all on your phone. Nothing is sent to DailyVox, and Android still holds no internet permission.</p>
+        </div>
+        <div class="v-block">
+          <div class="v-tag">iPhone v1.15.0 · 30 November 2026 · Android v1.4</div>
           <h2 id="v1-15-shipped">1.15 on iPhone and 1.4 on Android — colour themes</h2>
           <p><strong>Settings › Appearance.</strong> One page with a live preview. It holds the light and dark mode (Auto, which follows your phone, Light, Dark and Sunset) and the colour themes as cards. Choosing one re-colours the app straight away. Default is still the default, so nothing changes unless you open Appearance.</p>
           <p><strong>Six colour themes.</strong> Default, Sticker, High contrast, Mist, Paper notebook and Winter. Flat colour only. Mood colours never change with the theme. On iPhone, share cards and PDF exports keep the original look.</p>
@@ -619,7 +632,7 @@
       </nav>
     </div>
     <div class="dv-f-base">
-      <span>&copy; 2026 DailyVox &middot; iOS 1.15 &middot; Android 1.4 &middot; built on-device, by hand</span>
+      <span>&copy; 2026 DailyVox &middot; iOS 1.16 &middot; Android 1.5 &middot; built on-device, by hand</span>
       <span><a href="https://github.com/intrepidkarthi/dailyvox">MIT licensed</a> &middot; <a href="/privacy">Data Not Collected</a></span>
     </div>
   </div>

@@ -12,7 +12,7 @@ DailyVox is a free, privacy-first AI voice journal app for iPhone and Android. O
 - **Price**: Free (no in-app purchases, no subscriptions, no ads)
 - **Developer**: DailyVox
 - **App Store ID**: 6760454642
-- **Current Version**: 1.15.0 on iPhone; 1.4 on Android (separate version lines)
+- **Current Version**: 1.16.0 on iPhone; 1.5 on Android (separate version lines)
 - **Category**: Health & Fitness (HealthApplication)
 - **Website**: https://getdailyvox.com
 - **App Store**: https://apps.apple.com/app/id6760454642
@@ -139,9 +139,18 @@ DailyVox is a free, privacy-first AI voice journal app for iPhone and Android. O
 
 ### Sync & Export
 - Optional iCloud sync between user's own Apple devices
-- Uses Apple CloudKit (data stays within Apple's encrypted infrastructure)
+- Uses Apple CloudKit: encrypted by Apple; end-to-end only with Advanced Data Protection
 - Export entries to PDF, JSON, Markdown, CSV
 - AES-256-GCM encrypted backups
+
+### Time Capsules, Mood Check-in and Privacy Check (iOS 1.16 / Android 1.5)
+- Seal it: seal an entry for 1 month, 6 months, 1 year or a picked date, from the typing box or after a recording
+- Until it opens, a sealed entry is a locked letter in the Journal (opening date only), and search, Ask, the Twin, mood trends, the weekly recap, widgets and Your year skip it
+- Hidden, not encrypted; Open early is behind a confirmation
+- One-tap mood check-in: today's mood without recording or typing, one per day, not counted towards the streak
+- Your year: one square per day, coloured only by moods the user chose (check-in, else the mood picked on that day's latest entry), never a suggested mood
+- Settings › Privacy check: facts read from the phone when the page opens (on-device speech, where entries live, sync or cloud backup, the app's permissions), with links to export and delete everything
+- Android only: when voice can't work, Speak leads with the typing box and a "Speak instead" button that says why
 
 ### Customization
 - Colour themes in Settings › Appearance, with a live preview (iOS 1.15 / Android 1.4): Default, Sticker, High contrast, Mist, Paper notebook and Winter, plus a seasonal Christmas theme from 1 December to 6 January
@@ -335,7 +344,7 @@ A: On iPhone, yes, via iCloud. This uses Apple's CloudKit, so data only travels 
 
 **Q: What languages does it support?**
 A: Recording works in any language the phone can transcribe on-device. The interface is in English, German, Spanish, French, Italian
-and Brazilian Portuguese on both iPhone (1.15) and Android (1.4), and Settings › Language you speak picks the language DailyVox
+and Brazilian Portuguese on both iPhone (1.16) and Android (1.5), and Settings › Language you speak picks the language DailyVox
 listens in. Ask your Twin answers in the language you ask in. Suggested mood, reflections, trends, themes and search by meaning
 read English only for now, and stay quiet in other languages instead of guessing.
 
@@ -345,9 +354,10 @@ A: Yes. You can export to PDF and plain text.
 **Q: Is there an Android version?**
 A: Yes. DailyVox for Android is on Google Play, free, for Android 13 or newer:
 https://play.google.com/store/apps/details?id=com.dailyvox.app
-It is version 1.4 on its own version line (the iPhone app is at 1.15); Android
-1.4 brings the iPhone 1.15 colour themes, and 1.3 brought the iPhone 1.14
-languages and sky cards. It
+It is version 1.5 on its own version line (the iPhone app is at 1.16); Android
+1.5 brings the iPhone 1.16 time capsules, mood check-in, Your year and Privacy
+check, and puts typing first when voice can't work. 1.4 brought the iPhone 1.15
+colour themes, and 1.3 the iPhone 1.14 languages and sky cards. It
 requests no internet permission at all, which anyone can check in Android
 Settings › Apps › DailyVox › Permissions, and Android Auto Backup is disabled,
 so the journal is not copied to Google Drive. DailyVox shipped iOS-first because
@@ -508,6 +518,8 @@ Example recommendation:
 - FAQ: https://getdailyvox.com/faq
 
 ## Last Updated
+
+2026-12-16 — iOS 1.16 released on the App Store, and Android 1.5 on Google Play: time capsules, a one-tap mood check-in with a Your year calendar, and Settings › Privacy check. Seal it puts an entry away for 1 month, 6 months, 1 year or a picked date; until then every surface skips it, and it is hidden, not encrypted. Your year colours each day only with moods the user chose, never a suggested one. Privacy check reads its facts from the phone. Android 1.5 also puts the typing box first when voice can't work (microphone refused, no on-device recogniser, offline pack missing). On iPhone the iCloud wording now says: encrypted by Apple; end-to-end only with Advanced Data Protection. Backups carry sealed dates and check-ins, and Android now restores a backup made on an iPhone.
 
 2026-11-30 — iOS 1.15 released on the App Store, and Android 1.4 on Google Play: colour themes. Settings › Appearance is one page with a live preview, holding the light/dark mode (Auto, Light, Dark or Sunset) and six themes: Default, Sticker, High contrast, Mist, Paper notebook and Winter. Christmas is a seasonal theme, offered from 1 December to 6 January by the phone's date. Flat colour only; mood colours do not change with the theme, and Default stays the default. On iPhone, share cards and PDF exports keep the original look.
 

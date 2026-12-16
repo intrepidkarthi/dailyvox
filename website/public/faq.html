@@ -38,14 +38,14 @@
     "mainEntity": [
       { "@type": "Question", "name": "What is DailyVox?", "acceptedAnswer": { "@type": "Answer", "text": "DailyVox is a voice journal for iPhone and iPad. You speak your thoughts and DailyVox transcribes them on-device using Apple's Speech framework. It also uses on-device AI to detect your mood, build a Digital Twin of your personality, and visualise your entries as a constellation in your inner sky — all without sending any data to the cloud." } },
       { "@type": "Question", "name": "Do I need to create an account to use DailyVox?", "acceptedAnswer": { "@type": "Answer", "text": "No. DailyVox requires no account, no sign-up, and no email address. You download it and start journaling immediately. If you want to sync across devices, you can optionally enable iCloud sync, which uses your existing Apple ID — but this is entirely optional." } },
-      { "@type": "Question", "name": "What devices are supported?", "acceptedAnswer": { "@type": "Answer", "text": "DailyVox runs on iPhone and iPad with iOS 17.0 or later. It is optimised for both devices with a native interface. The Dynamic Island recording timer requires an iPhone 14 Pro or newer. On other iPhones running iOS 16.1+, the same Live Activities appear as Lock Screen banners. DailyVox is also on Google Play for Android 13 or newer (version 1.4, in the same six languages as the iPhone app, with no on-device Twin chat or health data yet): https://play.google.com/store/apps/details?id=com.dailyvox.app" } },
-      { "@type": "Question", "name": "Can I use DailyVox without speaking (text only)?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Voice journaling is the primary mode but you can type entries directly, or record voice and then edit the transcription. The AI features work on the text regardless of whether it was typed or spoken." } },
+      { "@type": "Question", "name": "What devices are supported?", "acceptedAnswer": { "@type": "Answer", "text": "DailyVox runs on iPhone and iPad with iOS 17.0 or later. It is optimised for both devices with a native interface. The Dynamic Island recording timer requires an iPhone 14 Pro or newer. On other iPhones running iOS 16.1+, the same Live Activities appear as Lock Screen banners. DailyVox is also on Google Play for Android 13 or newer (version 1.5, in the same six languages as the iPhone app, with no on-device Twin chat or health data yet): https://play.google.com/store/apps/details?id=com.dailyvox.app" } },
+      { "@type": "Question", "name": "Can I use DailyVox without speaking (text only)?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Voice journaling is the primary mode but you can type entries directly, or record voice and then edit the transcription. The AI features work on the text regardless of whether it was typed or spoken. On Android, since 1.5, the typing box comes first when voice can't work on the phone, and Settings › Start with typing makes that the default." } },
       { "@type": "Question", "name": "Is my data private in DailyVox?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. DailyVox processes everything on your device. There are no servers receiving your data. Your voice recordings, transcriptions, photos, and Digital Twin model never leave your phone. Apple has verified this with a 'Data Not Collected' privacy nutrition label on the App Store." } },
       { "@type": "Question", "name": "Does DailyVox work offline?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Recording, transcription, mood detection, and all AI features work fully offline. The app uses on-device models that run on Apple's Neural Engine, so no internet connection is needed at any point." } },
       { "@type": "Question", "name": "Is it safe to journal private thoughts in DailyVox?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. DailyVox was designed specifically for private journaling. Your data never leaves your device, encrypted backups use AES-256-GCM, and you can lock the app with Face ID or Touch ID. Since there are no servers, there is no risk of a data breach exposing your journal." } },
       { "@type": "Question", "name": "What happens if I lose my phone?", "acceptedAnswer": { "@type": "Answer", "text": "If you have iCloud sync enabled, your entries will be available on any other Apple device signed into the same Apple ID. If you have exported encrypted backups, you can restore from those. Without either, your journal data exists only on the device." } },
       { "@type": "Question", "name": "Can I export my journal data?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. DailyVox supports exporting your journal in multiple formats: PDF, JSON, Markdown, CSV, and plain text. You can also create password-protected encrypted backups using AES-256-GCM encryption. Go to Settings > Export Data to choose your format." } },
-      { "@type": "Question", "name": "Does DailyVox support iCloud sync?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. You can enable iCloud sync in Settings to sync your journal entries across your iPhone and iPad via Apple's CloudKit. Your data is encrypted with your Apple ID. iCloud sync is optional and disabled by default." } },
+      { "@type": "Question", "name": "Does DailyVox support iCloud sync?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. You can enable iCloud sync in Settings to sync your journal entries across your iPhone and iPad via Apple's CloudKit. Apple encrypts it in transit and on its servers; it is end-to-end encrypted only if you turn on Advanced Data Protection for iCloud. iCloud sync is optional and disabled by default." } },
       { "@type": "Question", "name": "What is the Digital Twin in DailyVox?", "acceptedAnswer": { "@type": "Answer", "text": "Your Digital Twin is a private AI model that learns from your journal entries over time. It picks up on your personality traits, emotional patterns, communication style, values, and personal knowledge. After enough entries, it generates personality cards and can predict your moods. The Twin stays 100% on your device and grows more accurate the more you journal." } },
       { "@type": "Question", "name": "How does mood detection work?", "acceptedAnswer": { "@type": "Answer", "text": "DailyVox uses Apple's NaturalLanguage framework to analyse the sentiment and emotional content of your journal entries on-device. It classifies entries into 9 mood categories and tracks patterns over time. The mood detection runs automatically after each entry; you can adjust the detected mood if you disagree." } },
       { "@type": "Question", "name": "How does on-device AI work without the cloud?", "acceptedAnswer": { "@type": "Answer", "text": "DailyVox uses Apple's built-in machine learning frameworks — NaturalLanguage for sentiment analysis and named entity recognition, Speech for transcription, and Core ML for running models on Apple's Neural Engine chip. These frameworks are optimised to run efficiently on-device without needing an internet connection or cloud processing." } },
@@ -57,7 +57,10 @@
     ,
       { "@type": "Question", "name": "What is the Body Twin in DailyVox?", "acceptedAnswer": { "@type": "Answer", "text": "With permission, DailyVox reads five health signals on-iPhone (sleep, morning HRV, resting heart rate, steps, mindful minutes) and freezes a small snapshot beside each entry, tagged at-rest or moving. Every signal waits in a review queue before it reaches your Twin. Health data is never uploaded, never in iCloud, excluded from backups, and wipeable in Settings." } },
       { "@type": "Question", "name": "Can I search my journal by meaning in DailyVox?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Since v1.6 DailyVox indexes every entry with on-device sentence embeddings, so you can find an entry by what it was about rather than the exact words. Search runs entirely on your iPhone and declines honestly when nothing matches closely enough." } },
-      { "@type": "Question", "name": "Can I ask my Digital Twin questions in my own words?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. On iPhones with Apple Intelligence, Ask Your Twin answers free-text questions with Apple's on-device model, grounded in your entries, with tappable citations to the exact entries it drew from. On other iPhones, questions are answered from semantic search over your own entries, quoted and dated. Nothing leaves the phone, and it never invents answers." } }
+      { "@type": "Question", "name": "Can I ask my Digital Twin questions in my own words?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. On iPhones with Apple Intelligence, Ask Your Twin answers free-text questions with Apple's on-device model, grounded in your entries, with tappable citations to the exact entries it drew from. On other iPhones, questions are answered from semantic search over your own entries, quoted and dated. Nothing leaves the phone, and it never invents answers." } },
+      { "@type": "Question", "name": "Can I seal a journal entry until a later date?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Since iOS 1.16 and Android 1.5, you can tap Seal it in the typing box or after a recording and pick 1 month, 6 months, 1 year or a date. Until that day the entry is a sealed letter in the Journal that shows only the date it opens, and search, Ask, the Twin, mood trends, the weekly recap, widgets and Your year all skip it. On the day, it comes back on the first screen. You can open it early after a confirmation. A sealed entry is hidden, not encrypted: anyone who can open your journal can open it." } },
+      { "@type": "Question", "name": "Does DailyVox have a mood calendar?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Since iOS 1.16 and Android 1.5, a one-tap mood check-in on the first screen saves today's mood with no recording and no typing. Your year shows one square per day in the colour of the mood you chose: that day's check-in, or else the mood you picked on its latest entry. It never uses a mood the app suggested, and a check-in does not count towards your streak." } },
+      { "@type": "Question", "name": "How can I check what DailyVox does with my data?", "acceptedAnswer": { "@type": "Answer", "text": "Open Settings › Privacy check (iOS 1.16 and Android 1.5). It reads facts from the phone when you open it: whether speech is transcribed on the device and the model for your language is installed, where your entries live, whether iCloud sync (iPhone) or cloud backup (Android) is on, and the permissions the app holds. On Android the permission list shows there is no internet permission. The page links to export and to delete everything." } }
     ]
   }
   </script>
@@ -528,7 +531,7 @@
       Privacy, on-device AI, the <strong>Digital Twin</strong>, the constellation, the <strong>Dynamic Island</strong>, your data, your phone, your peace of mind. The honest version of every answer.
     </p>
     <div class="hero-stats">
-      <div class="st"><div class="st-val">18<span class="unit">qs</span></div><div class="st-lbl">questions covered</div></div>
+      <div class="st"><div class="st-val">24<span class="unit">qs</span></div><div class="st-lbl">questions covered</div></div>
       <div class="st"><div class="st-val">5<span class="unit">sec</span></div><div class="st-lbl">avg read per answer</div></div>
       <div class="st"><div class="st-val">0<span class="unit">rpc</span></div><div class="st-lbl">cloud calls referenced</div></div>
       <div class="st"><div class="st-val">100<span class="unit">%</span></div><div class="st-lbl">on-device, always</div></div>
@@ -557,12 +560,12 @@
       <div class="qa-item">
         <div class="q-tag">Q · 03</div>
         <h3>What <em>devices</em> are supported?</h3>
-        <p>DailyVox runs on iPhone and iPad with iOS 17.0 or later. It is optimised for both devices with a native interface that adapts to different screen sizes. The <strong>Dynamic Island recording timer</strong> requires an iPhone 14 Pro or newer. On other iPhones running iOS 16.1+, the same Live Activities appear as Lock Screen banners. DailyVox is also on <a href="https://play.google.com/store/apps/details?id=com.dailyvox.app&amp;referrer=utm_source%3Dgetdailyvox.com%26utm_medium%3Dweb%26utm_campaign%3Dc-faq">Google Play</a> for Android 13 or newer — version 1.4, in the same six languages as the iPhone app, with no on-device Twin chat or health data yet; the <a href="/roadmap">roadmap</a> sets out the differences. There is no web or Mac version, and no sync between iPhone and Android (moving to a new phone is done with an encrypted backup file, which opens on either platform): DailyVox is phone-first by conviction, because the Twin lives on the device that's with you all day, and every feature works end-to-end on the phone alone. You never need a computer for anything — not setup, not backup, not any future AI feature. Apple Watch is planned as the Twin's sensor in a later Body Twin release. Spanish, French, German and Italian arrived in v1.10 on iPhone.</p>
+        <p>DailyVox runs on iPhone and iPad with iOS 17.0 or later. It is optimised for both devices with a native interface that adapts to different screen sizes. The <strong>Dynamic Island recording timer</strong> requires an iPhone 14 Pro or newer. On other iPhones running iOS 16.1+, the same Live Activities appear as Lock Screen banners. DailyVox is also on <a href="https://play.google.com/store/apps/details?id=com.dailyvox.app&amp;referrer=utm_source%3Dgetdailyvox.com%26utm_medium%3Dweb%26utm_campaign%3Dc-faq">Google Play</a> for Android 13 or newer — version 1.5, in the same six languages as the iPhone app, with no on-device Twin chat or health data yet; the <a href="/roadmap">roadmap</a> sets out the differences. There is no web or Mac version, and no sync between iPhone and Android (moving to a new phone is done with an encrypted backup file, which opens on either platform): DailyVox is phone-first by conviction, because the Twin lives on the device that's with you all day, and every feature works end-to-end on the phone alone. You never need a computer for anything — not setup, not backup, not any future AI feature. Apple Watch is planned as the Twin's sensor in a later Body Twin release. Spanish, French, German and Italian arrived in v1.10 on iPhone.</p>
       </div>
       <div class="qa-item">
         <div class="q-tag">Q · 04</div>
         <h3>Can I use it <em>without speaking</em> (text only)?</h3>
-        <p>Yes. While voice journaling is the primary mode, you can type entries directly, or record voice and then edit the transcription. The AI features work on the text regardless of whether it was typed or spoken.</p>
+        <p>Yes. While voice journaling is the primary mode, you can type entries directly, or record voice and then edit the transcription. The AI features work on the text regardless of whether it was typed or spoken. On Android, since 1.5, the typing box comes first when voice can't work on the phone (for example, the offline speech pack for your language is missing), and Settings › Start with typing makes that the default.</p>
       </div>
     </div>
   </section>
@@ -604,7 +607,7 @@
       <div class="qa-item">
         <div class="q-tag">Q · 10</div>
         <h3>Does it support <em>iCloud sync</em>?</h3>
-        <p>Yes. You can enable iCloud sync in Settings to sync your journal entries across your iPhone and iPad via Apple's CloudKit. Your data is encrypted with your Apple ID. iCloud sync is optional and disabled by default — DailyVox works perfectly without it.</p>
+        <p>Yes. You can enable iCloud sync in Settings to sync your journal entries across your iPhone and iPad via Apple's CloudKit. Apple encrypts it in transit and on its servers; it is end-to-end encrypted only if you turn on Advanced Data Protection for iCloud. iCloud sync is optional and disabled by default — DailyVox works perfectly without it.</p>
       </div>
     </div>
   </section>
@@ -650,7 +653,7 @@
   <section class="section wrap">
     <div class="section-head">
       <div class="section-marker">
-        <span class="diamond" style="color:var(--g-tx2)">◆</span><span>SECTION 04</span><span class="count">· 5 questions</span>
+        <span class="diamond" style="color:var(--g-tx2)">◆</span><span>SECTION 04</span><span class="count">· 8 questions</span>
       </div>
       <h2>The <em>new stuff.</em></h2>
     </div>
@@ -680,6 +683,21 @@
         <h3>Can I <em>talk to my Twin</em> in my own words?</h3>
         <p>Yes — Ask Your Twin accepts free-text questions. On iPhones with Apple Intelligence, answers come from Apple's on-device model, grounded in your entries, and every answer shows "From your journal" citations you can tap to open the exact entries it drew from. On every other iPhone, your question searches the journal by meaning and answers with your closest entries, quoted and dated. If you haven't written about something, it says so — it never invents. The whole conversation runs on your iPhone.</p>
       </div>
+      <div class="qa-item">
+        <div class="q-tag">Q · 21 · NEW iOS 1.16 · Android 1.5</div>
+        <h3>Can I <em>seal</em> an entry until later?</h3>
+        <p>Yes. Since iOS 1.16 and Android 1.5, you can tap Seal it in the typing box or after a recording and pick 1 month, 6 months, 1 year or a date. Until that day the entry is a sealed letter in the Journal that shows only the date it opens, and search, Ask, the Twin, mood trends, the weekly recap, widgets and Your year all skip it. On the day, it comes back on the first screen. You can open it early after a confirmation. A sealed entry is hidden, not encrypted: anyone who can open your journal can open it.</p>
+      </div>
+      <div class="qa-item">
+        <div class="q-tag">Q · 22 · NEW iOS 1.16 · Android 1.5</div>
+        <h3>Is there a <em>mood calendar</em>?</h3>
+        <p>Yes. Since iOS 1.16 and Android 1.5, a one-tap mood check-in on the first screen saves today's mood with no recording and no typing. Your year shows one square per day in the colour of the mood you chose: that day's check-in, or else the mood you picked on its latest entry. It never uses a mood the app suggested, and a check-in does not count towards your streak.</p>
+      </div>
+      <div class="qa-item">
+        <div class="q-tag">Q · 23 · NEW iOS 1.16 · Android 1.5</div>
+        <h3>How can I <em>check</em> what it does with my data?</h3>
+        <p>Open Settings › Privacy check (iOS 1.16 and Android 1.5). It reads facts from the phone when you open it: whether speech is transcribed on the device and the model for your language is installed, where your entries live, whether iCloud sync (iPhone) or cloud backup (Android) is on, and the permissions the app holds. On Android the permission list shows there is no internet permission. The page links to export and to delete everything.</p>
+      </div>
     </div>
   </section>
 
@@ -693,7 +711,7 @@
     </div>
     <div class="qa">
       <div class="qa-item">
-        <div class="q-tag">Q · 21</div>
+        <div class="q-tag">Q · 24</div>
         <h3>How is DailyVox different from <em>Day One</em>?</h3>
         <p>The main differences are <strong>privacy and AI architecture</strong>. DailyVox processes all data on-device with no cloud servers, while Day One syncs your data through their servers. DailyVox includes AI features like a Digital Twin, constellation visualisation, Dynamic Island Live Activities, and on-device mood prediction that Day One does not offer. DailyVox runs on iPhone and Android; Day One also runs on Mac and the web, syncs between devices, and has a longer track record — so if cross-device sync matters more than on-device privacy to you, that's a real consideration.</p>
       </div>
@@ -763,7 +781,7 @@
       </nav>
     </div>
     <div class="dv-f-base">
-      <span>&copy; 2026 DailyVox &middot; iOS 1.15 &middot; Android 1.4 &middot; built on-device, by hand</span>
+      <span>&copy; 2026 DailyVox &middot; iOS 1.16 &middot; Android 1.5 &middot; built on-device, by hand</span>
       <span><a href="https://github.com/intrepidkarthi/dailyvox">MIT licensed</a> &middot; <a href="/privacy">Data Not Collected</a></span>
     </div>
   </div>
