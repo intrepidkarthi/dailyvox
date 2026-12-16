@@ -89,7 +89,7 @@ fun ShareSheet(
             Modifier.fillMaxWidth().verticalScroll(rememberScrollState())
                 .padding(horizontal = 20.dp),
         ) {
-            Text(stringResource(R.string.share_sheet_title), fontFamily = com.dailyvox.app.ui.theme.Nunito, fontSize = 22.sp, fontWeight = FontWeight.ExtraBold,
+            Text(stringResource(R.string.share_sheet_title), fontFamily = com.dailyvox.app.ui.theme.FunnelDisplay, fontSize = 22.sp, fontWeight = FontWeight.ExtraBold,
                  color = scheme.onBackground)
             Spacer(Modifier.height(4.dp))
             Text(

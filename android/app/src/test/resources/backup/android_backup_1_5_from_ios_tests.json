@@ -1,0 +1,13 @@
+{
+  "app": "DailyVox for Android",
+  "entries": [
+    {"date": 1764494100000, "seconds": 42, "valence": 0.31, "entities": "Sarah", "language": "en", "text": "Walked to the station with Sarah and talked about the move."},
+    {"date": 1764580500000, "seconds": 0, "valence": 0.0, "entities": "", "language": "en", "text": "Note to future me: did you take the job?", "opensOn": 1811808000000}
+  ],
+  "moodCheckIns": [
+    {"id": "6F9619FF-8B86-D011-B42D-00C04FC964FF", "day": 1764460800000, "mood": "calm", "createdAt": 1764493200000, "updatedAt": 1764496800000},
+    {"id": "7A1B2C3D-4E5F-4061-8273-94A5B6C7D8E9", "day": 1764547200000, "mood": "tired", "createdAt": 1764583200000, "updatedAt": 1764583200000},
+    {"id": "not-a-uuid", "day": 1764633600000, "mood": "grateful", "createdAt": 1764669600000, "updatedAt": 1764669600000},
+    {"id": "0B0B0B0B-0000-4000-8000-000000000000", "day": 1764720000000, "mood": "elated", "createdAt": 1764756000000, "updatedAt": 1764756000000}
+  ]
+}

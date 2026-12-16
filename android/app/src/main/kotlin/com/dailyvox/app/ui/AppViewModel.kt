@@ -40,6 +40,42 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     fun dismissShareOffer() { _shareOffer.value = null }
 
     /**
+     * The opening moment of the entry just sealed (1.5), for the small "Sealed
+     * until" note on Speak; null hides it. A sealed entry gets no reflection:
+     * the reflection reads the words back, and sealed means nothing reads them.
+     */
+    private val _justSealed = MutableStateFlow<Long?>(null)
+    val justSealed: StateFlow<Long?> = _justSealed
+
+    fun dismissJustSealed() { _justSealed.value = null }
+
+    /** Seal a saved entry (the "Seal it" on the reflection card). */
+    fun seal(id: String, opensOn: Long) = viewModelScope.launch {
+        repo.setOpensOn(id, opensOn)
+        if (_reflection.value?.entryId == id) _reflection.value = null
+        _justSealed.value = opensOn
+        com.dailyvox.app.system.Capsules.rearm(getApplication())
+        com.dailyvox.app.system.StarWidget.refresh(getApplication())
+    }
+
+    /** "Open early", after its confirmation: the entry is an ordinary entry again. */
+    fun openEarly(id: String) = viewModelScope.launch {
+        repo.setOpensOn(id, null)
+        com.dailyvox.app.system.Capsules.markAnnounced(getApplication(), listOf(id))
+        com.dailyvox.app.system.Capsules.rearm(getApplication())
+        com.dailyvox.app.system.StarWidget.refresh(getApplication())
+    }
+
+    /** Mood check-ins (1.5), newest day first. */
+    val checkIns: StateFlow<List<com.dailyvox.app.data.MoodCheckIn>> = repo.observeCheckIns()
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+
+    /** Today's check-in: a mood replaces today's, null removes it. */
+    fun checkIn(mood: String?) = viewModelScope.launch {
+        repo.checkIn(java.time.LocalDate.now(java.time.ZoneId.systemDefault()), mood)
+    }
+
+    /**
      * A mood picked (or cleared, with null) on the reflection card. The card
      * updates at once and the row follows; both apply the same rule, so the
      * suggestion is kept beside a choice and dropped with a clear.
@@ -78,6 +114,8 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         audioPath: String? = null,
         /** True for the first star, saved by onboarding: never offers a share. */
         onboarding: Boolean = false,
+        /** Seal it until then (1.5); null for an ordinary entry. */
+        opensOn: Long? = null,
     ) = viewModelScope.launch {
         val prefs = getApplication<Application>()
             .getSharedPreferences("dailyvox", android.content.Context.MODE_PRIVATE)
@@ -88,13 +126,22 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         // The tag the recogniser was asked for in the session that produced
         // these words (B-2). Typed text is classified inside Repo instead.
         val spoken = com.dailyvox.app.audio.SpeechCapture.lastSessionLanguage(getApplication())
-        val saved = repo.add(text, durationSec, audioPath, snapshot, spokenLanguage = spoken)
+        val saved = repo.add(text, durationSec, audioPath, snapshot, spokenLanguage = spoken, opensOn = opensOn)
         val table = repo.observeAll().first()
-        // Off the saved row and the rest of the table, nothing else. Wrapped so
-        // a reflection that cannot be built never looks like a failed save.
-        _reflection.value = runCatching {
-            com.dailyvox.app.system.Reflection.of(saved, table)
-        }.getOrNull()
+        val now = System.currentTimeMillis()
+        if (com.dailyvox.app.system.Sealed.isSealed(saved, now)) {
+            // Sealed on the way in: no reflection, only the note that it is.
+            _reflection.value = null
+            _justSealed.value = saved.opensOn
+            com.dailyvox.app.system.Capsules.rearm(getApplication())
+        } else {
+            // Off the saved row and the rest of the READABLE table, nothing
+            // else: a sealed entry is never compared against. Wrapped so a
+            // reflection that cannot be built never looks like a failed save.
+            _reflection.value = runCatching {
+                com.dailyvox.app.system.Reflection.of(saved, com.dailyvox.app.system.Sealed.readable(table, now))
+            }.getOrNull()
+        }
         val app = getApplication<Application>()
         com.dailyvox.app.system.ShareOffer.due(
             before = table.filter { it.id != saved.id }.map { it.createdAt },
@@ -190,6 +237,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         val added = runCatching { repo.importJson(text) }.getOrElse {
             toast(context, context.getString(R.string.toast_import_not_export)); return@launch
         }
+        com.dailyvox.app.system.Capsules.rearm(getApplication())
         refreshStats()
         com.dailyvox.app.system.StarWidget.refresh(getApplication())
         toast(context, if (added == 0) context.getString(R.string.toast_import_nothing_new)
@@ -208,7 +256,8 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
      * moment it was needed, and it was also invisible to every file manager. A
      * backup you cannot find and that dies with the app is not a backup.
      */
-    suspend fun buildExport(): String = renderJson(repo.observeAll().first())
+    suspend fun buildExport(): String = com.dailyvox.app.system.Backup.render(
+        repo.observeAll().first(), repo.checkInsOnce(), java.time.ZoneId.systemDefault())
 
     /**
      * Every entry, regardless of the Journal search box. `entries` is the
@@ -216,21 +265,6 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
      * silently wrote a partial journal to the file.
      */
     suspend fun allEntries(): List<Entry> = repo.observeAll().first()
-
-    private fun renderJson(all: List<Entry>): String = buildString {
-        append("{\n  \"app\": \"DailyVox for Android\",\n  \"entries\": [\n")
-        all.forEachIndexed { i, e ->
-            append("    {\"date\": ${e.createdAt}, \"seconds\": ${e.durationSec}, ")
-            append("\"valence\": ${e.valence}, \"entities\": \"${e.entities}\", ")
-            // Only when known. A reader that does not know the key ignores it;
-            // this app's own import keeps it rather than re-guessing (B-2).
-            e.language?.let { append("\"language\": ${org.json.JSONObject.quote(it)}, ") }
-            append("\"text\": ${org.json.JSONObject.quote(e.text)}}")
-            if (i < all.size - 1) append(",")
-            append("\n")
-        }
-        append("  ]\n}\n")
-    }
 
     fun writeExport(
         context: android.content.Context,
@@ -260,7 +294,8 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
      */
     fun writeResearchExport(context: android.content.Context, uri: android.net.Uri) =
         viewModelScope.launch {
-            val all = repo.observeAll().first()
+            // Sealed entries stay out of the study file until they open.
+            val all = com.dailyvox.app.system.Sealed.readable(repo.observeAll().first(), System.currentTimeMillis())
             val json = com.dailyvox.app.system.Research.export(
                 all, com.dailyvox.app.system.Research.device(context))
             val ok = runCatching {
@@ -273,6 +308,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     fun delete(id: String) = viewModelScope.launch {
         repo.delete(id); refreshStats()
+        com.dailyvox.app.system.Capsules.rearm(getApplication())
         com.dailyvox.app.system.StarWidget.refresh(getApplication())
     }
 

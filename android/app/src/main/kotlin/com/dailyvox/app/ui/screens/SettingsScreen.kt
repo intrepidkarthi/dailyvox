@@ -39,7 +39,9 @@ import com.dailyvox.app.ui.components.*
  * to assume, which was wrong by about an hour at the solstices and wrong in
  * the right direction: the app is used at night.
  */
-enum class ThemeChoice { LIGHT, DARK, SUNSET }
+/** Day, night, the real sunset, or whatever the phone says (Grille's default:
+ *  the brand is one system in two modes, and the phone already knows which). */
+enum class ThemeChoice { LIGHT, DARK, SUNSET, SYSTEM }
 
 /**
  * Settings, led by the Data Shield ledger.
@@ -58,7 +60,7 @@ fun SettingsScreen(
     onLock: (Boolean) -> Unit = {},
     theme: ThemeChoice,
     onTheme: (ThemeChoice) -> Unit,
-    themeId: com.dailyvox.app.ui.theme.ThemeId = com.dailyvox.app.ui.theme.ThemeId.DEFAULT,
+    themeId: com.dailyvox.app.ui.theme.ThemeId = com.dailyvox.app.ui.theme.ThemeId.GRILLE,
     onThemeId: (com.dailyvox.app.ui.theme.ThemeId) -> Unit = {},
     /** Debug screenshots only: open with Appearance already showing. */
     startInAppearance: Boolean = false,
@@ -73,6 +75,8 @@ fun SettingsScreen(
     reminderHour: Int = 21,
     onReminder: (Boolean, Int) -> Unit = { _, _ -> },
     onShareReceipt: () -> Unit = {},
+    /** Settings › Privacy check (1.5). */
+    onPrivacyCheck: () -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
     var appearance by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(startInAppearance) }
@@ -103,9 +107,11 @@ fun SettingsScreen(
                  modifier = Modifier.clip(RoundedCornerShape(24.dp)).clickable(onClick = onBack)
                      .defaultMinSize(48.dp, 48.dp).wrapContentSize())
             Spacer(Modifier.width(4.dp))
-            Text(stringResource(R.string.settings_title), fontFamily = com.dailyvox.app.ui.theme.Nunito, fontSize = 30.sp, fontWeight = FontWeight.ExtraBold,
+            Text(stringResource(R.string.settings_title), fontFamily = com.dailyvox.app.ui.theme.FunnelDisplay, fontSize = 30.sp, fontWeight = FontWeight.ExtraBold,
                  color = scheme.onBackground)
+            com.dailyvox.app.ui.components.GrilleTitleMark()
         }
+        com.dailyvox.app.ui.components.GrilleHeaderRule(Modifier.padding(horizontal = 24.dp, vertical = 6.dp))
 
         // ── DATA SHIELD ────────────────────────────────────────────────────
         // First, because it is the product's argument. Every line is a fact the
@@ -123,6 +129,8 @@ fun SettingsScreen(
                     colors = dvSwitchColors(),
                 )
             }
+            // The live version of this card: every fact read from the phone.
+            ChevronRow(stringResource(R.string.privacy_check_title), stringResource(R.string.privacy_check_hint), onPrivacyCheck)
             // No Health Connect row in v1.0: the app declares no health
             // permission, and a ledger row for something it cannot touch would
             // be decoration. It returns with a real Body signals opt-in.
@@ -139,7 +147,7 @@ fun SettingsScreen(
                 fontWeight = FontWeight.SemiBold, color = goldText,
                 modifier = Modifier
                     .clip(RoundedCornerShape(12.dp))
-                    .background(com.dailyvox.app.ui.theme.LocalDvPalette.current.reward.copy(alpha = 0.14f))
+                    .background(com.dailyvox.app.ui.theme.goldWashOf(com.dailyvox.app.ui.theme.LocalDvPalette.current, 0.14f))
                     .clickable(onClick = onShareReceipt)
                     .padding(horizontal = 12.dp, vertical = 8.dp),
             )
@@ -186,8 +194,8 @@ fun SettingsScreen(
                     fontWeight = FontWeight.SemiBold, color = goldText,
                     modifier = Modifier
                         .clip(RoundedCornerShape(11.dp))
-                        .background(com.dailyvox.app.ui.theme.LocalDvPalette.current.reward.copy(alpha = 0.16f))
-                        .border(1.dp, com.dailyvox.app.ui.theme.LocalDvPalette.current.reward.copy(alpha = 0.4f),
+                        .background(com.dailyvox.app.ui.theme.goldWashOf(com.dailyvox.app.ui.theme.LocalDvPalette.current, 0.16f))
+                        .border(1.dp, com.dailyvox.app.ui.theme.goldWashOf(com.dailyvox.app.ui.theme.LocalDvPalette.current, 0.4f),
                                 RoundedCornerShape(11.dp))
                         .clickable { picking = !picking }
                         .padding(horizontal = 10.dp, vertical = 6.dp),
@@ -382,11 +390,11 @@ fun SettingsScreen(
             LedgerRow(codeLabel) {
                 Text(
                     if (copied) stringResource(R.string.settings_participant_code_copied, code) else code,
-                    fontFamily = com.dailyvox.app.ui.theme.DmMono, fontSize = 12.sp,
+                    fontFamily = com.dailyvox.app.ui.theme.RedditMono, fontSize = 12.sp,
                     letterSpacing = 0.5.sp, fontWeight = FontWeight.SemiBold, color = goldText,
                     modifier = Modifier
                         .clip(RoundedCornerShape(11.dp))
-                        .background(com.dailyvox.app.ui.theme.LocalDvPalette.current.reward.copy(alpha = 0.16f))
+                        .background(com.dailyvox.app.ui.theme.goldWashOf(com.dailyvox.app.ui.theme.LocalDvPalette.current, 0.16f))
                         .clickable {
                             val cm = context.getSystemService(android.content.ClipboardManager::class.java)
                             cm?.setPrimaryClip(android.content.ClipData.newPlainText(codeLabel, code))
@@ -431,6 +439,25 @@ fun SettingsScreen(
             )
             Spacer(Modifier.height(6.dp))
             com.dailyvox.app.ui.components.SpeakingLanguagePicker()
+            Spacer(Modifier.height(6.dp))
+            // 1.5: Speak opens on the typing box for people who prefer it. The
+            // mic stays one tap away, and voice-can't-work cases do this on
+            // their own (TextFirst).
+            var startTyping by remember { mutableStateOf(com.dailyvox.app.system.TextFirst.prefersTyping(context)) }
+            LedgerRow(stringResource(R.string.settings_start_typing)) {
+                Switch(
+                    checked = startTyping,
+                    onCheckedChange = {
+                        startTyping = it
+                        com.dailyvox.app.system.TextFirst.setPrefersTyping(context, it)
+                    },
+                    colors = dvSwitchColors(),
+                )
+            }
+            Text(
+                stringResource(R.string.settings_start_typing_note),
+                fontSize = 11.sp, lineHeight = 17.sp, color = scheme.onSurfaceVariant,
+            )
         }
 
         SettingsCard {
@@ -475,7 +502,7 @@ fun SettingsScreen(
                             fontWeight = FontWeight.SemiBold, color = goldText,
                             modifier = Modifier
                                 .clip(RoundedCornerShape(10.dp))
-                                .background(com.dailyvox.app.ui.theme.LocalDvPalette.current.reward.copy(alpha = 0.16f))
+                                .background(com.dailyvox.app.ui.theme.goldWashOf(com.dailyvox.app.ui.theme.LocalDvPalette.current, 0.16f))
                                 .clickable {
                                     com.dailyvox.app.system.Vocabulary.remove(context, w)
                                     words = com.dailyvox.app.system.Vocabulary.get(context)
@@ -574,7 +601,7 @@ private fun SettingsCard(content: @Composable ColumnScope.() -> Unit) {
 
 @Composable
 private fun SectionLabel(text: String, color: androidx.compose.ui.graphics.Color) {
-    Text(text, fontFamily = com.dailyvox.app.ui.theme.DmMono, fontSize = 10.5.sp, letterSpacing = 1.2.sp,
+    Text(text, fontFamily = com.dailyvox.app.ui.theme.RedditMono, fontSize = 10.5.sp, letterSpacing = 1.2.sp,
          fontWeight = FontWeight.SemiBold, color = color)
 }
 
@@ -596,7 +623,7 @@ private fun LedgerRow(label: String, trailing: @Composable () -> Unit) {
 
 @Composable
 private fun Mono(text: String, color: androidx.compose.ui.graphics.Color) {
-    Text(text, fontFamily = com.dailyvox.app.ui.theme.DmMono, fontSize = 12.sp, letterSpacing = 0.5.sp,
+    Text(text, fontFamily = com.dailyvox.app.ui.theme.RedditMono, fontSize = 12.sp, letterSpacing = 0.5.sp,
          fontWeight = FontWeight.SemiBold, color = color)
 }
 

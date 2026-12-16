@@ -192,7 +192,7 @@ object RecognizerProbe {
             }
             result?.let {
                 Spacer(Modifier.height(10.dp))
-                Text(it, fontFamily = com.dailyvox.app.ui.theme.DmMono, fontSize = 10.sp,
+                Text(it, fontFamily = com.dailyvox.app.ui.theme.RedditMono, fontSize = 10.sp,
                      lineHeight = 14.sp, color = scheme.onSurface)
             }
         }

@@ -16,7 +16,7 @@ import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import com.dailyvox.app.ui.theme.Nunito
+import com.dailyvox.app.ui.theme.FunnelDisplay
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -118,7 +118,7 @@ fun EntryDetailScreen(
             Spacer(Modifier.width(6.dp))
             Column(Modifier.weight(1f)) {
                 Text(com.dailyvox.app.system.LocaleFormat.dateFormat("EEEE d MMMM", "EEEEdMMMM").format(Date(entry.createdAt)),
-                     fontSize = 21.sp, fontWeight = FontWeight.ExtraBold, fontFamily = Nunito,
+                     fontSize = 21.sp, fontWeight = FontWeight.ExtraBold, fontFamily = FunnelDisplay,
                      color = MaterialTheme.colorScheme.onBackground,
                      modifier = Modifier.drawWithContent {
                          drawContent()
@@ -177,7 +177,7 @@ fun EntryDetailScreen(
                 // it from -- so it asks once.
                 if (confirmDelete) androidx.compose.material3.AlertDialog(
                     onDismissRequest = { confirmDelete = false },
-                    title = { Text(stringResource(R.string.entry_delete_title), fontFamily = Nunito, fontWeight = FontWeight.ExtraBold) },
+                    title = { Text(stringResource(R.string.entry_delete_title), fontFamily = FunnelDisplay, fontWeight = FontWeight.ExtraBold) },
                     text = { Text(stringResource(R.string.entry_delete_body)) },
                     confirmButton = {
                         androidx.compose.material3.TextButton(onClick = { confirmDelete = false; onDelete() }) {
@@ -389,7 +389,7 @@ fun EntryDetailScreen(
             }
             Box(
                 Modifier.size(52.dp).clip(CircleShape)
-                    .background(com.dailyvox.app.ui.theme.LocalDvPalette.current.reward.copy(alpha = 0.16f))
+                    .background(com.dailyvox.app.ui.theme.goldWashOf(com.dailyvox.app.ui.theme.LocalDvPalette.current, 0.16f))
                     .clickable {
                         val card = com.dailyvox.app.system.ShareCard.render(context, entry)
                         com.dailyvox.app.system.Exporters.share(context, card, "image/png")
@@ -569,7 +569,7 @@ private fun AudioBar(path: String, seed: String, fallbackMs: Int) {
         val shown = if (playing || pos > 0) pos else total
         Text(
             "%d:%02d".format(shown / 60000, (shown / 1000) % 60),
-            fontFamily = com.dailyvox.app.ui.theme.DmMono, fontWeight = FontWeight.Medium,
+            fontFamily = com.dailyvox.app.ui.theme.RedditMono, fontWeight = FontWeight.Medium,
             fontSize = 13.sp, color = night.copy(alpha = 0.7f),
         )
     }
@@ -647,7 +647,7 @@ private fun UntranscribedBlock(entry: Entry, onTranscribed: (String, String) -> 
     ) {
         Text(
             stringResource(R.string.entry_untranscribed_title),
-            fontFamily = Nunito, fontSize = 17.sp, fontWeight = FontWeight.ExtraBold,
+            fontFamily = FunnelDisplay, fontSize = 17.sp, fontWeight = FontWeight.ExtraBold,
             color = MaterialTheme.colorScheme.onSurface,
         )
         Spacer(Modifier.height(6.dp))
@@ -751,7 +751,7 @@ private fun FittedLabel(text: String, color: androidx.compose.ui.graphics.Color)
     val wrap = size <= MIN_LABEL_SP
     Text(
         text,
-        fontFamily = Nunito, fontSize = size.sp, fontWeight = FontWeight.Bold,
+        fontFamily = FunnelDisplay, fontSize = size.sp, fontWeight = FontWeight.Bold,
         lineHeight = (size + 3f).sp, color = color,
         maxLines = if (wrap) 2 else 1, softWrap = wrap,
         textAlign = androidx.compose.ui.text.style.TextAlign.Center,

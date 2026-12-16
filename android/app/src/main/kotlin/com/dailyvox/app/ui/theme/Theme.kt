@@ -23,8 +23,9 @@ import androidx.compose.runtime.CompositionLocalProvider
  *  never hands gold to a component that asks for the action colour. Error stays
  *  the one fixed red: it is read as text ("Delete") and must not drift with a
  *  theme's paler recording disc. */
-private fun DvPalette.toScheme() =
-    if (isNight) darkColorScheme(
+private fun DvPalette.toScheme(grille: Boolean) =
+    if (grille) grilleScheme(this)
+    else if (isNight) darkColorScheme(
         primary = action, onPrimary = onAction,
         secondary = reward, onSecondary = ground,
         background = ground, onBackground = ink,
@@ -42,6 +43,38 @@ private fun DvPalette.toScheme() =
         error = RecordRed,
     )
 
+/** Grille fills every role Material reads, so no stock component (a sheet, a
+ *  date picker, a text field) falls back to Material's lavender or a tinted
+ *  surface: containers are the white / raise surface and the cool sunk grey,
+ *  outlines are the hairline, and the "primary" a component reaches for is the
+ *  mode's button colour (ink by day, gold by night). */
+private fun grilleScheme(p: DvPalette): androidx.compose.material3.ColorScheme {
+    val t = grilleTokens(p.isNight)
+    val base = if (p.isNight) darkColorScheme() else lightColorScheme()
+    return base.copy(
+        primary = p.action, onPrimary = p.onAction,
+        primaryContainer = t.sunk, onPrimaryContainer = p.ink,
+        inversePrimary = p.reward,
+        secondary = p.reward, onSecondary = p.onReward,
+        secondaryContainer = t.sunk, onSecondaryContainer = p.ink,
+        tertiary = p.ink, onTertiary = p.ground,
+        tertiaryContainer = t.sunk, onTertiaryContainer = p.ink,
+        background = p.ground, onBackground = p.ink,
+        surface = p.surface, onSurface = p.ink,
+        surfaceVariant = t.sunk, onSurfaceVariant = p.inkSoft,
+        surfaceTint = p.surface,
+        inverseSurface = p.ink, inverseOnSurface = p.ground,
+        outline = t.line, outlineVariant = t.line,
+        scrim = t.scrim,
+        surfaceBright = p.surface, surfaceDim = t.sunk,
+        surfaceContainerLowest = p.surface, surfaceContainerLow = p.surface,
+        surfaceContainer = p.surface, surfaceContainerHigh = p.surface,
+        surfaceContainerHighest = t.sunk,
+        // A plain red for "Delete", not the old terracotta record red.
+        error = if (p.isNight) androidx.compose.ui.graphics.Color(0xFFF2B8B5) else androidx.compose.ui.graphics.Color(0xFFB3261E),
+    )
+}
+
 /**
  * The palette is provided as [LocalDvPalette] and mapped into MaterialTheme, so
  * screens can use either. Prefer the palette for anything the grammar names
@@ -50,13 +83,13 @@ private fun DvPalette.toScheme() =
 @Composable
 fun DailyVoxTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
-    themeId: ThemeId = ThemeId.DEFAULT,
+    themeId: ThemeId = ThemeId.GRILLE,
     content: @Composable () -> Unit,
 ) {
     val palette = paletteFor(themeId, darkTheme)
     CompositionLocalProvider(LocalDvPalette provides palette, LocalThemeId provides themeId) {
         MaterialTheme(
-            colorScheme = palette.toScheme(),
+            colorScheme = palette.toScheme(grille = themeId == ThemeId.GRILLE),
             typography = DailyVoxTypography,
             content = content,
         )

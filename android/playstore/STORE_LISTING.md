@@ -2,7 +2,7 @@
 
 **Status: LIVE on Google Play since 2026-10-02**
 (play.google.com/store/apps/details?id=com.dailyvox.app). The copy below is the
-listing for **1.4**. It replaces the live en-US text, which claimed Health Connect
+listing for **1.5** (time capsule, mood check-in, Your year, Privacy check added 2026-12-15). It replaces the live en-US text, which claimed Health Connect
 Body signals, photo attachments and search by meaning — none of which the app has.
 
 ---
@@ -59,6 +59,15 @@ that learns who you are from your own words. All of it happens on this phone.
 
 Speak English, German, Spanish, French, Italian or Brazilian Portuguese.
 
+NEW: A TIME CAPSULE
+
+Seal an entry for a month, six months, a year or a date you pick. It becomes a
+wax-sealed letter in your journal and waits there, unopened, until the morning
+you chose. Then it comes back on Today.
+
+Also new: a one-tap mood check-in, Your year (a calendar of the moods you chose,
+one square per day), and Settings › Privacy check, read live from this phone.
+
 WHY YOU CAN BELIEVE THAT
 
 Most journal apps promise privacy. This one can be checked without trusting a
@@ -111,10 +120,6 @@ ASK YOUR TWIN
 Ask what it has actually read. Answers come from real numbers in your own
 journal, and each one names the entries it drew from, so you can check it.
 
-There is no free-form chatbot, and that is a decision rather than a missing
-feature. A model small enough to run on every Android phone would guess, and a
-Twin that guesses about your life is worse than one that stays quiet.
-
 IT TALKS BACK
 
 Speak, and something comes back straight away: a short reflection, and a
@@ -140,9 +145,6 @@ Free forever. No paid tier exists. The app's source code is public — how it
 records, stores and exports your words can be read by anyone. The Twin's
 analysis engine stays closed, but it runs inside an app that holds no internet
 permission.
-
-DailyVox is a twenty-year diary habit turned into software, by someone who
-wanted to keep writing without handing it to anyone.
 ```
 
 ## Categorisation

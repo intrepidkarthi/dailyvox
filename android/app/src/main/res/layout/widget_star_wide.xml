@@ -39,7 +39,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:textSize="15sp"
-            android:textColor="#F1EDE2"
+            android:textColor="#ECEFF5"
             android:text="@string/widget_speak_tonight" />
 
         <LinearLayout
@@ -63,7 +63,7 @@
             android:layout_marginTop="8dp"
             android:textSize="10sp"
             android:letterSpacing="0.12"
-            android:textColor="#EDCB86"
+            android:textColor="#E2AE45"
             android:text="@string/widget_in_your_sky_placeholder" />
     </LinearLayout>
 </LinearLayout>

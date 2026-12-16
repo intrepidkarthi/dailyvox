@@ -94,6 +94,18 @@
             </intent-filter>
         </receiver>
 
+        <!-- Time capsules (1.5): the "A message from you" alarm. Same shape as
+             the reminder's: inexact, unexported, and hearing the clock and the
+             zone move so it follows the local morning. No permission added. -->
+        <receiver
+            android:name=".system.Capsules$CapsuleReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+                <action android:name="android.intent.action.TIME_SET" />
+            </intent-filter>
+        </receiver>
+
         <receiver
             android:name=".system.StarWidget"
             android:exported="false">
