@@ -2,6 +2,115 @@
 
 All notable changes to DailyVox are documented here.
 
+## [1.16.0] (iOS) — mood check-in and Your year, Privacy check, time capsules
+
+Build 51. Unreleased; build in December, submit in January. Cut from the 1.15.0
+branch (themes included). New strings in German, Spanish, French, Italian and
+Portuguese (Brazil) are machine drafts, marked for review. **CloudKit: the record
+type `CD_MoodCheckIn` and the field `CD_opensOn` must be deployed to Production
+before release.**
+
+### Added
+- **Mood check-in on the Speak screen.** One tap records today's mood, without
+  recording or typing; at most one per local day, and another tap replaces it
+  (tapping the chosen mood takes it back). A check-in is its own record, never an
+  empty entry, and it does not count toward the streak.
+- **Your year.** One cell per day of the year, swipe for earlier years, coloured
+  by the mood the person chose: the day's check-in, otherwise the mood on that
+  day's latest entry (or their self-label). Never a suggested mood. Mood colours
+  are fixed; everything around them follows the theme. Tap a day for its
+  check-in and entries.
+- **Settings > Privacy check.** Facts read from the iPhone when the page opens:
+  on-device speech (and whether the model for your language is installed), iCloud
+  Sync off or on with the last finished sync, where entries live, Health data
+  never in iCloud, the privacy manifest read from the app bundle, the current
+  microphone, speech and notification permissions, and a plain statement that
+  iOS has no internet permission to show. Links to export and delete everything.
+- **Seal it (time capsules).** From the typed composer or the recording dial, an
+  entry can be sealed for 1 month, 6 months, 1 year or a picked day. Until then it
+  is a locked card in the Journal ("Sealed until …": no words, mood, audio or
+  preview) and nothing reads it: search, Ask, the Twin, mood trends and insights,
+  the weekly recap, "A week ago", "On this day", the question of the day, share
+  cards, Siri, widgets, Play today and Your year all skip it (`SealedFilter`).
+  On the day it opens it comes back on the Speak screen, with a local
+  notification at 09:00 if notifications are already allowed (re-armed at every
+  launch). "Open early" is behind a confirmation. It is hidden, not encrypted.
+- **Backups carry both.** `opensOn` on each entry and a top-level `moodCheckIns`
+  array, ISO 8601 dates as before; both optional, so older backups decode
+  unchanged and older builds ignore them. Import also reads DailyVox for Android's
+  file (epoch-millisecond dates, no ids), so check-ins restore across platforms.
+
+### Changed
+- Core Data: new entity `MoodCheckIn` and optional `DiaryEntry.opensOn`
+  (lightweight migration, CloudKit-compatible). An older build syncing the same
+  data shows a sealed entry unsealed.
+- Readable exports (text, Markdown, CSV, PDF) print a sealed entry as
+  "Sealed until …" instead of its words; the JSON and encrypted backups keep it
+  in full. The research export leaves it out until it opens.
+- Delete everything now also deletes check-ins.
+
+### Fixed
+- **iCloud wording.** The iCloud Sync footer said the data was something "only
+  you can access", and the Privacy footer said "encrypted with your Apple ID".
+  Without Advanced Data Protection neither is true; both now say "Encrypted by
+  Apple; end-to-end only with Advanced Data Protection."
+
+## [Android 1.5] — mood calendar, privacy check, time capsule, text first
+
+versionCode 11. Four things, all on the phone, no permission added. Database
+version 7. The five translations of the new strings are machine drafts.
+
+### Added
+- **How's today?** A one-tap mood check-in on Today, with no recording and no
+  typing. One per day; tapping another mood replaces it, tapping the chosen one
+  clears it. Stored in its own table (`mood_checkins`), not as an empty entry,
+  and it does not count towards the speaking streak.
+- **Your year.** A calendar with one square per day, swipe for earlier years,
+  coloured with the fixed mood colours (never the theme's). A day shows its
+  check-in, otherwise the mood the user picked on an entry that day, latest
+  first; never a suggested mood. Tapping a day shows its check-in and entries.
+- **Settings › Privacy check.** Live facts read from the phone when the page
+  opens: the permissions the installed app requested and holds (PackageManager),
+  that the internet permission is absent, that Android cloud backup is off
+  (`allowBackup`, read from the installed app), that speech recognition is
+  on-device and whether the offline pack for the speaking language is installed,
+  where entries live, and links to export everything and to Android's app info
+  to delete everything. The "0 calls" on Speak is a fixed line, so the page shows
+  "No internet permission" with the permission list as the proof, not a counter.
+- **Time capsule.** "Seal it" when saving a typed entry, or from the reflection
+  after a spoken one: 1 month, 6 months, 1 year, or a picked date. A sealed entry
+  is a locked card in the Journal with no text, mood, audio or preview, and every
+  other surface leaves it out until it opens: search, Ask, the Twin and the
+  engine, Insights' mood curve and dot strip, the weekly recap, a week ago, on
+  this day, share cards, the widget's count, Your year, the reminder's quote, the
+  reflection and the research export (`Sealed.readable`, one predicate). It
+  stays in the streak and in backups. On the date it is on Today for a week, with
+  a "A message from you" notification at about 9am if notifications are allowed
+  (inexact AlarmManager alarm like the reminder, re-armed on every app start; no
+  exact-alarm or boot permission). "Open early" is allowed after a confirmation.
+  Sealing hides an entry; it does not encrypt it.
+- **Text first.** Speak leads with the typing box, and the microphone becomes a
+  "Speak instead" button with one line saying why and a fix, when the microphone
+  was refused, when the phone has no on-device recogniser, when the offline pack
+  for the speaking language is missing, or when voice produced no words earlier
+  that day. Re-checked on every return to the app. Settings › Start with typing
+  does the same by choice. The Galaxy S24 deaf-mode fallback in
+  `SpeechCapture.kt` is unchanged; text first only reads its outcome.
+
+### Changed
+- **Backups.** Entries now carry their `id`, an optional `opensOn`, and the
+  user's own mood as `mood` (with `suggestedMood` only when it differs, and
+  `selfLabelEmotion` for a canon label), the keys iOS uses; a new optional
+  top-level `moodCheckIns` array holds check-ins. Import keeps a file's ids and
+  skips an entry whose id, or whose moment and words, are already here, so
+  importing the same file twice adds nothing. An iOS `mood` equal to its
+  `suggestedMood` stays a suggestion, as on iOS. Android still writes dates as epoch milliseconds. Import
+  now also reads ISO-8601 dates, so a backup made on an iPhone restores on
+  Android (before this, every iPhone entry was skipped for want of a numeric
+  date). Older backups import unchanged. A build older than 1.5 ignores the new
+  keys, and shows a sealed entry unsealed.
+- Ask now reads the whole journal, not the Journal tab's current search results.
+
 ## [1.15.0] (iOS) — colour themes, and Christmas for the season
 
 Build 50. Unreleased; target submission around 2026-12-12. Default is still the

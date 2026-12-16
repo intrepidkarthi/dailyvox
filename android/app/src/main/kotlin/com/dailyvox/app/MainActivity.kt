@@ -34,7 +34,7 @@ import com.dailyvox.app.ui.screens.*
 import com.dailyvox.app.ui.theme.DailyVoxTheme
 
 /** Overlay routes: full screens that are not nav destinations. */
-private enum class Overlay { NONE, SETTINGS, INSIGHTS }
+private enum class Overlay { NONE, SETTINGS, INSIGHTS, YEAR, PRIVACY }
 
 class MainActivity : FragmentActivity() {
 
@@ -49,8 +49,7 @@ class MainActivity : FragmentActivity() {
         // to draw. It was always cream, so the default (Sunset) theme opened
         // after dark on a cream flash before the navy sky arrived.
         val prefs = getSharedPreferences("dailyvox", MODE_PRIVATE)
-        val theme = prefs.getString("theme", "SUNSET")
-        val night = theme == "DARK" || (theme == "SUNSET" && com.dailyvox.app.system.SolarClock.isAfterSunset())
+        val night = nightFor(prefs.getString("theme", null))
         // Debug builds only: `--es dv_date 2026-12-24` sets the date the theme
         // season is judged by, so Christmas can be screenshotted in any month.
         if (com.dailyvox.app.BuildConfig.DEBUG) intent?.getStringExtra("dv_date")?.let {
@@ -72,6 +71,8 @@ class MainActivity : FragmentActivity() {
     override fun onResume() {
         super.onResume()
         com.dailyvox.app.system.Reminders.rescheduleIfEnabled(this)
+        // Time capsules: re-armed here for the same reason (no boot receiver).
+        com.dailyvox.app.system.Capsules.rearm(this)
     }
 
     /**
@@ -80,10 +81,19 @@ class MainActivity : FragmentActivity() {
      * then cut to navy. The platform remembers a splash theme for the NEXT
      * launch, so leave it set to whatever the app looks like right now.
      */
+    /** Night or day for a stored mode, before Compose is up. Nothing stored is
+     *  [ThemeChoice.SYSTEM], the default since Grille. */
+    private fun nightFor(stored: String?): Boolean = when (stored ?: "SYSTEM") {
+        "DARK" -> true
+        "SUNSET" -> com.dailyvox.app.system.SolarClock.isAfterSunset()
+        "SYSTEM" -> (resources.configuration.uiMode and android.content.res.Configuration.UI_MODE_NIGHT_MASK) ==
+            android.content.res.Configuration.UI_MODE_NIGHT_YES
+        else -> false
+    }
+
     override fun onStop() {
         super.onStop()
-        val theme = getSharedPreferences("dailyvox", MODE_PRIVATE).getString("theme", "SUNSET")
-        val night = theme == "DARK" || (theme == "SUNSET" && com.dailyvox.app.system.SolarClock.isAfterSunset())
+        val night = nightFor(getSharedPreferences("dailyvox", MODE_PRIVATE).getString("theme", null))
         runCatching {
             splashScreen.setSplashScreenTheme(if (night) R.style.Theme_DailyVox_Night else R.style.Theme_DailyVox)
         }
@@ -133,7 +143,14 @@ private fun DailyVoxApp(vm: AppViewModel, activity: FragmentActivity) {
     // default because the app is used at night". Defaulting to SYSTEM meant most
     // phones opened this on cream, which is the Light theme — technically in the
     // spec, and the reason the app read as beige and lifeless.
-    var theme by rememberSaveable { mutableStateOf(ThemeChoice.valueOf(prefs.getString("theme", "SUNSET")!!)) }
+    // SYSTEM by default since Grille (Dec 2026): the brand is one system in two
+    // modes and follows the phone. Only a mode someone actually chose is
+    // stored, so every install that never touched it moves with the default;
+    // an explicit Day, Night or Sunset is kept.
+    var theme by rememberSaveable {
+        mutableStateOf(runCatching { ThemeChoice.valueOf(prefs.getString("theme", null) ?: "SYSTEM") }
+            .getOrDefault(ThemeChoice.SYSTEM))
+    }
     // The palette is a separate choice from the Day/Night/Sunset mode, stored
     // under its own key, so every install from before themes reads as Default.
     var themeId by rememberSaveable {
@@ -153,6 +170,8 @@ private fun DailyVoxApp(vm: AppViewModel, activity: FragmentActivity) {
         mutableStateOf(when (debugOpen) {
             "settings", "appearance" -> Overlay.SETTINGS
             "insights" -> Overlay.INSIGHTS
+            "year" -> Overlay.YEAR
+            "privacy" -> Overlay.PRIVACY
             else -> Overlay.NONE
         })
     }
@@ -259,15 +278,29 @@ private fun DailyVoxApp(vm: AppViewModel, activity: FragmentActivity) {
     val all by vm.all.collectAsStateWithLifecycle()
     val zone = java.time.ZoneId.systemDefault()
     val today = java.time.LocalDate.now(zone)
+    // 1.5: what may be read. Sealed entries are left out of every surface
+    // below that reads words, moods or audio (Sealed.kt has the list). A
+    // capsule opens at a local midnight, so keying on the date re-reads it.
+    val readable = remember(all, today) {
+        com.dailyvox.app.system.Sealed.readable(all, System.currentTimeMillis())
+    }
+    val opened = remember(all, today) {
+        com.dailyvox.app.system.Resurface.opened(all, System.currentTimeMillis(), zone)
+    }
+    val checkIns by vm.checkIns.collectAsStateWithLifecycle()
+    val justSealed by vm.justSealed.collectAsStateWithLifecycle()
+    val todayCheckIn = remember(checkIns, today) {
+        checkIns.firstOrNull { com.dailyvox.app.system.MoodYear.dayOf(it) == today }?.mood
+    }
     val firstDay = com.dailyvox.app.system.Resurface.firstDayOfWeek(
         // LocalConfiguration, not context.resources: it recomposes when the
         // app's language changes (lint LocalContextConfigurationRead).
         androidx.compose.ui.platform.LocalConfiguration.current.locales[0])
-    val weekAgo = remember(all, today) {
-        com.dailyvox.app.system.Resurface.weekAgo(all, System.currentTimeMillis(), zone)
+    val weekAgo = remember(readable, today) {
+        com.dailyvox.app.system.Resurface.weekAgo(readable, System.currentTimeMillis(), zone)
     }
-    val onThisDay = remember(all, today) {
-        com.dailyvox.app.system.Resurface.onThisDay(all, System.currentTimeMillis(), zone)
+    val onThisDay = remember(readable, today) {
+        com.dailyvox.app.system.Resurface.onThisDay(readable, System.currentTimeMillis(), zone)
     }
     // The streak, from the live table and the local date, so it is right after
     // an import or a delete and moves on at midnight without a write. Every
@@ -275,9 +308,9 @@ private fun DailyVoxApp(vm: AppViewModel, activity: FragmentActivity) {
     val streak = remember(all, today) {
         com.dailyvox.app.system.Streak.of(all.map { it.createdAt }, System.currentTimeMillis(), zone)
     }
-    val recap = remember(all, today, firstDay) {
+    val recap = remember(readable, today, firstDay) {
         com.dailyvox.app.system.Resurface.recap(
-            all, com.dailyvox.app.system.Resurface.lastWeekStart(today, firstDay), zone)
+            readable, com.dailyvox.app.system.Resurface.lastWeekStart(today, firstDay), zone)
     }
 
     // The question above the record button. A function of the date and the
@@ -288,9 +321,9 @@ private fun DailyVoxApp(vm: AppViewModel, activity: FragmentActivity) {
     var questionTurn by remember(today) {
         mutableIntStateOf(com.dailyvox.app.system.DailyQuestion.turn(context, today))
     }
-    val question = remember(all, today, pilot, questionTurn) {
+    val question = remember(readable, today, pilot, questionTurn) {
         com.dailyvox.app.system.DailyQuestion.forDay(
-            all, System.currentTimeMillis(), zone, pilot, questionTurn)
+            readable, System.currentTimeMillis(), zone, pilot, questionTurn)
     }
 
     val dark = when (theme) {
@@ -300,6 +333,7 @@ private fun DailyVoxApp(vm: AppViewModel, activity: FragmentActivity) {
         // change when the evening arrives, not only on next launch.
         // Follows the real sun (§2.8), not a fixed clock window.
         ThemeChoice.SUNSET -> com.dailyvox.app.system.SolarClock.isAfterSunset()
+        ThemeChoice.SYSTEM -> androidx.compose.foundation.isSystemInDarkTheme()
     }
 
     DailyVoxTheme(darkTheme = dark, themeId = themeId) {
@@ -392,7 +426,8 @@ private fun DailyVoxApp(vm: AppViewModel, activity: FragmentActivity) {
         androidx.activity.compose.PredictiveBackHandler(enabled = openEntry != null || overlay != Overlay.NONE) { progress ->
             try {
                 progress.collect { backPeek = it.progress }
-                if (openEntry != null) openEntry = null else overlay = Overlay.NONE
+                if (openEntry != null) openEntry = null
+            else overlay = if (overlay == Overlay.PRIVACY) Overlay.SETTINGS else Overlay.NONE
             } finally {
                 backPeek = 0f
             }
@@ -434,7 +469,7 @@ private fun DailyVoxApp(vm: AppViewModel, activity: FragmentActivity) {
             mutableStateOf<com.dailyvox.app.system.Shareables.Card?>(null)
         }
         shareCard?.let { c ->
-            ShareSheet(entries = all, initial = c, onDismiss = { shareCard = null })
+            ShareSheet(entries = readable, initial = c, onDismiss = { shareCard = null })
         }
 
         val chromeVisible = openEntry == null && overlay == Overlay.NONE && !isRecording
@@ -539,13 +574,28 @@ private fun DailyVoxApp(vm: AppViewModel, activity: FragmentActivity) {
 
                 overlay == Overlay.INSIGHTS ->
                     InsightsScreen(
-                        entries = all, streak = streak,
+                        entries = readable, streak = streak,
                         onShareMilestone = { shareCard = com.dailyvox.app.system.Shareables.Card.MILESTONE },
                         recap = recap,
                         onOpenEntry = { openEntry = it },
                         onBack = { overlay = Overlay.NONE },
                         modifier = inner.then(peek),
                     )
+
+                overlay == Overlay.YEAR -> YearScreen(
+                    entries = readable,
+                    checkIns = checkIns,
+                    onOpenEntry = { openEntry = it },
+                    onBack = { overlay = Overlay.NONE },
+                    modifier = inner.then(peek),
+                )
+
+                overlay == Overlay.PRIVACY -> PrivacyCheckScreen(
+                    entryCount = all.size,
+                    onExport = { saveBackup.launch("dailyvox-backup.dvx") },
+                    onBack = { overlay = Overlay.SETTINGS },
+                    modifier = inner.then(peek),
+                )
 
                 overlay == Overlay.SETTINGS -> run {
                     SettingsScreen(
@@ -571,6 +621,7 @@ private fun DailyVoxApp(vm: AppViewModel, activity: FragmentActivity) {
                         onExportPdf = { vm.exportPdf(context) },
                         onImport = { pickBackup.launch(arrayOf("application/json", "text/plain", "*/*")) },
                         onExportResearch = { saveResearch.launch("dailyvox-research.json") },
+                        onPrivacyCheck = { overlay = Overlay.PRIVACY },
                         reminderOn = reminderOn,
                         reminderHour = reminderHour,
                         onReminder = { on, hour ->
@@ -605,7 +656,7 @@ private fun DailyVoxApp(vm: AppViewModel, activity: FragmentActivity) {
                             c.get(java.util.Calendar.YEAR) == thisYear
                         },
                         firstEver = entries.isEmpty(),
-                        todayEntry = all.firstOrNull {
+                        todayEntry = readable.firstOrNull {
                             com.dailyvox.app.system.Streak.localDay(it.createdAt, zone) == today
                         },
                         autoStart = autoRecord,
@@ -635,6 +686,14 @@ private fun DailyVoxApp(vm: AppViewModel, activity: FragmentActivity) {
                             questionTurn += 1
                             com.dailyvox.app.system.DailyQuestion.setTurn(context, today, questionTurn)
                         },
+                        checkInMood = todayCheckIn,
+                        onCheckIn = vm::checkIn,
+                        onYear = { overlay = Overlay.YEAR },
+                        opened = opened,
+                        justSealed = justSealed,
+                        onDismissJustSealed = vm::dismissJustSealed,
+                        onSeal = { id, at -> vm.seal(id, at) },
+                        onSavedSealed = { text, at -> vm.add(text, 0, null, opensOn = at) },
                         modifier = inner,
                     )
                     Destination.JOURNAL -> JournalScreen(
@@ -642,17 +701,23 @@ private fun DailyVoxApp(vm: AppViewModel, activity: FragmentActivity) {
                         entries = entries, query = query, onQuery = vm::setQuery,
                         onOpen = { openEntry = it },
                         onSpeak = { current = Destination.SPEAK },
+                        onOpenEarly = { e ->
+                            vm.openEarly(e.id)
+                            openEntry = e.copy(opensOn = null)
+                        },
                         modifier = inner,
                     )
                     Destination.TWIN -> TwinScreen(
                         onShare = { shareCard = com.dailyvox.app.system.Shareables.Card.MY_SKY },
-                        entries = all, resolution = resolution,
+                        entries = readable, resolution = resolution,
                         onAsk = { current = Destination.ASK },
                         onInsights = { overlay = Overlay.INSIGHTS },
                         modifier = inner,
                     )
                     Destination.ASK -> AskScreen(
-                        entries = entries,
+                        // The whole readable journal, never the Journal's search
+                        // results and never a sealed entry (1.5).
+                        entries = readable,
                         onOpenEntry = { openEntry = it },
                         seedQuestion = askSeed,
                         onSeedConsumed = { askSeed = null },

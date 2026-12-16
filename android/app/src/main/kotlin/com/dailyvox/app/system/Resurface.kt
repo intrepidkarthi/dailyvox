@@ -131,6 +131,31 @@ object Resurface {
 
     // ── Weekly recap ────────────────────────────────────────────────────────
 
+    /** A time capsule that has opened (1.5), for Today. */
+    data class Opened(val entry: Entry, val excerpt: String?, val recorded: LocalDate)
+
+    /** How many days an opened capsule stays on Today. */
+    const val OPENED_DAYS = 7L
+
+    /**
+     * Capsules whose opening day is today or in the last week, newest opening
+     * first. The resurfacing path for "on the date, the entry appears on
+     * Today": it reads the clock, not the notification, so a lost alarm still
+     * brings the entry back. Reads the whole table on purpose: an opened
+     * capsule is, by definition, no longer sealed.
+     */
+    fun opened(all: List<Entry>, nowMillis: Long, zone: ZoneId): List<Opened> {
+        val today = localDate(nowMillis, zone)
+        return all.asSequence()
+            .filter { it.opensOn != null && it.opensOn <= nowMillis }
+            .map { it to Sealed.openingDayOf(it.opensOn!!, zone) }
+            .filter { (_, day) -> !day.isAfter(today) && day.isAfter(today.minusDays(OPENED_DAYS)) }
+            .sortedByDescending { it.second }
+            .take(ON_THIS_DAY_MAX)
+            .map { (e, _) -> Opened(e, if (e.text.isBlank()) null else excerpt(e.text), localDate(e.createdAt, zone)) }
+            .toList()
+    }
+
     /**
      * The recap appears on the first day of the user's week (Sunday in the US,
      * Monday in most of Europe), looking back at the seven days just finished.

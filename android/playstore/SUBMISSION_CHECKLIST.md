@@ -170,6 +170,20 @@ time as they pass. Exclusions are reversible and need no new upload.
 
 ## Screenshot regeneration
 
+**English (1.5, Grille, day and night):** the eight frames and the feature
+graphic come from `screenshot-src/grille/`. Captures in `captures/` are the 1.5
+build on the emulator in Day and Night; callouts are crops of those captures.
+
+```bash
+cd android/playstore/screenshot-src/grille
+python3 crops.py                           # cut the callouts
+python3 build.py /tmp/play-frames          # 01_..08_ + feature-graphic.png + contact sheet
+# then copy NN_*.png -> assets/screenshots/NN.png, feature-graphic.png -> assets/
+```
+
+The localized sets below are still the 1.3 look and have not been redone in
+Grille yet. The older pipeline, for them:
+
 ```bash
 # captures: a -PseedDemo debug build on the Pixel 9 Pro emulator, LIGHT theme,
 # system UI demo mode for a clean 9:41 status bar
@@ -197,8 +211,7 @@ What each localized set may claim, and which frames it drops, is in the
 docstring of `compose.py`. Upload `assets/screenshots/<locale>/` as that
 language's phone screenshots in Play Console.
 
-The feature graphic's render command is at the bottom of
-`assets/feature-graphic.html`. If the emulator's display goes black, cold-boot
+The feature graphic is rendered by `screenshot-src/grille/build.py`. If the emulator's display goes black, cold-boot
 it — `emulator -avd <name> -wipe-data -no-snapshot` — rather than restarting.
 
 ## After the release is live

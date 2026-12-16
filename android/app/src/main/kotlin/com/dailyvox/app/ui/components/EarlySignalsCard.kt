@@ -61,7 +61,7 @@ fun EarlySignalsCard(signals: EarlySignals.Signals, colors: EarlySignalsColors, 
     val body: @Composable ColumnScope.() -> Unit = {
         Text(
             pluralStringResource(R.plurals.early_heading, signals.entries, signals.entries),
-            fontFamily = Nunito, fontSize = 16.sp, lineHeight = 22.sp, fontWeight = FontWeight.ExtraBold,
+            fontFamily = FunnelDisplay, fontSize = 16.sp, lineHeight = 22.sp, fontWeight = FontWeight.ExtraBold,
             color = colors.accent,
             modifier = Modifier.semantics { heading() },
         )

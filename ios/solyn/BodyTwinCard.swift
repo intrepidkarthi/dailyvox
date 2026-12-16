@@ -120,8 +120,7 @@ struct BodyTwinCard: View {
                 // Quiet progress toward a stable baseline (30 kept moments).
                 Circle()
                     .trim(from: 0, to: min(1, CGFloat(twin.bodyTwin.entriesWithSnapshot) / 30))
-                    .stroke(LinearGradient(colors: [DS.Palette.terracotta, DS.Palette.gold],
-                                           startPoint: .top, endPoint: .bottom),
+                    .stroke(DS.Palette.gold,
                             style: StrokeStyle(lineWidth: 6, lineCap: .round))
                     .rotationEffect(.degrees(-90))
                     .frame(width: 58, height: 58)

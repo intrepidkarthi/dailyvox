@@ -166,14 +166,14 @@ final class LocaleFormatTests: XCTestCase {
     }
 
     func testLatinStillComesFromTheBundledFaces() {
-        let inter = DVFont.inter(17, .regular)
+        let inter = DVFont.sans(17, .regular)
         let latin = fallbackFont(for: "Wednesday", in: inter)
         XCTAssertEqual(CTFontCopyFamilyName(latin) as String, inter.familyName)
         XCTAssertTrue(DVFont.isAvailable)
     }
 
     func testDevanagariFallsBackToTheSystemDevanagariFace() {
-        for font in [DVFont.inter(17, .regular), DVFont.nunito(28, .bold)] {
+        for font in [DVFont.sans(17, .regular), DVFont.display(28, .bold)] {
             let hindi = fallbackFont(for: "नमस्ते", in: font)
             let family = CTFontCopyFamilyName(hindi) as String
             XCTAssertTrue(family.localizedCaseInsensitiveContains("Devanagari"), family)
@@ -181,8 +181,8 @@ final class LocaleFormatTests: XCTestCase {
     }
 
     func testDevanagariKeepsTheRequestedWeight() {
-        let regular = fallbackFont(for: "नमस्ते", in: DVFont.nunito(28, .regular))
-        let bold = fallbackFont(for: "नमस्ते", in: DVFont.nunito(28, .bold))
+        let regular = fallbackFont(for: "नमस्ते", in: DVFont.display(28, .regular))
+        let bold = fallbackFont(for: "नमस्ते", in: DVFont.display(28, .bold))
         func weight(_ f: CTFont) -> Double {
             let traits = CTFontCopyTraits(f) as NSDictionary
             return (traits[kCTFontWeightTrait] as? NSNumber)?.doubleValue ?? 0

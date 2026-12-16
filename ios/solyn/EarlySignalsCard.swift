@@ -23,7 +23,9 @@ extension EarlySignals.Entry {
 extension EarlySignals {
     /// The report for the card, or nil outside the early window — before the
     /// third entry, and from the point the real patterns take over.
-    static func report(for entries: some Collection<DiaryEntry>) -> Report? {
+    static func report(for all: some Collection<DiaryEntry>) -> Report? {
+        // A sealed time capsule is not read until it opens.
+        let entries = all.readable()
         // Dates first: a long journal is turned away without its text being read.
         guard isEarly(entryCount: entries.lazy.filter { $0.date != nil }.count) else { return nil }
         let report = report(entries.compactMap(Entry.init))

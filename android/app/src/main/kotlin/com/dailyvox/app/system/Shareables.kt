@@ -48,11 +48,13 @@ object Shareables {
     // Night palette, fixed. These cards are posted, not themed: a card that
     // renders cream in day mode loses the one thing that makes the sky legible
     // as art in a feed.
-    private const val INK = "#101B2D"
-    private const val INK_SOFT = "#1C2A42"
-    private const val CREAM = "#F1EDE2"
-    private const val GOLD = "#D9A441"
-    private const val GOLD_TEXT = "#EDCB86"
+    private const val INK = "#0A0E17"
+    private const val INK_SOFT = "#131A28"
+    private const val CREAM = "#ECEFF5"   // night text (the name predates Grille)
+    /** The day card ground: pure white, never cream (Grille). */
+    private const val PAPER = "#FFFFFF"
+    private const val GOLD = "#E2AE45"
+    private const val GOLD_TEXT = "#E2AE45"
 
     enum class Card { MY_SKY, STORY, RECEIPT, YEAR_ONE, MILESTONE, WALLPAPER, GIFT }
 
@@ -245,15 +247,15 @@ object Shareables {
     // ── F2 · Privacy receipt ───────────────────────────────────────────────
 
     private fun drawReceipt(r: Resources, c: Canvas, entries: List<Entry>) {
-        c.drawColor(Color.parseColor(CREAM))
-        val ink = Color.parseColor("#1E2A26")
+        c.drawColor(Color.parseColor(PAPER))
+        val ink = Color.parseColor("#0A0E17")
 
-        val head = mono(30f, "#1E2A26").apply {
+        val head = mono(30f, "#0A0E17").apply {
             textAlign = Paint.Align.CENTER; letterSpacing = 0.18f
         }
         c.drawText("DAILYVOX", S / 2f, 130f, head)
 
-        val sub = mono(20f, "#6B7A72").apply { textAlign = Paint.Align.CENTER }
+        val sub = mono(20f, "#5E6676").apply { textAlign = Paint.Align.CENTER }
         c.drawText(
             r.getString(
                 R.string.share_receipt_subtitle,
@@ -278,8 +280,8 @@ object Shareables {
             r.getString(R.string.share_receipt_accounts) to "0",
             r.getString(R.string.share_receipt_subscription) to r.getString(R.string.share_receipt_free),
         )
-        val left = mono(26f, "#1E2A26")
-        val right = mono(26f, "#1E2A26").apply { textAlign = Paint.Align.RIGHT }
+        val left = mono(26f, "#0A0E17")
+        val right = mono(26f, "#0A0E17").apply { textAlign = Paint.Align.RIGHT }
         var y = 296f
         rows.forEach { (k, v) ->
             c.drawText(k, 96f, y, left)
@@ -289,12 +291,12 @@ object Shareables {
 
         dotted(c, y + 8f)
         y += 78f
-        val kept = mono(28f, "#8A6A1F")
+        val kept = mono(28f, "#8C6411")
         c.drawText(r.getString(R.string.share_receipt_stayed_home), 96f, y, kept)
         star(c, S - 118f, y - 10f, 20f, Color.parseColor(GOLD))
 
         dotted(c, y + 40f)
-        val thanks = mono(22f, "#6B7A72").apply { textAlign = Paint.Align.CENTER }
+        val thanks = mono(22f, "#5E6676").apply { textAlign = Paint.Align.CENTER }
         c.drawText(r.getString(R.string.share_receipt_thanks), S / 2f, y + 108f, thanks)
         c.drawText(r.getString(R.string.share_receipt_footer), S / 2f, y + 150f, thanks)
         // Deliberately no "0 network calls" footer here: the receipt has already
@@ -335,8 +337,8 @@ object Shareables {
                 (mostSaidWord(entries)?.let { r.getString(R.string.share_year_word_quoted, it) } ?: "—"),
             r.getString(R.string.share_year_computed) to r.getString(R.string.share_year_computed_value),
         )
-        val k = body(26f, "#99F1EDE2")
-        val v = body(26f, CREAM).apply { textAlign = Paint.Align.RIGHT; typeface = BrandFaces.inter(700) }
+        val k = body(26f, "#99ECEFF5")
+        val v = body(26f, CREAM).apply { textAlign = Paint.Align.RIGHT; typeface = BrandFaces.sans(700) }
         var y = 470f
         rows.forEach { (key, value) ->
             c.drawText(key, 84f, y, k)
@@ -460,7 +462,7 @@ object Shareables {
         // No wordmark, no claim, no count. A wallpaper that advertises at its
         // owner is one they take off within a week.
         val nights = nights(entries)
-        val quiet = mono(20f, "#66F1EDE2").apply { textAlign = Paint.Align.CENTER }
+        val quiet = mono(20f, "#66ECEFF5").apply { textAlign = Paint.Align.CENTER }
         c.drawText("$nights", cx, h - 108f, quiet)
     }
 
@@ -497,13 +499,13 @@ object Shareables {
     private fun footer(c: Canvas, claim: String) {
         c.drawText("DailyVox", 84f, S - 58f, display(30f, CREAM))
         star(c, 232f, S - 68f, 13f, Color.parseColor(GOLD))
-        val right = mono(19f, "#99F1EDE2").apply { textAlign = Paint.Align.RIGHT }
+        val right = mono(19f, "#99ECEFF5").apply { textAlign = Paint.Align.RIGHT }
         c.drawText(claim, S - 84f, S - 58f, right)
     }
 
     private fun dotted(c: Canvas, y: Float) {
         val p = paint().apply {
-            color = Color.parseColor("#B9C4BC"); strokeWidth = 3f
+            color = Color.parseColor("#D8DDE5"); strokeWidth = 3f
             pathEffect = android.graphics.DashPathEffect(floatArrayOf(4f, 10f), 0f)
         }
         c.drawLine(96f, y, S - 96f, y, p)
@@ -524,8 +526,8 @@ object Shareables {
 
     internal fun paint() = Paint().apply { isAntiAlias = true }
 
-    // The brand's three roles (spec §8.2): DM Mono for data, Nunito 800 for
-    // headlines, Inter for body. These used to be the platform's MONOSPACE and
+    // The brand's three roles (Grille, Dec 2026): Reddit Mono for data, Funnel
+    // Display for headlines, Funnel Sans for body. These used to be the platform's MONOSPACE and
     // SANS_SERIF, i.e. Roboto, so every card left the app off-brand.
     internal fun mono(size: Float, colour: String) = paint().apply {
         color = Color.parseColor(colour); textSize = size
@@ -535,12 +537,12 @@ object Shareables {
 
     internal fun display(size: Float, colour: String) = paint().apply {
         color = Color.parseColor(colour); textSize = size
-        typeface = BrandFaces.nunito(800)
+        typeface = BrandFaces.display(800)
     }
 
-    internal fun body(size: Float, colour: String = "#99F1EDE2") = paint().apply {
+    internal fun body(size: Float, colour: String = "#99ECEFF5") = paint().apply {
         color = Color.parseColor(colour); textSize = size
-        typeface = BrandFaces.inter(400)
+        typeface = BrandFaces.sans(400)
     }
 
     /**
@@ -635,7 +637,7 @@ object Shareables {
 /**
  * The bundled brand faces, as android.graphics.Typeface for Canvas drawing.
  *
- * Nunito and Inter ship as VARIABLE fonts, and the obvious routes do not pick
+ * Funnel Display, Funnel Sans and Reddit Mono ship as VARIABLE fonts, and the obvious routes do not pick
  * a weight from one: ResourcesCompat.getFont hands back the file's default
  * instance (the same thin-weight bug Type.kt had), and Typeface.create(base,
  * 800, false) does not move the axis. The weight has to be set on 'wght',
@@ -655,10 +657,12 @@ internal object BrandFaces {
         if (!::res.isInitialized) res = context.applicationContext.resources
     }
 
-    fun nunito(weight: Int) = variable("nunito", com.dailyvox.app.R.font.nunito_variable, weight)
-    fun inter(weight: Int) = variable("inter", com.dailyvox.app.R.font.inter_variable, weight)
-    /** DM Mono is a static Medium cut, so there is no axis to set. */
-    fun mono(): Typeface = face("dmmono", com.dailyvox.app.R.font.dm_mono_medium, 500, null)
+    /** Funnel Display, for headlines (300-800 on its axis). */
+    fun display(weight: Int) = variable("funneldisplay", com.dailyvox.app.R.font.funnel_display_variable, weight.coerceIn(300, 800))
+    /** Funnel Sans, for body text. */
+    fun sans(weight: Int) = variable("funnelsans", com.dailyvox.app.R.font.funnel_sans_variable, weight.coerceIn(300, 800))
+    /** Reddit Mono at 500, for dates, times and durations only. */
+    fun mono(): Typeface = variable("redditmono", com.dailyvox.app.R.font.reddit_mono_variable, 500)
 
     private fun variable(name: String, id: Int, weight: Int) =
         face(name, id, weight, "'wght' $weight")
@@ -673,7 +677,7 @@ internal object BrandFaces {
                     .build()
                 Typeface.CustomFallbackBuilder(FontFamily.Builder(font).build())
                     .setStyle(FontStyle(weight, FontStyle.FONT_SLANT_UPRIGHT))
-                    .setSystemFallback(if (name == "dmmono") "monospace" else "sans-serif")
+                    .setSystemFallback(if (name == "redditmono") "monospace" else "sans-serif")
                     .build()
             }.getOrElse {
                 // A card in the platform face beats no card at all.

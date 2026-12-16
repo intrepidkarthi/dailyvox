@@ -26,7 +26,7 @@ object ShareCard {
         val c = Canvas(bmp)
         BrandFaces.init(context)
 
-        c.drawColor(Color.parseColor("#0F140F"))
+        c.drawColor(Color.parseColor("#0A0E17"))
         // A faint scatter of stars. Seeded from the entry's own timestamp so the
         // same entry always renders the same card — a card that changes between
         // shares looks broken.
@@ -38,7 +38,7 @@ object ShareCard {
         }
 
         val amber = Paint().apply {
-            isAntiAlias = true; color = Color.parseColor("#E0B15C")
+            isAntiAlias = true; color = Color.parseColor("#E2AE45")
         }
         // The four-point mark, drawn as a path so it needs no asset.
         val p = Path().apply {
@@ -53,14 +53,14 @@ object ShareCard {
         c.drawPath(p, amber)
 
         val body = Paint().apply {
-            isAntiAlias = true; color = Color.parseColor("#F2EFE9")
-            // Inter, not the platform SERIF (spec §8.2: no Roboto, no system
+            isAntiAlias = true; color = Color.parseColor("#ECEFF5")
+            // FunnelSans, not the platform SERIF (spec §8.2: no Roboto, no system
             // faces). The entry is the body text of the card, so it gets the
             // body face; the date and footer are data, so they get DM Mono.
-            textSize = 46f; typeface = BrandFaces.inter(400)
+            textSize = 46f; typeface = BrandFaces.sans(400)
         }
         val meta = Paint().apply {
-            isAntiAlias = true; color = Color.parseColor("#99F2EFE9")
+            isAntiAlias = true; color = Color.parseColor("#99ECEFF5")
             textSize = 26f; textAlign = Paint.Align.CENTER
             typeface = BrandFaces.mono()
         }
@@ -77,7 +77,7 @@ object ShareCard {
             LocaleFormat.dateFormat("d MMMM yyyy", "dMMMMyyyy").format(Date(entry.createdAt)),
             W / 2f, H - 150f, meta,
         )
-        meta.color = Color.parseColor("#E0B15C")
+        meta.color = Color.parseColor("#E2AE45")
         meta.textSize = 22f
         c.drawText(context.getString(com.dailyvox.app.R.string.share_entry_card_footer), W / 2f, H - 96f, meta)
 

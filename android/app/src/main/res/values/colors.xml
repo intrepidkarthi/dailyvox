@@ -1,5 +1,8 @@
 <resources>
-    <color name="brand_cream">#F7F3EA</color>
-    <color name="brand_ink">#101B2D</color>
-    <color name="brand_night">#101B2D</color>
+    <!-- Grille, day and night (Dec 2026). Window and splash grounds only;
+         Compose owns every other colour. Pure white by day, blue-black at
+         night: no cream. The name brand_cream is kept for the theme XML. -->
+    <color name="brand_cream">#FFFFFF</color>
+    <color name="brand_ink">#0A0E17</color>
+    <color name="brand_night">#0A0E17</color>
 </resources>

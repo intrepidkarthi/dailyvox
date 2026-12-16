@@ -29,6 +29,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import com.dailyvox.app.ui.components.drawGrille
 import com.dailyvox.app.ui.components.MonoLabel
 import kotlin.math.cos
 import kotlin.math.sin
@@ -108,11 +111,13 @@ fun RecordingDial(
             .padding(horizontal = 24.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
+        val grille = com.dailyvox.app.ui.components.isGrille()
         Spacer(Modifier.height(20.dp))
         Text(
-            stringResource(if (paused) R.string.dial_status_paused else R.string.dial_status_recording),
-            fontFamily = com.dailyvox.app.ui.theme.DmMono, fontSize = 10.5.sp,
-            letterSpacing = 1.6.sp,
+            stringResource(if (paused) R.string.dial_status_paused else R.string.dial_status_recording)
+                .let { if (grille) it.replace(" \u00B7 ", "   ") else it },
+            fontFamily = com.dailyvox.app.ui.theme.RedditMono, fontSize = 10.5.sp,
+            letterSpacing = if (grille) 0.sp else 1.6.sp,
             fontWeight = FontWeight.SemiBold,
             // Paused holds steady. The blink means "live", so a paused dial that
             // kept pulsing would say the mic was still open.
@@ -125,7 +130,8 @@ fun RecordingDial(
         val dialPal = LocalDvPalette.current
         val dialDecor = com.dailyvox.app.ui.theme.decorated(themeId, dialPal)
         val ripple by com.dailyvox.app.ui.theme.decorPhase(4200)
-        Box(contentAlignment = Alignment.Center) {
+        if (grille) GrilleDial(elapsed = elapsed, paused = paused)
+        else Box(contentAlignment = Alignment.Center) {
             Canvas(Modifier.size(288.dp)) {
                 val c = center
                 val r = size.minDimension * 0.452f      // 104/230
@@ -196,13 +202,13 @@ fun RecordingDial(
                 Text(
                     "%d:%02d".format(elapsed / 60, elapsed % 60),
                     fontSize = 52.sp,
-                    fontWeight = FontWeight.ExtraBold, fontFamily = com.dailyvox.app.ui.theme.Nunito, 
+                    fontWeight = FontWeight.ExtraBold, fontFamily = com.dailyvox.app.ui.theme.FunnelDisplay, 
                     color = sky.ink,
                 )
                 Spacer(Modifier.height(7.dp))
                 Text(
                     stringResource(R.string.dial_ticks_lit, elapsed.coerceAtMost(42)),
-                    fontFamily = com.dailyvox.app.ui.theme.DmMono, fontSize = 10.5.sp,
+                    fontFamily = com.dailyvox.app.ui.theme.RedditMono, fontSize = 10.5.sp,
                     letterSpacing = 1.4.sp,
                     fontWeight = FontWeight.SemiBold,
                     color = sky.ink.copy(alpha = 0.55f),
@@ -231,7 +237,7 @@ fun RecordingDial(
             Spacer(Modifier.height(14.dp))
             Text(
                 stringResource(R.string.dial_filed, com.dailyvox.app.system.LocaleFormat.upper(lastEntity)),
-                fontFamily = com.dailyvox.app.ui.theme.DmMono, fontSize = 10.5.sp,
+                fontFamily = com.dailyvox.app.ui.theme.RedditMono, fontSize = 10.5.sp,
                 fontWeight = FontWeight.ExtraBold,
                 letterSpacing = 0.8.sp,
                 color = sky.rewardText.copy(alpha = chipBlink),
@@ -282,8 +288,10 @@ fun RecordingDial(
                 ) {
                     Box(
                         Modifier.size(23.dp)
-                            .clip(RoundedCornerShape(6.dp))
-                            .background(sky.ink),
+                            .clip(RoundedCornerShape(if (grille) 4.dp else 6.dp))
+                            // Grille's disc is gold (now recording), so its stop
+                            // square takes the near-black that reads on gold.
+                            .background(if (grille) com.dailyvox.app.ui.theme.Grille.GoldInk else sky.ink),
                     )
                 }
                 Spacer(Modifier.height(6.dp))
@@ -380,6 +388,43 @@ private fun Waveform(level: Float, transition: InfiniteTransition) {
                         }
                     )
             )
+        }
+    }
+}
+
+/**
+ * Grille's dial: the icon's whole grille, 7 rows of 4+2, one slot per second.
+ * Each second of the entry lights the next slot gold, left to right and top
+ * to bottom, so 42 seconds fills the mark. Past 42 it stays full: 42 is a
+ * shape, not a cutoff. No orbit, no glow: the only motion is a slot lighting.
+ */
+@Composable
+private fun GrilleDial(elapsed: Int, paused: Boolean) {
+    val sky = LocalDvPalette.current.night
+    val gold = com.dailyvox.app.ui.theme.Grille.Gold
+    val off = if (sky.ground == com.dailyvox.app.ui.theme.Grille.NightBg) com.dailyvox.app.ui.theme.Grille.NightSlotOff
+        else sky.ink.copy(alpha = 0.16f)
+    val lit = elapsed.coerceAtMost(42)
+    val description = stringResource(R.string.dial_ticks_lit, lit)
+    Column(horizontalAlignment = Alignment.CenterHorizontally,
+           modifier = Modifier.semantics(mergeDescendants = true) { contentDescription = description }) {
+        Text(
+            "%d:%02d".format(elapsed / 60, elapsed % 60),
+            fontSize = 56.sp, lineHeight = 60.sp,
+            fontWeight = FontWeight.Medium, fontFamily = com.dailyvox.app.ui.theme.RedditMono,
+            style = androidx.compose.ui.text.TextStyle(fontFeatureSettings = "tnum"),
+            color = sky.ink,
+        )
+        Text(
+            "0:42",
+            fontSize = 13.sp, fontFamily = com.dailyvox.app.ui.theme.RedditMono,
+            style = androidx.compose.ui.text.TextStyle(fontFeatureSettings = "tnum"),
+            color = sky.inkSoft,
+        )
+        Spacer(Modifier.height(28.dp))
+        Canvas(Modifier.width(248.dp).aspectRatio(
+            com.dailyvox.app.ui.components.GrilleGeometry.WIDTH / com.dailyvox.app.ui.components.GrilleGeometry.height(7, false))) {
+            drawGrille(rows = 7, litColor = if (paused) gold.copy(alpha = 0.55f) else gold, offColor = off, lit = lit)
         }
     }
 }
