@@ -67,6 +67,8 @@ Here is the honest limitation: DailyVox is a phone app. There is no iPad app and
 
 Related reading: [Voice Cloning on iPhone: Three Runtimes, One Blind Test, and Why We Stopped](/blog/what-is-a-good-free-alternative-to-day-one-journal).
 
+Related reading: [Journaling Apps That Work on Both iPhone and Android](/blog/which-journaling-apps-work-on-both-iphone-and-android).
+
 ## Frequently Asked Questions
 
 ### What is the best free diary app for iPhone?
