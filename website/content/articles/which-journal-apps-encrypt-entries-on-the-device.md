@@ -73,6 +73,8 @@ Related reading: [AI Journaling in 2026: The Shift to On-Device, the Rise of Dig
 
 Related reading: [Which Journal Apps Let You Export All Your Entries?](/blog/which-journal-apps-let-me-export-all-my-entries-if-i-stop-us).
 
+Related reading: [Seal tonight's journal entry until next year: DailyVox time capsules](/blog/dailyvox-time-capsule).
+
 ## Frequently Asked Questions
 
 ### Does Apple Journal encrypt entries on the device?
