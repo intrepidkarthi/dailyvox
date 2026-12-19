@@ -50,6 +50,8 @@ Choose Daylio if you only want mood tracking without writing sentences.
 
 Choose DailyVox if you want a free, voice-first journal that never sends your personal thoughts to a third-party server.
 
+Related reading: [Voice Journaling for Dyslexia: Journal Without Writing](/blog/voice-journal-for-dyslexia).
+
 ## Frequently Asked Questions
 
 ### Is Day One completely unusable for free users?
