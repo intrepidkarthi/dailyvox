@@ -258,7 +258,7 @@
     <string name="onboarding_ledger_title">Nada do que você diz sai deste celular.</string>
     <string name="onboarding_ledger_body">A transcrição roda no seu aparelho. Sem conta, sem servidor, sem SDK de análise. Comprove: ative o modo avião e grave seu primeiro registro.</string>
     <string name="onboarding_ledger_mic">Microfone</string>
-    <string name="onboarding_ledger_mic_state">obrigatório</string>
+    <string name="onboarding_ledger_mic_state">opcional</string>
     <string name="onboarding_ledger_speech">Reconhecimento de fala</string>
     <string name="onboarding_ledger_speech_state">no aparelho</string>
     <string name="onboarding_ledger_internet">Internet</string>
@@ -281,7 +281,7 @@
     <string name="onboarding_typed_placeholder">Como foi seu dia, de verdade?</string>
     <string name="onboarding_typed_stored">guardado só neste celular</string>
     <string name="onboarding_typed_save">Salvar minha primeira estrela</string>
-    <string name="onboarding_typed_back">Voltar a falar</string>
+    <string name="onboarding_typed_back">Falar em vez disso</string>
     <string name="onboarding_mic_allow">Permitir o microfone</string>
     <string name="onboarding_mic_settings">Permitir o microfone nas Configurações</string>
     <string name="onboarding_cant_talk">Não posso falar agora</string>
@@ -957,7 +957,7 @@
     <string name="textfirst_fix_recogniser">Abrir configurações de fala</string>
     <string name="textfirst_reason_pack">O pacote de fala offline do seu idioma não está neste celular, então digitar vem primeiro.</string>
     <string name="textfirst_fix_pack">Baixar o pacote</string>
-    <string name="textfirst_reason_failed">A voz não captou nenhuma palavra hoje, então digitar vem primeiro até amanhã.</string>
+    <string name="textfirst_reason_failed">A voz não captou nenhuma palavra neste celular, então digitar vem primeiro. Toque em Falar em vez disso para tentar de novo.</string>
     <string name="settings_start_typing">Começar digitando</string>
     <string name="settings_start_typing_note">Falar abre na caixa de texto. O microfone fica a um toque, e registros digitados contam igual aos falados.</string>
     <!-- ===== end 1.5 ===== -->

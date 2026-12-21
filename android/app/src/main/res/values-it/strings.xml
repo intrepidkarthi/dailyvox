@@ -253,7 +253,7 @@
     <string name="onboarding_ledger_title">Nulla di ciò che dici lascia questo telefono.</string>
     <string name="onboarding_ledger_body">La trascrizione avviene sul tuo dispositivo. Nessun account, nessun server, nessun SDK di analisi. Mettilo alla prova: attiva la modalità aereo e registra la tua prima voce.</string>
     <string name="onboarding_ledger_mic">Microfono</string>
-    <string name="onboarding_ledger_mic_state">necessario</string>
+    <string name="onboarding_ledger_mic_state">facoltativo</string>
     <string name="onboarding_ledger_speech">Riconoscimento vocale</string>
     <string name="onboarding_ledger_speech_state">sul dispositivo</string>
     <string name="onboarding_ledger_internet">Internet</string>
@@ -276,7 +276,7 @@
     <string name="onboarding_typed_placeholder">Com\'è andata la giornata, davvero?</string>
     <string name="onboarding_typed_stored">salvato solo su questo telefono</string>
     <string name="onboarding_typed_save">Salva la mia prima stella</string>
-    <string name="onboarding_typed_back">Torna a parlare</string>
+    <string name="onboarding_typed_back">Parla invece</string>
     <string name="onboarding_mic_allow">Consenti il microfono</string>
     <string name="onboarding_mic_settings">Consenti il microfono in Impostazioni</string>
     <string name="onboarding_cant_talk">Ora non posso parlare</string>
@@ -951,7 +951,7 @@
     <string name="textfirst_fix_recogniser">Apri impostazioni vocali</string>
     <string name="textfirst_reason_pack">Il pacchetto vocale offline per la tua lingua non è su questo telefono, quindi prima viene la scrittura.</string>
     <string name="textfirst_fix_pack">Scarica il pacchetto</string>
-    <string name="textfirst_reason_failed">Oggi la voce non ha colto nessuna parola, quindi fino a domani prima viene la scrittura.</string>
+    <string name="textfirst_reason_failed">La voce non ha colto nessuna parola su questo telefono, quindi prima viene la scrittura. Tocca Parla invece per riprovare.</string>
     <string name="settings_start_typing">Inizia scrivendo</string>
     <string name="settings_start_typing_note">Parla si apre sulla casella di testo. Il microfono resta a un tocco, e le voci scritte contano come quelle parlate.</string>
     <!-- ===== end 1.5 ===== -->

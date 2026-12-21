@@ -2,6 +2,32 @@
 
 All notable changes to DailyVox are documented here.
 
+## [Android 2.0] — typing first; voice never blocks an entry
+
+versionCode 12. A major version because it changes what Android opens with.
+Every Play review (1.75 stars from 4 reviews, Android 1.1 to 1.4) was voice
+failing on a Redmi or a Galaxy: the microphone not detected, a recording that
+stops after five seconds or closes, nothing transcribed. One asked for "an
+option to ditch voice recordings". 2.0 makes typing the safe default and stops
+offering a voice path that has already failed on that phone.
+
+### Changed
+- **New installs start with typing.** Settings › Start with typing is on by
+  default for a new install; Speak and the first-entry onboarding step open on
+  the typing box, with "Speak instead" one tap away. Anyone whose voice has
+  produced words before (checked once on the first 2.0 launch, from spoken
+  entries with a transcript) keeps the microphone first.
+- **A voice failure lasts until voice works.** It used to last until midnight,
+  so the next day offered the same broken microphone again. Now typing leads
+  until a voice session produces words.
+- **More failures count.** An error card during a session the person started,
+  and a session the app never finished (the app closed or was killed while
+  recording), are both recorded as voice failing on this phone. A discarded
+  session and a pocket tap are not.
+- Onboarding lists the microphone as optional, not required.
+- The failure note says voice didn't catch words "on this phone" and how to
+  try again, in all six languages.
+
 ## [1.16.0] (iOS) — mood check-in and Your year, Privacy check, time capsules
 
 Build 51. Unreleased; build in December, submit in January. Cut from the 1.15.0

@@ -167,7 +167,6 @@ fun SpeakScreen(
     // Bumped when a session's outcome is recorded or the probe answers.
     var voiceTick by remember { mutableIntStateOf(0) }
     val textFirst = remember(resumeTick, voiceTick, granted, mic.denied) {
-        val today = java.time.LocalDate.now()
         com.dailyvox.app.system.TextFirst.decide(
             micGranted = granted,
             micDenied = mic.denied,
@@ -178,8 +177,7 @@ fun SpeakScreen(
                 supported = SpeechCapture.supportedPacks(context),
                 want = SpeechCapture.wanted(context),
             ),
-            voiceFailedOn = com.dailyvox.app.system.TextFirst.voiceFailedOn(context),
-            today = today,
+            voiceFailed = com.dailyvox.app.system.TextFirst.voiceFailed(context),
             preferTyping = com.dailyvox.app.system.TextFirst.prefersTyping(context),
         )
     }
@@ -195,9 +193,21 @@ fun SpeakScreen(
         com.dailyvox.app.system.TextFirst.recordVoiceOutcome(context, producedWords, java.time.LocalDate.now())
         voiceTick++
     }
+    // 2.0: every voice start is marked, so a session that ends on an error card
+    // (the microphone not detected, the recogniser giving up) or never ends at
+    // all (the app closed mid-recording) still counts as voice failing here.
+    fun startVoice() {
+        com.dailyvox.app.system.TextFirst.markSessionStarted(context)
+        recorder.start(); capture.start()
+    }
 
     val state by capture.state.collectAsState()
     val captureError by capture.error.collectAsState()
+    // An error card during a session the person started is voice failing on
+    // this phone (2.0). A discarded session raises no card (SpeechCapture).
+    LaunchedEffect(captureError) {
+        if (captureError != null && com.dailyvox.app.system.TextFirst.sessionOpen(context)) voiceOutcome(producedWords = false)
+    }
     val partial by capture.partial.collectAsState()
     val level by capture.level.collectAsState()
     var elapsed by remember { mutableIntStateOf(0) }
@@ -315,7 +325,11 @@ fun SpeakScreen(
             // Under two seconds with no words is a pocket tap or a cough, not an
             // entry: filing it would put an empty, unplayable-looking row in the
             // journal. The error card still says nothing was caught.
-            if (elapsed < MIN_KEPT_SECONDS) { recorder.discard(); return@collect }
+            if (elapsed < MIN_KEPT_SECONDS) {
+                recorder.discard()
+                com.dailyvox.app.system.TextFirst.closeSessionWithoutVerdict(context)
+                return@collect
+            }
             // Spoke for a while and the recogniser gave nothing back.
             voiceOutcome(producedWords = false)
             val path = recorder.stop()?.absolutePath ?: return@collect
@@ -333,7 +347,7 @@ fun SpeakScreen(
             onAutoStarted()
             haptics.recordStart()
             elapsed = 0
-            recorder.start(); capture.start()
+            startVoice()
         } else if (autoStart && !granted) {
             onAutoStarted()
         }
@@ -400,6 +414,7 @@ fun SpeakScreen(
                 haptics.recordStop()
                 capture.cancel()
                 recorder.discard()
+                com.dailyvox.app.system.TextFirst.closeSessionWithoutVerdict(context)
                 elapsed = 0
             },
             onPause = { capture.pause(); recorder.pause() },
@@ -592,7 +607,7 @@ fun SpeakScreen(
                     capture = capture,
                     onMic = {
                         if (!granted) mic.request()
-                        else { onDismissReflection(); onDismissShareOffer(); capture.clearError(); haptics.recordStart(); elapsed = 0; recorder.start(); capture.start() }
+                        else { onDismissReflection(); onDismissShareOffer(); capture.clearError(); haptics.recordStart(); elapsed = 0; startVoice() }
                     },
                     onFixMic = { mic.request() },
                 )
@@ -616,7 +631,7 @@ fun SpeakScreen(
                     // Only from IDLE. A tap during PROCESSING used to reach here:
                     // capture.start() returned early, recorder.start() did not, and
                     // a second MediaRecorder opened over the entry being filed.
-                    else if (state == SpeechCapture.State.IDLE) { onDismissReflection(); onDismissShareOffer(); capture.clearError(); haptics.recordStart(); elapsed = 0; recorder.start(); capture.start() }
+                    else if (state == SpeechCapture.State.IDLE) { onDismissReflection(); onDismissShareOffer(); capture.clearError(); haptics.recordStart(); elapsed = 0; startVoice() }
                 },
             )
 

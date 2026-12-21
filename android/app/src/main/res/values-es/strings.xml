@@ -253,7 +253,7 @@
     <string name="onboarding_ledger_title">Nada de lo que dices sale de este teléfono.</string>
     <string name="onboarding_ledger_body">La transcripción se hace en tu dispositivo. Sin cuenta, sin servidor, sin SDK de analíticas. Compruébalo: activa el modo avión y graba tu primera entrada.</string>
     <string name="onboarding_ledger_mic">Micrófono</string>
-    <string name="onboarding_ledger_mic_state">necesario</string>
+    <string name="onboarding_ledger_mic_state">opcional</string>
     <string name="onboarding_ledger_speech">Reconocimiento de voz</string>
     <string name="onboarding_ledger_speech_state">en el dispositivo</string>
     <string name="onboarding_ledger_internet">Internet</string>
@@ -276,7 +276,7 @@
     <string name="onboarding_typed_placeholder">¿Qué tal tu día, de verdad?</string>
     <string name="onboarding_typed_stored">guardado solo en este teléfono</string>
     <string name="onboarding_typed_save">Guardar mi primera estrella</string>
-    <string name="onboarding_typed_back">Volver a hablar</string>
+    <string name="onboarding_typed_back">Hablar en su lugar</string>
     <string name="onboarding_mic_allow">Permitir el micrófono</string>
     <string name="onboarding_mic_settings">Permitir el micrófono en Ajustes</string>
     <string name="onboarding_cant_talk">Ahora no puedo hablar</string>
@@ -951,7 +951,7 @@
     <string name="textfirst_fix_recogniser">Abrir ajustes de voz</string>
     <string name="textfirst_reason_pack">El paquete de voz sin conexión de tu idioma no está en este teléfono, así que primero va escribir.</string>
     <string name="textfirst_fix_pack">Descargar el paquete</string>
-    <string name="textfirst_reason_failed">Hoy la voz no captó ninguna palabra, así que hasta mañana primero va escribir.</string>
+    <string name="textfirst_reason_failed">La voz no captó ninguna palabra en este teléfono, así que primero va escribir. Toca Hablar en su lugar para volver a probar.</string>
     <string name="settings_start_typing">Empezar escribiendo</string>
     <string name="settings_start_typing_note">Hablar se abre con el cuadro de texto. El micrófono sigue a un toque, y las entradas escritas cuentan igual que las habladas.</string>
     <!-- ===== end 1.5 ===== -->

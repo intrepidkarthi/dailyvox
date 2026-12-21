@@ -58,6 +58,15 @@ class MainActivity : FragmentActivity() {
         val themeId = com.dailyvox.app.ui.theme.ThemeRelease.applied(prefs.getString("themeId", null))
         window.setBackgroundDrawable(android.graphics.drawable.ColorDrawable(
             com.dailyvox.app.ui.theme.paletteFor(themeId, night).ground.toArgb()))
+        // Text first (2.0): a recording the app never finished is a voice
+        // failure, and an upgrader whose voice has worked keeps the mic first.
+        com.dailyvox.app.system.TextFirst.recoverInterruptedSession(this, java.time.LocalDate.now())
+        val app = applicationContext
+        Thread {
+            com.dailyvox.app.system.TextFirst.migrateVoiceWorked(app) {
+                com.dailyvox.app.data.Repo.get(app).allBlocking().any { it.audioPath != null && it.text.isNotBlank() }
+            }
+        }.start()
         setContent { DailyVoxApp(vm, this) }
     }
 

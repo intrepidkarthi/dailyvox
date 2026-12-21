@@ -6,7 +6,7 @@ import java.time.LocalDate
 import java.util.Locale
 
 /**
- * Speak, text first (1.5): when voice cannot work on this phone, the typing
+ * Speak, text first (1.5, made the default in 2.0): when voice cannot work on this phone, the typing
  * composer leads and the microphone becomes the secondary button, with one line
  * saying why and a link to fix it. When voice works again, the mic leads again.
  *
@@ -17,6 +17,12 @@ import java.util.Locale
  * (nothing came back, or the deaf fallback's file transcript came back empty);
  * [com.dailyvox.app.audio.SpeechCapture] itself, and its Galaxy S24 deaf-mode
  * fallback, are not touched by any of this.
+ *
+ * 2.0, after the Play reviews (every one was voice failing on a Redmi or a
+ * Galaxy): a new install opens on typing, a voice failure lasts until voice
+ * next produces words instead of until midnight, and a session that never
+ * reports back (an error card, or the app closing mid-recording) counts as a
+ * failure. Someone whose voice has worked keeps the mic first.
  */
 object TextFirst {
 
@@ -28,9 +34,9 @@ object TextFirst {
         NO_RECOGNISER,
         /** The offline pack for the speaking language is not installed. */
         PACK_MISSING,
-        /** Voice failed earlier today and produced no words. Lasts until midnight. */
+        /** Voice failed and produced no words. Lasts until a voice session produces words (2.0; was until midnight). */
         VOICE_FAILED,
-        /** Settings › Start with typing. */
+        /** Settings › Start with typing, which is on for a new install (2.0). */
         PREFERRED,
     }
 
@@ -45,14 +51,13 @@ object TextFirst {
         micDenied: Boolean,
         recogniserAvailable: Boolean,
         packMissing: Boolean,
-        voiceFailedOn: LocalDate?,
-        today: LocalDate,
+        voiceFailed: Boolean,
         preferTyping: Boolean,
     ): Reason? = when {
         !micGranted && micDenied -> Reason.MIC_DENIED
         !recogniserAvailable -> Reason.NO_RECOGNISER
         packMissing -> Reason.PACK_MISSING
-        voiceFailedOn == today -> Reason.VOICE_FAILED
+        voiceFailed -> Reason.VOICE_FAILED
         preferTyping -> Reason.PREFERRED
         else -> null
     }
@@ -69,11 +74,36 @@ object TextFirst {
 
     const val PREF_START_TYPING = "start_with_typing"
     private const val PREF_VOICE_FAILED_ON = "voice_failed_on"
+    /** A voice session started and has not reported an outcome yet. */
+    private const val PREF_SESSION_OPEN = "voice_session_open"
+    /** Voice has produced words on this phone at least once. */
+    private const val PREF_VOICE_WORKED = "voice_worked"
+
+    /**
+     * The 2.0 default for "Start with typing" when the person never set it:
+     * typing for a new install, the mic for anyone whose voice has worked.
+     */
+    fun defaultPrefersTyping(voiceHasWorked: Boolean): Boolean = !voiceHasWorked
 
     private fun prefs(context: Context) =
         context.applicationContext.getSharedPreferences("dailyvox", Context.MODE_PRIVATE)
 
-    fun prefersTyping(context: Context): Boolean = prefs(context).getBoolean(PREF_START_TYPING, false)
+    fun prefersTyping(context: Context): Boolean {
+        val p = prefs(context)
+        return if (p.contains(PREF_START_TYPING)) p.getBoolean(PREF_START_TYPING, false)
+        else defaultPrefersTyping(p.getBoolean(PREF_VOICE_WORKED, false))
+    }
+
+    /**
+     * Once, on the first 2.0 launch: someone upgrading whose journal already has
+     * a spoken entry with words keeps the mic first. Run off the main thread.
+     */
+    fun migrateVoiceWorked(context: Context, hasTranscribedRecording: () -> Boolean) {
+        val p = prefs(context)
+        if (p.contains("tf2_checked")) return
+        val worked = runCatching(hasTranscribedRecording).getOrDefault(false)
+        p.edit().putBoolean("tf2_checked", true).apply { if (worked) putBoolean(PREF_VOICE_WORKED, true) }.apply()
+    }
 
     fun setPrefersTyping(context: Context, on: Boolean) {
         prefs(context).edit().putBoolean(PREF_START_TYPING, on).apply()
@@ -82,13 +112,37 @@ object TextFirst {
     fun voiceFailedOn(context: Context): LocalDate? =
         prefs(context).getString(PREF_VOICE_FAILED_ON, null)?.let { runCatching { LocalDate.parse(it) }.getOrNull() }
 
+    /** Any recorded failure, whatever the date: it lasts until voice produces words. */
+    fun voiceFailed(context: Context): Boolean = voiceFailedOn(context) != null
+
+    fun markSessionStarted(context: Context) {
+        prefs(context).edit().putBoolean(PREF_SESSION_OPEN, true).apply()
+    }
+
+    fun sessionOpen(context: Context): Boolean = prefs(context).getBoolean(PREF_SESSION_OPEN, false)
+
+    /** The person discarded the session, or it was a pocket tap: no verdict on voice. */
+    fun closeSessionWithoutVerdict(context: Context) {
+        prefs(context).edit().remove(PREF_SESSION_OPEN).apply()
+    }
+
+    /**
+     * At launch: a session still open means the app went away mid-recording
+     * (the reviewer whose recording "closes"). Counts as a failure.
+     */
+    fun recoverInterruptedSession(context: Context, today: LocalDate) {
+        if (sessionOpen(context)) recordVoiceOutcome(context, producedWords = false, today = today)
+    }
+
     /**
      * What a finished voice session produced. No words: remember today. Words:
      * forget it, because voice demonstrably works again.
      */
     fun recordVoiceOutcome(context: Context, producedWords: Boolean, today: LocalDate) {
         prefs(context).edit().apply {
-            if (producedWords) remove(PREF_VOICE_FAILED_ON) else putString(PREF_VOICE_FAILED_ON, today.toString())
+            remove(PREF_SESSION_OPEN)
+            if (producedWords) { remove(PREF_VOICE_FAILED_ON); putBoolean(PREF_VOICE_WORKED, true) }
+            else putString(PREF_VOICE_FAILED_ON, today.toString())
         }.apply()
     }
 }

@@ -384,7 +384,7 @@
     <string name="onboarding_ledger_body">Transcription runs on your device. No account, no server, no analytics SDK. Prove it: switch on airplane mode and record your first entry.</string>
     <!-- Beat 1 permission ledger: four rows, a name on the left and its state in small CAPITALS on the right. Names about 22 characters, states about 16. -->
     <string name="onboarding_ledger_mic">Microphone</string>
-    <string name="onboarding_ledger_mic_state">required</string>
+    <string name="onboarding_ledger_mic_state">optional</string>
     <string name="onboarding_ledger_speech">Speech recognition</string>
     <string name="onboarding_ledger_speech_state">on device</string>
     <!-- The permission this app does NOT request. The row is the claim a user can check in Android Settings. -->
@@ -426,7 +426,7 @@
     <!-- Beat 3, typing: full-width button that saves the typed entry. About 26 characters. -->
     <string name="onboarding_typed_save">Save my first star</string>
     <!-- Beat 3, typing: quiet text button back to recording. About 26 characters. -->
-    <string name="onboarding_typed_back">Back to speaking</string>
+    <string name="onboarding_typed_back">Speak instead</string>
     <!-- Beat 3 button when the microphone was refused once (asks again). About 32 characters. -->
     <string name="onboarding_mic_allow">Allow the microphone</string>
     <!-- Beat 3 button when the microphone was refused for good; it opens the app's page in Android Settings. About 32 characters. -->
@@ -1547,7 +1547,7 @@
     <string name="textfirst_fix_recogniser">Open speech settings</string>
     <string name="textfirst_reason_pack">The offline speech pack for your language isn\'t on this phone, so typing comes first.</string>
     <string name="textfirst_fix_pack">Download the pack</string>
-    <string name="textfirst_reason_failed">Voice didn\'t catch any words earlier today, so typing comes first until tomorrow.</string>
+    <string name="textfirst_reason_failed">Voice didn\'t catch any words on this phone, so typing comes first. Tap Speak instead to try voice again.</string>
     <string name="settings_start_typing">Start with typing</string>
     <string name="settings_start_typing_note">Speak opens on the typing box. The microphone stays one tap away, and typed entries count just like spoken ones.</string>
     <!-- ===== end 1.5 ===== -->

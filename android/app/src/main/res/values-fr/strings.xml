@@ -258,7 +258,7 @@
     <string name="onboarding_ledger_title">Rien de ce que tu dis ne quitte ce téléphone.</string>
     <string name="onboarding_ledger_body">La transcription se fait sur ton appareil. Pas de compte, pas de serveur, pas de SDK d\'analyse. La preuve : active le mode Avion et enregistre ta première entrée.</string>
     <string name="onboarding_ledger_mic">Micro</string>
-    <string name="onboarding_ledger_mic_state">nécessaire</string>
+    <string name="onboarding_ledger_mic_state">facultatif</string>
     <string name="onboarding_ledger_speech">Reconnaissance vocale</string>
     <string name="onboarding_ledger_speech_state">sur l\'appareil</string>
     <string name="onboarding_ledger_internet">Internet</string>
@@ -281,7 +281,7 @@
     <string name="onboarding_typed_placeholder">Comment s\'est passée ta journée, vraiment ?</string>
     <string name="onboarding_typed_stored">stocké uniquement sur ce téléphone</string>
     <string name="onboarding_typed_save">Garder ma première étoile</string>
-    <string name="onboarding_typed_back">Revenir à la parole</string>
+    <string name="onboarding_typed_back">Parler plutôt</string>
     <string name="onboarding_mic_allow">Autoriser le micro</string>
     <string name="onboarding_mic_settings">Autoriser le micro dans Paramètres</string>
     <string name="onboarding_cant_talk">Je ne peux pas parler maintenant</string>
@@ -957,7 +957,7 @@
     <string name="textfirst_fix_recogniser">Ouvrir les réglages vocaux</string>
     <string name="textfirst_reason_pack">Le pack vocal hors ligne de ta langue n\'est pas sur ce téléphone, alors l\'écriture passe en premier.</string>
     <string name="textfirst_fix_pack">Télécharger le pack</string>
-    <string name="textfirst_reason_failed">La voix n\'a capté aucun mot plus tôt aujourd\'hui, alors l\'écriture passe en premier jusqu\'à demain.</string>
+    <string name="textfirst_reason_failed">La voix n\'a capté aucun mot sur ce téléphone, alors l\'écriture passe en premier. Touchez Parler plutôt pour réessayer.</string>
     <string name="settings_start_typing">Commencer par écrire</string>
     <string name="settings_start_typing_note">Parler s\'ouvre sur la zone de texte. Le micro reste à un geste, et les entrées écrites comptent comme celles dites à voix haute.</string>
     <!-- ===== end 1.5 ===== -->
