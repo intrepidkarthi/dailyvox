@@ -986,7 +986,7 @@ struct TodayView: View {
     }
 
     private var greeting: String {
-        let hour = Calendar.current.component(.hour, from: Date())
+        let hour = Calendar.current.component(.hour, from: ScreenshotScene.now)
         let timeGreeting: String
         switch hour {
         case 5..<12: timeGreeting = String(localized: "Good morning", comment: "Today tab: greeting at the top left, by time of day. About 16 characters. 5:00 to 11:59.")

@@ -52,7 +52,7 @@ enum ScreenshotScene: String {
     /// was asked for, in the words a user would write.
     static var cannedTyped: String {
         ScreenshotSeed.current?.cannedTyped
-            ?? "Long day. The team finally shipped, and I could not stop smiling on the train home. Mom called while I was making dinner."
+            ?? "Typing this one at my desk. The office is too quiet to talk.\n\nYesterday the team finally shipped, and I could not stop smiling all evening. Mom called while I was making dinner and I told her about the presentation.\n\nThis morning I told Sarah I am nervous about the move, not unhappy. Saying it out loud helped more than I expected.\n\nWorth remembering: nobody panicked, and Mike brought samosas for everyone."
     }
 
     /// The question the Ask frame sends. It has to be one the Twin can only
@@ -75,7 +75,9 @@ enum ScreenshotScene: String {
         f.calendar = Calendar(identifier: .gregorian)
         f.locale = Locale(identifier: "en_US_POSIX")
         f.dateFormat = "yyyy-MM-dd"
-        return f.date(from: args[i + 1]).map { $0.addingTimeInterval(12 * 3600) }
+        // 9:41 local, the time the status bar override shows, so the greeting,
+        // "today" and the clock in the status bar all agree in a capture.
+        return f.date(from: args[i + 1]).map { $0.addingTimeInterval(9 * 3600 + 41 * 60) }
     }()
 
     /// What Today and the screenshot seed take as "now": the pinned date when

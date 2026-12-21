@@ -55,8 +55,8 @@ struct ScreenshotDataSeeder {
         let english: [(text: String, mood: String, daysAgo: Int, starred: Bool, duration: Double)] = [
             // Recent streak (last 7 days)
             (
-                "Sarah called on the drive home and I ended up saying the thing I've been avoiding out loud for about three weeks — that I'm not actually fine about the move. She didn't try to fix it. She just let me say it. I sat in the car park for ten minutes afterwards feeling lighter than I have in a while. I think I needed to hear myself say it more than I needed her to answer.",
-                "calm", 0, true, 96
+                "Sarah called on the drive in and I ended up saying the thing I've been avoiding out loud for about three weeks — that I'm not actually fine about the move. She didn't try to fix it. She just let me say it. I sat in the car park for ten minutes afterwards feeling lighter than I have in a while. I think I needed to hear myself say it more than I needed her to answer.",
+                "calm", 0, true, 42
             ),
             (
                 "The presentation landed. Mike asked the one question I'd been dreading and I actually had an answer, which surprised me more than it surprised him. Weeks of work and the whole thing was over in eleven minutes. I notice I keep bracing for these and then they're fine — that's worth remembering next time I can't sleep the night before.",
@@ -220,7 +220,7 @@ struct ScreenshotDataSeeder {
             let entryDate = calendar.date(byAdding: .day, value: -entry.daysAgo, to: now)!
             // Set time to a reasonable hour (8am-9pm range)
             let hour = 8 + (entry.daysAgo * 3) % 14
-            let dateWithTime = calendar.date(bySettingHour: hour, minute: Int.random(in: 0...59), second: 0, of: entryDate)!
+            let dateWithTime = calendar.date(bySettingHour: hour, minute: (12 + entry.daysAgo * 17) % 60, second: 0, of: entryDate)!
             diaryEntry.date = dateWithTime
             diaryEntry.createdAt = dateWithTime
             diaryEntry.updatedAt = dateWithTime
