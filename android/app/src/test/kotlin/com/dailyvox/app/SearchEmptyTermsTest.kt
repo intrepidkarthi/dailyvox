@@ -23,8 +23,12 @@ class SearchEmptyTermsTest {
         assertEquals(listOf("b"), Repo.searchResults("meeting at work", journal).map { it.id })
     }
 
+    // The engine's tokenizer now reads Devanagari (plan B-9), so the query
+    // finds its own entry. What must never come back is the whole journal.
     @Test fun `a Devanagari query is not the whole journal`() {
-        assertTrue(Repo.searchResults("दादी", journal).isEmpty())
+        val hits = Repo.searchResults("दादी", journal).map { it.id }
+        assertTrue(hits.size < journal.size)
+        assertTrue("a" !in hits && "b" !in hits)
     }
 
     @Test fun `a query of only stopwords or short words is not the whole journal`() {

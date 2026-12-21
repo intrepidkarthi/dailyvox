@@ -216,6 +216,8 @@ fun TwinScreen(
             val skyPal = com.dailyvox.app.ui.theme.LocalDvPalette.current
             val skyDecor = com.dailyvox.app.ui.theme.decorated(skyTheme, skyPal)
             val weather by com.dailyvox.app.ui.theme.decorPhase(14000)
+            // Where each name landed, padded, so the weather falls around them.
+            val nameBoxes = remember { androidx.compose.runtime.mutableStateMapOf<Int, androidx.compose.ui.geometry.Rect>() }
             Canvas(Modifier.fillMaxSize()) {
                 drawSky(
                     palette, entries, starCount, orbitInner, orbitOuter, comet, innerBody, coreGlow,
@@ -224,7 +226,8 @@ fun TwinScreen(
                 // The theme's sky: a Christmas star on the core, a crescent for
                 // Eid and Ramadan, soft rain or snow for Monsoon and Winter.
                 if (skyDecor) drawSkyDecor(skyTheme, skyPal, skyCore(size.width, size.height),
-                    if (com.dailyvox.app.ui.theme.hasAnimatedSky(skyTheme)) weather else 0f)
+                    if (com.dailyvox.app.ui.theme.hasAnimatedSky(skyTheme)) weather else 0f,
+                    quiet = nameBoxes.filterKeys { it < named.size }.values.toList())
             }
             // Named stars, labelled beside their OWN star. The labels used to
             // sit at three hard-coded box offsets while the stars were drawn at
@@ -243,6 +246,7 @@ fun TwinScreen(
                         goldText.copy(alpha = 1f - i * 0.14f),
                         // Sticker: the names are little name-tag stickers.
                         tag = tags, tilt = if (i % 2 == 0) -4f else 3f,
+                        onBox = { b -> if (nameBoxes[i] != b) nameBoxes[i] = b },
                     )
                 }
             }
@@ -444,6 +448,7 @@ private fun skyAnchors(w: Float, h: Float): List<Offset> {
 private fun SkyName(
     name: String, anchor: Offset, core: Offset, w: Float, h: Float, color: Color,
     tag: Boolean = false, tilt: Float = 0f,
+    onBox: (androidx.compose.ui.geometry.Rect) -> Unit = {},
 ) {
     Text(
         if (tag) name else name.uppercase(),
@@ -462,6 +467,8 @@ private fun SkyName(
                 .coerceIn(margin, (w - p.width - margin).coerceAtLeast(margin))
             val y = (anchor.y + uy * push - p.height / 2f)
                 .coerceIn(margin, (h - p.height - margin).coerceAtLeast(margin))
+            val pad = 6.dp.toPx()
+            onBox(androidx.compose.ui.geometry.Rect(x - pad, y - pad, x + p.width + pad, y + p.height + pad))
             layout(p.width, p.height) { p.place(x.roundToInt(), y.roundToInt()) }
         }.then(if (tag) Modifier
             .rotate(tilt)

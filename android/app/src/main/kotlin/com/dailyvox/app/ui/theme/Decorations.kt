@@ -186,11 +186,22 @@ private operator fun Offset.times(f: Float) = Offset(x * f, y * f)
 
 // ── per-theme pieces ────────────────────────────────────────────────────────
 
+/** The header's text-free lanes: the two outer margins, inside the screen's
+ *  24dp side padding, where nothing is ever written. The gap between the
+ *  greeting and the streak is not one: a long date or streak fills it.
+ *  [area] is the decor area, its unit [u] = 1dp. A piece is ~10u wide and
+ *  sways ~2u, so lanes stop 7u short of the text. */
+private fun clearLanes(area: Rect, u: Float) = listOf(
+    Rect(area.left + 4f * u, area.top, area.left + 15f * u, area.bottom),
+    Rect(area.right - 15f * u, area.top, area.right - 4f * u, area.bottom),
+)
+
 /** Deterministic particle field: n pieces, each with a column and a phase. */
 private inline fun DrawScope.particles(area: Rect, n: Int, t: Float, speed: Float, piece: DrawScope.(Offset, Int) -> Unit) {
     for (i in 0 until n) {
         val fx = ((i * 0.618f + 0.13f) % 1f)
-        val ph = ((i * 0.377f) % 1f)
+        // a hashed phase, so a big field scatters instead of lining up on a diagonal
+        val ph = (sin(i * 12.9898f) * 43758.547f).let { it - kotlin.math.floor(it) }
         val y = area.top + ((ph + t * speed) % 1f) * area.height
         val x = area.left + fx * area.width + sin((t * 2 * PI + i).toFloat()) * 4f
         piece(Offset(x, y), i)
@@ -207,15 +218,21 @@ fun DrawScope.drawHeaderDecor(id: ThemeId, p: DvPalette, area: Rect, t: Float, d
     p.band?.let { drawRect(it, area.topLeft, area.size) }
     val inBand = Rect(area.left, area.top, area.right, area.bottom)
     when (id) {
-        ThemeId.SPRING -> particles(inBand, if (dense) 9 else 4, t, 1f) { c, i ->
-            petal(c, 5f * u, if (i % 2 == 0) Color(0xFFF2A7BC) else Color(0xFFE88AA6), i * 40f + t * 360f)
+        ThemeId.SPRING -> clearLanes(area, u).forEachIndexed { k, lane ->
+            particles(lane, if (dense) 3 else 1, (t + k * .31f) % 1f, 1f) { c, i ->
+                petal(c, 5f * u, if ((i + k) % 2 == 0) Color(0xFFF2A7BC) else Color(0xFFE88AA6), i * 40f + t * 360f)
+            }
         }
         ThemeId.SUMMER -> sun(Offset(area.center.x + 8f * u, area.bottom - 46f * u), 8f * u, White, White)
         ThemeId.MONSOON -> particles(inBand, if (dense) 12 else 6, t, 2f) { c, _ ->
             drawLine(White.copy(alpha = .32f), c, c + Offset(-3f * u, 9f * u), strokeWidth = 1.4f * u, cap = StrokeCap.Round)
         }
-        ThemeId.AUTUMN -> particles(inBand, if (dense) 6 else 3, t, .8f) { c, i ->
-            leaf(c, 5f * u, if (i % 2 == 0) Color(0xFFF7D27A) else Color(0xFFE9A15A), Color(0xFF8A3E1E), i * 55f + t * 200f)
+        // Leaves fall only in the outer margins, never across the greeting,
+        // the date or the streak.
+        ThemeId.AUTUMN -> clearLanes(area, u).forEachIndexed { k, lane ->
+            particles(lane, if (dense) 3 else 1, (t + k * .37f) % 1f, .8f) { c, i ->
+                leaf(c, 5f * u, if ((i + k) % 2 == 0) Color(0xFFF7D27A) else Color(0xFFE9A15A), Color(0xFF8A3E1E), i * 55f + t * 200f)
+            }
         }
         ThemeId.WINTER -> particles(inBand, if (dense) 16 else 7, t, .7f) { c, i ->
             if (i % 4 == 0) snowflake(c, 3.6f * u, White) else drawCircle(White.copy(alpha = .9f), 1.8f * u, c)
@@ -371,17 +388,29 @@ fun DrawScope.drawDialDecor(id: ThemeId, p: DvPalette, c: Offset, r: Float, t: F
 
 fun hasAnimatedDial(id: ThemeId) = id == ThemeId.MONSOON
 
-/** Sky extras: Christmas star at the core, Eid crescent, Monsoon rain, Winter snow. */
-fun DrawScope.drawSkyDecor(id: ThemeId, p: DvPalette, core: Offset, t: Float) {
+/**
+ * Sky extras: Christmas star at the core, Eid crescent, Monsoon rain, Winter snow.
+ * [quiet] are the star names' boxes: no rain or snow falls through them, so a
+ * name is never crossed by weather.
+ */
+fun DrawScope.drawSkyDecor(id: ThemeId, p: DvPalette, core: Offset, t: Float, quiet: List<Rect> = emptyList()) {
+    fun clear(a: Offset, b: Offset = a) = quiet.none { it.contains(a) || it.contains(b) }
+    val u = density
     when (id) {
         ThemeId.CHRISTMAS -> star(core, size.minDimension * .045f, Color(0xFFE2C25A), outline = White)
         ThemeId.EID -> crescent(Offset(size.width * .86f, size.height * .1f), size.minDimension * .05f, Color(0xFFE3C46A))
         ThemeId.RAMADAN -> crescent(Offset(size.width * .86f, size.height * .1f), size.minDimension * .045f, Color(0xFFE8C46A))
-        ThemeId.MONSOON -> particles(Rect(0f, 0f, size.width, size.height), 26, t, 1.6f) { c, _ ->
-            drawLine(White.copy(alpha = .16f), c, c + Offset(-4f, 14f), strokeWidth = 1.6f, cap = StrokeCap.Round)
+        // Rain: thin steady streaks, enough to read as rain at a glance.
+        ThemeId.MONSOON -> particles(Rect(0f, 0f, size.width, size.height), 44, t, 1.6f) { c, i ->
+            val tail = c + Offset(-2f * u, 8f * u)
+            if (clear(c, tail)) drawLine(White.copy(alpha = if (i % 3 == 0) .42f else .3f), c, tail,
+                                         strokeWidth = .9f * u, cap = StrokeCap.Round)
         }
-        ThemeId.WINTER -> particles(Rect(0f, 0f, size.width, size.height), 26, t, .5f) { c, i ->
-            drawCircle(White.copy(alpha = if (i % 3 == 0) .5f else .28f), if (i % 3 == 0) 3f else 2f, c)
+        // Snow: soft dots with the odd flake.
+        ThemeId.WINTER -> particles(Rect(0f, 0f, size.width, size.height), 44, t, .5f) { c, i ->
+            if (!clear(c)) return@particles
+            if (i % 5 == 0) snowflake(c, 2.4f * u, White.copy(alpha = .7f))
+            else drawCircle(White.copy(alpha = if (i % 3 == 0) .75f else .5f), if (i % 3 == 0) 1.6f * u else 1.15f * u, c)
         }
         else -> Unit
     }

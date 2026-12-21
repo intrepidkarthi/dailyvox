@@ -135,7 +135,7 @@ private fun DailyVoxApp(vm: AppViewModel, activity: FragmentActivity) {
     }
     /** Set by B4's "Ask about this"; consumed by the Ask screen on arrival. */
     var askSeed by rememberSaveable { mutableStateOf<String?>(null) }
-    // Debug builds only: `--es dv_open settings|appearance|twin|insights|dial` lands straight on a
+    // Debug builds only: `--es dv_open settings|appearance|twin|insights|dial|entry` lands straight on a
     // screen, so screenshots of every theme can be scripted. Release ignores it.
     val debugOpen = remember {
         if (com.dailyvox.app.BuildConfig.DEBUG) activity.intent?.getStringExtra("dv_open") else null
@@ -289,6 +289,10 @@ private fun DailyVoxApp(vm: AppViewModel, activity: FragmentActivity) {
         ThemeChoice.SUNSET -> com.dailyvox.app.system.SolarClock.isAfterSunset()
     }
 
+    // Debug only: dv_open=entry opens the newest entry, for theme screenshots.
+    LaunchedEffect(entries.isNotEmpty()) {
+        if (debugOpen == "entry" && openEntry == null) entries.firstOrNull()?.let { openEntry = it }
+    }
     DailyVoxTheme(darkTheme = dark, themeId = themeId) {
         // Debug only: the recording dial mid-entry, for theme screenshots.
         if (debugOpen == "dial") {
