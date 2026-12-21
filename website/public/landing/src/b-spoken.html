@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DailyVox, a voice diary that stays on your phone</title>
+<meta name="description" content="DailyVox is a free voice diary for iPhone and Android. Talk for 42 seconds; it is transcribed on your phone and nobody else ever hears it.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F5C842">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="preload" as="image" href="/app/app-113-today.webp" fetchpriority="high">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Figtree:wght@400;500;600;700&family=Caveat:wght@600&family=Nunito:wght@600;700;800&family=Inter:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* this page */
+  --sun:#F5C842;      /* nav + hero ground */
+  --sun-2:#EDBB2C;    /* pressed / hairlines on yellow */
+  --k:#1F1A14;        /* warm ink */
+  --k-2:#4A3F2E;      /* secondary ink on yellow, 7.4:1 */
+  --cob:#2F5FD0;      /* what the Twin catches */
+  --grn:#1F4D3A;      /* the privacy band */
+  --grn-2:#2A6049;
+  --white:#FFFFFF;
+  --line:rgba(31,26,20,.14);
+  --f-display:'Bricolage Grotesque',system-ui,sans-serif;
+  --f-body:'Figtree',system-ui,sans-serif;
+  /* the shared footer reads these: keep them at today's values */
+  --paper:#FAF8F5; --paper-2:#F2EDE8; --ink:#1A1A2E; --ink-dim:rgba(26,26,46,.66);
+  --ink-mute:rgba(26,26,46,.72); --rule:rgba(26,26,46,.08); --rule-2:rgba(26,26,46,.16);
+  --uv:#5B7C6B; --uv-text:#3F5A4D;
+  --display:'Nunito',system-ui,sans-serif; --sans:'Inter',system-ui,sans-serif;
+  --mono:'DM Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--white);color:var(--k);font:400 18px/1.6 var(--f-body);
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+p{margin:0}
+h1,h2,h3{margin:0;font-family:var(--f-display);font-weight:800;letter-spacing:-.01em;line-height:1.05}
+:focus-visible{outline:3px solid var(--cob);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1200px,calc(100% - 2*clamp(18px,4vw,48px)));margin-inline:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 22px;border-radius:999px;
+  font:600 16px/1 var(--f-body);text-decoration:none;border:2px solid var(--k);transition:background .15s,color .15s}
+.btn svg{width:20px;height:20px;flex:none}
+.btn-k{background:var(--k);color:var(--sun)}
+.btn-k:hover{background:#000}
+.btn-o{background:transparent;color:var(--k)}
+.btn-o:hover{background:var(--k);color:var(--sun)}
+.on-grn .btn-o{border-color:var(--sun);color:var(--sun)}
+
+/* ---------- nav (same ground as the hero) ---------- */
+.nav{background:var(--sun);position:relative;z-index:5}
+.nav-in{display:flex;align-items:center;gap:24px;height:76px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 21px/1 var(--f-display);letter-spacing:-.02em}
+.brand img{width:32px;height:32px;border-radius:8px}
+.links{display:flex;gap:26px;margin-left:auto}
+.links a{text-decoration:none;font-weight:500;font-size:16px;color:var(--k-2)}
+.links a:hover{color:var(--k);text-decoration:underline;text-underline-offset:4px}
+.nav .btn{min-height:42px;padding:0 18px;font-size:15px}
+.menu{display:none;margin-left:auto;background:none;border:0;padding:8px;color:var(--k);cursor:pointer}
+@media (max-width:900px){
+  .links{display:none;position:absolute;top:76px;left:0;right:0;flex-direction:column;gap:0;
+    background:var(--sun);border-top:1px solid var(--line);border-bottom:2px solid var(--k);padding:8px clamp(18px,4vw,48px) 18px}
+  .links a{padding:12px 0;font-size:18px;color:var(--k);border-bottom:1px solid var(--line)}
+  .nav.open .links{display:flex}
+  .menu{display:block}
+  .nav .btn{display:none}
+}
+
+/* ---------- hero ---------- */
+.hero{background:var(--sun);padding:clamp(28px,5vh,64px) 0 clamp(56px,9vh,104px)}
+.hero-in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(32px,5vw,80px);align-items:center}
+
+.mic{display:inline-flex;align-items:center;gap:12px;height:48px;padding:0 18px 0 8px;border-radius:999px;
+  background:var(--white);border:2px solid var(--k);color:var(--k);font:600 15px/1 var(--f-body);cursor:pointer}
+.mic .dot{width:32px;height:32px;border-radius:50%;background:#E0483A;display:grid;place-items:center}
+.mic .dot svg{width:16px;height:16px;color:#fff}
+.mic .bars{display:flex;align-items:center;gap:3px;height:22px}
+.mic .bars i{width:3px;height:6px;border-radius:2px;background:var(--k);transition:height .2s}
+.mic .t{font-variant-numeric:tabular-nums;min-width:3.4ch}
+.mic[data-state="done"] .dot{background:var(--k)}
+.mic:hover{background:#FFF8DE}
+
+.spoken{margin:22px 0 0;font:800 clamp(40px,5.2vw,74px)/1.03 var(--f-display);letter-spacing:-.012em;
+  font-variation-settings:"opsz" 96;max-width:15.5ch;text-wrap:balance}
+.spoken .w{opacity:1}
+.js .spoken .w{opacity:0}
+.js .spoken .w.on{opacity:1;transition:opacity .12s}
+.spoken .name{position:relative;white-space:nowrap}
+.spoken .name::after{content:"";position:absolute;left:-.04em;right:-.04em;bottom:.02em;height:.14em;
+  background:var(--cob);border-radius:3px;transform-origin:left;transform:scaleX(1)}
+.js .spoken .name::after{transform:scaleX(0)}
+.js .spoken .name.caught::after{transform:scaleX(1);transition:transform .45s cubic-bezier(.3,.7,.2,1)}
+.spoken .w.cur::after{content:"";display:inline-block;width:.07em;height:.82em;margin-left:.06em;
+  background:var(--k);vertical-align:-.08em;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+
+.filed{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;min-height:36px}
+.chip{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 14px;border-radius:999px;
+  font:600 15px/1 var(--f-body);background:var(--white);border:2px solid var(--k)}
+.chip b{font-weight:500;color:var(--k-2)}
+.chip.c-name{background:var(--cob);border-color:var(--cob);color:#fff}
+.chip.c-name b{color:#DCE6FF}
+.chip svg{width:15px;height:15px}
+.js .chip{opacity:0;transform:translateY(6px)}
+.js .chip.on{opacity:1;transform:none;transition:opacity .3s,transform .35s cubic-bezier(.3,.7,.2,1)}
+
+.settle{margin-top:clamp(26px,4vh,40px);padding-top:clamp(20px,3vh,28px);border-top:2px solid var(--k);max-width:660px}
+.settle h1{text-wrap:balance}
+.settle h1{font-size:clamp(26px,2.6vw,36px);letter-spacing:-.02em}
+.settle p{margin-top:8px;font-size:clamp(17px,1.4vw,20px);color:var(--k-2)}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.meta{margin-top:14px;font-size:14.5px;color:var(--k-2)}
+
+/* the phone: whole, never cropped */
+.phone{width:clamp(230px,22vw,300px);padding:9px;border-radius:44px;background:#1E1B18;flex:none;
+  box-shadow:0 0 0 2px var(--k)}
+.phone img{width:100%;height:auto;border-radius:36px;aspect-ratio:900/1957;background:#F4EFE8}
+.hero .phone{transform:rotate(2.5deg)}
+.gloss{font:600 26px/1.1 'Caveat',cursive;color:var(--k);text-align:center;margin-top:18px;transform:rotate(-2deg)}
+
+@media (max-width:860px){
+  .hero-in{grid-template-columns:1fr}
+  .hero-phone{justify-self:center}
+  .spoken{max-width:none}
+}
+
+/* ---------- section: how one entry goes ---------- */
+.sec{padding:clamp(72px,11vh,128px) 0}
+.sec-head{max-width:680px}
+.sec-head h2{font-size:clamp(34px,4vw,56px)}
+.sec-head p{margin-top:14px;font-size:clamp(17px,1.4vw,20px);color:#4F4A43;max-width:56ch}
+.timeline{list-style:none;margin:clamp(40px,6vh,64px) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(18px,2.4vw,32px);position:relative}
+.timeline::before{content:"";position:absolute;left:0;right:0;top:15px;height:2px;background:var(--k)}
+.timeline li{position:relative;display:flex;flex-direction:column;align-items:flex-start}
+.tc{display:inline-flex;align-items:center;height:32px;padding:0 12px;border-radius:999px;background:var(--sun);
+  border:2px solid var(--k);font:700 15px/1 var(--f-body);font-variant-numeric:tabular-nums;position:relative}
+.timeline h3{margin-top:20px;font-size:clamp(21px,1.8vw,25px);letter-spacing:-.02em}
+.timeline p{margin:8px 0 24px;font-size:16.5px;color:#4F4A43;max-width:28ch}
+.timeline .phone{width:min(100%,190px);margin-top:auto;padding:6px;border-radius:30px}
+.timeline .phone img{border-radius:25px}
+@media (max-width:900px){
+  .timeline{grid-template-columns:repeat(4,minmax(220px,1fr));overflow-x:auto;scroll-snap-type:x mandatory;
+    padding-bottom:12px;margin-right:calc(-1*clamp(18px,4vw,48px));padding-right:clamp(18px,4vw,48px)}
+  .timeline::before{right:auto;width:calc(4*220px + 3*18px)}
+  .timeline li{scroll-snap-align:start}
+}
+
+/* ---------- section: privacy you can check ---------- */
+.on-grn{background:var(--grn);color:#F3F0E6}
+.on-grn .sec-head p{color:#CFE0D4}
+.on-grn h2{color:#fff}
+.checks{list-style:none;margin:clamp(40px,6vh,60px) 0 0;padding:0;border-top:1px solid rgba(255,255,255,.22)}
+.checks li{display:grid;grid-template-columns:minmax(150px,240px) 1fr;gap:clamp(16px,4vw,56px);
+  padding:clamp(22px,3.4vh,32px) 0;border-bottom:1px solid rgba(255,255,255,.22)}
+.checks .where{display:flex;align-items:center;gap:12px;font:700 clamp(20px,1.8vw,24px)/1.2 var(--f-display);color:var(--sun)}
+.checks .where svg{width:26px;height:26px;flex:none}
+.checks h3{font-size:clamp(21px,1.9vw,27px);color:#fff;letter-spacing:-.015em}
+.checks p{margin-top:8px;color:#CFE0D4;max-width:60ch}
+.checks a{color:var(--sun);text-underline-offset:3px}
+.checks .path{font-weight:600;color:#fff}
+.no-list{display:flex;flex-wrap:wrap;gap:10px;margin-top:clamp(28px,4vh,40px)}
+.no-list span{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:999px;
+  border:2px solid var(--sun);color:var(--sun);font-weight:600;font-size:16px}
+.no-list svg{width:16px;height:16px}
+@media (max-width:640px){.checks li{grid-template-columns:1fr;gap:10px}}
+
+/* ---------- section: ask ---------- */
+.ask{display:grid;grid-template-columns:minmax(0,1.1fr) auto;gap:clamp(36px,6vw,96px);align-items:center}
+.convo{margin-top:clamp(30px,4vh,44px);display:flex;flex-direction:column;gap:14px;max-width:560px}
+.q{align-self:flex-end;background:var(--k);color:#fff;padding:14px 18px;border-radius:22px 22px 6px 22px;font-weight:500;max-width:85%}
+.a{align-self:flex-start;background:#FFF6D6;border:2px solid var(--k);padding:16px 18px;border-radius:22px 22px 22px 6px;max-width:92%}
+.a p{font-size:17px}
+.cites{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.cite{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:999px;background:var(--white);
+  border:1.5px solid var(--k);font:600 14px/1 var(--f-body)}
+.cite svg{width:14px;height:14px}
+.fine{margin-top:16px;font-size:15px;color:#5E574D;max-width:52ch}
+@media (max-width:860px){.ask{grid-template-columns:1fr}.ask .phone{justify-self:center}}
+
+/* ---------- final ---------- */
+.final{background:var(--sun);padding:clamp(72px,11vh,120px) 0}
+.final-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:end}
+.final h2{font-size:clamp(40px,5.2vw,76px);letter-spacing:-.015em;max-width:12ch}
+.note{font-size:clamp(18px,1.5vw,21px);color:var(--k-2);max-width:44ch}
+.note .sig{display:block;margin-top:10px;font:600 30px/1 'Caveat',cursive;color:var(--k)}
+@media (max-width:860px){.final-in{grid-template-columns:1fr}}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+
+<header>
+<nav class="nav" id="nav" aria-label="Primary">
+  <div class="wrap nav-in">
+    <a class="brand" href="/"><img src="/apple-touch-icon.png" alt="" width="32" height="32">DailyVox</a>
+    <div class="links" id="links">
+      <a href="/technology">Technology</a>
+      <a href="/roadmap">Roadmap</a>
+      <a href="/research">Research</a>
+      <a href="/about">About</a>
+      <a href="/blog">Journal</a>
+      <a href="/faq">FAQ</a>
+    </div>
+    <a class="btn btn-k" href="#get">Get the app</a>
+    <button class="menu" id="menu" aria-label="Open menu" aria-expanded="false" aria-controls="links">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
+    </button>
+  </div>
+</nav>
+</header>
+
+<main id="main">
+
+<!-- HERO: the headline is a transcript. It types itself the way the app writes down what you say,
+     and the name in it gets caught the way the Twin catches it. -->
+<section class="hero" aria-labelledby="hero-h">
+  <div class="wrap hero-in">
+    <div class="hero-copy">
+      <button class="mic" id="mic" type="button" data-state="idle" aria-label="Replay the example entry">
+        <span class="dot"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M12 17.5V21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+        <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        <span class="t" id="clock">0:00</span>
+        <span id="micLabel">Replay</span>
+      </button>
+
+      <p class="spoken" id="spoken" aria-label="Example entry: Sarah called on the drive home and I finally said it out loud.">Sarah called on the drive home and I finally said it out loud.</p>
+
+      <div class="filed" id="filed" aria-label="What the app noted, on the phone">
+        <span class="chip c-name"><b>mentioned</b> Sarah</span>
+        <span class="chip"><b>mood</b> calm</span>
+        <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18h3"/></svg>kept on this phone</span>
+      </div>
+
+      <div class="settle">
+        <h1 id="hero-h">A voice diary that stays on your phone.</h1>
+        <p>Talk for 42 seconds. It's written down on the phone that heard it, and nobody else ever hears it.</p>
+        <div class="ctas" id="get">
+          <a class="btn btn-k" href="https://apps.apple.com/app/id6760454642?ct=home&amp;mt=8">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 20h14"/></svg>
+            Download for iPhone</a>
+          <a class="btn btn-o" href="https://play.google.com/store/apps/details?id=com.dailyvox.app">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 20h14"/></svg>
+            Get it on Google Play</a>
+        </div>
+        <p class="meta">Free. No account, no ads, no subscription. iOS 1.13 and Android 1.2.</p>
+      </div>
+    </div>
+
+    <div class="hero-phone">
+      <div class="phone"><img src="/app/app-113-today.webp" width="900" height="1957" fetchpriority="high"
+        alt="The DailyVox Today screen: this morning's entry, Sarah called on the drive home and I ended up saying the thing I'd been avoiding out loud, a mood card reading Feeling calm, and the question How are things with Sarah? above the microphone."></div>
+      <p class="gloss" aria-hidden="true">said out loud, kept close</p>
+    </div>
+  </div>
+</section>
+
+<!-- 1. one entry, start to finish. The timecodes are a real sequence: one 42-second recording. -->
+<section class="sec" aria-labelledby="how-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="how-h">One entry, start to finish.</h2>
+      <p>No prompts to fill in and no blank page. You press the mic and talk; the phone does the rest before you've put it down.</p>
+    </div>
+    <ol class="timeline">
+      <li>
+        <span class="tc">0:00</span>
+        <h3>You start talking</h3>
+        <p>About the day, a feeling, a person. Whatever's on your mind.</p>
+        <div class="phone"><img src="/app/app-113-today.webp" width="900" height="1957" loading="lazy" alt="The Today screen with the microphone button and the question: how are things with Sarah?"></div>
+      </li>
+      <li>
+        <span class="tc">0:14</span>
+        <h3>Words appear as you speak</h3>
+        <p>Transcribed by the phone that heard them. Nothing is uploaded.</p>
+        <div class="phone"><img src="/app/app-113-record.webp" width="900" height="1957" loading="lazy" alt="Recording at 0:28 of 0:42, with a live waveform and the header: recording, on-device, 0 B out."></div>
+      </li>
+      <li>
+        <span class="tc">0:28</span>
+        <h3>Names and mood get filed</h3>
+        <p>Your Twin notes who you mentioned and how you sounded, next to every entry before it.</p>
+        <div class="phone"><img src="/app/app-113-entry.webp" width="900" height="1957" loading="lazy" alt="An entry with the names Sarah, James and Emma underlined and the mood marked grateful."></div>
+      </li>
+      <li>
+        <span class="tc">0:42</span>
+        <h3>A new star in your sky</h3>
+        <p>One star for every night you kept. The people you talk about most sit closest.</p>
+        <div class="phone"><img src="/app/app-113-sky.webp" width="900" height="1957" loading="lazy" alt="Your sky: a constellation of 35 stars, with Sarah, Mike, Emma and James joined to the centre."></div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- 2. privacy, as things you can go and look at yourself -->
+<section class="sec on-grn" aria-labelledby="check-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="check-h">Don't take my word for it. Check.</h2>
+      <p>Every app says it respects your privacy. These are three places you can see for yourself what DailyVox does with what you say.</p>
+    </div>
+    <ul class="checks">
+      <li>
+        <div class="where"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18h3"/></svg>On iPhone</div>
+        <div><h3>The App Store label says "Data Not Collected".</h3>
+          <p>Scroll to App Privacy on the <a href="https://apps.apple.com/app/id6760454642">App Store page</a>. That label is Apple's, and it covers everything the app does.</p></div>
+      </li>
+      <li>
+        <div class="where"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 9.5 17 19 7.5"/></svg>On Android</div>
+        <div><h3>The app has no internet permission.</h3>
+          <p>Open <span class="path">Settings › Apps › DailyVox › Permissions</span>. Without that permission, the app can't open a connection to the internet.</p></div>
+      </li>
+      <li>
+        <div class="where"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg>In the code</div>
+        <div><h3>The app's source is public, under the MIT licence.</h3>
+          <p>Read it on <a href="https://github.com/intrepidkarthi/dailyvox">GitHub</a>. One thing to know: the Twin engine it uses is a separate package that isn't public.</p></div>
+      </li>
+    </ul>
+    <div class="no-list" aria-label="What DailyVox does not have">
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>No account</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>No servers</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>No ads or trackers in the app</span>
+    </div>
+  </div>
+</section>
+
+<!-- 3. the Twin, by what you can do with it: ask -->
+<section class="sec" aria-labelledby="ask-h">
+  <div class="wrap ask">
+    <div>
+      <div class="sec-head">
+        <h2 id="ask-h">Ask your diary a question.</h2>
+        <p>Every entry teaches your Twin a little more about you. Ask it something, and it answers from your own words, then shows you which entries it used.</p>
+      </div>
+      <div class="convo" aria-label="An example question and answer">
+        <p class="q">When did I last feel this calm about work?</p>
+        <div class="a">
+          <p>Twice this month. Both times the morning after you'd talked to Sarah.</p>
+          <div class="cites">
+            <span class="cite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/></svg>Oct 4, 8:12 am</span>
+            <span class="cite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/></svg>Oct 18, 7:40 am</span>
+          </div>
+        </div>
+      </div>
+      <p class="fine">It only knows what you've told it, and it says so when it doesn't know. The answers are worked out on your phone.</p>
+    </div>
+    <div class="phone"><img src="/app/app-113-sky.webp" width="900" height="1957" loading="lazy" alt="Your sky, the Twin screen, with the line: who you are, warm, steady, expansive."></div>
+  </div>
+</section>
+
+<section class="final" aria-labelledby="final-h">
+  <div class="wrap final-in">
+    <div>
+      <h2 id="final-h">Say the thing. Keep it to yourself.</h2>
+      <div class="ctas">
+        <a class="btn btn-k" href="https://apps.apple.com/app/id6760454642?ct=home&amp;mt=8">Download for iPhone</a>
+        <a class="btn btn-o" href="https://play.google.com/store/apps/details?id=com.dailyvox.app">Get it on Google Play</a>
+      </div>
+    </div>
+    <p class="note">I've kept a diary for twenty years. The entries that mattered most were the ones I'd never want anyone else to read, so I built one that nobody else can.
+      <span class="sig">Karthik</span></p>
+  </div>
+</section>
+
+</main>
+
+<script>
+(function(){
+  /* mobile menu */
+  var nav=document.getElementById('nav'), menu=document.getElementById('menu');
+  menu.addEventListener('click',function(){
+    var o=nav.classList.toggle('open'); menu.setAttribute('aria-expanded',o);
+    menu.setAttribute('aria-label',o?'Close menu':'Open menu');
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'&&nav.classList.contains('open')){nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.focus();}
+  });
+
+  /* the spoken headline */
+  var el=document.getElementById('spoken'), mic=document.getElementById('mic'),
+      clock=document.getElementById('clock'), label=document.getElementById('micLabel'),
+      chips=[].slice.call(document.querySelectorAll('#filed .chip')),
+      bars=[].slice.call(mic.querySelectorAll('.bars i'));
+  var text=el.textContent.trim(), names={Sarah:1};
+  el.innerHTML=text.split(' ').map(function(w){
+    var bare=w.replace(/[^A-Za-z]/g,'');
+    return '<span class="w'+(names[bare]?' name':'')+'">'+w+'</span>';
+  }).join(' ');
+  var words=[].slice.call(el.querySelectorAll('.w'));
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches, timers=[], tick=null, wave=null;
+
+  function idleBars(){bars.forEach(function(b,i){b.style.height=[6,10,14,9,16,8,6][i]+'px'})}
+  function finish(){
+    words.forEach(function(w){w.classList.add('on');w.classList.remove('cur');if(w.classList.contains('name'))w.classList.add('caught')});
+    chips.forEach(function(c){c.classList.add('on')});
+    clock.textContent='0:06'; label.textContent='Replay'; mic.dataset.state='done'; idleBars();
+  }
+  function clear(){timers.forEach(clearTimeout);timers=[];clearInterval(tick);clearInterval(wave)}
+  function play(){
+    clear();
+    words.forEach(function(w){w.classList.remove('on','cur','caught')});
+    chips.forEach(function(c){c.classList.remove('on')});
+    mic.dataset.state='live'; label.textContent='Listening';
+    var t0=Date.now(); clock.textContent='0:00';
+    tick=setInterval(function(){var s=Math.floor((Date.now()-t0)/1000);clock.textContent='0:0'+Math.min(s,9)},250);
+    wave=setInterval(function(){bars.forEach(function(b){b.style.height=(5+Math.random()*17)+'px'})},110);
+    var t=500;
+    words.forEach(function(w,i){
+      timers.push(setTimeout(function(){
+        if(i) words[i-1].classList.remove('cur');
+        w.classList.add('on','cur');
+        if(w.classList.contains('name')) timers.push(setTimeout(function(){w.classList.add('caught')},260));
+      },t));
+      t+=/[,.]$/.test(w.textContent)?520:(w.textContent.length>5?300:230);
+    });
+    timers.push(setTimeout(function(){
+      clearInterval(tick); clearInterval(wave);
+      words[words.length-1].classList.remove('cur');
+      mic.dataset.state='done'; label.textContent='Replay'; clock.textContent='0:06'; idleBars();
+      chips.forEach(function(c,i){timers.push(setTimeout(function(){c.classList.add('on')},i*180))});
+    },t+200));
+  }
+  mic.addEventListener('click',function(){ reduce?finish():play(); });
+  if(reduce) finish(); else play();
+})();
+</script>
+
+<!--#footer-->
+</body>
+</html>

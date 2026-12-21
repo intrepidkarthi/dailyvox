@@ -1,0 +1,697 @@
+<!-- d-more: everything else the old landing page said, in the sticker-desk
+     language. Order: the Twin (vision, then its dimensions), how an entry
+     becomes part of it, why voice, the privacy architecture, Android, the
+     stack, the category, the roadmap, the FAQ, the builder, the blog and
+     the letter. Selectors are all .dm- so nothing collides with the page. -->
+<style>
+.dm-band{position:relative;padding:clamp(68px,9vw,116px) 0}
+.dm-h2{font:800 clamp(36px,4.7vw,62px)/.98 var(--f-display);letter-spacing:-.025em;max-width:17ch}
+.dm-lede{margin-top:18px;font-size:clamp(17.5px,1.35vw,19.5px);line-height:1.6;color:var(--text-2);max-width:52ch}
+.dm-hand{font:700 22px/1.2 var(--f-hand)}
+.dm-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.dm-link{color:inherit;font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.dm-link:hover{text-decoration-thickness:3px}
+/* a coloured die-cut sticker and a white sheet on paper */
+.dm-stk{border:4px solid #fff;border-radius:18px;box-shadow:var(--hard);padding:18px 20px;rotate:var(--rot,0deg)}
+.dm-sheet{background:var(--sheet);border:2px solid var(--text);border-radius:18px;box-shadow:6px 8px 0 rgba(29,31,36,.14);rotate:var(--rot,0deg)}
+.dm-on-dark .dm-lede{color:rgba(255,255,255,.84)}
+.dm-on-dark{color:#fff}
+
+/* ---------- the vision: cobalt ---------- */
+.dm-vision{background:var(--cobalt)}
+.dm-vision-in{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(36px,6vw,96px);align-items:center}
+.dm-vision .dm-lede a{color:#fff}
+.dm-knows{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.dm-knows .dm-stk{color:var(--text)}
+.dm-knows h3{font:800 21px/1.1 var(--f-display);letter-spacing:-.01em}
+.dm-knows p{margin-top:8px;font-size:15.5px;line-height:1.5;color:#3B3F48}
+.dm-k1{background:var(--sun);--rot:-2.5deg}
+.dm-k2{background:#fff;--rot:2deg;margin-top:26px}
+.dm-k3{background:#fff;--rot:1.5deg;margin-top:-10px}
+.dm-k4{background:var(--tomato);--rot:-2deg;margin-top:14px}
+.dm-k4 p{color:#2A1A15}
+.dm-pull{margin-top:36px;font:800 clamp(24px,2.4vw,32px)/1.15 var(--f-display);letter-spacing:-.015em;max-width:24ch}
+.dm-pull span{display:block;margin-top:10px;font:700 24px/1 var(--f-hand);color:var(--sun);letter-spacing:0}
+
+/* ---------- meet your twin: the dimensions ---------- */
+.dm-twin{background:var(--ground)}
+.dm-twin-in{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(36px,5vw,80px);align-items:start}
+.dm-twin-left{position:sticky;top:32px}
+.dm-twin-left .dm-lede b{color:var(--text)}
+.dm-dims{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.dm-dim{background:#fff;border:2px solid var(--text);border-radius:20px;box-shadow:5px 6px 0 rgba(29,31,36,.16);padding:20px 20px 22px;rotate:var(--rot,0deg)}
+.dm-dim:nth-child(1){--rot:-1.2deg}.dm-dim:nth-child(2){--rot:1.4deg;margin-top:30px}
+.dm-dim:nth-child(3){--rot:1deg;margin-top:-12px}.dm-dim:nth-child(4){--rot:-1.4deg;margin-top:18px}
+.dm-dim-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.dm-dim h3{font:800 26px/1 var(--f-display);letter-spacing:-.015em}
+.dm-dim .dm-def{margin-top:8px;font-size:15px;line-height:1.5;color:var(--text-2)}
+.dm-dim-body{display:flex;align-items:center;gap:16px;margin-top:16px}
+.dm-viz{width:104px;height:104px;flex:none}
+.dm-big{font:800 38px/1 var(--f-display);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.dm-big small{display:block;margin-top:4px;font:700 19px/1 var(--f-hand);color:var(--text-2);letter-spacing:0}
+.dm-facts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.dm-facts span{font:600 13px/1 var(--f-body);padding:6px 9px;border-radius:999px;background:var(--ground);border:1.5px solid var(--text)}
+.dm-planned{grid-column:1/-1;display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;border:2.5px dashed var(--text-2);
+  border-radius:20px;padding:18px 20px;background:transparent;rotate:-.5deg}
+.dm-planned h3{font:800 22px/1 var(--f-display)}
+.dm-planned p{margin-top:6px;font-size:15px;line-height:1.5;color:var(--text-2)}
+.dm-planned a{color:var(--cobalt);font-weight:600}
+.dm-tag{display:inline-block;font:700 13px/1 var(--f-body);padding:6px 9px;border-radius:8px;background:var(--text);color:#fff;white-space:nowrap}
+.dm-tag.plan{background:transparent;color:var(--text);border:1.5px dashed var(--text)}
+.dm-forecast{grid-column:1/-1;background:var(--forest);color:#fff;border:4px solid #fff;outline:2px solid var(--text);border-radius:20px;
+  padding:22px 24px 20px;box-shadow:6px 8px 0 rgba(29,31,36,.18);rotate:.6deg}
+.dm-forecast h3{font:800 24px/1 var(--f-display)}
+.dm-forecast .dm-def{margin-top:6px;font-size:15px;color:rgba(255,255,255,.8)}
+.dm-fc{width:100%;height:120px;margin-top:14px;display:block}
+.dm-fc-days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:8px;font:600 13px/1.25 var(--f-body);text-align:center;color:rgba(255,255,255,.86)}
+.dm-fc-days b{display:block;font-weight:800;color:var(--sun);font-variant-numeric:tabular-nums}
+.dm-forecast .dm-hand{margin-top:12px;color:var(--sun);font-size:23px}
+
+/* ---------- how it learns: forest, five stages ---------- */
+.dm-learn{background:var(--forest)}
+.dm-steps{list-style:none;margin:44px 0 0;padding:0;display:flex;gap:0;align-items:center;flex-wrap:wrap}
+.dm-steps li{display:flex;align-items:center}
+.dm-steps li+li::before{content:"";width:clamp(14px,3vw,48px);border-top:3px dashed rgba(255,255,255,.5);margin:0 6px}
+.dm-step{display:inline-flex;align-items:center;gap:10px;font:700 17px/1 var(--f-body);color:#fff;background:transparent;border:2.5px solid #fff;
+  border-radius:999px;padding:9px 16px 9px 9px;cursor:pointer;transition:transform .15s ease}
+.dm-step b{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#fff;color:var(--forest);font:800 15px/1 var(--f-display)}
+.dm-step:hover{transform:translateY(-2px)}
+.dm-step[aria-selected="true"]{background:var(--sun);color:var(--text);border-color:var(--sun);box-shadow:3px 4px 0 rgba(0,0,0,.25)}
+.dm-step[aria-selected="true"] b{background:var(--text);color:var(--sun)}
+.dm-step:focus-visible{outline-color:#fff}
+.dm-panel{margin-top:30px;max-width:780px;background:#fff;color:var(--text);border:4px solid #fff;outline:2px solid var(--text);border-radius:22px;
+  padding:clamp(22px,3vw,34px);box-shadow:8px 10px 0 rgba(0,0,0,.22);rotate:-.6deg}
+.dm-panel[hidden]{display:none}
+.dm-panel h3{font:800 clamp(24px,2.3vw,30px)/1.1 var(--f-display);letter-spacing:-.015em}
+.dm-panel p{margin-top:12px;font-size:17px;line-height:1.6;color:var(--text-2)}
+.dm-panel code,.dm-stack code{font:500 .9em/1 var(--mono);background:var(--ground);padding:2px 5px;border-radius:5px}
+.dm-spec{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.dm-spec span{font:600 14px/1 var(--f-body);padding:8px 11px;border-radius:10px;background:var(--ground);border:1.5px solid var(--line)}
+.dm-spec span i{font-style:normal;color:var(--text-2);font-weight:500;margin-right:6px}
+.dm-spec span.net{background:var(--sun);border-color:var(--text)}
+
+/* ---------- why voice: sunflower ---------- */
+.dm-voice{background:var(--sun)}
+.dm-voice-in{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,80px);align-items:center}
+.dm-voice .dm-lede{color:#3E3A2E}
+.dm-voice-art{margin-top:30px;width:min(300px,70vw);rotate:-2deg}
+.dm-voice-art img{width:100%;height:auto}
+.dm-voice-art .dm-hand{display:block;text-align:center;color:#3E3A2E}
+.dm-dots{display:grid;grid-template-columns:1fr 1fr;gap:22px;justify-items:center}
+.dm-dot{width:min(220px,40vw);aspect-ratio:1;border-radius:50%;border:5px solid #fff;box-shadow:5px 7px 0 rgba(29,31,36,.2);display:flex;flex-direction:column;
+  align-items:center;justify-content:center;text-align:center;padding:18px;rotate:var(--rot,0deg)}
+.dm-dot b{font:800 clamp(38px,4vw,54px)/.9 var(--f-display);letter-spacing:-.02em}
+.dm-dot span{margin-top:6px;font:700 clamp(17px,1.5vw,20px)/1.05 var(--f-hand)}
+.dm-dot p{margin-top:8px;font-size:13.5px;line-height:1.35;max-width:17ch}
+.dm-dot.d1{background:var(--text);color:#fff;--rot:-6deg}
+.dm-dot.d1 span{color:var(--sun)}
+.dm-dot.d2{background:var(--cobalt);color:#fff;--rot:5deg;margin-top:60px}
+.dm-dot.d3{background:var(--forest);color:#fff;--rot:3deg;grid-column:1/-1;margin-top:-30px}
+.dm-dot.d3 span{color:var(--sun)}
+
+/* ---------- the shield: paper ---------- */
+.dm-shield{background:var(--ground)}
+.dm-shield-in{display:grid;grid-template-columns:.95fr 1.05fr;gap:clamp(36px,6vw,90px);align-items:center}
+.dm-shield .dm-h2{max-width:14ch}
+.dm-shield-note{margin-top:22px;max-width:44ch;font-size:16px;line-height:1.55;color:var(--text-2);border-left:4px solid var(--sun);padding-left:14px}
+.dm-stats{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.dm-stat{color:#fff}
+.dm-stat b{display:block;font:800 clamp(44px,4.4vw,60px)/.9 var(--f-display);letter-spacing:-.025em}
+.dm-stat .lbl{display:block;margin-top:6px;font:700 21px/1 var(--f-hand)}
+.dm-stat p{margin-top:10px;font-size:15px;line-height:1.5;opacity:.9}
+.dm-s1{background:var(--text);--rot:-2deg}.dm-s1 b,.dm-s1 .lbl{color:var(--sun)}
+.dm-s2{background:var(--tomato);color:var(--text);--rot:2.5deg;margin-top:28px}
+.dm-s3{background:var(--forest);--rot:1.5deg;margin-top:-8px}
+.dm-s4{background:var(--cobalt);--rot:-1.5deg;margin-top:18px}
+.dm-shield .dm-hand{display:block;margin-top:26px;color:var(--forest);rotate:-2deg}
+
+/* ---------- android: cobalt ---------- */
+.dm-android{background:var(--cobalt)}
+.dm-android-in{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(36px,6vw,90px);align-items:center}
+.dm-android .dm-lede a{color:#fff}
+.dm-android .dm-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px;align-items:center}
+.dm-android .dm-ctas .btn{border-color:var(--text)}
+.dm-android .dm-ctas .dm-link{color:#fff}
+.dm-perm{background:#fff;color:var(--text);border:4px solid #fff;outline:2px solid var(--text);border-radius:22px;padding:20px 22px;
+  box-shadow:8px 10px 0 rgba(0,0,0,.25);rotate:2deg;max-width:380px;justify-self:center}
+.dm-perm-head{display:flex;align-items:center;gap:12px;padding-bottom:14px;border-bottom:1.5px solid var(--line)}
+.dm-perm-head img{width:42px;height:42px;border-radius:11px}
+.dm-perm-head b{display:block;font:800 19px/1.1 var(--f-display)}
+.dm-perm-head small{display:block;font-size:13.5px;color:var(--text-2);margin-top:3px}
+.dm-perm ul{list-style:none;margin:0;padding:0}
+.dm-perm li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;border-bottom:1.5px solid var(--line);font-size:16px}
+.dm-perm li:last-child{border-bottom:0}
+.dm-perm li span{font:600 13px/1 var(--f-body);padding:6px 9px;border-radius:8px;background:#E7EEEA;color:var(--forest)}
+.dm-perm li.no{color:var(--text-2)}
+.dm-perm li.no span{background:var(--sun);color:var(--text)}
+.dm-perm .dm-hand{display:block;margin-top:6px;color:var(--cobalt);font-size:20px}
+.dm-afacts{list-style:none;margin:48px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.dm-afacts li{background:#fff;color:var(--text);border-radius:16px;border:4px solid #fff;outline:2px solid var(--text);box-shadow:5px 6px 0 rgba(0,0,0,.22);padding:16px 18px;rotate:var(--rot,0deg)}
+.dm-afacts li:nth-child(odd){--rot:-1.5deg}.dm-afacts li:nth-child(even){--rot:1.5deg}
+.dm-afacts b{display:block;font:800 34px/1 var(--f-display);color:var(--cobalt);letter-spacing:-.02em}
+.dm-afacts h3{margin-top:6px;font:700 17px/1.2 var(--f-display)}
+.dm-afacts p{margin-top:6px;font-size:14.5px;line-height:1.5;color:var(--text-2)}
+
+/* ---------- the stack: paper ---------- */
+.dm-stack{background:var(--ground)}
+.dm-table-wrap{margin-top:40px;overflow-x:auto;border-radius:18px}
+.dm-table-wrap:focus-visible{outline:3px solid var(--cobalt)}
+.dm-table{width:100%;border-collapse:collapse;font-size:15.5px;line-height:1.45;min-width:640px}
+.dm-table caption{text-align:left;padding:0 0 12px;font:700 20px/1.2 var(--f-hand);color:var(--text-2)}
+.dm-table th,.dm-table td{text-align:left;padding:13px 16px;border-bottom:1.5px solid var(--line);vertical-align:top}
+.dm-table thead th{font:800 16px/1.2 var(--f-display);background:var(--text);color:#fff}
+.dm-table thead th:first-child{border-top-left-radius:14px}
+.dm-table thead th:last-child{border-top-right-radius:14px}
+.dm-table tbody th{font-weight:700}
+.dm-table tbody tr:last-child th,.dm-table tbody tr:last-child td{border-bottom:0}
+.dm-stack .dm-sheet{padding:6px}
+.dm-stack-note{margin-top:16px;font-size:15px;color:var(--text-2);max-width:70ch}
+.dm-stack-note a{color:var(--cobalt);font-weight:600}
+.dm-fw{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.dm-fw li{background:#fff;border:2px solid var(--text);border-radius:16px;padding:16px 18px;box-shadow:4px 5px 0 rgba(29,31,36,.14);rotate:var(--rot,0deg)}
+.dm-fw li:nth-child(3n+1){--rot:-1deg}.dm-fw li:nth-child(3n+2){--rot:.8deg}.dm-fw li:nth-child(3n){--rot:-.4deg}
+.dm-fw-top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.dm-fw h3{font:800 18px/1.15 var(--f-display)}
+.dm-fw small{font:600 12.5px/1 var(--f-body);color:var(--text-2);white-space:nowrap}
+.dm-fw .what{display:block;margin-top:3px;font:700 17px/1 var(--f-hand);color:var(--forest)}
+.dm-fw p{margin-top:8px;font-size:14.5px;line-height:1.5;color:var(--text-2)}
+
+/* ---------- compare: forest ---------- */
+.dm-compare{background:var(--forest)}
+.dm-compare .dm-sheet{margin-top:40px;padding:6px;color:var(--text)}
+.dm-compare .dm-table thead th:nth-child(2){background:var(--sun);color:var(--text)}
+.dm-compare .dm-table td:nth-child(2){background:#FBF3DC;font-weight:700}
+.dm-yes{display:inline-flex;align-items:center;gap:6px}
+.dm-yes svg{width:18px;height:18px;stroke:var(--forest);stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.dm-no{color:var(--text-2)}
+.dm-compare .dm-foot{margin-top:18px;font-size:14.5px;color:rgba(255,255,255,.82);max-width:72ch}
+.dm-compare .dm-foot a{color:#fff}
+
+/* ---------- roadmap: paper, a line you can follow ---------- */
+.dm-road{background:var(--ground)}
+.dm-line{position:relative;list-style:none;margin:52px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;column-gap:72px;row-gap:22px;align-items:start}
+.dm-line::before{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:3px dashed rgba(29,31,36,.3)}
+.dm-line li{position:relative;background:#fff;border:2px solid var(--text);border-radius:18px;padding:18px 20px;box-shadow:4px 5px 0 rgba(29,31,36,.14)}
+.dm-line li:nth-child(odd){grid-column:1;rotate:-.8deg}
+.dm-line li:nth-child(even){grid-column:2;margin-top:56px;rotate:.8deg}
+.dm-line li::after{content:"";position:absolute;top:24px;width:16px;height:16px;border-radius:50%;background:var(--forest);border:3px solid var(--ground);box-shadow:0 0 0 2px var(--text)}
+.dm-line li:nth-child(odd)::after{right:-46px}
+.dm-line li:nth-child(even)::after{left:-46px}
+.dm-line li.plan::after{background:var(--ground)}
+.dm-line li.vision::after{background:var(--sun)}
+.dm-line h3{margin-top:10px;font:800 21px/1.15 var(--f-display)}
+.dm-line p{margin-top:8px;font-size:15.5px;line-height:1.55;color:var(--text-2)}
+.dm-line p a{color:var(--cobalt);font-weight:600}
+.dm-line .dm-tag{background:var(--forest)}
+.dm-line .dm-tag.vision{background:var(--sun);color:var(--text)}
+.dm-line .dm-tag.plan{background:transparent;color:var(--text)}
+
+/* ---------- faq: sunflower ---------- */
+.dm-faq{background:var(--sun)}
+.dm-faq-in{display:grid;grid-template-columns:.75fr 1.25fr;gap:clamp(30px,5vw,80px);align-items:start}
+.dm-faq .dm-lede{color:#3E3A2E}
+.dm-faq .dm-lede a{color:var(--text)}
+.dm-qs{display:flex;flex-direction:column;gap:14px}
+.dm-q{background:#fff;border:2px solid var(--text);border-radius:16px;box-shadow:4px 5px 0 rgba(29,31,36,.18)}
+.dm-q:nth-child(odd){rotate:-.4deg}.dm-q:nth-child(even){rotate:.4deg}
+.dm-q summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 20px;font:800 19px/1.25 var(--f-display)}
+.dm-q summary::-webkit-details-marker{display:none}
+.dm-q summary::after{content:"";flex:none;width:26px;height:26px;border-radius:50%;background:var(--text) no-repeat center/14px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M7 2v10M2 7h10'/%3E%3C/svg%3E");
+  transition:rotate .2s ease}
+.dm-q[open] summary::after{rotate:45deg;background-color:var(--tomato)}
+.dm-q summary:focus-visible{outline-offset:-3px;border-radius:14px}
+.dm-q p{padding:0 20px 20px;font-size:16.5px;line-height:1.6;color:var(--text-2)}
+
+/* ---------- the builder: paper ---------- */
+.dm-builder{background:var(--ground)}
+.dm-builder-in{display:grid;grid-template-columns:auto 1fr;gap:clamp(30px,5vw,72px);align-items:center;max-width:1040px;margin-inline:auto}
+.dm-polaroid{width:min(420px,88vw);background:#fff;border:2px solid var(--text);padding:12px 12px 14px;box-shadow:6px 8px 0 rgba(29,31,36,.16);rotate:-4deg;position:relative}
+.dm-polaroid::before{content:"";position:absolute;top:-14px;left:50%;translate:-50% 0;width:90px;height:26px;rotate:3deg;background:var(--tomato);opacity:.88;border-radius:3px}
+.dm-polaroid img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;object-position:50% 50%}
+.dm-polaroid .dm-hand{display:block;margin-top:10px;text-align:center;font-size:21px;color:var(--text-2)}
+.dm-letter{padding:clamp(24px,3.5vw,42px);--rot:.6deg}
+.dm-letter h2{font:800 clamp(28px,2.8vw,38px)/1.05 var(--f-display);letter-spacing:-.02em}
+.dm-letter p{margin-top:14px;font-size:17px;line-height:1.65;color:var(--text-2)}
+.dm-letter p:first-of-type{font-size:19px;color:var(--text)}
+.dm-sign{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:14px;margin-top:22px}
+.dm-sign .dm-hand{font-size:28px;color:var(--forest)}
+.dm-sign small{display:block;font:500 14px/1.3 var(--f-body);color:var(--text-2)}
+.dm-sign nav{display:flex;flex-wrap:wrap;gap:14px;font-size:15.5px}
+.dm-sign nav a{color:var(--cobalt);font-weight:600}
+
+/* ---------- blog: cobalt ---------- */
+.dm-blog{background:var(--cobalt)}
+.dm-blog-head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.dm-blog-head .dm-link{color:#fff;font-size:17px}
+.dm-posts{list-style:none;margin:44px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.dm-post a{display:flex;flex-direction:column;height:100%;text-decoration:none;color:var(--text);background:#fff;border:4px solid #fff;outline:2px solid var(--text);
+  border-radius:18px;padding:22px 22px 20px;box-shadow:6px 8px 0 rgba(0,0,0,.24);rotate:var(--rot,0deg);transition:transform .15s ease,box-shadow .15s ease}
+.dm-post:nth-child(1){--rot:-1.6deg}.dm-post:nth-child(2){--rot:1deg}.dm-post:nth-child(3){--rot:-.6deg}
+.dm-post a:hover{transform:translate(-2px,-3px);box-shadow:9px 11px 0 rgba(0,0,0,.24)}
+.dm-post a:focus-visible{outline:3px solid var(--sun);outline-offset:4px}
+.dm-post .meta{font:700 19px/1 var(--f-hand);color:var(--cobalt)}
+.dm-post h3{margin-top:10px;font:800 22px/1.15 var(--f-display);letter-spacing:-.01em}
+.dm-post p{margin-top:10px;font-size:15.5px;line-height:1.55;color:var(--text-2);flex:1}
+.dm-post .go{margin-top:16px;font-weight:700;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+
+/* ---------- the letter: sunflower ---------- */
+.dm-news{background:var(--sun);text-align:center}
+.dm-news .dm-h2{margin-inline:auto}
+.dm-news .dm-lede{margin-inline:auto;color:#3E3A2E}
+.dm-form{display:flex;gap:12px;max-width:520px;margin:30px auto 0}
+.dm-form input{flex:1;min-width:0;font:500 17px/1 var(--f-body);padding:15px 18px;border:2px solid var(--text);border-radius:14px;background:#fff;color:var(--text)}
+.dm-form input:focus-visible{outline:3px solid var(--cobalt);outline-offset:2px}
+.dm-form .btn{border-color:var(--text)}
+.dm-ok{display:none;margin:30px auto 0;max-width:460px;background:var(--forest);color:#fff;border:4px solid #fff;border-radius:16px;padding:14px 18px;box-shadow:var(--hard);rotate:-1.5deg;font-weight:600}
+.dm-news.sent .dm-form{display:none}
+.dm-news.sent .dm-ok{display:block}
+.dm-news .dm-hand{display:block;margin-top:18px;color:#3E3A2E;font-size:21px}
+
+/* ---------- small screens ---------- */
+@media (max-width:960px){
+  .dm-vision-in,.dm-twin-in,.dm-voice-in,.dm-shield-in,.dm-android-in,.dm-faq-in{grid-template-columns:1fr}
+  .dm-twin-left{position:static}
+  .dm-afacts{grid-template-columns:1fr 1fr}
+  .dm-posts{grid-template-columns:1fr}
+  .dm-fw{grid-template-columns:1fr 1fr}
+  .dm-builder-in{grid-template-columns:1fr;justify-items:center}
+  .dm-line{grid-template-columns:1fr;padding-left:30px}
+  .dm-line::before{left:8px}
+  .dm-line li:nth-child(odd),.dm-line li:nth-child(even){grid-column:1;margin-top:0;rotate:0deg}
+  .dm-line li:nth-child(odd)::after,.dm-line li:nth-child(even)::after{left:-32px;right:auto}
+}
+@media (max-width:600px){
+  .dm-knows,.dm-dims,.dm-stats{grid-template-columns:1fr}
+  .dm-k2,.dm-k3,.dm-k4,.dm-dim:nth-child(n),.dm-s2,.dm-s3,.dm-s4{margin-top:0}
+  .dm-dots{grid-template-columns:1fr 1fr;gap:12px}
+  .dm-dot{width:min(160px,42vw);padding:10px}
+  .dm-dot p{display:none}
+  .dm-dot.d2{margin-top:30px}
+  .dm-dot.d3{margin-top:-14px}
+  .dm-afacts{grid-template-columns:1fr}
+  .dm-fw{grid-template-columns:1fr}
+  .dm-steps{gap:8px}
+  .dm-steps li+li::before{display:none}
+  .dm-step{font-size:15px;padding:7px 13px 7px 7px}
+  .dm-step b{width:26px;height:26px;font-size:13px}
+  .dm-form{flex-direction:column}
+  .dm-form .btn{justify-content:center}
+  .dm-viz{width:84px;height:84px}
+  .dm-planned{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  .dm-chip,.dm-step,.dm-post a,.dm-q summary::after{transition:none}
+}
+</style>
+
+<!-- THE VISION -->
+<section class="dm-band dm-vision dm-on-dark" id="twin" aria-labelledby="dm-vis-h">
+  <div class="wrap dm-vision-in">
+    <div>
+      <h2 class="dm-h2" id="dm-vis-h">The most honest mirror of yourself.</h2>
+      <p class="dm-lede">Your Digital Twin is a mirror built from your own words, not an oracle. It remembers what you've shared and sees patterns you can't. Over time it learns how you think, how you feel and who you mention, and it forecasts your mood from your own past patterns. It even tells you how well it knows you: Twin Resolution is a measured score, not a promise. And it runs on your phone. <a class="dm-link" href="/personal-digital-twin">What is a personal digital twin?</a></p>
+      <p class="dm-pull">Not a chatbot. Not a prompt tool. A private, evolving model of who you are.<span aria-hidden="true">the longer you talk, the deeper it sees</span></p>
+    </div>
+    <div class="dm-knows">
+      <div class="dm-stk dm-k1"><h3>Knows how you think</h3><p>Communication style, formality and reflection depth, measured across every entry.</p></div>
+      <div class="dm-stk dm-k2"><h3>Knows how you feel</h3><p>Emotional patterns, mood baselines and triggers, tracked over time with sentiment analysis.</p></div>
+      <div class="dm-stk dm-k3"><h3>Knows your world</h3><p>People, places and topics: a knowledge graph of everything that matters to you.</p></div>
+      <div class="dm-stk dm-k4"><h3>Predicts your tomorrow</h3><p>Mood forecasting from the timing, language and topics of your past entries.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- MEET YOUR TWIN -->
+<section class="dm-band dm-twin" aria-labelledby="dm-twin-h">
+  <div class="wrap dm-twin-in">
+    <div class="dm-twin-left">
+      <h2 class="dm-h2" id="dm-twin-h">The constellations within your Twin.</h2>
+      <p class="dm-lede">Your Twin isn't one model. It's a set of dimensions: <b>Mind</b> for how you think, <b>Voice</b> for how you speak, <b>Heart</b> for how you feel, and a <b>Graph</b> of who and what you mention. Underneath them all sits a forecast of where you're headed.</p>
+      <p class="dm-hand" style="margin-top:22px;color:var(--forest);rotate:-2deg" aria-hidden="true">example readings, from a month of entries</p>
+    </div>
+    <div class="dm-dims">
+      <article class="dm-dim">
+        <div class="dm-dim-top"><h3>Mind</h3></div>
+        <p class="dm-def">How you think: reflection, openness and formality, traced across cognitive bands.</p>
+        <div class="dm-dim-body">
+          <svg class="dm-viz" viewBox="0 0 120 120" role="img" aria-label="Mind: reflection 0.91, openness 0.76, formality 0.30.">
+            <g fill="none" stroke="#1D1F24" stroke-opacity=".18" stroke-width="1.5"><polygon points="60,12 102,36 102,84 60,108 18,84 18,36"/><polygon points="60,33 81,45 81,69 60,81 39,69 39,45"/></g>
+            <polygon points="60,17 99,82 24,73" fill="#F2C14E" stroke="#1D1F24" stroke-width="2.5" stroke-linejoin="round"/>
+            <g fill="#1D1F24"><circle cx="60" cy="17" r="4"/><circle cx="99" cy="82" r="4"/><circle cx="24" cy="73" r="4"/></g>
+          </svg>
+          <div><div class="dm-big">0.91<small>reflection</small></div><div class="dm-facts"><span>openness 0.76</span><span>formality 0.30</span></div></div>
+        </div>
+      </article>
+      <article class="dm-dim">
+        <div class="dm-dim-top"><h3>Voice</h3></div>
+        <p class="dm-def">How you speak: rhythm, tone and pace, measured as a live acoustic fingerprint.</p>
+        <div class="dm-dim-body">
+          <svg class="dm-viz" viewBox="0 0 120 120" role="img" aria-label="Voice: warm tone, 152 words per minute, expressiveness 0.68, directness 0.55.">
+            <circle cx="60" cy="60" r="52" fill="#3358C9"/>
+            <path d="M14 60 q6 -18 11 0 t11 0 q6 -30 11 0 t11 0 q6 -40 11 0 t11 0 q6 -24 11 0 t11 0" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
+          </svg>
+          <div><div class="dm-big">warm<small>tone</small></div><div class="dm-facts"><span>152 wpm</span><span>expressiveness 0.68</span><span>directness 0.55</span></div></div>
+        </div>
+      </article>
+      <article class="dm-dim">
+        <div class="dm-dim-top"><h3>Heart</h3></div>
+        <p class="dm-def">How you feel: valence and arousal, drawn as a field of colour.</p>
+        <div class="dm-dim-body">
+          <svg class="dm-viz" viewBox="0 0 120 120" role="img" aria-label="Heart: valence plus 0.42, arousal plus 0.28.">
+            <circle cx="60" cy="60" r="52" fill="#E9F0EB"/>
+            <circle cx="60" cy="60" r="52" fill="none" stroke="#1D1F24" stroke-opacity=".18" stroke-width="1.5"/>
+            <path d="M60 8v104M8 60h104" stroke="#1D1F24" stroke-opacity=".18" stroke-width="1.5"/>
+            <circle cx="76" cy="46" r="26" fill="#F2C14E"/>
+            <circle cx="76" cy="46" r="13" fill="#E2553A"/>
+            <circle cx="76" cy="46" r="4" fill="#1D1F24"/>
+          </svg>
+          <div><div class="dm-big">+0.42<small>valence</small></div><div class="dm-facts"><span>arousal +0.28</span></div></div>
+        </div>
+      </article>
+      <article class="dm-dim">
+        <div class="dm-dim-top"><h3>Graph</h3></div>
+        <p class="dm-def">Who and what you mention, weighted by how you feel when you mention them.</p>
+        <div class="dm-dim-body">
+          <svg class="dm-viz" viewBox="0 0 120 120" role="img" aria-label="Graph: 42 entities, top mention Sarah, eighteen times.">
+            <g stroke="#1D1F24" stroke-width="2" stroke-opacity=".55"><line x1="60" y1="58" x2="24" y2="28"/><line x1="60" y1="58" x2="98" y2="32"/><line x1="60" y1="58" x2="100" y2="88"/><line x1="60" y1="58" x2="32" y2="94"/><line x1="60" y1="58" x2="62" y2="16"/><line x1="24" y1="28" x2="32" y2="94"/></g>
+            <g stroke="#1D1F24" stroke-width="2"><circle cx="24" cy="28" r="7" fill="#F2C14E"/><circle cx="98" cy="32" r="6" fill="#3358C9"/><circle cx="100" cy="88" r="6" fill="#E2553A"/><circle cx="32" cy="94" r="7" fill="#F2C14E"/><circle cx="62" cy="16" r="5" fill="#fff"/></g>
+            <circle cx="60" cy="58" r="15" fill="#1F5A43" stroke="#1D1F24" stroke-width="2"/>
+            <text x="60" y="63.5" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="15" fill="#fff">S</text>
+          </svg>
+          <div><div class="dm-big">42<small>entities</small></div><div class="dm-facts"><span>top mention: Sarah ×18</span></div></div>
+        </div>
+      </article>
+      <article class="dm-forecast" aria-labelledby="dm-fc-h">
+        <h3 id="dm-fc-h">Tomorrow's mood</h3>
+        <p class="dm-def">A forecast across your last seven days.</p>
+        <svg class="dm-fc" viewBox="0 0 700 130" preserveAspectRatio="none" role="img" aria-label="Mood over seven days, trending positive: Tuesday +0.58, Wednesday +0.44, Thursday +0.38, Friday +0.62, Saturday +0.74, Sunday +0.68, Monday +0.50.">
+          <path d="M0,55 L116,68 L233,78 L350,42 L466,18 L583,28 L700,52 L700,130 L0,130 Z" fill="#174634"/>
+          <path d="M0,55 L116,68 L233,78 L350,42 L466,18 L583,28 L700,52" fill="none" stroke="#F2C14E" stroke-width="4" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+        </svg>
+        <div class="dm-fc-days" aria-hidden="true"><span>Tue<b>+.58</b></span><span>Wed<b>+.44</b></span><span>Thu<b>+.38</b></span><span>Fri<b>+.62</b></span><span>Sat<b>+.74</b></span><span>Sun<b>+.68</b></span><span>Mon<b>+.50</b></span></div>
+        <p class="dm-hand">tomorrow: +0.58, leaning positive</p>
+      </article>
+      <article class="dm-planned">
+        <span class="dm-tag plan">planned</span>
+        <div><h3>Body</h3><p>Sleep, heart-rate variability and activity context from Apple Health, read so a jog isn't mistaken for stress. Not in the app yet; it's on the roadmap. <a href="/blog/body-twin-healthkit-watch">Read the Body Twin plan</a>.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT LEARNS -->
+<section class="dm-band dm-learn dm-on-dark" aria-labelledby="dm-learn-h">
+  <div class="wrap">
+    <h2 class="dm-h2" id="dm-learn-h">From voice to Twin, in five stages.</h2>
+    <p class="dm-lede">Every entry flows through the same pipeline on your phone. Pick a stage to see what happens to your words at each step.</p>
+    <ol class="dm-steps" role="tablist" aria-label="Pipeline stages">
+      <li role="presentation"><button class="dm-step" role="tab" id="dm-tab-1" aria-controls="dm-stage-1" aria-selected="true"><b>1</b>capture</button></li>
+      <li role="presentation"><button class="dm-step" role="tab" id="dm-tab-2" aria-controls="dm-stage-2" aria-selected="false" tabindex="-1"><b>2</b>transcribe</button></li>
+      <li role="presentation"><button class="dm-step" role="tab" id="dm-tab-3" aria-controls="dm-stage-3" aria-selected="false" tabindex="-1"><b>3</b>analyse</button></li>
+      <li role="presentation"><button class="dm-step" role="tab" id="dm-tab-4" aria-controls="dm-stage-4" aria-selected="false" tabindex="-1"><b>4</b>model</button></li>
+      <li role="presentation"><button class="dm-step" role="tab" id="dm-tab-5" aria-controls="dm-stage-5" aria-selected="false" tabindex="-1"><b>5</b>persist</button></li>
+    </ol>
+    <div class="dm-panel" id="dm-stage-1" role="tabpanel" aria-labelledby="dm-tab-1" tabindex="0">
+      <h3>Microphone to audio, on the phone.</h3>
+      <p>AVAudioEngine captures your voice from the iPhone microphone and hands it straight to the transcriber. The recording is kept with the entry, on the phone, so you can play it back later.</p>
+      <div class="dm-spec"><span><i>framework</i>AVFoundation</span><span><i>format</i>AAC, 44.1 kHz</span><span class="net"><i>network</i>no calls</span></div>
+    </div>
+    <div class="dm-panel" id="dm-stage-2" role="tabpanel" aria-labelledby="dm-tab-2" tabindex="0" hidden>
+      <h3>Speech to text, on the Neural Engine.</h3>
+      <p>Apple's speech recogniser turns your audio into text with <code>requiresOnDeviceRecognition = true</code>, so there is no server round-trip. On iOS 26 the newer SpeechAnalyzer does the same job with lower latency.</p>
+      <div class="dm-spec"><span><i>framework</i>Speech</span><span><i>mode</i>on-device only</span><span class="net"><i>network</i>no calls</span></div>
+    </div>
+    <div class="dm-panel" id="dm-stage-3" role="tabpanel" aria-labelledby="dm-tab-3" tabindex="0" hidden>
+      <h3>Text into signals, locally.</h3>
+      <p>NLTagger extracts sentiment, the names of people and places, and parts of speech, using four Core ML models. Every signal is computed on your phone.</p>
+      <div class="dm-spec"><span><i>framework</i>NaturalLanguage</span><span><i>models</i>4 Core ML, local</span><span class="net"><i>network</i>no calls</span></div>
+    </div>
+    <div class="dm-panel" id="dm-stage-4" role="tabpanel" aria-labelledby="dm-tab-4" tabindex="0" hidden>
+      <h3>Signals fold into your Twin.</h3>
+      <p>The Twin engine updates Mind, Voice, Heart and Graph, then recomputes the mood forecast. All of it happens in memory, on the device.</p>
+      <div class="dm-spec"><span><i>engine</i>TwinEngine</span><span><i>dimensions</i>4 + forecast</span><span class="net"><i>network</i>no calls</span></div>
+    </div>
+    <div class="dm-panel" id="dm-stage-5" role="tabpanel" aria-labelledby="dm-tab-5" tabindex="0" hidden>
+      <h3>Saved to your phone, and only yours.</h3>
+      <p>Core Data stores the entry and the Twin's state in a local database. If you turn on iCloud sync, a copy goes through your own iCloud account. DailyVox has no server of its own to send it to.</p>
+      <div class="dm-spec"><span><i>store</i>Core Data</span><span><i>sync</i>optional, your iCloud</span><span class="net"><i>network</i>only if you turn sync on</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY VOICE -->
+<section class="dm-band dm-voice" aria-labelledby="dm-voice-h">
+  <div class="wrap dm-voice-in">
+    <div>
+      <h2 class="dm-h2" id="dm-voice-h">Typing filters. Speaking doesn't.</h2>
+      <p class="dm-lede">When you type, you edit. When you speak, you think out loud. A voice entry keeps more of who you actually are: unfiltered, unpolished, real.</p>
+      <div class="dm-voice-art" aria-hidden="true"><img src="characters/driver.svg" alt="" width="300" height="230" loading="lazy"><span class="dm-hand">said in the car, before going in</span></div>
+    </div>
+    <div class="dm-dots">
+      <div class="dm-dot d1"><b>3.8×</b><span>faster than typing</span><p>Speaking runs about 150 words a minute; typing, about 40.</p></div>
+      <div class="dm-dot d2"><b>0</b><span>blank pages</span><p>No cursor and no prompt to fill. Press record and talk.</p></div>
+      <div class="dm-dot d3"><b>42 sec</b><span>is all it takes</span><p>Enough for an entry that means something, and you can talk for as long as you like.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- THE SHIELD -->
+<section class="dm-band dm-shield" aria-labelledby="dm-shield-h">
+  <div class="wrap dm-shield-in">
+    <div>
+      <h2 class="dm-h2" id="dm-shield-h">Nothing leaves your phone. On purpose.</h2>
+      <p class="dm-lede">It's the architecture, not a promise. Put a network proxy on your phone during a two-minute entry and watch the transcription, the analysis and the Twin update happen with nothing sent out.</p>
+      <p class="dm-shield-note">One exception you control: on iPhone, if you switch on iCloud sync, your journal travels through your own iCloud account. It's off unless you turn it on.</p>
+      <span class="dm-hand" aria-hidden="true">your constellation stays with you</span>
+    </div>
+    <div class="dm-stats">
+      <div class="dm-stk dm-stat dm-s1"><b>0</b><span class="lbl">network calls</span><p>Transcription, analysis and the Twin all run on the phone, iPhone or Android.</p></div>
+      <div class="dm-stk dm-stat dm-s2"><b>0</b><span class="lbl">third-party SDKs</span><p>No analytics, crash reporting or ad SDKs. Platform frameworks only, on both phones.</p></div>
+      <div class="dm-stk dm-stat dm-s3"><b>AES-256</b><span class="lbl">for backups</span><p>Authenticated GCM encryption, in one format that opens on iPhone and Android.</p></div>
+      <div class="dm-stk dm-stat dm-s4"><b>No</b><span class="lbl">account to make</span><p>"Data Not Collected" on the App Store. No data collected or shared on Google Play.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ANDROID -->
+<section class="dm-band dm-android dm-on-dark" aria-labelledby="dm-android-h">
+  <div class="wrap">
+    <div class="dm-android-in">
+      <div>
+        <h2 class="dm-h2" id="dm-android-h">Now on Android.</h2>
+        <p class="dm-lede">Same journal, same Twin, same rule. The Android app requests no internet permission at all, so an entry has no route off the phone. You can check it in Android's own Settings › Apps › DailyVox › Permissions, without trusting a word of this page.</p>
+        <div class="dm-ctas">
+          <a class="btn store" href="https://play.google.com/store/apps/details?id=com.dailyvox.app&amp;referrer=utm_source%3Dgetdailyvox.com%26utm_medium%3Dweb%26utm_campaign%3Dhome"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#1F5A43" d="M4 2.6 13.4 12 4 21.4c-.4-.2-.6-.6-.6-1.1V3.7c0-.5.2-.9.6-1.1Z"/><path fill="#F2C14E" d="m16.6 15.2-3.2-3.2 3.2-3.2 3.6 2c1 .6 1 1.8 0 2.4l-3.6 2Z"/><path fill="#E2553A" d="M13.4 12 4 21.4c.3.2.8.2 1.2 0l11.4-6.2-3.2-3.2Z"/><path fill="#3358C9" d="M13.4 12 16.6 8.8 5.2 2.6C4.8 2.4 4.3 2.4 4 2.6l9.4 9.4Z"/></svg><span><small>Get it on</small>Google Play</span></a>
+          <a class="dm-link" href="/blog/dailyvox-on-android">Why it can't reach the internet</a>
+        </div>
+      </div>
+      <div class="dm-perm" role="img" aria-label="Android's permission screen for DailyVox: microphone allowed, notifications allowed, internet not requested.">
+        <div class="dm-perm-head"><img src="/apple-touch-icon.png" alt="" width="42" height="42"><div><b>DailyVox</b><small>App permissions</small></div></div>
+        <ul aria-hidden="true">
+          <li>Microphone <span>allowed</span></li>
+          <li>Notifications <span>allowed</span></li>
+          <li class="no">Internet <span>not requested</span></li>
+        </ul>
+        <span class="dm-hand" aria-hidden="true">that's the whole list</span>
+      </div>
+    </div>
+    <ul class="dm-afacts">
+      <li><b>13+</b><h3>Android version</h3><p>Where the on-device speech recogniser arrived. DailyVox never transcribes over a network instead.</p></li>
+      <li><b>off</b><h3>Google Drive backup</h3><p>Android Auto Backup is switched off, so the system never copies your journal to the cloud.</p></li>
+      <li><b>1</b><h3>backup format</h3><p>An encrypted backup made on Android opens on an iPhone, and the other way round.</p></li>
+      <li><b>1.2</b><h3>its own version line</h3><p>No AI chat, health data or photos yet, and English only. The roadmap lists what comes next.</p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- THE STACK -->
+<section class="dm-band dm-stack" aria-labelledby="dm-stack-h">
+  <div class="wrap">
+    <h2 class="dm-h2" id="dm-stack-h">Two platforms. Zero vendors.</h2>
+    <p class="dm-lede">DailyVox is built on platform SDKs: Apple's frameworks on iPhone, Google and AOSP frameworks on Android. There are no third-party SDKs in the app on either side. Every capability has a home inside the operating system it runs on.</p>
+    <div class="dm-sheet" style="margin-top:40px">
+      <div class="dm-table-wrap" tabindex="0" role="region" aria-labelledby="dm-stack-cap">
+        <table class="dm-table">
+          <caption id="dm-stack-cap" style="padding:14px 16px 10px">How each capability is built on iPhone and on Android</caption>
+          <thead><tr><th scope="col">Capability</th><th scope="col">iPhone</th><th scope="col">Android</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Transcription</th><td>SpeechAnalyzer, SFSpeechRecognizer</td><td>The phone's own on-device recogniser</td></tr>
+            <tr><th scope="row">Sentiment and names</th><td>NLTagger, four Core ML models</td><td>Bundled VADER lexicon, capitalisation heuristic</td></tr>
+            <tr><th scope="row">Search</th><td>NLEmbedding, 512-dimension vectors</td><td>Journal search, typed or by voice</td></tr>
+            <tr><th scope="row">Conversational Twin</th><td>Foundation Models, Apple's on-device LLM</td><td>Not in 1.2. Ask answers from your entries and names the ones it used</td></tr>
+            <tr><th scope="row">Body signals</th><td>Planned (HealthKit)</td><td>Not planned yet</td></tr>
+            <tr><th scope="row">Storage and sync</th><td>Core Data, with optional sync through your own iCloud</td><td>Room, on the phone only, plus an encrypted backup file</td></tr>
+            <tr><th scope="row">Lock and keys</th><td>Face ID, Secure Enclave</td><td>BiometricPrompt: fingerprint, face or PIN</td></tr>
+            <tr><th scope="row">Widgets and assistant</th><td>WidgetKit, App Intents, Siri</td><td>Home-screen widget, Quick Settings tile</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <p class="dm-stack-note">The Android column is version 1.2, live on <a href="https://play.google.com/store/apps/details?id=com.dailyvox.app">Google Play</a> for Android 13 or newer; it requests no internet permission at all. The iPhone column is what ships on the App Store. The frameworks behind it, with the version each arrived in:</p>
+    <ul class="dm-fw">
+      <li><div class="dm-fw-top"><h3>SFSpeechRecognizer</h3><small>v1.0 · iOS 13+</small></div><span class="what">Speech framework</span><p>On-device transcription with <code>requiresOnDeviceRecognition = true</code>.</p></li>
+      <li><div class="dm-fw-top"><h3>NLTagger</h3><small>v1.0 · iOS 12+</small></div><span class="what">NaturalLanguage</span><p>Sentiment, named entities, parts of speech and language identification, with four Core ML models running locally.</p></li>
+      <li><div class="dm-fw-top"><h3>NLEmbedding</h3><small>v1.6 · iOS 17+</small></div><span class="what">512-dimension vectors</span><p>Sentence embeddings for semantic search: find an entry by meaning, not keywords.</p></li>
+      <li><div class="dm-fw-top"><h3>Foundation Models</h3><small>v1.7 · iOS 26</small></div><span class="what">on-device LLM</span><p>Structured, citation-constrained answers from your own entries, on Apple Intelligence iPhones.</p></li>
+      <li><div class="dm-fw-top"><h3>SpeechAnalyzer</h3><small>v1.6 · iOS 26</small></div><span class="what">next-gen speech</span><p>Replaced SFSpeechRecognizer on iOS 26 and later, with lower latency and long-form support. Earlier iOS keeps the on-device recogniser.</p></li>
+      <li><div class="dm-fw-top"><h3>Core Data + CloudKit</h3><small>v1.0 · iOS 13+</small></div><span class="what">local database</span><p>A local SQLite store, with optional sync through your own iCloud. The Twin is a single saved state.</p></li>
+      <li><div class="dm-fw-top"><h3>CryptoKit</h3><small>v1.0 · iOS 13+</small></div><span class="what">AES-256-GCM</span><p>Authenticated encryption for backup exports, with passphrase-derived keys for moving to a new phone.</p></li>
+      <li><div class="dm-fw-top"><h3>LocalAuthentication</h3><small>v1.0 · iOS 11+</small></div><span class="what">Face ID, Touch ID</span><p>Biometric lock on the journal, with keys kept in the Secure Enclave.</p></li>
+      <li><div class="dm-fw-top"><h3>WidgetKit + App Intents</h3><small>v1.0 · iOS 16+</small></div><span class="what">widgets and Siri</span><p>Home and Lock Screen widgets, and Siri shortcuts for hands-free entries.</p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- COMPARE -->
+<section class="dm-band dm-compare dm-on-dark" aria-labelledby="dm-cmp-h">
+  <div class="wrap">
+    <h2 class="dm-h2" id="dm-cmp-h">How it compares.</h2>
+    <p class="dm-lede">DailyVox next to the journals people usually ask about.</p>
+    <div class="dm-sheet">
+      <div class="dm-table-wrap" tabindex="0" role="region" aria-label="DailyVox compared with Day One, Reflectly, Apple Journal and Rosebud">
+        <table class="dm-table">
+          <thead><tr><th scope="col">Feature</th><th scope="col">DailyVox</th><th scope="col">Day One</th><th scope="col">Reflectly</th><th scope="col">Apple Journal</th><th scope="col">Rosebud</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Price</th><td>Free</td><td>$49.99/yr</td><td>$59.99/yr</td><td>Free</td><td>$12.99/mo</td></tr>
+            <tr><th scope="row">Voice journaling</th><td><span class="dm-yes"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9.5l4 4 8-9"/></svg>on the phone</span></td><td>Cloud</td><td>Limited</td><td>Basic</td><td><span class="dm-yes"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9.5l4 4 8-9"/></svg>Yes</span></td></tr>
+            <tr><th scope="row">On-device AI</th><td><span class="dm-yes"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9.5l4 4 8-9"/></svg>Yes</span></td><td>Partial</td><td class="dm-no">No</td><td>Partial</td><td class="dm-no">No</td></tr>
+            <tr><th scope="row">A Twin you can ask, with predictions</th><td><span class="dm-yes"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9.5l4 4 8-9"/></svg>Yes</span></td><td class="dm-no">No</td><td class="dm-no">No</td><td class="dm-no">No</td><td class="dm-no">No</td></tr>
+            <tr><th scope="row">Works offline</th><td><span class="dm-yes"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9.5l4 4 8-9"/></svg>Yes*</span></td><td>Partial</td><td class="dm-no">No</td><td><span class="dm-yes"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9.5l4 4 8-9"/></svg>Yes</span></td><td class="dm-no">No</td></tr>
+            <tr><th scope="row">Data collected</th><td>None</td><td>Yes</td><td>Yes</td><td>Minimal</td><td>Yes</td></tr>
+            <tr><th scope="row">Account required</th><td>No</td><td>Yes</td><td>Yes</td><td>No</td><td>Yes</td></tr>
+            <tr><th scope="row">App source public</th><td><a href="https://github.com/intrepidkarthi/dailyvox" style="color:var(--cobalt)">Yes, MIT</a></td><td class="dm-no">No</td><td class="dm-no">No</td><td class="dm-no">No</td><td class="dm-no">No</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <p class="dm-foot">* Recording, transcription and the Twin run on the phone. Optional iCloud sync on iPhone needs a connection. The app's source is MIT-licensed on GitHub; the Twin engine it uses is a separate, proprietary package. More side-by-sides on the <a href="/compare">compare page</a>.</p>
+  </div>
+</section>
+
+<!-- ROADMAP -->
+<section class="dm-band dm-road" aria-labelledby="dm-road-h">
+  <div class="wrap">
+    <h2 class="dm-h2" id="dm-road-h">Where the Twin is going.</h2>
+    <p class="dm-lede">Your Twin already predicts, answers questions and makes cards you can share, and every feature here runs on the phone. <a class="dm-link" href="/roadmap">The full roadmap</a>.</p>
+    <ol class="dm-line">
+      <li><span class="dm-tag">shipped · v1.1</span><h3>Twin predictions</h3><p>Your Twin anticipates mood shifts, spots emotional triggers and finds patterns by day of the week, season and trend.</p></li>
+      <li><span class="dm-tag">shipped · v1.2</span><h3>Ask your Twin</h3><p>Ask it about your patterns, moods and personality, and get answers on the device.</p></li>
+      <li><span class="dm-tag">shipped · v1.1 + v1.2</span><h3>Shareable cards</h3><p>Share your Twin's personality snapshot as a card sized for Instagram Stories and X.</p></li>
+      <li><span class="dm-tag">shipped · v1.6</span><h3>Semantic search</h3><p>Find entries by meaning, not keywords, with on-device embeddings and a measured threshold, so search declines rather than guesses.</p></li>
+      <li><span class="dm-tag">shipped · v1.7 · iOS 26</span><h3>Conversational Twin</h3><p>Apple's on-device language model powers deeper conversations, with answers that cite your own entries. Next, the plan is for Siri to consult your Twin, with nothing flowing out.</p></li>
+      <li><span class="dm-tag">shipped · Android 1.2</span><h3>DailyVox for Android</h3><p>Forty-two seconds of voice, an on-device transcript, mood, your constellation of people, Insights and Ask, on Android 13 or newer, with no internet permission. <a href="https://play.google.com/store/apps/details?id=com.dailyvox.app">Get it on Google Play</a>.</p></li>
+      <li class="plan"><span class="dm-tag plan">planned</span><h3>Body Twin</h3><p>Sleep, heart-rate variability, resting heart rate and activity context, each signal reviewed before it's kept, so a jog isn't mistaken for stress.</p></li>
+      <li class="vision"><span class="dm-tag vision">vision · v3.0</span><h3>True digital self</h3><p>After years of entries, a Twin that talks like you, sounds like you and knows how you've changed. Not a clone: a mirror that deepens every day.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="dm-band dm-faq" aria-labelledby="dm-faq-h">
+  <div class="wrap dm-faq-in">
+    <div>
+      <h2 class="dm-h2" id="dm-faq-h">The honest answers.</h2>
+      <p class="dm-lede">The questions people ask before they press record. More on the <a class="dm-link" href="/faq">FAQ page</a>.</p>
+    </div>
+    <div class="dm-qs">
+      <details class="dm-q"><summary>Is it really free?</summary><p>Yes. Every feature, with no paywall, no premium tier, no ads and no free trial. The app's source is MIT-licensed on GitHub; the Twin engine it uses is a separate, proprietary package.</p></details>
+      <details class="dm-q"><summary>Do I need to create an account?</summary><p>No. No sign-up, no email, no password. Install it and start talking. Your journal lives on your phone, not on our servers, because DailyVox doesn't have any.</p></details>
+      <details class="dm-q"><summary>What happens to my voice recordings?</summary><p>They're transcribed on your phone, by the phone's own speech engine, and the audio is stored on the phone with the entry. Nothing goes to DailyVox. On iPhone, if you turn on iCloud sync, your journal is copied through your own iCloud account.</p></details>
+      <details class="dm-q"><summary>How is this different from Day One or Apple Journal?</summary><p>DailyVox is voice-first, with on-device AI that builds a Digital Twin of your personality. Day One is cloud-based and text-focused. Apple Journal has no Twin that learns who you are.</p></details>
+      <details class="dm-q"><summary>What if I miss a day?</summary><p>Nothing bad happens. One missed day a week won't break your streak, and your Twin picks up right where you left off.</p></details>
+      <details class="dm-q"><summary>Can I export my journal?</summary><p>Yes. PDF, JSON, Markdown, CSV, or an AES-256 encrypted backup. Your journal is yours, and you can always take it with you.</p></details>
+    </div>
+  </div>
+</section>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+  {"@type":"Question","name":"Is DailyVox really free?","acceptedAnswer":{"@type":"Answer","text":"Yes. Every feature, with no paywall, no premium tier, no ads and no free trial. The app's source is MIT-licensed on GitHub; the Twin engine it uses is a separate, proprietary package."}},
+  {"@type":"Question","name":"Do I need to create an account to use DailyVox?","acceptedAnswer":{"@type":"Answer","text":"No. No sign-up, no email, no password. Install it and start talking. Your journal lives on your phone, not on our servers, because DailyVox doesn't have any."}},
+  {"@type":"Question","name":"What happens to my voice recordings?","acceptedAnswer":{"@type":"Answer","text":"They're transcribed on your phone, by the phone's own speech engine, and the audio is stored on the phone with the entry. Nothing goes to DailyVox. On iPhone, if you turn on iCloud sync, your journal is copied through your own iCloud account."}},
+  {"@type":"Question","name":"How is DailyVox different from Day One or Apple Journal?","acceptedAnswer":{"@type":"Answer","text":"DailyVox is voice-first, with on-device AI that builds a Digital Twin of your personality. Day One is cloud-based and text-focused. Apple Journal has no Twin that learns who you are."}},
+  {"@type":"Question","name":"What if I miss a day of journaling?","acceptedAnswer":{"@type":"Answer","text":"Nothing bad happens. One missed day a week won't break your streak, and your Twin picks up right where you left off."}},
+  {"@type":"Question","name":"Can I export my journal data?","acceptedAnswer":{"@type":"Answer","text":"Yes. PDF, JSON, Markdown, CSV, or an AES-256 encrypted backup. Your journal is yours, and you can always take it with you."}}
+]}
+</script>
+
+<!-- THE BUILDER -->
+<section class="dm-band dm-builder" aria-labelledby="dm-builder-h">
+  <div class="wrap dm-builder-in">
+    <figure class="dm-polaroid" style="margin:0">
+      <img src="/img/karthik/tedx.webp" width="1000" height="666" loading="lazy" alt="Karthikeyan NG giving a talk on stage at TEDxSOAUniversity, in front of the red TEDx letters.">
+      <figcaption class="dm-hand">Karthik, who still keeps a diary</figcaption>
+    </figure>
+    <div class="dm-sheet dm-letter">
+      <h2 id="dm-builder-h">A note from the person who built it.</h2>
+      <p>I wrote a diary for twenty years. Then I couldn't any more. So I stopped writing and started talking. That's how DailyVox was born, and why it runs on your phone instead of someone else's server.</p>
+      <p>Every voice-journaling app I could find shipped audio to a cloud for transcription. I didn't want my most private thoughts processed by a third party, and I didn't want to pay a subscription for it either. So I built my own: free, on-device, with the app's source on GitHub. The Digital Twin is the next step, a model of you that lives on your phone, not on somebody's server.</p>
+      <div class="dm-sign">
+        <div><span class="dm-hand">Karthikeyan NG</span><small>creator, engineer, 20-year diary writer</small></div>
+        <nav aria-label="Karthik elsewhere"><a href="/about">Read the full story</a><a href="mailto:hello@getdailyvox.com">Email</a><a href="https://github.com/intrepidkarthi">GitHub</a></nav>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BLOG -->
+<section class="dm-band dm-blog dm-on-dark" aria-labelledby="dm-blog-h">
+  <div class="wrap">
+    <div class="dm-blog-head">
+      <h2 class="dm-h2" id="dm-blog-h">Writing about the work.</h2>
+      <a class="dm-link" href="/blog">All posts</a>
+    </div>
+    <ul class="dm-posts">
+      <li class="dm-post"><a href="/blog/how-digital-twin-learns-personality"><span class="meta">1 April 2026 · technical</span><h3>How your Twin learns your personality.</h3><p>Inside the Twin engine: how NLTagger signals become a multi-dimensional personality model, on the device.</p><span class="go">Read it</span></a></li>
+      <li class="dm-post"><a href="/blog/ai-journal-that-works-offline"><span class="meta">1 April 2026 · privacy</span><h3>Why your AI journal should work offline.</h3><p>If the app needs the cloud to transcribe, it isn't private. The on-device test, and how to run it yourself.</p><span class="go">Read it</span></a></li>
+      <li class="dm-post"><a href="/blog/best-voice-journal-app"><span class="meta">16 July 2026 · comparison</span><h3>The best voice journal apps, tested.</h3><p>Seven voice journaling apps compared on privacy, on-device AI, offline support and price.</p><span class="go">Read it</span></a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- THE LETTER -->
+<section class="dm-band dm-news" id="dm-news" aria-labelledby="dm-news-h">
+  <div class="wrap">
+    <h2 class="dm-h2" id="dm-news-h">The DailyVox Letter.</h2>
+    <p class="dm-lede">Monthly notes on on-device AI, new Twin features and voice-journaling research. No spam, and you can unsubscribe any time.</p>
+    <form class="dm-form" id="dmNewsForm" action="https://getdailyvox.com/newsletter/subscribe" method="post">
+      <label for="dm-news-email" class="dm-sr">Email address</label>
+      <input id="dm-news-email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+      <button type="submit" class="btn solid">Subscribe</button>
+    </form>
+    <p class="dm-ok" role="status" aria-live="polite" id="dmNewsOk"></p>
+    <span class="dm-hand" aria-hidden="true">we don't track opens or clicks, and your email is never shared</span>
+  </div>
+</section>
+
+<script>
+(function(){
+  /* pipeline stages: a real tablist, arrow keys move between stages */
+  var tabs=[].slice.call(document.querySelectorAll('.dm-step'));
+  function show(t,focus){
+    tabs.forEach(function(x){
+      var on=x===t;
+      x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;
+      document.getElementById(x.getAttribute('aria-controls')).hidden=!on;
+    });
+    if(focus)t.focus();
+  }
+  tabs.forEach(function(t,i){
+    t.addEventListener('click',function(){show(t)});
+    t.addEventListener('keydown',function(e){
+      var j=e.key==='ArrowRight'?i+1:e.key==='ArrowLeft'?i-1:e.key==='Home'?0:e.key==='End'?tabs.length-1:null;
+      if(j===null)return;
+      e.preventDefault();show(tabs[(j+tabs.length)%tabs.length],true);
+    });
+  });
+  /* the letter: confirm in place, never a silent no-op */
+  var f=document.getElementById('dmNewsForm');
+  if(f)f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var email=document.getElementById('dm-news-email').value;
+    document.getElementById('dmNewsOk').textContent="You're on the list. Check your inbox to confirm.";
+    f.closest('.dm-news').classList.add('sent');
+    try{fetch(f.action,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'email='+encodeURIComponent(email)})}catch(err){}
+  });
+})();
+</script>

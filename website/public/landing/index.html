@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Landing variants</title>
+<style>
+  :root{--bg:#EDEDEA;--ink:#1D1F24;--mute:#5E626B;--line:#CFD0CB;--on:#1D1F24;--onText:#fff}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 -apple-system,BlinkMacSystemFont,system-ui,sans-serif;height:100vh;display:flex;flex-direction:column}
+  header{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);background:#fff}
+  h1{font-size:15px;margin:0;font-weight:700}
+  .group{display:flex;gap:4px;flex-wrap:wrap}
+  button,a.open{font:inherit;border:1px solid var(--line);background:#fff;color:var(--ink);padding:6px 12px;border-radius:8px;cursor:pointer;text-decoration:none}
+  button[aria-pressed=true]{background:var(--on);color:var(--onText);border-color:var(--on)}
+  button:focus-visible,a.open:focus-visible{outline:2px solid #3358C9;outline-offset:2px}
+  .note{color:var(--mute);font-size:13px;margin-left:auto}
+  main{flex:1;overflow:auto;display:flex;justify-content:center;padding:16px}
+  .frame{background:#fff;border:1px solid var(--line);height:100%;transition:width .2s}
+  iframe{width:100%;height:100%;border:0;display:block}
+</style>
+</head>
+<body>
+<header>
+  <h1>DailyVox landing variants</h1>
+  <div class="group" role="group" aria-label="Variant" id="variants">
+    <button data-v="a-zero-bytes" aria-pressed="true">A · Zero bytes</button>
+    <button data-v="b-spoken" aria-pressed="false">B · Spoken headline</button>
+    <button data-v="c-sky" aria-pressed="false">C · Sky made of you</button>
+    <button data-v="d-stickers" aria-pressed="false">D · Sticker desk</button>
+  </div>
+  <div class="group" role="group" aria-label="Width" id="widths">
+    <button data-w="100%" aria-pressed="true">Desktop</button>
+    <button data-w="834px" aria-pressed="false">Tablet</button>
+    <button data-w="390px" aria-pressed="false">iPhone</button>
+  </div>
+  <a class="open" id="open" href="a-zero-bytes.html" target="_blank">Open full page</a>
+  <span class="note">Same footer on all four, unchanged.</span>
+</header>
+<main><div class="frame" id="frame" style="width:100%"><iframe id="view" src="a-zero-bytes.html" title="Landing variant"></iframe></div></main>
+<script>
+  const view=document.getElementById('view'),frame=document.getElementById('frame'),open=document.getElementById('open');
+  function pick(groupId,attr,apply){
+    document.getElementById(groupId).addEventListener('click',e=>{
+      const b=e.target.closest('button');if(!b)return;
+      for(const x of b.parentNode.children)x.setAttribute('aria-pressed',x===b);
+      apply(b.dataset[attr]);
+    });
+  }
+  pick('variants','v',v=>{view.src=v+'.html';open.href=v+'.html';history.replaceState(null,'','#'+v)});
+  pick('widths','w',w=>{frame.style.width=w});
+  const h=location.hash.slice(1);
+  if(h){const b=document.querySelector(`[data-v="${h}"]`);if(b)b.click()}
+</script>
+</body>
+</html>
