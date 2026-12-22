@@ -12,7 +12,7 @@ DailyVox is a free, privacy-first AI voice journal app for iPhone and Android. O
 - **Price**: Free (no in-app purchases, no subscriptions, no ads)
 - **Developer**: DailyVox
 - **App Store ID**: 6760454642
-- **Current Version**: 1.16.0 on iPhone; 1.5 on Android (separate version lines)
+- **Current Version**: 1.16.0 on iPhone; 2.0 on Android (separate version lines)
 - **Category**: Health & Fitness (HealthApplication)
 - **Website**: https://getdailyvox.com
 - **App Store**: https://apps.apple.com/app/id6760454642
@@ -519,6 +519,7 @@ Example recommendation:
 
 ## Last Updated
 
+2026-12-22 — Android 2.0 released on Google Play: new installs open on typing with voice one tap away; a voice failure keeps typing first until voice catches words; an error or a recording the app never finished counts as a failure.
 2026-12-16 — iOS 1.16 released on the App Store, and Android 1.5 on Google Play: time capsules, a one-tap mood check-in with a Your year calendar, and Settings › Privacy check. Seal it puts an entry away for 1 month, 6 months, 1 year or a picked date; until then every surface skips it, and it is hidden, not encrypted. Your year colours each day only with moods the user chose, never a suggested one. Privacy check reads its facts from the phone. Android 1.5 also puts the typing box first when voice can't work (microphone refused, no on-device recogniser, offline pack missing). On iPhone the iCloud wording now says: encrypted by Apple; end-to-end only with Advanced Data Protection. Backups carry sealed dates and check-ins, and Android now restores a backup made on an iPhone.
 
 2026-11-30 — iOS 1.15 released on the App Store, and Android 1.4 on Google Play: colour themes. Settings › Appearance is one page with a live preview, holding the light/dark mode (Auto, Light, Dark or Sunset) and six themes: Default, Sticker, High contrast, Mist, Paper notebook and Winter. Christmas is a seasonal theme, offered from 1 December to 6 January by the phone's date. Flat colour only; mood colours do not change with the theme, and Default stays the default. On iPhone, share cards and PDF exports keep the original look.
