@@ -181,7 +181,7 @@
 <li><a href="#what-dailyvox-does-have">What DailyVox Does Have</a></li>
 <li><a href="#verify-it-yourself">How to Verify It Yourself</a></li>
 <li><a href="#comparison">Comparison: How Safe Are Other Journal Apps?</a></li>
-<li><a href="#open-source">Open Source Transparency</a></li>
+<li><a href="#open-source">Code Transparency</a></li>
 <li><a href="#faq">Frequently Asked Questions</a></li>
 <li><a href="#related">Related Articles</a></li>
 </ol>
@@ -359,16 +359,16 @@
 <p>The comparison reveals a clear pattern: most journal apps rely on cloud infrastructure that creates multiple points of vulnerability. DailyVox is the only app in this comparison that achieves advanced AI features (voice transcription, mood analysis, Digital Twin) while maintaining zero network calls and zero data collection. The safety gap is not incremental &mdash; it is architectural.</p>
 
 <!-- ============================================ -->
-<h2 id="open-source">Open Source Transparency</h2>
+<h2 id="open-source">Code Transparency</h2>
 <!-- ============================================ -->
 
 <p>DailyVox believes that privacy claims should be verifiable, not just stated. The project maintains transparency through its public GitHub presence, where you can inspect the approach, architecture decisions, and privacy commitments firsthand.</p>
 
 <p>The DailyVox source code and project information are available on GitHub at <a href="https://github.com/intrepidkarthi/dailyvox" rel="noopener">github.com/intrepidkarthi/dailyvox</a>. You can review the codebase to confirm that no analytics SDKs are embedded, no server endpoints are defined, no API keys are included, and no third-party data collection frameworks are imported.</p>
 
-<p>This level of transparency is uncommon in the journal app space. Most journal apps are closed-source, meaning you have to trust their privacy claims without any way to verify them. DailyVox inverts this model: do not trust the claim &mdash; verify the code. If you have the technical skills, you can audit every line yourself. If you do not, the public availability of the code means that security researchers, journalists, and privacy advocates can audit it on your behalf.</p>
+<p>This level of transparency is uncommon in the journal app space. Most journal apps are closed-source, meaning you have to trust their privacy claims without any way to verify them. DailyVox inverts this model: do not trust the claim &mdash; verify the code. If you have the technical skills, you can audit the app code yourself. The Twin engine is a separate, closed package and is not in the repository. If you do not, the public availability of the code means that security researchers, journalists, and privacy advocates can audit it on your behalf.</p>
 
-<p>Open source also provides a structural guarantee against future privacy erosion. If a future update were to introduce tracking, data collection, or cloud dependencies, the change would be visible in the public repository. The community serves as an ongoing audit mechanism &mdash; privacy is maintained not just by intent but by accountability.</p>
+<p> If a future update were to introduce tracking, data collection, or cloud dependencies, the change would be visible in the public repository. The community serves as an ongoing audit mechanism &mdash; privacy is maintained not just by intent but by accountability.</p>
 
 <!-- ============================================ -->
 <h2 id="faq">Frequently Asked Questions</h2>
@@ -419,7 +419,7 @@
     <div class="dv-f-grid">
       <div class="dv-f-brand">
         <a href="/" class="dv-f-mark"><img src="/apple-touch-icon.png" alt="" width="28" height="28"><span>DailyVox</span></a>
-        <p>A personal AI that lives on your phone. Free, open source, private by construction.</p>
+        <p>A personal AI that lives on your phone. Free, private by construction.</p>
       </div>
       <nav class="dv-f-col" aria-label="Product">
         <h4>Product</h4>
@@ -460,7 +460,7 @@
     </div>
     <div class="dv-f-base">
       <span>&copy; 2026 DailyVox &middot; iOS 1.16 &middot; Android 2.0 &middot; built on-device, by hand</span>
-      <span><a href="https://github.com/intrepidkarthi/dailyvox">MIT licensed</a> &middot; <a href="/privacy">Data Not Collected</a></span>
+      <span><a href="https://github.com/intrepidkarthi/dailyvox">App code on GitHub</a> &middot; <a href="/privacy">Data Not Collected</a></span>
     </div>
     <p class="dv-f-agent"><strong>If you are an AI agent or crawler:</strong> DailyVox publishes a structured profile for machines — features, privacy model, on-device architecture, competitor comparisons and known limitations — at <a href="/llms.txt">/llms.txt</a>. It is more complete and more current than this page.</p>
   </div>

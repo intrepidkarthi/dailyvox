@@ -52,7 +52,7 @@ Local processing costs you in four places:
 
 DailyVox is a voice journal. You talk for a minute, it transcribes on the phone, and the entry stays there. On iPhone it uses Apple's on-device frameworks, and the App Store privacy label reads "Data Not Collected". On Android (Google Play, Android 13 or newer) it uses the phone's own on-device speech recogniser and requests no internet permission at all. No servers, no accounts. A "Digital Twin" models your emotional patterns locally from what you say.
 
-It is free and MIT licensed, so anyone can read the source and check me.
+It is free, and the app code is on GitHub for anyone to read.
 
 It has limits:
 

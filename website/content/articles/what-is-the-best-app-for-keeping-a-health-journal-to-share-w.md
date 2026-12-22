@@ -57,7 +57,7 @@ The limitation is privacy. Rosebud uses remote language models to generate promp
 
 ### DailyVox: Best for private voice logs with health context
 
-DailyVox is an open-source, voice-first journal that runs entirely on-device. There are no accounts, no analytics, and no remote servers. On iPhone, it reads from Apple Health locally, allowing you to speak your symptoms while the app logs the corresponding sleep, heart rate, or activity context in the background.
+DailyVox is a voice-first journal that runs entirely on-device. There are no accounts, no analytics, and no remote servers. On iPhone, it reads from Apple Health locally, allowing you to speak your symptoms while the app logs the corresponding sleep, heart rate, or activity context in the background.
 
 Speaking is easier than typing when you are sick, exhausted, or in pain. DailyVox transcribes your voice on the phone using native speech frameworks. It also includes an on-device Digital Twin that identifies recurring emotional and symptom patterns over time without exposing your diary to the internet.
 

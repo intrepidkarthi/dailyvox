@@ -48,7 +48,7 @@ Journals hold the things you would not say to most people. Treat the privacy pol
 
 DailyVox is a voice journal you open yourself. It never calls you. You tap, speak, and it transcribes on the phone. On iPhone it uses Apple's on-device frameworks, and the App Store privacy label reads "Data Not Collected". On Android (Google Play, Android 13 or newer) it uses the phone's own on-device speech recogniser and requests no internet permission at all. There are no accounts and no servers.
 
-It is free and open source under the MIT licence. A "Digital Twin" models your emotional patterns locally from what you say over time.
+It is free, and its app code is MIT licensed on GitHub. A "Digital Twin" models your emotional patterns locally from what you say over time.
 
 The limits, plainly:
 

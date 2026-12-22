@@ -73,7 +73,7 @@ Ogni app nella tabella qui sopra fa qualche promessa sulla privacy. Ma il test d
 
 Le app di AI vengono vendute puntando proprio su questo. Il 21 ottobre 2026 Eternal ha annunciato Dark, un assistente AI il cui slogan è "Non possiamo leggere le tue conversazioni". Stando all'annuncio, le chat sono protette da crittografia end-to-end ed elaborate sui server di Eternal. È sicuramente meglio di un fornitore che può leggere ed esaminare ciò che scrivi, ma le tue parole rimangono comunque sui computer di un'azienda, protette dalle sue chiavi e dalle sue policy.
 
-In realtà esistono solo tre risposte possibili. Un'azienda può leggere i tuoi testi. Un'azienda conserva i tuoi testi ma dichiara di non poterli leggere. Oppure nessuna azienda li riceve mai. DailyVox appartiene alla terza categoria. Non ha account né backend, la sua AI gira sul telefono e una voce lascia il dispositivo solo tramite la sincronizzazione iCloud tra i tuoi dispositivi Apple, se decidi di attivarla. Il codice è open source, quindi questa affermazione si può verificare direttamente, senza doversi fidare sulla parola.
+In realtà esistono solo tre risposte possibili. Un'azienda può leggere i tuoi testi. Un'azienda conserva i tuoi testi ma dichiara di non poterli leggere. Oppure nessuna azienda li riceve mai. DailyVox appartiene alla terza categoria. Non ha account né backend, la sua AI gira sul telefono e una voce lascia il dispositivo solo tramite la sincronizzazione iCloud tra i tuoi dispositivi Apple, se decidi di attivarla. Il codice dell'app è su GitHub, quindi questa affermazione si può verificare direttamente.
 
 Lettura consigliata: [L'azienda può leggere ciò che dici alla sua AI?](/blog/can-the-company-read-what-you-tell-its-ai)
 

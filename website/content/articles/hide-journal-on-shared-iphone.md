@@ -47,7 +47,7 @@ Apple's answer is Family Sharing with each person on their own Apple Account. Yo
 
 ## A local journal removes the cloud, but not the person holding your phone
 
-DailyVox is a voice journal with no account and no servers. You talk, it transcribes on the phone, and the entry stays there. On iPhone it uses Apple's on-device frameworks, and the App Store privacy label reads "Data Not Collected". On Android (Google Play, Android 13 or newer) it requests no internet permission at all. It is free and MIT licensed.
+DailyVox is a voice journal with no account and no servers. You talk, it transcribes on the phone, and the entry stays there. On iPhone it uses Apple's on-device frameworks, and the App Store privacy label reads "Data Not Collected". On Android (Google Play, Android 13 or newer) it requests no internet permission at all. It is free, and its app code is MIT licensed on GitHub.
 
 That takes servers out of the picture. It does nothing about a sibling or partner holding your unlocked handset. DailyVox has its own lock on iPhone. Turn on Face ID in its settings and it asks for Face ID, Touch ID or your passcode to open. Because it is a downloaded app, you can also hide it with iOS.
 

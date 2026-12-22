@@ -23,7 +23,7 @@ Most people looking for a cross-platform journal assume they need live syncing. 
 
 That workflow requires a server. A company has to store your text, process your media, and authenticate your login. Day One handles this through its own sync service with end-to-end encryption. Journey uses Google Drive. Daylio backs up to Google Drive on Android and iCloud on iOS, meaning it does not sync entries between the two operating systems automatically.
 
-DailyVox takes a different path. We built DailyVox as an open-source, voice-first journal for iOS and Android. It does not sync between iPhone and Android at all.
+DailyVox takes a different path. We built DailyVox as a voice-first journal for iOS and Android. It does not sync between iPhone and Android at all.
 
 There are no DailyVox accounts. There are no DailyVox servers. On Android, the app does not even request the internet permission (`android.permission.INTERNET`). It cannot send your words to a server because the operating system will not let it open a network socket. On iOS, the App Store privacy label is "Data Not Collected." 
 
@@ -34,7 +34,7 @@ Here is the honest limitation: if you want to switch back and forth between an i
 ## Four Cross-Platform Journaling Apps Compared
 
 ### 1. DailyVox
-DailyVox is an open-source voice journal. You talk to your phone, and the phone transcribes your voice locally. 
+DailyVox is a voice journal. You talk to your phone, and the phone transcribes your voice locally. 
 
 On iOS, it uses Apple's built-in speech frameworks. On Android (requiring Android 13 or newer), it calls the operating system's built-in speech recognizer. Both platforms build a local "Digital Twin" that maps your emotional patterns over time. 
 

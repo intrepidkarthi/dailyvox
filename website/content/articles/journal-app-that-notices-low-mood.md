@@ -40,7 +40,7 @@ Where that reading happens matters. If an app sends your entries to a server to 
 
 ## Where DailyVox fits
 
-DailyVox is a voice journal. You talk, it transcribes on the phone, and the Digital Twin builds a model of your emotional patterns from what you said, locally. There are no servers and no accounts. On iPhone the App Store privacy label reads "Data Not Collected". On Android it requests no internet permission at all. It is free and open source.
+DailyVox is a voice journal. You talk, it transcribes on the phone, and the Digital Twin builds a model of your emotional patterns from what you said, locally. There are no servers and no accounts. On iPhone the App Store privacy label reads "Data Not Collected". On Android it requests no internet permission at all. It is free, and its app code is on GitHub.
 
 My own bias is that I would rather look back at months of my own words than months of taps. That is a preference. Plenty of people do better with a five-second rating, especially when energy is low.
 

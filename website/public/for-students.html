@@ -12,7 +12,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>DailyVox for Students — Private Voice Journal · No Cloud · No Account · Free</title>
-  <meta name="description" content="A voice journal built for students who read privacy policies. Everything runs on your iPhone — no account, no cloud, no subscription, no training data extracted. Free forever, open source, verifiable in airplane mode.">
+  <meta name="description" content="A voice journal built for students who read privacy policies. Everything runs on your iPhone — no account, no cloud, no subscription, no training data extracted. Free forever, verifiable in airplane mode.">
   <meta name="keywords" content="journal app for students, private journal no cloud, voice journal no account, journal app no subscription, diary app without internet, ADHD voice journal student, journal app for anxiety students, free journal app teens, journal app no signup, college journal app private">
   <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0A0E17" media="(prefers-color-scheme: dark)">
   <meta property="og:type" content="website">
@@ -72,7 +72,7 @@
         "name": "Is DailyVox really free for students? What's the catch?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes — DailyVox is free forever for everyone, not just students. No subscription tier, no premium features locked behind a paywall, no in-app purchases, no ads. The app is open source (MIT licensed) and the entire codebase is on GitHub at github.com/intrepidkarthi/dailyvox so you can verify there is no monetization layer hidden anywhere. The actual answer to 'what's the catch' is that the app is built by one person (Karthikeyan NG) who treats it as a craft project and a public good rather than a revenue stream."
+          "text": "Yes — DailyVox is free forever for everyone, not just students. No subscription tier, no premium features locked behind a paywall, no in-app purchases, no ads. The app code is MIT licensed on GitHub (the Twin engine is a separate, closed package) at github.com/intrepidkarthi/dailyvox so you can verify there is no monetization layer hidden anywhere. The actual answer to 'what's the catch' is that the app is built by one person (Karthikeyan NG) who treats it as a craft project and a public good rather than a revenue stream."
         }
       },
       {
@@ -382,9 +382,9 @@
   <section class="hero wrap">
     <div class="marker"><span class="diamond">◆</span>FOR STUDENTS · PRIVACY-FIRST</div>
     <h1>A journal that <em>actually</em> stays on your phone.</h1>
-    <p class="lede">DailyVox is a voice journal built for students who read privacy policies. <strong>No account.</strong> <strong>No cloud.</strong> <strong>No subscription.</strong> <strong>No training data extracted.</strong> Your words live on your iPhone — and nowhere else. Free forever, open source, and verifiable in airplane mode.</p>
+    <p class="lede">DailyVox is a voice journal built for students who read privacy policies. <strong>No account.</strong> <strong>No cloud.</strong> <strong>No subscription.</strong> <strong>No training data extracted.</strong> Your words live on your iPhone — and nowhere else. Free forever, and verifiable in airplane mode.</p>
     <div class="pill-row">
-      <span class="pill">◆ MIT licensed</span>
+      <span class="pill">◆ App code on GitHub</span>
       <span class="pill">◆ "Data Not Collected"</span>
       <span class="pill">◆ Works offline</span>
       <span class="pill">◆ No signup</span>
@@ -408,7 +408,7 @@
 
         <ol>
           <li><strong>Apple's privacy label.</strong> The App Store lists DailyVox as <strong>"Data Not Collected"</strong> — Apple's strictest category. Apple audits this; lying about it gets an app removed.</li>
-          <li><strong>The source code is public.</strong> <a href="https://github.com/intrepidkarthi/dailyvox">github.com/intrepidkarthi/dailyvox</a>. Search for <code>URLSession</code>, <code>networkRequest</code>, or any HTTP library — you will find none for entry data. MIT licensed.</li>
+          <li><strong>The source code is public.</strong> <a href="https://github.com/intrepidkarthi/dailyvox">github.com/intrepidkarthi/dailyvox</a>. Search for <code>URLSession</code>, <code>networkRequest</code>, or any HTTP library — you will find none for entry data. The app code is MIT licensed; the Twin engine is a separate, closed package.</li>
           <li><strong>Airplane mode works.</strong> Open DailyVox in airplane mode and record an entry. Transcription, mood detection, Digital Twin analysis, search — all work. If anything required a server, this test would fail.</li>
         </ol>
 
@@ -494,7 +494,7 @@
         <h2>The promise, in three lines</h2>
 
         <ul>
-          <li><strong>Free forever.</strong> No subscription tier. No premium features locked behind a paywall. No "Pro" version. The MIT license guarantees this can't be quietly reversed without forking the whole project.</li>
+          <li><strong>Free forever.</strong> No subscription tier. No premium features locked behind a paywall. No "Pro" version.</li>
           <li><strong>Open source.</strong> <a href="https://github.com/intrepidkarthi/dailyvox">The entire codebase is on GitHub.</a> If a future version of the app added a phone-home call, you (or anyone) would see the diff. The community would notice.</li>
           <li><strong>No analytics, no crash reporting services, no telemetry, no SDKs.</strong> Apple's "Data Not Collected" privacy label independently verifies this.</li>
         </ul>
@@ -502,7 +502,7 @@
         <h2>Frequently asked questions</h2>
 
         <h3>Is DailyVox really free? What's the catch?</h3>
-        <p>Yes — DailyVox is free forever for everyone, not just students. No subscription tier, no premium features locked behind a paywall, no in-app purchases, no ads. The app is open source (MIT licensed) and the entire codebase is on <a href="https://github.com/intrepidkarthi/dailyvox">GitHub</a>, so you can verify there is no monetization layer hidden anywhere. The actual answer to "what's the catch" is that it is built by one person who treats it as a craft project and a public good rather than a revenue stream.</p>
+        <p>Yes — DailyVox is free forever for everyone, not just students. No subscription tier, no premium features locked behind a paywall, no in-app purchases, no ads. The app code is MIT licensed (the Twin engine is a separate, closed package) and is on <a href="https://github.com/intrepidkarthi/dailyvox">GitHub</a>, so you can verify there is no monetization layer hidden anywhere. The actual answer to "what's the catch" is that it is built by one person who treats it as a craft project and a public good rather than a revenue stream.</p>
 
         <h3>If my school monitors my iPhone, can they see my entries?</h3>
         <p>Most school MDM (Mobile Device Management) profiles can see your installed app list and network traffic, but they cannot read inside individual apps without aggressive forensic access. Because DailyVox makes <strong>zero network calls</strong> (verifiable in airplane mode), there is no traffic for school networks to inspect or log. Entries live in encrypted Core Data on the device. Combine that with <strong>App Lock</strong> (Face ID / Touch ID) in Settings and your entries are also protected from someone borrowing your unlocked phone.</p>
@@ -555,7 +555,7 @@
     <div class="dv-f-grid">
       <div class="dv-f-brand">
         <a href="/" class="dv-f-mark"><img src="/apple-touch-icon.png" alt="" width="28" height="28"><span>DailyVox</span></a>
-        <p>A personal AI that lives on your phone. Free, open source, private by construction.</p>
+        <p>A personal AI that lives on your phone. Free, private by construction.</p>
       </div>
       <nav class="dv-f-col" aria-label="Product">
         <h4>Product</h4>
@@ -597,7 +597,7 @@
     </div>
     <div class="dv-f-base">
       <span>&copy; 2026 DailyVox &middot; iOS 1.16 &middot; Android 2.0 &middot; built on-device, by hand</span>
-      <span><a href="https://github.com/intrepidkarthi/dailyvox">MIT licensed</a> &middot; <a href="/privacy">Data Not Collected</a></span>
+      <span><a href="https://github.com/intrepidkarthi/dailyvox">App code on GitHub</a> &middot; <a href="/privacy">Data Not Collected</a></span>
     </div>
   </div>
 </footer>

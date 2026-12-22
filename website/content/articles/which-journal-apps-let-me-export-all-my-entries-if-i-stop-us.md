@@ -23,7 +23,7 @@ This makes Day One safe to use if you plan to write your own parser later. If yo
 
 ## DailyVox: Local Files and Encrypted Backups
 
-DailyVox is a free, open-source voice journaling app for iPhone and Android. It does not use accounts. It does not use remote databases. Everything sits on your phone.
+DailyVox is a free voice journaling app for iPhone and Android. It does not use accounts. It does not use remote databases. Everything sits on your phone.
 
 Because there are no servers, your entries are never held behind a login screen. On iPhone, it uses Apple's native speech frameworks. On Android (Android 13 or newer), it uses the phone's native speech recognizer and requests zero internet permissions. 
 

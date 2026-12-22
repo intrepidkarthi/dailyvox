@@ -57,4 +57,4 @@ Yes. The app works entirely offline in airplane mode because all processing and 
 Your data stays on your device. If you do not have a local backup of your phone, your entries are lost. I do not store backups on a server for you. 
 
 ### Is DailyVox really free?
-Yes. It is free and open-source under the MIT license. You can inspect the code yourself.
+Yes. It is free, and its app code is MIT licensed on GitHub. You can read the app code yourself.

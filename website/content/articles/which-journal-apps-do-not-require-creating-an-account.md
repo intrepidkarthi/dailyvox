@@ -66,7 +66,7 @@ Pick **Apple Journal** if you already own an iPhone, want automatic prompts base
 
 Pick **Daylio** if you want fast mood tracking without writing sentences, and you want an app that works on both iOS and Android without an account.
 
-Pick **DailyVox** if you want to talk rather than type, care about open-source code (MIT), and require an app that functions fully in airplane mode with zero data collection.
+Pick **DailyVox** if you want to talk rather than type and need an app that works fully in airplane mode with zero data collection.
 
 Pick **Day One** if you need high-end typography and formatting, provided you can tolerate dismissing account creation banners.
 

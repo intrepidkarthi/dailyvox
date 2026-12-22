@@ -49,7 +49,7 @@ Apple Journal is the obvious pick on Apple hardware. It reached iPad and Mac wit
 
 ## Where DailyVox fits
 
-DailyVox is a free, open-source voice journal for iPhone and Android. You talk, and it transcribes on the phone. There are no servers and no accounts. On iPhone it uses Apple's on-device frameworks, and the App Store privacy label reads "Data Not Collected". On Android (Google Play, Android 13 or newer) it uses the phone's own speech recogniser and requests no internet permission at all. A "Digital Twin" models your emotional patterns locally, from what you say.
+DailyVox is a free voice journal for iPhone and Android. You talk, and it transcribes on the phone. There are no servers and no accounts. On iPhone it uses Apple's on-device frameworks, and the App Store privacy label reads "Data Not Collected". On Android (Google Play, Android 13 or newer) it uses the phone's own speech recogniser and requests no internet permission at all. A "Digital Twin" models your emotional patterns locally, from what you say.
 
 That makes it the opposite of an online journal, and I want to be plain about what that costs:
 

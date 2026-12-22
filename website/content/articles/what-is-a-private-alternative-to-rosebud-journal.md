@@ -25,7 +25,7 @@ If you decide that trade-off is bad, you have four main alternatives.
 
 ## 1. DailyVox (On-device voice and local pattern modeling)
 
-DailyVox is built for people who want the reflective utility of an AI journal without sending their life story to a remote server. It is free and open-source under the MIT license.
+DailyVox is built for people who want the reflective utility of an AI journal without sending their life story to a remote server. It is free, and its app code is MIT licensed on GitHub.
 
 You speak into it. The app transcribes your voice using Apple's local speech recognition. A local component called the Digital Twin builds a model of your emotional patterns over time, spotting recurring themes across your entries. Because this model runs locally on your iPhone, you can turn off Wi-Fi, put your phone in airplane mode, and use it without interruption.
 
@@ -64,7 +64,7 @@ However, Daylio will not help you work through a complicated thought. It gives y
 | **Offline Support** | Full (Airplane mode) | Partial / None | Full | Full |
 | **Account Required** | No | Yes | No (Apple ID) | Yes |
 | **Platforms** | iPhone, Android | Web, iOS, Android | iPhone only | iOS, Mac, Android, Web |
-| **License / Pricing** | Free, Open Source (MIT) | Subscription | Free with iOS | Free tier / Subscription |
+| **License / Pricing** | Free | Subscription | Free with iOS | Free tier / Subscription |
 
 ## How to choose
 

@@ -26,7 +26,7 @@ That process takes compute. Most apps solve this by sending your private thought
 ## The options compared
 
 ### 1. DailyVox (iPhone)
-DailyVox is a free, open-source voice journaling app. On iPhone, it includes an on-device AI chat and a feature called the Digital Twin. The Digital Twin models your emotional patterns locally over time. 
+DailyVox is a free voice journaling app. On iPhone, it includes an on-device AI chat and a feature called the Digital Twin. The Digital Twin models your emotional patterns locally over time. 
 
 You can ask it direct questions like:
 * "When did I start feeling frustrated with my manager?"

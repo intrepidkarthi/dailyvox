@@ -40,7 +40,7 @@ Daylio focuses on fast habit and mood logging. Instead of long spoken entries, y
 Apple Journal comes pre-installed on iOS. It offers rich system suggestions based on your photos, workouts, and locations. You can record voice entries inside a log. However, it lacks deep transcript search, local sentiment trend analysis, or specialized voice-first workflows.
 
 ### 5. On-device local processing (DailyVox)
-I built DailyVox because I did not want my voice recorded on someone else's server. DailyVox is free and open-source under the MIT license. It relies entirely on Apple's native Speech framework and Core ML models running on your iPhone's Neural Engine.
+I built DailyVox because I did not want my voice recorded on someone else's server. DailyVox is free. Its app code is MIT licensed on GitHub; the Twin engine is closed. It relies entirely on Apple's native Speech framework and Core ML models running on your iPhone's Neural Engine.
 
 When you speak into DailyVox, the transcript generates in real time. The App Store privacy label confirms "Data Not Collected". It works in airplane mode. There are no user accounts, no subscriptions, and no remote databases.
 

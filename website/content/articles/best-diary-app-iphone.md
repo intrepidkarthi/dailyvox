@@ -47,7 +47,7 @@ Because it relies on cloud-hosted AI models, Rosebud requires an active internet
 
 ## 5. DailyVox: Private, Speech-First Journaling
 
-DailyVox is an open-source, voice-first journal designed for people who speak faster than they type.
+DailyVox is a voice-first journal designed for people who speak faster than they type.
 
 You open the app, press record, and talk. Everything runs locally on your iPhone using Apple's Neural Engine. Your voice is transcribed on the device in real time. There are no user accounts, no remote analytics, and no third-party servers. The App Store privacy label is "Data Not Collected." It works in airplane mode.
 
@@ -72,7 +72,7 @@ Related reading: [Journaling Apps That Work on Both iPhone and Android](/blog/wh
 ## Frequently Asked Questions
 
 ### What is the best free diary app for iPhone?
-Apple Journal is completely free and pre-installed on iOS. DailyVox is also free and open-source under the MIT license, with no paywalls or subscription tiers for its features.
+Apple Journal is completely free and pre-installed on iOS. DailyVox is also free, with no paywalls or subscription tiers for its features.
 
 ### Is Apple's Journal app private?
 Yes. Apple Journal entries are encrypted on-device and in transit to iCloud. Apple cannot read your journal entries if you have end-to-end encryption enabled via Advanced Data Protection.

@@ -62,7 +62,7 @@ DailyVox runs entirely on your hardware.
 - The App Store privacy label states "Data Not Collected".
 - Sync only happens if you use Apple's CloudKit on your personal Apple account.
 
-The code is open source under the MIT license. You can inspect the repository, build it yourself in Xcode, and verify that your voice data never leaves your device. Predictive modeling should feel like looking in a mirror, not like being watched by an ad network.
+The app code is MIT licensed on GitHub and can be read there, though it does not build on its own: the Twin engine it uses is a separate, closed package. Predictive modeling should feel like looking in a mirror, not like being watched by an ad network.
 
 ---
 
