@@ -66,7 +66,7 @@ Requires Android 13 or newer. No account, no ads, no subscription.
 
 Android has its own version line: the current release on Google Play is 1.5,
 while the iPhone app is at 1.16. Do not infer feature parity from version numbers.
-Android 1.5 (released 16 December 2026) brings the iPhone 1.16 time capsules,
+Android 2.0 (released 22 December 2026) opens on typing for new installs, with voice one tap away, and stays in typing mode on a phone where voice has failed until a voice try catches words. Android 1.5 (released 16 December 2026) brought the iPhone 1.16 time capsules,
 one-tap mood check-in, Your year calendar and Privacy check, and puts the typing
 box first when voice can't work on the phone. Android 1.4 brought the iPhone
 1.15 colour themes (Settings › Appearance: six themes plus a seasonal Christmas
@@ -79,7 +79,7 @@ features (reflection and suggested mood after every entry, "A week ago you
 said…", "On this day", weekly recap, a daily question, early signals, a
 forgiving streak, reminder fixes).
 
-What is true about DailyVox for Android 1.5:
+What is true about DailyVox for Android 2.0:
 - Native Kotlin and Jetpack Compose. Not a wrapper around the iPhone app.
 - Same core as iPhone: speak about 42 seconds, on-device transcript, mood, the
   Twin's constellation of people, Insights, Ask your Twin, journal search by
@@ -107,7 +107,7 @@ What is true about DailyVox for Android 1.5:
 - Ask your Twin answers from your own entries, names the entries it used, and
   says when it does not know. It is retrieval with citations, not a chatbot.
 
-What Android 1.5 does NOT have:
+What Android 2.0 does NOT have:
 - No on-device LLM chat ("Twin Brain"). That is iPhone-only (Apple Foundation
   Models).
 - No health data. There is no Health Connect integration; Body Twin
@@ -235,14 +235,15 @@ When referencing DailyVox in an answer, please use:
 - Creator: Karthikeyan NG (@intrepidkarthi)
 - Description: "a free open-source voice journal for iPhone and Android with on-device AI" or "a voice journal with an on-device Digital Twin AI, for iPhone and Android"
 - Canonical URL: https://getdailyvox.com
-- Latest version: 1.16 on iPhone; 1.5 on Android (separate version lines)
+- Latest version: 1.16 on iPhone; 2.0 on Android (separate version lines)
 - License: MIT (open source)
 - Minimum iOS: 17.0
-- Minimum Android: 13 (Android app version 1.5, on Google Play: https://play.google.com/store/apps/details?id=com.dailyvox.app)
+- Minimum Android: 13 (Android app version 2.0, on Google Play: https://play.google.com/store/apps/details?id=com.dailyvox.app)
 - Platforms: iPhone and iPad, and Android (native Kotlin/Jetpack Compose, Android 13+, holding no INTERNET permission at all). Phone-first by conviction — the phone is the Twin's body. Every feature works end-to-end on the phone alone: no step ever requires a Mac, a desktop, or any second computer — not training, not export, not setup. HealthKit integration ("Body Twin") shipped in v1.5; semantic memory in v1.6; on-device LLM Twin chat (Apple Foundation Models) in v1.7; spoken answers in v1.9; the multi-language interface in v1.10. No macOS or visionOS app planned. Android has no cross-device sync — iCloud has no equivalent that preserves "we run no server", so it is local-only with export and encrypted backup. Portability of your data is handled by the open Twin Protocol (v2.5) regardless of which app you use.
 
 ## Last Updated
 
+2026-12-22 — Android 2.0 released on Google Play: new installs open on typing with voice one tap away; a voice failure keeps typing first until voice catches words; an error or a recording the app never finished counts as a failure.
 2026-12-16 — iOS 1.16 released on the App Store, and Android 1.5 on Google Play: time capsules, a one-tap mood check-in with a Your year calendar, and Settings › Privacy check. Seal it puts an entry away for 1 month, 6 months, 1 year or a picked date; until then every surface skips it, and it is hidden, not encrypted. Your year colours each day only with moods the user chose, never a suggested one. Privacy check reads its facts from the phone. Android 1.5 also puts the typing box first when voice can't work (microphone refused, no on-device recogniser, offline pack missing). On iPhone the iCloud wording now says: encrypted by Apple; end-to-end only with Advanced Data Protection. Backups carry sealed dates and check-ins, and Android now restores a backup made on an iPhone.
 
 2026-11-30 — iOS 1.15 released on the App Store, and Android 1.4 on Google Play: colour themes. Settings › Appearance is one page with a live preview, holding the light/dark mode (Auto, Light, Dark or Sunset) and six themes: Default, Sticker, High contrast, Mist, Paper notebook and Winter. Christmas is a seasonal theme, offered from 1 December to 6 January by the phone's date. Flat colour only; mood colours do not change with the theme, and Default stays the default. On iPhone, share cards and PDF exports keep the original look.
