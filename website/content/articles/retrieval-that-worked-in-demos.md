@@ -45,4 +45,4 @@ What transfers is the method: **write your eval questions before you look at the
 
 We shipped a system that abstained on almost everything and did not find out from our own tests. We found out from people using it. The eval leg that would have caught it took an afternoon to write, after it was too late to matter.
 
-DailyVox is a free, open-source voice journal that runs its AI on the device. The retrieval described here is what powers search-by-meaning and the Twin's answers, and it runs entirely on the phone.
+DailyVox is a free voice journal that runs its AI on the device. The retrieval described here is what powers search-by-meaning and the Twin's answers, and it runs entirely on the phone.

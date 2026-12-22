@@ -41,7 +41,7 @@ If you want an app that interrupts you, fixes your grammar, and talks back to yo
 Different journaling apps handle foreign languages with completely different architectures.
 
 ### DailyVox
-DailyVox is free and open-source. On iPhone, it saves your audio and runs speech transcription locally with zero data collection. On Android, it has no internet permission at all, meaning it is physically incapable of sending your voice to a server. 
+DailyVox is free. On iPhone, it saves your audio and runs speech transcription locally with zero data collection. On Android, it has no internet permission at all, meaning it is physically incapable of sending your voice to a server. 
 
 For language learners, DailyVox is good for self-review. You switch your phone's system speech recognition language to Spanish, German, or Japanese, speak for two minutes, and listen back to your own audio. You see what the phone understood and what it botched. The iPhone version includes a local Digital Twin that tracks emotional patterns in your entries, though it analyzes sentiment best in languages with standard Latin sentence structure. Android does not have the Digital Twin chat feature, photo attachments, or health integration. Nothing syncs between iPhone and Android.
 

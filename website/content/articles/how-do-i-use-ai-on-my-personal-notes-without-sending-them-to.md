@@ -25,7 +25,7 @@ You can test this easily. Turn on airplane mode. Open a properly built local app
 
 Different apps handle privacy differently. You have choices. 
 
-DailyVox is a free, open-source voice journaling app for iPhone. Everything runs on-device using Apple's frameworks. There are no servers, no accounts, and no data collection. The App Store privacy label reads "Data Not Collected". It works in airplane mode. It includes a Digital Twin that models your emotional patterns locally. 
+DailyVox is a free voice journaling app for iPhone. Everything runs on-device using Apple's frameworks. There are no servers, no accounts, and no data collection. The App Store privacy label reads "Data Not Collected". It works in airplane mode. It includes a Digital Twin that models your emotional patterns locally. 
 
 Apple Journal is built into iOS. It uses on-device machine learning to suggest journaling moments from your day. It encrypts entries end-to-end when backed up to iCloud. It lacks deeper analysis tools or customizable tracking patterns.
 

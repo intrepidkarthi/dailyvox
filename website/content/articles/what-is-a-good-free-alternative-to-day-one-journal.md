@@ -34,7 +34,7 @@ Rosebud focuses on AI-guided journaling. It chats back to you and helps unpack y
 
 I wanted something different. 
 
-DailyVox is a free, open-source voice journaling app for iPhone. Everything runs on-device using Apple's frameworks. There are no servers. There are no accounts. There is no data collection. The App Store privacy label reads "Data Not Collected". It works in airplane mode. 
+DailyVox is a free voice journaling app for iPhone. Everything runs on-device using Apple's frameworks. There are no servers. There are no accounts. There is no data collection. The App Store privacy label reads "Data Not Collected". It works in airplane mode. 
 
 You speak your thoughts, and the app transcribes and indexes them locally. There is a "Digital Twin" that models your emotional patterns right on your phone. You keep absolute ownership of your words. 
 
@@ -58,7 +58,7 @@ Related reading: [Voice Journaling for Dyslexia: Journal Without Writing](/blog/
 No. The free tier lets you keep a single journal and write entries. However, it restricts photo attachments per entry, blocks sync between multiple devices, and hides advanced formatting tools behind the paid subscription.
 
 ### Can I export my journal data if I change apps later?
-It depends on the app. Day One allows exports in JSON, PDF, and plain text formats. Apple Journal makes bulk exporting harder. Open-source apps like DailyVox store your files locally, giving you direct access to your raw data without proprietary lock-in.
+It depends on the app. Day One allows exports in JSON, PDF, and plain text formats. Apple Journal makes bulk exporting harder. Apps like DailyVox store your files locally, giving you direct access to your raw data without lock-in.
 
 ### Are voice journals better than text journals?
 They serve different habits. Writing forces you to slow down and edit your thoughts as they form. Speaking captures raw emotion, cadence, and stream-of-consciousness details that you might edit out on a blank page. If you struggle to maintain a daily typing habit, speaking often removes the friction.

@@ -48,7 +48,7 @@ A shared journal is correspondence. It is closer to exchanging letters than keep
 
 ## Why DailyVox Stays Strictly Solo
 
-DailyVox is an open-source voice journaling app for iPhone and Android. It does not have shared journals, and it never will.
+DailyVox is a voice journaling app for iPhone and Android. It does not have shared journals, and it never will.
 
 On Android, DailyVox requests zero internet permissions. It cannot talk to an outside server because the operating system physically blocks it from accessing the network. Speech recognition runs on the phone itself. 
 

@@ -38,7 +38,7 @@ Most of what goes wrong with a diary happens to the phone, not the server.
 
 ## Where DailyVox fits
 
-DailyVox is a voice journal for iPhone and Android with no account and no servers. You speak, it transcribes on the phone, and the entry stays there. On iPhone it uses Apple's on-device frameworks, and the App Store privacy label reads "Data Not Collected". On Android it requests no internet permission at all. It is free and MIT licensed, so the code is open to read.
+DailyVox is a voice journal for iPhone and Android with no account and no servers. You speak, it transcribes on the phone, and the entry stays there. On iPhone it uses Apple's on-device frameworks, and the App Store privacy label reads "Data Not Collected". On Android it requests no internet permission at all. It is free, and the app code is on GitHub to read.
 
 It covers the same risks with a different design. There is no company server to trust because there is no server at all. On iPhone it has its own Face ID or Touch ID lock, reminders, weekly goals, and a suggested mood on each entry that you can change with one tap.
 

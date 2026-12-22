@@ -51,4 +51,4 @@ Every one of these constraints costs range. The Twin will not speculate, will no
 
 That is the deal. For an app whose whole claim is that your journal is private and the model is local, a system that occasionally makes something up about your inner life would cost more than it returns. The interesting engineering was not making the model smarter. It was removing the paths by which it could be wrong.
 
-DailyVox is a free, open-source voice journal for iPhone. Conversational answers run on Apple's on-device foundation model where available, and every mechanism described here runs on the phone.
+DailyVox is a free voice journal for iPhone. Conversational answers run on Apple's on-device foundation model where available, and every mechanism described here runs on the phone.

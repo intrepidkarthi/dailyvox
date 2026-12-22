@@ -10,7 +10,7 @@ cluster: voice
 
 # Backpacking Journal App That Works Offline
 
-The best backpacking journal app is one that works with no signal, takes under a minute, and doesn't need your hands at the end of a long day. DailyVox, which I build, handles that last part. You talk, it transcribes on the phone, and nothing leaves the device. It is free, open source, and runs on iPhone and Android. If you'd rather type, Day One and Daylio are also good choices, and I cover where each fits below.
+The best backpacking journal app is one that works with no signal, takes under a minute, and doesn't need your hands at the end of a long day. DailyVox, which I build, handles that last part. You talk, it transcribes on the phone, and nothing leaves the device. It is free and runs on iPhone and Android. If you'd rather type, Day One and Daylio are also good choices, and I cover where each fits below.
 
 ## What a trail journal actually needs
 

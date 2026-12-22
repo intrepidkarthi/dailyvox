@@ -47,7 +47,7 @@ On Android it lists the permissions the installed app holds. Internet is not amo
 
 ## Get it
 
-DailyVox is free on the [App Store](https://apps.apple.com/app/id6760454642) and [Google Play](https://play.google.com/store/apps/details?id=com.dailyvox.app). The app is MIT licensed and on [GitHub](https://github.com/intrepidkarthi/dailyvox). If you want a first entry to seal, [here is what to put in a letter to your future self](/blog/letter-to-future-self).
+DailyVox is free on the [App Store](https://apps.apple.com/app/id6760454642) and [Google Play](https://play.google.com/store/apps/details?id=com.dailyvox.app). The app code is MIT licensed and on [GitHub](https://github.com/intrepidkarthi/dailyvox). If you want a first entry to seal, [here is what to put in a letter to your future self](/blog/letter-to-future-self).
 
 ## Questions
 

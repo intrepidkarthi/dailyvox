@@ -48,7 +48,7 @@ Dating companies get acquired, merge, and change policies. A personality profile
 
 DailyVox is a voice journal. You talk, it transcribes on the phone, and its Digital Twin models your emotional patterns from your own entries, locally. Nobody else sees it, and it does not match you with anyone. It answers a narrower question, how you have been feeling across months, rather than who you should meet.
 
-On iPhone it uses Apple's on-device frameworks and the App Store privacy label reads "Data Not Collected". On Android (Google Play, Android 13 or newer) it uses the phone's own speech recogniser and requests no internet permission. It is free and MIT licensed.
+On iPhone it uses Apple's on-device frameworks and the App Store privacy label reads "Data Not Collected". On Android (Google Play, Android 13 or newer) it uses the phone's own speech recogniser and requests no internet permission. It is free, and its app code is MIT licensed on GitHub.
 
 Its limits:
 

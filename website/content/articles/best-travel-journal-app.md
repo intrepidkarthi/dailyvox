@@ -43,7 +43,7 @@ I built DailyVox because I hate phone keyboards, particularly while traveling.
 
 DailyVox is an iPhone app built around your voice. You open it, tap record, and talk for ninety seconds while waiting for the metro or walking back to your room. It transcribes your voice directly into text using on-device models. 
 
-Everything runs locally on your phone. It requires no cellular connection, no accounts, and no servers. It works in airplane mode at 35,000 feet. The App Store privacy label states "Data Not Collected." It also includes a Digital Twin feature that models your emotional tone and reflection habits locally over time. DailyVox is free and open-source under the MIT license.
+Everything runs locally on your phone. It requires no cellular connection, no accounts, and no servers. It works in airplane mode at 35,000 feet. The App Store privacy label states "Data Not Collected." It also includes a Digital Twin feature that models your emotional tone and reflection habits locally over time. DailyVox is free. Its app code is MIT licensed on GitHub; the Twin engine is closed.
 
 The honest limitation: DailyVox has zero photo support. None. If you want a visual scrapbook of café tables and museum tickets, DailyVox is the wrong tool. It is strictly text and voice. It runs on iPhone and Android, but has no web version.
 
@@ -78,6 +78,6 @@ DailyVox works fully offline because speech recognition runs locally on the phon
 Use voice. Speaking takes a fraction of the time required to type on a virtual keyboard. Two minutes of talking yields roughly three hundred words of notes. If even that feels like too much friction, an icon tracker like Daylio is your best alternative.
 
 **How do I make sure I do not lose my travel entries if an app shuts down?**
-Pick apps that let you export raw files or run on public standards. Day One allows JSON and PDF exports. DailyVox is open-source, so the underlying code is public, and entries live on your device. Avoid platforms that trap your entries inside closed systems without an export button.
+Pick apps that let you export raw files or run on public standards. Day One allows JSON and PDF exports. DailyVox's app code is public on GitHub, and entries live on your device. Avoid platforms that trap your entries inside closed systems without an export button.
 
 Related reading: [Backpacking Journal App That Works Offline](/blog/backpacking-journal-app).

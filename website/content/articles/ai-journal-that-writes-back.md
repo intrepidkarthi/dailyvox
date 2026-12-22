@@ -50,7 +50,7 @@ Three questions settle most of this:
 
 ## Where DailyVox fits
 
-DailyVox is a voice journal. You talk, and it transcribes on the phone. It is free and open source under the MIT licence, on iPhone and Android.
+DailyVox is a voice journal. You talk, and it transcribes on the phone. It is free, on iPhone and Android.
 
 On iPhone there is an on-device AI chat, so when it writes back, the reply is generated on the phone. It uses Apple's on-device frameworks, and the App Store privacy label reads "Data Not Collected". There are no servers and no accounts. A "Digital Twin" also models your emotional patterns from your entries, locally.
 

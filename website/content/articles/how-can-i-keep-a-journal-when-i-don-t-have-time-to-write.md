@@ -27,7 +27,7 @@ If you change the medium from text to voice or quick data points, journaling sto
 
 ### 1. DailyVox (Voice to text, strictly local)
 
-I built DailyVox because I wanted to journal every day without typing on a phone screen. It is an open-source voice journaling app for iOS and Android. 
+I built DailyVox because I wanted to journal every day without typing on a phone screen. It is a voice journaling app for iOS and Android. 
 
 You open the app, press record, and talk for one or two minutes. It transcribes your voice directly on your device. On iPhone, it uses Apple's speech frameworks. On Android, it uses the phone's built-in speech engine. 
 

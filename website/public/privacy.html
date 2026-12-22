@@ -41,7 +41,7 @@
       { "@type": "Question", "name": "Where is my journal data stored?", "acceptedAnswer": { "@type": "Answer", "text": "All your data lives on your iPhone or iPad, in the app's sandboxed storage protected by iOS. The database is encrypted at rest with iOS Data Protection, so when the device is locked your entries are mathematically inaccessible without your passcode or biometric." } },
       { "@type": "Question", "name": "Does DailyVox work without an account?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. There is no account, no sign-up, and no email required. You download DailyVox and start journaling immediately. Optional iCloud sync uses your existing Apple ID and is disabled by default." } },
       { "@type": "Question", "name": "Does DailyVox send my journal to cloud AI like OpenAI or Anthropic?", "acceptedAnswer": { "@type": "Answer", "text": "No. DailyVox does not send your entries to OpenAI, Google, Anthropic, or any cloud AI vendor. All AI features — speech recognition, sentiment analysis, named entity recognition, and personality modelling — run on your device's Neural Engine using Apple's built-in frameworks, with no network calls." } },
-      { "@type": "Question", "name": "Is DailyVox open source so I can verify the privacy claims?", "acceptedAnswer": { "@type": "Answer", "text": "The DailyVox app is published on GitHub under the MIT License at github.com/intrepidkarthi/dailyvox (the Digital Twin engine is a separate proprietary package). Privacy claims are verifiable either way: read the app source, run the app in airplane mode, or packet-capture it — there are no network calls in the recording or AI pipeline." } },
+      { "@type": "Question", "name": "Can I read DailyVox's code to check the privacy claims?", "acceptedAnswer": { "@type": "Answer", "text": "The DailyVox app is published on GitHub under the MIT License at github.com/intrepidkarthi/dailyvox (the Digital Twin engine is a separate proprietary package). Privacy claims are verifiable either way: read the app source, run the app in airplane mode, or packet-capture it — there are no network calls in the recording or AI pipeline." } },
       { "@type": "Question", "name": "What permissions does DailyVox need?", "acceptedAnswer": { "@type": "Answer", "text": "DailyVox requests the microphone (to record your voice) and speech recognition (for on-device transcription). Face ID/Touch ID, Photo Library, and Notifications are all optional and requested only when you use the related feature. None of these permissions cause data to leave your device." } }
     ]
   }
@@ -344,7 +344,7 @@
 
         <div class="cta-card">
           <h3>Verify it yourself</h3>
-          <p>Don't trust the privacy claims — verify them. Use DailyVox in airplane mode. Run a packet capture. Read the open-source code. Privacy claims should be testable.</p>
+          <p>Don't trust the privacy claims — verify them. Use DailyVox in airplane mode. Run a packet capture. Read the app code. Privacy claims should be testable.</p>
           <a href="https://github.com/intrepidkarthi/dailyvox">View source on GitHub</a>
         </div>
 
@@ -355,7 +355,7 @@
     <div class="dv-f-grid">
       <div class="dv-f-brand">
         <a href="/" class="dv-f-mark"><img src="/apple-touch-icon.png" alt="" width="28" height="28"><span>DailyVox</span></a>
-        <p>A personal AI that lives on your phone. Free, open source, private by construction.</p>
+        <p>A personal AI that lives on your phone. Free, private by construction.</p>
       </div>
       <nav class="dv-f-col" aria-label="Product">
         <h4>Product</h4>
@@ -397,7 +397,7 @@
     </div>
     <div class="dv-f-base">
       <span>&copy; 2026 DailyVox &middot; iOS 1.16 &middot; Android 2.0 &middot; built on-device, by hand</span>
-      <span><a href="https://github.com/intrepidkarthi/dailyvox">MIT licensed</a> &middot; <a href="/privacy">Data Not Collected</a></span>
+      <span><a href="https://github.com/intrepidkarthi/dailyvox">App code on GitHub</a> &middot; <a href="/privacy">Data Not Collected</a></span>
     </div>
   </div>
 </footer>

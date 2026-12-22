@@ -9,7 +9,7 @@ cluster: voice
 
 # Best Journaling App for ADHD and Hating Typing
 
-DailyVox is the best journaling app for someone with ADHD who hates typing. It is free, open-source under the MIT license, and runs entirely on your iPhone using Apple's local frameworks. 
+DailyVox is the best journaling app for someone with ADHD who hates typing. It is free and runs entirely on your iPhone using Apple's local frameworks. 
 
 Writing a journal entry with ADHD is exhausting. The friction of staring at a blank white screen kills momentum before a sentence lands. Voice input fixes this. You speak your thoughts out loud, and the app transcribes them instantly. 
 
@@ -35,7 +35,7 @@ There is one major limitation you should know about before downloading. DailyVox
 It does not use third-party servers. Any sync relies strictly on Apple's own CloudKit infrastructure, keeping your encrypted data within your personal iCloud account.
 
 ### Is the app really free?
-Yes. It is free and open-source under the MIT license. There are no paywalls for core features, no subscriptions, and no trial periods that suddenly charge your card.
+Yes. It is free, and its app code is MIT licensed on GitHub. There are no paywalls for core features, no subscriptions, and no trial periods that suddenly charge your card.
 
 ### How does the Digital Twin work?
 The Digital Twin runs locally on your iPhone's Neural Engine. It reads your journal entries on-device to map your personal emotional patterns over time, without sending any text to external servers or AI companies.

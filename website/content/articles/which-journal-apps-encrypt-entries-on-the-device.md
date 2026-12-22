@@ -41,7 +41,7 @@ The catch: it is not always on by default for every legacy journal. You need to 
 ### 3. DailyVox
 I built DailyVox because I wanted a voice journal that never touched a server. 
 
-DailyVox is open source under the MIT license. Everything runs on your iPhone. Speech-to-text uses Apple's local Speech framework instead of cloud APIs like Whisper. The text and audio are written to disk using Apple's highest Data Protection class. 
+DailyVox's app code is MIT licensed on GitHub; the Twin engine is closed. Everything runs on your iPhone. Speech-to-text uses Apple's local Speech framework instead of cloud APIs like Whisper. The text and audio are written to disk using Apple's highest Data Protection class. 
 
 The App Store privacy label for DailyVox reads "Data Not Collected." It works with your phone set to airplane mode. There are no accounts, no analytics libraries, and no external servers. It includes an on-device Digital Twin that models your emotional patterns locally without sending prompts to an external API.
 

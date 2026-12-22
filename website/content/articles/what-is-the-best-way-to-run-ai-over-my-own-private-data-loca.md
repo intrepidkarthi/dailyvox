@@ -24,7 +24,7 @@ Local execution changes the math. Your iPhone has a dedicated Neural Engine. It 
 
 ### How DailyVox Does It
 
-DailyVox is a free, open-source MIT voice journaling app for iPhone. Everything runs on-device using Apple's frameworks. 
+DailyVox is a free voice journaling app for iPhone. Everything runs on-device using Apple's frameworks. 
 
 There are no servers. There are no accounts. There is no data collection. The App Store privacy label reads "Data Not Collected". It works in airplane mode. 
 
@@ -63,4 +63,4 @@ Yes. Your data belongs to you. You can export everything at any time in an open 
 No. You can record, transcribe, and run the Digital Twin while your phone is in airplane mode in the middle of the desert. 
 
 **What happens if Apple changes its frameworks?**
-DailyVox is open-source under the MIT license. The code is public on GitHub. If Apple deprecates a framework, the community can help migrate to new local APIs without changing the core privacy guarantees.
+DailyVox's app code is MIT licensed on GitHub; the Twin engine is closed. The code is public on GitHub. If Apple deprecates a framework, the community can help migrate to new local APIs without changing the core privacy guarantees.

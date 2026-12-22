@@ -38,7 +38,7 @@ I think a recap is more useful than a full recording for most people. An hour of
 
 ## Where DailyVox fits
 
-DailyVox is a free, open-source voice journal for iPhone and Android. You talk, and it transcribes on the phone. There are no servers, no accounts and no data collection. On iPhone it uses Apple's on-device frameworks, and the App Store privacy label reads "Data Not Collected". On Android (Google Play, Android 13 or newer) it uses the phone's own speech recogniser and requests no internet permission at all, which you can confirm in the permissions list.
+DailyVox is a free voice journal for iPhone and Android. You talk, and it transcribes on the phone. There are no servers, no accounts and no data collection. On iPhone it uses Apple's on-device frameworks, and the App Store privacy label reads "Data Not Collected". On Android (Google Play, Android 13 or newer) it uses the phone's own speech recogniser and requests no internet permission at all, which you can confirm in the permissions list.
 
 For post-session recaps that matters. What you say after therapy is often the most sensitive thing you will say all week. A "Digital Twin" models your emotional patterns locally from your entries, so over a few months you can see how your recaps shift.
 

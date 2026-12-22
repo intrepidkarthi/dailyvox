@@ -58,7 +58,7 @@ You get the low effort of automation and an entry that still contains what you t
 
 ## Where DailyVox fits
 
-DailyVox is a voice journal for iPhone and Android. You talk, and it transcribes on the phone. It is free and open source under the MIT licence, with no servers and no accounts. On iPhone it uses Apple's on-device frameworks and the App Store privacy label reads "Data Not Collected". On Android (Google Play, Android 13 or newer) it uses the phone's own speech recogniser and requests no internet permission. A "Digital Twin" builds a picture of your emotional patterns from what you say, locally.
+DailyVox is a voice journal for iPhone and Android. You talk, and it transcribes on the phone. It is free, with no servers and no accounts. On iPhone it uses Apple's on-device frameworks and the App Store privacy label reads "Data Not Collected". On Android (Google Play, Android 13 or newer) it uses the phone's own speech recogniser and requests no internet permission. A "Digital Twin" builds a picture of your emotional patterns from what you say, locally.
 
 It has limits:
 

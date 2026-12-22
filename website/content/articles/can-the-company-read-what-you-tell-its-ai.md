@@ -19,7 +19,7 @@ There are three answers, and they are built very differently.
 
 ## Quick answer
 
-Dark from Eternal and Confer say they cannot read your AI conversations, and DailyVox cannot either, because nothing leaves the phone. Dark and Confer run the AI on servers and rely on encryption, so they suit you if you want a hosted chat model. DailyVox is a free, open-source voice journal with no accounts and, on Android, no internet permission. The limit: Android has no AI chat at all.
+Dark from Eternal and Confer say they cannot read your AI conversations, and DailyVox cannot either, because nothing leaves the phone. Dark and Confer run the AI on servers and rely on encryption, so they suit you if you want a hosted chat model. DailyVox is a free voice journal with no accounts and, on Android, no internet permission. The limit: Android has no AI chat at all.
 
 ## Architecture one: the provider can read it
 
@@ -43,7 +43,7 @@ The third design has no server in the path. The model runs on the phone, the dat
 
 DailyVox is built this way, and I built it this way because of journaling specifically. Transcription happens on the device, using Apple's Speech framework on iPhone and the phone's own speech recogniser on Android. Mood tracking runs on the device. The Digital Twin, which learns your patterns from your entries, runs on the device. On iPhones with Apple Intelligence, Ask Your Twin answers questions with Apple's on-device foundation model, and every answer cites the entries it drew from.
 
-There is no account and no backend. The one way an entry leaves your phone is iCloud sync between your own devices, which is off unless you turn it on and runs on Apple's CloudKit. The app's App Store privacy label says "Data Not Collected", and the code is open source under the MIT licence, so anyone can check those claims against what the app actually does.
+There is no account and no backend. The one way an entry leaves your phone is iCloud sync between your own devices, which is off unless you turn it on and runs on Apple's CloudKit. The app's App Store privacy label says "Data Not Collected", and the app code is MIT licensed on GitHub, so its data handling can be read. The Twin engine is a separate, closed package.
 
 The cost is real and you should know it before you choose. A model that fits on a phone is much smaller than the ones running in a data centre. DailyVox will not write your essay or debug your code. It is built to listen to you, transcribe you, and help you see your own patterns, and it does that without anyone else in the room.
 
@@ -66,7 +66,7 @@ Eternal says it cannot. As announced on 21 October 2026, conversations are end-t
 It depends on what you mean by safe. Mainstream AI chat services store your conversations on their servers. Turning off training stops one use of the data but does not stop the company keeping it. For anything you would not want stored by a company, use an encrypted service or an app that runs entirely on your device.
 
 **Is there an AI journal that works without sending entries to a server?**
-Yes. DailyVox runs transcription, mood tracking and its AI features on your phone, with no account and no backend. The only way an entry leaves the phone is optional iCloud sync between your own devices. It is free and open source on iPhone and Android.
+Yes. DailyVox runs transcription, mood tracking and its AI features on your phone, with no account and no backend. The only way an entry leaves the phone is optional iCloud sync between your own devices. It is free on iPhone and Android.
 
 **What is the difference between encrypted AI and on-device AI?**
 Encrypted AI still sends your words to the company's servers but protects them so the company says it cannot read them. On-device AI never sends them anywhere. The first gives you larger models and asks you to trust the operator. The second gives you smaller models and asks you to trust nobody.

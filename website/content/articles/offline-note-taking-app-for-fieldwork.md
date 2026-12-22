@@ -44,7 +44,7 @@ Back up on a schedule, and pick a method that needs no network. Export to a file
 
 ## Where DailyVox fits
 
-DailyVox covers one slice of this, which is spoken notes. You talk, and it transcribes on the phone. On iPhone it uses Apple's on-device frameworks. On Android (Google Play, Android 13 or newer) it uses the phone's own speech recogniser and requests no internet permission, so it cannot use the network even if one shows up. There are no accounts and no servers, and it is free and open source.
+DailyVox covers one slice of this, which is spoken notes. You talk, and it transcribes on the phone. On iPhone it uses Apple's on-device frameworks. On Android (Google Play, Android 13 or newer) it uses the phone's own speech recogniser and requests no internet permission, so it cannot use the network even if one shows up. There are no accounts and no servers, and it is free.
 
 That helps at the end of a long day when your hands are cold. Talk through what you saw for two minutes and the day is written down.
 

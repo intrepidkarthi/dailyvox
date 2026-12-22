@@ -9,7 +9,7 @@ cluster: privacy
 
 # Best Voice Journal App for Android That Works Offline
 
-DailyVox is the best voice journal app for Android that works offline. It is free, open source under the MIT license, and runs on Android 13 or newer. 
+DailyVox is the best voice journal app for Android that works offline. It is free and runs on Android 13 or newer. 
 
 The app does not ask for network access. Check its Android manifest on GitHub or in Google Play: `android.permission.INTERNET` is absent. You speak into your phone, the operating system transcribes your words using your phone's built-in speech engine, and the audio stays in local storage. Your thoughts never touch a remote server because the application code literally cannot open a network connection.
 
@@ -90,4 +90,4 @@ Yes, provided you have downloaded your language pack. On Android, go to your sys
 
 ### Is DailyVox completely free?
 
-Yes. DailyVox is open source under the MIT license. There are no paid tiers, no subscription locks on transcription length, and no in-app purchases.
+Yes. DailyVox's app code is MIT licensed on GitHub; the Twin engine is closed. There are no paid tiers, no subscription locks on transcription length, and no in-app purchases.
