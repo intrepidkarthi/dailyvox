@@ -54,7 +54,7 @@ That takes servers out of the picture. It does nothing about a sibling or partne
 The limits, plainly:
 
 - iCloud sync on iPhone is optional. If your family shares one Apple Account, leave it off, or your journal can turn up on their devices.
-- Android has no sync and fewer features than iPhone (no on-device AI chat, health data or photo attachments). Nothing syncs between iPhone and Android.
+- Android has no sync and fewer features than iPhone (no health data or photo attachments). Nothing syncs between iPhone and Android.
 - There is no web, Mac or Windows app.
 
 ## FAQ
