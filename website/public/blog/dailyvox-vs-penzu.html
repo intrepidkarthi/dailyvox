@@ -36,20 +36,17 @@
   "datePublished": "2026-03-23",
   "dateModified": "2026-10-26",
   "author": {
-    "@type": "Organization",
-    "name": "DailyVox"
+    "@id": "https://getdailyvox.com/#organization"
   },
   "publisher": {
-    "@type": "Organization",
-    "name": "DailyVox",
-    "url": "https://getdailyvox.com"
+    "@id": "https://getdailyvox.com/#organization"
   },
   "mainEntityOfPage": {
     "@type": "WebPage",
     "@id": "https://getdailyvox.com/blog/dailyvox-vs-penzu"
   }
 }
-</script>
+  </script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -89,6 +86,36 @@
         "@type": "Answer",
         "text": "On Android, yes: DailyVox runs on Android 13 or newer, and the Android app requests no internet permission at all. In a web browser, no. A browser version would require renting cloud servers to process your audio. That breaks the privacy model. If cross-platform access across desktop and mobile matters most to you, stick with Penzu or Day One instead."
       }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://getdailyvox.com/#organization",
+      "name": "DailyVox",
+      "url": "https://getdailyvox.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://getdailyvox.com/app-icon.png"
+      },
+      "sameAs": [
+        "https://apps.apple.com/app/id6760454642",
+        "https://play.google.com/store/apps/details?id=com.dailyvox.app",
+        "https://github.com/intrepidkarthi/dailyvox",
+        "https://x.com/getDailyVox",
+        "https://www.instagram.com/getdailyvox/",
+        "https://www.youtube.com/@dailyvoxapp",
+        "https://www.reddit.com/user/getDailyVox/",
+        "https://www.quora.com/profile/DailyVox",
+        "https://www.pinterest.com/dailyvoxa/",
+        "https://www.behance.net/dailyvoxapp",
+        "https://medium.com/@dailyvoxapp"
+      ]
     }
   ]
 }
