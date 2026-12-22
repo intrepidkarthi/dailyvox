@@ -7,22 +7,19 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
-import java.time.LocalDate
 import java.util.Locale
 
 /** Speak's text-first rule (1.5 §4): each condition alone, and their order. */
 class TextFirstTest {
-
-    private val today = LocalDate.of(2026, 11, 30)
 
     private fun decide(
         granted: Boolean = true,
         denied: Boolean = false,
         recogniser: Boolean = true,
         packMissing: Boolean = false,
-        failedOn: LocalDate? = null,
+        failed: Boolean = false,
         prefer: Boolean = false,
-    ) = TextFirst.decide(granted, denied, recogniser, packMissing, failedOn, today, prefer)
+    ) = TextFirst.decide(granted, denied, recogniser, packMissing, failed, prefer)
 
     @Test fun `voice that works leads with the mic`() = assertNull(decide())
 
@@ -37,18 +34,21 @@ class TextFirstTest {
     @Test fun `a missing offline pack leads with typing`() =
         assertEquals(Reason.PACK_MISSING, decide(packMissing = true))
 
-    @Test fun `a failed session leads with typing for the rest of that day only`() {
-        assertEquals(Reason.VOICE_FAILED, decide(failedOn = today))
-        assertNull(decide(failedOn = today.minusDays(1)))
+    @Test fun `a failed session leads with typing until voice works again (2_0)`() =
+        assertEquals(Reason.VOICE_FAILED, decide(failed = true))
+
+    @Test fun `a new install starts with typing, someone whose voice worked keeps the mic (2_0)`() {
+        assertTrue(TextFirst.defaultPrefersTyping(voiceHasWorked = false))
+        assertFalse(TextFirst.defaultPrefersTyping(voiceHasWorked = true))
     }
 
     @Test fun `the setting leads with typing`() = assertEquals(Reason.PREFERRED, decide(prefer = true))
 
     @Test fun `the most blocking reason is the one shown`() {
-        assertEquals(Reason.MIC_DENIED, decide(granted = false, denied = true, recogniser = false, packMissing = true, failedOn = today, prefer = true))
-        assertEquals(Reason.NO_RECOGNISER, decide(recogniser = false, packMissing = true, failedOn = today, prefer = true))
-        assertEquals(Reason.PACK_MISSING, decide(packMissing = true, failedOn = today, prefer = true))
-        assertEquals(Reason.VOICE_FAILED, decide(failedOn = today, prefer = true))
+        assertEquals(Reason.MIC_DENIED, decide(granted = false, denied = true, recogniser = false, packMissing = true, failed = true, prefer = true))
+        assertEquals(Reason.NO_RECOGNISER, decide(recogniser = false, packMissing = true, failed = true, prefer = true))
+        assertEquals(Reason.PACK_MISSING, decide(packMissing = true, failed = true, prefer = true))
+        assertEquals(Reason.VOICE_FAILED, decide(failed = true, prefer = true))
     }
 
     @Test fun `a granted microphone is never the reason, whatever was refused before`() =

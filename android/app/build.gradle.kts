@@ -45,8 +45,8 @@ android {
         // not evidence the number is free — check the Play Console release
         // list, or `./gradlew :app:bundleRelease` will happily produce a
         // duplicate Play refuses on upload.
-        versionCode = 11
-        versionName = "1.5"
+        versionCode = 12
+        versionName = "2.0"
 
         // Demo journal entries, for store screenshots ONLY.
         //

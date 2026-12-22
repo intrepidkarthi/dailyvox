@@ -271,7 +271,10 @@ private fun SpeakBeat(
     // iOS's "I can't talk right now": the first entry, typed. Someone on a
     // train or next to a sleeping partner should not have to skip the moment
     // the whole onboarding is built around.
-    var typing by rememberSaveable { mutableStateOf(false) }
+    // 2.0: a new install opens the first entry on typing (TextFirst), with
+    // voice one tap away, so a phone whose voice cannot work never meets a
+    // broken first moment.
+    var typing by rememberSaveable { mutableStateOf(com.dailyvox.app.system.TextFirst.prefersTyping(context)) }
     var typed by rememberSaveable { mutableStateOf("") }
 
     LaunchedEffect(state) {
@@ -291,6 +294,7 @@ private fun SpeakBeat(
     LaunchedEffect(Unit) {
         capture.finished.collect { t ->
             path = recorder.stop()?.absolutePath
+            if (t.isNotBlank()) com.dailyvox.app.system.TextFirst.recordVoiceOutcome(context, true, java.time.LocalDate.now())
             text = t
             phase = Phase.BORN
             // Let the star land before moving on. The beat exists to be watched.
@@ -414,7 +418,10 @@ private fun SpeakBeat(
                 QuietAction(stringResource(R.string.onboarding_skip), onSkip)
             }
             phase == Phase.IDLE -> {
-                FilledAction(stringResource(R.string.onboarding_start_speaking)) { recorder.start(); capture.start() }
+                FilledAction(stringResource(R.string.onboarding_start_speaking)) {
+                    com.dailyvox.app.system.TextFirst.markSessionStarted(context)
+                    recorder.start(); capture.start()
+                }
                 Spacer(Modifier.height(8.dp))
                 QuietAction(stringResource(R.string.onboarding_cant_talk)) { typing = true }
                 QuietAction(stringResource(R.string.onboarding_skip), onSkip)
@@ -424,11 +431,20 @@ private fun SpeakBeat(
                 Spacer(Modifier.height(12.dp))
                 // Even mid-recording. If the recogniser dies without calling
                 // onError — and OEM implementations do — this is the only exit.
-                QuietAction(stringResource(R.string.onboarding_skip)) { capture.cancel(); recorder.discard(); onSkip() }
+                QuietAction(stringResource(R.string.onboarding_skip)) {
+                    capture.cancel(); recorder.discard()
+                    com.dailyvox.app.system.TextFirst.closeSessionWithoutVerdict(context)
+                    onSkip()
+                }
             }
             else -> Spacer(Modifier.height(56.dp))
         }
 
+        // A voice failure here counts the same as on Speak (2.0).
+        LaunchedEffect(captureError) {
+            if (captureError != null && com.dailyvox.app.system.TextFirst.sessionOpen(context))
+                com.dailyvox.app.system.TextFirst.recordVoiceOutcome(context, false, java.time.LocalDate.now())
+        }
         captureError?.let { err ->
             Spacer(Modifier.height(22.dp))
             SpeechErrorCard(err, capture, stringResource(R.string.onboarding_continue_anyway),

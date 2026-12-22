@@ -232,7 +232,7 @@
     <string name="onboarding_ledger_title">Nichts, was du sagst, verlässt dieses Telefon.</string>
     <string name="onboarding_ledger_body">Die Transkription läuft auf deinem Gerät. Kein Konto, kein Server, kein Analyse-SDK. Prüf es nach: Schalte den Flugmodus ein und nimm deinen ersten Eintrag auf.</string>
     <string name="onboarding_ledger_mic">Mikrofon</string>
-    <string name="onboarding_ledger_mic_state">erforderlich</string>
+    <string name="onboarding_ledger_mic_state">optional</string>
     <string name="onboarding_ledger_speech">Spracherkennung</string>
     <string name="onboarding_ledger_speech_state">auf dem Gerät</string>
     <string name="onboarding_ledger_internet">Internet</string>
@@ -255,7 +255,7 @@
     <string name="onboarding_typed_placeholder">Wie war dein Tag – wirklich?</string>
     <string name="onboarding_typed_stored">nur auf diesem Telefon gespeichert</string>
     <string name="onboarding_typed_save">Meinen ersten Stern speichern</string>
-    <string name="onboarding_typed_back">Zurück zum Sprechen</string>
+    <string name="onboarding_typed_back">Lieber sprechen</string>
     <string name="onboarding_mic_allow">Mikrofon erlauben</string>
     <string name="onboarding_mic_settings">Mikrofon in den Einstellungen erlauben</string>
     <string name="onboarding_cant_talk">Ich kann gerade nicht sprechen</string>
@@ -901,7 +901,7 @@
     <string name="textfirst_fix_recogniser">Spracheinstellungen öffnen</string>
     <string name="textfirst_reason_pack">Das Offline-Sprachpaket für deine Sprache ist nicht auf diesem Telefon, deshalb kommt Tippen zuerst.</string>
     <string name="textfirst_fix_pack">Paket herunterladen</string>
-    <string name="textfirst_reason_failed">Die Stimme hat heute keine Wörter erkannt, deshalb kommt Tippen bis morgen zuerst.</string>
+    <string name="textfirst_reason_failed">Die Stimme hat auf diesem Telefon keine Wörter erkannt, deshalb kommt Tippen zuerst. Tippe auf „Lieber sprechen“, um es erneut zu versuchen.</string>
     <string name="settings_start_typing">Mit Tippen beginnen</string>
     <string name="settings_start_typing_note">Sprechen öffnet mit dem Textfeld. Das Mikrofon bleibt einen Tipp entfernt, und getippte Einträge zählen genau wie gesprochene.</string>
     <!-- ===== end 1.5 ===== -->
