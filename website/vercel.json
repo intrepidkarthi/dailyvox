@@ -283,6 +283,11 @@
       "source": "/blog/one-time-purchase-mood-tracker-apps",
       "destination": "/blog/free-mood-tracker-app",
       "statusCode": 301
+    },
+    {
+      "source": "/blog/best-journal-app-for-people-who-hate-writing",
+      "destination": "/blog/best-ai-journaling-app",
+      "statusCode": 301
     }
   ],
   "headers": [
