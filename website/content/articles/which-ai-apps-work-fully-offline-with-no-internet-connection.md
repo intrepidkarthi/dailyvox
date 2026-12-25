@@ -92,6 +92,8 @@ Related reading: [DailyVox Is on Android, and It Cannot Reach the Internet](/blo
 
 Related reading: [Best Voice Journal App for Android That Works Offline](/blog/what-is-the-best-voice-journal-app-for-android-that-works-of).
 
+Related reading: [Why Your Journal App Shouldn't Need Internet](/blog/why-your-journal-app-shouldnt-need-internet).
+
 ## Frequently Asked Questions
 
 ### How can I verify that an app actually works offline?
