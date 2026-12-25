@@ -76,6 +76,8 @@ Best for: Habit tracking and people who dislike typing or speaking long entries.
 
 Related reading: [Journaling apps that call you: what exists and what it costs you](/blog/journaling-app-that-calls-you).
 
+Related reading: [Which journal apps have reminders that keep you consistent?](/blog/journal-app-with-reminders).
+
 ## Frequently Asked Questions
 
 ### Is an AI journal safe for private thoughts?
