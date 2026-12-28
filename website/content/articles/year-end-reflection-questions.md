@@ -71,6 +71,8 @@ The limits, plainly:
 
 Twelve written answers at the end of December can feel like homework. Talking through them is faster and more honest, because you do not edit as you go. Read a question, answer it the way you would to a friend over dinner, move on. A spoken answer also keeps your tone. Next December you will hear what this year sounded like, not just what it said.
 
+Related reading: [How to keep a New Year's resolution with a voice journal](/blog/keep-new-years-resolution-voice-journal).
+
 ## FAQ
 
 ### How long should a year-end reflection take?
