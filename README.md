@@ -76,7 +76,7 @@ Behind the scenes, an **on-device Digital Twin** learns how you think, how you f
 
 <p align="center"><sub>Real screenshots from v1.11.0, seeded with a demo journal. Regenerate with <code>ios/AppStore/screenshot-src/make_screenshots.sh</code>.</sub></p>
 
-### Android — v1.0, on Google Play
+### Android — on Google Play (Android 13 or newer)
 
 <p align="center">
   <img src=".github/readme/android-speak.png" width="160" alt="Speak on Android: the recording dial, and a card saying nothing leaves this phone" />
@@ -319,7 +319,7 @@ Three of those four are the product losing. An instrument that cannot catch its 
 
 ## Contributing & Support
 
-DailyVox is open source (MIT) and built solo, in the open. If the mission — a personal AI that's **private by construction** — resonates, here's how to help:
+The DailyVox app code is MIT-licensed and built solo, in the open; the Twin engine is proprietary, so DailyVox is not open source. If the mission — a personal AI that's **private by construction** — resonates, here's how to help:
 
 - ⭐ **Star this repo** — the simplest way to help others find it
 - 🚀 **[Upvote on Product Hunt](https://www.producthunt.com/products/dailyvox)** — we just launched

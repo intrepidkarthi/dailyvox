@@ -37,7 +37,7 @@
     "author": { "@type": "Organization", "name": "DailyVox", "url": "https://getdailyvox.com" },
     "publisher": { "@type": "Organization", "name": "DailyVox", "url": "https://getdailyvox.com" },
     "datePublished": "2026-05-21",
-    "dateModified": "2026-10-02"
+    "dateModified": "2026-12-29"
   }
   </script>
   <script type="application/ld+json">
@@ -94,7 +94,7 @@
         "name": "What is DailyVox's Digital Twin?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "DailyVox's Digital Twin is an on-device AI model that learns your patterns from your journal entries. It consists of 4 sub-models: Communication Style, Emotional Signature, Personal Knowledge Graph, and Twin Predictions. It runs entirely on the iPhone's Neural Engine using Apple's NaturalLanguage and Speech frameworks — no cloud processing involved."
+          "text": "DailyVox's Digital Twin is an on-device AI model that learns your patterns from your journal entries. It consists of 4 sub-models: Communication Style, Emotional Signature, Personal Knowledge Graph, and Twin Predictions. It runs entirely on the phone (on iPhone, on the Neural Engine with Apple's NaturalLanguage and Speech frameworks; on Android, with the phone's own speech recogniser and models built into the app) — no cloud processing involved."
         }
       },
       {
@@ -102,7 +102,7 @@
         "name": "Is DailyVox open source?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Partly. The DailyVox app code is MIT licensed at github.com/intrepidkarthi/dailyvox. You can inspect the entire app codebase, search it for any networking code (you will find none for journal entries), and verify the privacy claims independently. The Digital Twin engine itself is a separate proprietary Swift Package consumed as a dependency; the app's on-device privacy guarantees hold regardless."
+          "text": "No. The app code is MIT-licensed on GitHub (github.com/intrepidkarthi/dailyvox), but the Twin engine is proprietary, so DailyVox is not open source. You can inspect the app codebase, search it for any networking code (you will find none for journal entries), and verify the privacy claims independently. The Digital Twin engine itself is a separate proprietary Swift Package consumed as a dependency; the app's on-device privacy guarantees hold regardless."
         }
       },
       {
@@ -118,7 +118,7 @@
         "name": "What AI frameworks does DailyVox use?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "DailyVox uses Apple's built-in AI frameworks: SFSpeechRecognizer for voice transcription with requiresOnDeviceRecognition set to true, NLTagger for sentiment and linguistic analysis, and NLEmbedding for semantic understanding. All processing runs on the device's Neural Engine. Zero third-party AI SDKs are used."
+          "text": "On iPhone, DailyVox uses Apple's built-in AI frameworks: SFSpeechRecognizer for voice transcription with requiresOnDeviceRecognition set to true, NLTagger for sentiment and linguistic analysis, and NLEmbedding for semantic understanding. All processing runs on the device's Neural Engine. On Android it uses the phone's own on-device speech recogniser and its own on-device mood and name models. Zero third-party AI SDKs are used."
         }
       },
       {
@@ -154,17 +154,17 @@
         <a href="/" class="back-link">&larr; Home</a>
         <span class="blog-tag tag-guide">Reference</span>
         <h1>DailyVox Facts & Data</h1>
-        <p class="article-meta">Verifiable claims about privacy, AI, and voice journaling &middot; Last updated October 2026</p>
+        <p class="article-meta">Verifiable claims about privacy, AI, and voice journaling &middot; Last updated 29 December 2026</p>
       </div>
 
       <div class="article-body">
-        <p>Every claim on this page is verifiable. We do not ask you to trust us — we give you the tools and references to confirm each fact yourself. If any claim here is wrong, <a href="/support">tell us</a> and we will correct it or remove it.</p>
+        <p>DailyVox is a free voice journal for iPhone and iPad (iOS 17 or later) and Android 13 or newer, with no account and no server. On iPhone the App Store privacy label reads "Data Not Collected"; on Android the app requests no internet permission. Current versions: 1.16 on iPhone, 2.0 on Android. Every claim on this page is verifiable. We do not ask you to trust us — we give you the tools and references to confirm each fact yourself. If any claim here is wrong, <a href="/support">tell us</a> and we will correct it or remove it.</p>
 
         <h2>Product Facts</h2>
 
         <p>DailyVox makes zero network calls. It sends zero packets during voice journaling. It sends zero packets during transcription. It sends zero packets during AI processing. You can verify this by running a network proxy (Charles, Proxyman, or mitmproxy) during a recording session. The app functions identically in airplane mode.</p>
 
-        <p>DailyVox uses 9 Apple frameworks. It uses zero third-party dependencies. It includes no analytics SDKs. It includes no crash reporting. It includes no ad networks. The 9 frameworks are: SwiftUI, Speech, NaturalLanguage, CoreData, AVFoundation, Charts, WidgetKit, AppIntents, and StoreKit.</p>
+        <p>On iPhone, DailyVox uses 9 Apple frameworks. It uses zero third-party dependencies. It includes no analytics SDKs. It includes no crash reporting. It includes no ad networks. The 9 frameworks are: SwiftUI, Speech, NaturalLanguage, CoreData, AVFoundation, Charts, WidgetKit, AppIntents, and StoreKit.</p>
 
         <p>DailyVox has no backend servers. There is no API. There is no database. There is no cloud function. There is no message queue. There is no infrastructure to breach because no infrastructure exists.</p>
 
@@ -174,7 +174,7 @@
 
         <p>DailyVox is 100% free. It has no subscriptions. It has no in-app purchases. It has no ads. It has no premium tier. Every feature is available to every user. There is no paid upgrade because nothing is held back.</p>
 
-        <p>The DailyVox app code is MIT licensed at <a href="https://github.com/intrepidkarthi/dailyvox">github.com/intrepidkarthi/dailyvox</a>. You can read every line of the app, search for networking code (you will find none for journal entries), and verify that no data leaves the device. The Digital Twin engine is a separate proprietary Swift Package; the app's on-device privacy guarantees hold regardless of engine inspectability.</p>
+        <p>The DailyVox app code is MIT licensed at <a href="https://github.com/intrepidkarthi/dailyvox">github.com/intrepidkarthi/dailyvox</a>. You can read every line of the app, search for networking code (you will find none for journal entries), and verify that no data leaves the device. The Digital Twin engine is a separate proprietary Swift Package, so DailyVox is not open source; the app's on-device privacy guarantees hold regardless of engine inspectability.</p>
 
         <p>Since iOS 1.16 and Android 1.5 (16 December 2026), DailyVox can seal an entry until a chosen date. Until then, search, Ask, the Digital Twin, mood trends and widgets skip it. A sealed entry is hidden, not encrypted: anyone who can open the journal can open it early, after a confirmation. The same release added a one-tap mood check-in, a Your year calendar coloured only by moods the user chose, and Settings › Privacy check, which reads its facts from the phone when the page opens.</p>
 
@@ -182,9 +182,9 @@
 
         <p>DailyVox's Digital Twin consists of 4 sub-models. The first is Communication Style. The second is Emotional Signature. The third is Personal Knowledge Graph. The fourth is Twin Predictions. Each sub-model learns from your journal entries over time. Together they build a representation of how you think, feel, and express yourself.</p>
 
-        <p>The Digital Twin runs entirely on the iPhone's Neural Engine. It uses Apple's NaturalLanguage framework. It uses Apple's Speech framework. No journal data is sent to any cloud AI service. It does not use GPT. It does not use Claude. It does not use Gemini. The model lives on your phone and nowhere else.</p>
+        <p>The Digital Twin runs entirely on the phone. On iPhone it runs on the Neural Engine with Apple's NaturalLanguage and Speech frameworks; on Android it uses the phone's own speech recogniser and models built into the app. No journal data is sent to any cloud AI service. It does not use GPT. It does not use Claude. It does not use Gemini. The model lives on your phone and nowhere else.</p>
 
-        <p>Ask Your Twin lets you chat with your Digital Twin about mood patterns, personality traits, and journaling habits — all answered from on-device data, not a cloud LLM. The responses come from your own journal history, analyzed locally.</p>
+        <p>On iPhone, Ask Your Twin lets you chat with your Digital Twin about mood patterns, personality traits, and journaling habits — all answered from on-device data, not a cloud LLM. The responses come from your own journal history, analyzed locally.</p>
 
         <p>Twin Predictions forecasts your mood. It analyzes temporal patterns: time of day, day of week, and seasonal trends. It analyzes linguistic patterns: word choice, sentence structure, and emotional tone. It analyzes topic patterns: recurring subjects and emerging themes. All patterns are learned from your journal history on-device.</p>
 
@@ -192,7 +192,7 @@
 
         <p>Voice journaling captures thoughts at approximately 150 words per minute. Typing captures approximately 40 words per minute. Voice journaling is 3.8x faster than typing. This speed difference removes the most common barrier to consistent journaling: time and effort.</p>
 
-        <p>All voice transcription in DailyVox uses Apple's SFSpeechRecognizer with <code>requiresOnDeviceRecognition = true</code>, supporting 60+ languages. This flag forces the system to use the on-device speech model rather than sending audio to Apple's servers for processing.</p>
+        <p>On iPhone, all voice transcription in DailyVox uses Apple's SFSpeechRecognizer with <code>requiresOnDeviceRecognition = true</code>, supporting 60+ languages. This flag forces the system to use the on-device speech model rather than sending audio to Apple's servers for processing.</p>
 
         <p>Audio recordings are stored locally on the device. They are never uploaded. They are never cached remotely. They are never processed by any server. When you delete a recording in DailyVox, it is permanently deleted. There is no "deleted items" folder on a remote server.</p>
 

@@ -1,0 +1,11 @@
+<svg width="120" height="40" xmlns="http://www.w3.org/2000/svg">
+  <rect width="120" height="40" rx="8" fill="#ffffff" stroke="#e5e7eb" stroke-width="1"/>
+  <svg x="9" y="9" width="22" height="22" viewBox="0 0 64 64">
+    <rect width="64" height="64" rx="15" fill="#284DD8"/>
+    <path d="M31 14h6.8L20.1 48.5H9.3l18.3-32.4A3.9 3.9 0 0 1 31 14Z" fill="#FBFBF4"/>
+    <path d="M37.8 14 55 48.5H44.5L32.6 24.1Z" fill="#BDD0FF"/>
+    <path d="m24.9 37.2 23.6-5.9 2.6 5.2-30.6 8.1Z" fill="#FBFBF4"/>
+  </svg>
+  <text x="36" y="17" font-family="Arial, sans-serif" font-size="8" fill="#6b7280">Listed on</text>
+  <text x="36" y="30" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#111827">AIBestTop</text>
+</svg>

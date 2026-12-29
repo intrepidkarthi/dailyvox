@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="220" height="48" viewBox="0 0 220 48" fill="none" role="img" aria-label="FEATURED ON PeekLaunch">
+  <defs>
+    <linearGradient id="pl-bg" x1="0" y1="0" x2="220" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fffbeb"/>
+      <stop offset="0.42" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#f8fafc"/>
+    </linearGradient>
+    <radialGradient id="pl-glow" cx="26" cy="24" r="28" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#F59E0B" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#F59E0B" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="pl-shine" x1="0" y1="0" x2="0" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.7"/>
+      <stop offset="0.45" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="pl-card">
+      <rect x="0.5" y="0.5" width="219" height="47" rx="11.5"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#pl-card)">
+    <rect x="0.5" y="0.5" width="219" height="47" rx="11.5" fill="url(#pl-bg)"/>
+    <rect width="220" height="48" fill="url(#pl-glow)"/>
+    <rect x="0.5" y="0.5" width="219" height="47" rx="11.5" fill="url(#pl-shine)"/>
+    <rect x="0" y="0" width="4" height="48" fill="#F59E0B"/>
+  </g>
+  <rect x="0.5" y="0.5" width="219" height="47" rx="11.5" fill="none" stroke="#e2e8f0"/>
+  <rect x="1.5" y="1.5" width="217" height="45" rx="10.5" fill="none" stroke="rgba(255,255,255,0.9)"/>
+  <g transform="translate(16.2, 13.6) scale(0.66)">
+    <path fill="#000000" d="M0.78 11.73L1.05 11.34L1.61 11.07L30.43 0.09L30.69 0.00L31.48 0.09L31.78 0.35L32.00 0.83L31.87 1.66L20.71 28.69L20.27 29.60L19.84 29.86L19.44 29.86L18.92 29.47L15.35 22.71L14.91 21.71L15.00 21.10L17.87 13.47L17.87 13.12L9.72 16.00L9.07 16.04L1.13 12.60L0.78 12.12L0.78 11.77ZM0.00 25.55L0.17 25.16L7.67 17.79L8.20 17.57L8.85 17.61L9.33 18.01L9.55 18.57L9.29 19.44L1.92 26.64L1.40 26.90L0.74 26.90L0.48 26.77L0.00 26.20L0.00 25.59ZM3.40 28.56L3.57 28.16L11.42 20.49L11.77 20.32L12.47 20.32L12.95 20.66L13.17 21.19L13.17 21.54L12.95 22.06L5.01 29.65L4.58 29.82L4.14 29.82L3.79 29.69L3.40 29.21L3.40 28.60Z"/>
+  </g>
+  <line x1="54" y1="13" x2="54" y2="35" stroke="#F59E0B" stroke-opacity="0.28"/>
+  <text x="66" y="20" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="8.5" font-weight="600" letter-spacing="0.8" fill="#64748b">FEATURED ON</text>
+  <text x="66" y="35" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="15" font-weight="700" letter-spacing="-0.2" fill="#0f172a">PeekLaunch</text>
+</svg>

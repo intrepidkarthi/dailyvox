@@ -1,0 +1,7 @@
+<svg width="260" height="54" viewBox="0 0 260 54" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="260" height="54" rx="12" fill="#111827"/>
+  <circle cx="30" cy="27" r="14" fill="#2563EB"/>
+  <path d="M24 20V34M24 27H36M36 20V34" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+  <text x="54" y="22" fill="#9CA3AF" font-family="Arial, sans-serif" font-size="8" font-weight="800" letter-spacing="0.15em">LISTED ON</text>
+  <text x="54" y="40" fill="white" font-family="Arial, sans-serif" font-size="16" font-weight="900" letter-spacing="-0.02em">Hunt Startup</text>
+</svg>

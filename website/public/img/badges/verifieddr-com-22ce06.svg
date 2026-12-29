@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+    <svg width="262" height="68" viewBox="0 0 262 68" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-label="DR 0 | getdailyvox.com">
+      <title>DR 0 | getdailyvox.com</title>
+      <a xlink:href="https://verifieddr.com/website/getdailyvox.com" target="_blank" rel="noopener noreferrer">
+        <rect x="0.5" y="0.5" rx="12" ry="12" width="261" height="67" fill="#ffffff" stroke="#e0e0e0" stroke-width="1"/>
+        <g>
+          <clipPath id="clip-text">
+            <rect x="70" y="0" width="178" height="68" rx="12" ry="12" />
+          </clipPath>
+      <text x="70" y="36" font-family="ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'" font-size="22" font-weight="700" fill="#000000" clip-path="url(#clip-text)" textLength="178" lengthAdjust="spacing">getdailyvox.com</text>
+      <text x="70" y="52" font-family="ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'" font-size="9" font-weight="600" fill="#666666" clip-path="url(#clip-text)" textLength="123" lengthAdjust="spacing">VERIFIED DOMAIN RATING</text>
+        </g>
+        
+      <circle cx="36" cy="34" r="19" fill="none" stroke="#e0e0e0" stroke-width="6"/>
+      
+      <text x="36" y="34" text-anchor="middle" dominant-baseline="central" font-family="ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'" font-size="18" font-weight="700" fill="#000000">0</text>
+      </a>
+    </svg>

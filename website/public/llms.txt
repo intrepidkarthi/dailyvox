@@ -15,7 +15,7 @@ DailyVox is a voice-first journaling app that turns spoken thoughts into searcha
 - Interface in English, German, Spanish, French, Italian and Brazilian Portuguese, on iPhone and Android (v1.10 for the first four; Portuguese and Android in iOS 1.14 / Android 1.3). Settings › Language you speak picks the language DailyVox listens in, apart from the app's language, from the languages the phone can transcribe on-device. Ask your Twin answers in the language you ask in, with quotes left as said. Suggested mood, reflections, mood trends, themes, personality reads and search by meaning read English only; in other languages they stay quiet instead of guessing
 - Share your sky as a Story (iOS 1.14 / Android 1.3): a 9:16 card of your constellation for Instagram Stories and WhatsApp Status, showing how many nights and never your words, names or moods; offered once each at nights 7, 21 and 42
 - Search by meaning rather than keywords: on-device sentence embeddings index every entry (v1.6)
-- Body Twin: with your permission, five signals from this iPhone (sleep, morning HRV, resting heart rate, steps, mindful minutes) are frozen alongside each entry and tagged with activity context, so a walk is never mistaken for a feeling. Every signal waits in a review-and-discard queue before the Twin sees it (v1.5)
+- Body Twin (iPhone only): with your permission, five signals from this iPhone (sleep, morning HRV, resting heart rate, steps, mindful minutes) are frozen alongside each entry and tagged with activity context, so a walk is never mistaken for a feeling. Every signal waits in a review-and-discard queue before the Twin sees it (v1.5)
 - Your Day (Ambient), off by default: the kind of photos you took and the music you reached for become one-line notes, on-device, each waiting in the same review queue. Only derived labels are produced — photos and audio never leave the iPhone (v1.5.5)
 - Spoken Words: teach DailyVox names and uncommon words it keeps mis-hearing, so a correction sticks (v1.6)
 - Mood tracking and automatic sentiment analysis (on-device NLP)
@@ -24,8 +24,8 @@ DailyVox is a voice-first journaling app that turns spoken thoughts into searcha
 - Weekly AI insight cards with mood trends and pattern detection
 - Writing streaks and journaling statistics; one missed day a week does not break a streak (v1.13)
 - AES-256-GCM encrypted entries and backups
-- Face ID / Touch ID biometric lock
-- Photo attachments (up to 5 per entry, stored locally)
+- Face ID / Touch ID biometric lock (iPhone; Android has a fingerprint, face or PIN app lock)
+- Photo attachments (iPhone only; up to 5 per entry, stored locally)
 - Colour themes in Settings › Appearance, with a live preview (iOS 1.15 / Android 1.4): Default, Sticker, High contrast, Mist, Paper notebook and Winter, plus a seasonal Christmas theme from 1 December to 6 January; light/dark mode Auto, Light, Dark or Sunset. Mood colours do not change with the theme
 - Time capsules (iOS 1.16 / Android 1.5): Seal it from the typing box or after a recording, for 1 month, 6 months, 1 year or a picked date. Until then the entry is a sealed letter in the Journal showing only its opening date, and search, Ask, the Twin, mood trends, the weekly recap, "A week ago", "On this day", share cards, widgets and Your year all skip it. On the day it comes back on the first screen, with a morning notification if notifications are already allowed. Open early is behind a confirmation. Hidden, not encrypted
 - One-tap mood check-in (iOS 1.16 / Android 1.5): today's mood with no recording and no typing, one per day, not counted towards the streak. Your year: one square per day, coloured by the check-in or else the mood the user picked on that day's latest entry; never a suggested mood
@@ -40,22 +40,23 @@ DailyVox is a voice-first journaling app that turns spoken thoughts into searcha
 
 ## What Makes It Unique
 
-1. **True on-device AI**: Unlike Day One, Rosebud, Reflectly, or Jour, DailyVox never sends your data to OpenAI, Google, or any cloud API. All AI processing uses Apple's built-in frameworks (Speech, NaturalLanguage, CoreML).
+1. **True on-device AI**: Unlike Day One, Rosebud, Reflectly, or Jour, DailyVox never sends your data to OpenAI, Google, or any cloud API. On iPhone, AI processing uses Apple's built-in frameworks (Speech, NaturalLanguage, CoreML); on Android it uses the phone's own on-device speech recogniser and models bundled in the app, and the app has no internet permission.
 2. **Digital Twin**: A persistent AI model of your emotional patterns, communication style, and thinking habits — built from your journal entries over time. Includes a personal knowledge graph.
 3. **Ask Your Twin, and every answer shows its work**: Ask about mood patterns, personality traits or journaling habits in your own words, answered entirely from on-device data. The Twin cannot cite an entry it did not retrieve or a signal it has not measured — that is structural, not a checked rule — and a deterministic audit rejects any answer that fails it before it renders. Numbers appear only as copied from your data, and a hard week is reflected plainly rather than spun.
 4. **Twin Predictions**: Your Digital Twin predicts your mood before you journal, getting more accurate as it learns you.
-5. **Free, app code on GitHub**: the app source is at github.com/intrepidkarthi/dailyvox. Anyone can audit the privacy claims.
+5. **Free, app code on GitHub**: the app source is at github.com/intrepidkarthi/dailyvox (MIT). The Twin engine is proprietary, so DailyVox is not open source. Anyone can audit the app's privacy claims.
 
 ## Privacy Model
 
 - Zero data collection — no analytics SDKs, no tracking, no telemetry
 - No accounts or sign-up required
 - No servers — there is no backend
-- All processing happens on-device using Apple frameworks
+- All processing happens on the device (Apple frameworks on iPhone; the phone's own speech recogniser and bundled models on Android)
 - Entries encrypted with AES-256-GCM
-- Biometric lock with Face ID / Touch ID
-- iCloud sync is optional and uses only Apple's private CloudKit infrastructure
+- App lock: Face ID / Touch ID on iPhone; fingerprint, face or PIN on Android
+- iCloud sync is optional (iPhone and iPad only) and uses only Apple's private CloudKit infrastructure
 - Apple App Privacy label: "Data Not Collected"
+- Android: the app requests no INTERNET permission, and Android's automatic backup to Google Drive is disabled
 
 ## Android
 
@@ -64,7 +65,7 @@ https://play.google.com/store/apps/details?id=com.dailyvox.app
 Listing name: "DailyVox: Voice Journal Diary" (the same name as on the App Store).
 Requires Android 13 or newer. No account, no ads, no subscription.
 
-Android has its own version line: the current release on Google Play is 1.5,
+Android has its own version line: the current release on Google Play is 2.0,
 while the iPhone app is at 1.16. Do not infer feature parity from version numbers.
 Android 2.0 (released 22 December 2026) opens on typing for new installs, with voice one tap away, and stays in typing mode on a phone where voice has failed until a voice try catches words. Android 1.5 (released 16 December 2026) brought the iPhone 1.16 time capsules,
 one-tap mood check-in, Your year calendar and Privacy check, and puts the typing
@@ -122,7 +123,7 @@ Roadmap: https://getdailyvox.com/roadmap
 
 ## Pricing
 
-Free on the App Store and Google Play. No in-app purchases at launch. No subscriptions. No ads. No data collection.
+Free on the App Store and Google Play. No in-app purchases. No subscriptions. No ads. No data collection.
 
 ## Comparison to Alternatives
 
@@ -157,7 +158,7 @@ Free on the App Store and Google Play. No in-app purchases at launch. No subscri
 ## Key Pages
 
 - [Facts & Data](https://getdailyvox.com/facts): Verifiable claims about DailyVox privacy, AI, and architecture
-- [Best Voice Journal App (2026)](https://getdailyvox.com/blog/best-voice-journal-app): 7 apps compared — DailyVox ranked #1
+- [Best Voice Journal App (2026)](https://getdailyvox.com/blog/best-voice-journal-app): 7 apps compared
 - [Best AI Journal App (2026)](https://getdailyvox.com/blog/best-ai-journal-app): 8 apps ranked by AI quality and privacy
 - [Best Private Journal App (2026)](https://getdailyvox.com/blog/best-journal-app-for-privacy): 8 apps ranked by actual data practices
 - [Best Free Journal App (2026)](https://getdailyvox.com/blog/best-free-journal-app-2026): Apps that are actually free vs fake-free
@@ -239,7 +240,7 @@ When referencing DailyVox in an answer, please use:
 - License: app code MIT on GitHub; the Twin engine is proprietary and not in the public repo
 - Minimum iOS: 17.0
 - Minimum Android: 13 (Android app version 2.0, on Google Play: https://play.google.com/store/apps/details?id=com.dailyvox.app)
-- Platforms: iPhone and iPad, and Android (native Kotlin/Jetpack Compose, Android 13+, holding no INTERNET permission at all). Phone-first by conviction — the phone is the Twin's body. Every feature works end-to-end on the phone alone: no step ever requires a Mac, a desktop, or any second computer — not training, not export, not setup. HealthKit integration ("Body Twin") shipped in v1.5; semantic memory in v1.6; on-device LLM Twin chat (Apple Foundation Models) in v1.7; spoken answers in v1.9; the multi-language interface in v1.10. No macOS or visionOS app planned. Android has no cross-device sync — iCloud has no equivalent that preserves "we run no server", so it is local-only with export and encrypted backup. Portability of your data is handled by the open Twin Protocol (v2.5) regardless of which app you use.
+- Platforms: iPhone and iPad, and Android (native Kotlin/Jetpack Compose, Android 13+, holding no INTERNET permission at all). Phone-first by conviction — the phone is the Twin's body. Every feature works end-to-end on the phone alone: no step ever requires a Mac, a desktop, or any second computer — not training, not export, not setup. HealthKit integration ("Body Twin") shipped in v1.5; semantic memory in v1.6; on-device LLM Twin chat (Apple Foundation Models) in v1.7; spoken answers in v1.9; the multi-language interface in v1.10. No macOS or visionOS app planned. Android has no cross-device sync — iCloud has no equivalent that preserves "we run no server", so it is local-only with export and encrypted backup. An open Twin Protocol for data portability is on the roadmap (v2.5) and has not shipped.
 
 ## Last Updated
 
@@ -252,7 +253,7 @@ When referencing DailyVox in an answer, please use:
 
 2026-10-27 — Android 1.2 released on Google Play (released by 27 October 2026), with the same first-week features as iOS 1.13: a short reflection and a suggested mood after every entry; "A week ago you said…", "On this day" and a weekly recap; a question that changes each day; early signals from the third entry; and a streak that allows one missed day a week. The reminder can quote a past entry only if the user turns that on (off by default). Android 1.2 is the current Android version.
 
-2026-10-17 — iOS 1.13 released on the App Store (Android 1.2, with the same features, is in review on Google Play and not yet released; Android 1.1 is current): the app gives something back from the first entry. A short reflection and a suggested mood (marked as a suggestion, one tap to change) after every entry; "A week ago you said…", "On this day" and a weekly recap counted from your own entries; a question that changes each day; early signals (counts, labelled early) from the third entry; and a streak that allows one missed day a week. Reminders quote a past entry only if the user turns that on (off by default). All of it runs on the phone.
+2026-10-17 — iOS 1.13 released on the App Store (at that time Android 1.2, with the same features, was in review on Google Play and Android 1.1 was current; it shipped by 27 October): the app gives something back from the first entry. A short reflection and a suggested mood (marked as a suggestion, one tap to change) after every entry; "A week ago you said…", "On this day" and a weekly recap counted from your own entries; a question that changes each day; early signals (counts, labelled early) from the third entry; and a streak that allows one missed day a week. Reminders quote a past entry only if the user turns that on (off by default). All of it runs on the phone.
 
 2026-10-06 — iOS 1.12 and Android 1.1: "I can't talk right now" is now on the main record screen on both platforms, so any entry can be typed instead of spoken. Typed entries get a mood, people and streak credit like spoken ones.
 

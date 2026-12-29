@@ -1,0 +1,61 @@
+
+    <svg width="150" height="48" viewBox="0 0 150 48" xmlns="http://www.w3.org/2000/svg" style="display:block" shape-rendering="geometricPrecision">
+      <defs>
+        <filter id="badge-soft-shadow" x="-10%" y="-10%" width="120%" height="125%">
+          <feDropShadow dx="0" dy="1" stdDeviation="1.5" flood-color="#000000" flood-opacity="0.06"/>
+        </filter>
+        <clipPath id="badge-shell">
+          <rect x="0" y="0" width="150" height="48" rx="9" ry="9" />
+        </clipPath>
+        <clipPath id="logo-disc">
+          <circle cx="29.5" cy="23" r="16" />
+        </clipPath>
+      </defs>
+      <a href="https://foundrlist.com/product/dailyvox?utm_source=badge&amp;utm_medium=embed" target="_blank" rel="noopener" style="text-decoration:none">
+        <g filter="url(#badge-soft-shadow)">
+          <g clip-path="url(#badge-shell)">
+            <rect x="0" y="0" width="150" height="48" fill="#ffffff" />
+            <g clip-path="url(#logo-disc)">
+              <svg
+                x="13.5"
+                y="7"
+                width="32"
+                height="32"
+                viewBox="-192 -174 1087 1087"
+                preserveAspectRatio="xMidYMid meet"
+                fill="#EF5935"
+              ><path d="M224 0H702C695 107 600 178 510 178H190C100 181 30 237 0 298V262C0 122 76 0 224 0Z"/><path d="M200 259H520C510 357 430 437 330 437H210C140 439 55 479 25 519C65 485 140 463 216 464V517C216 657 110 732 0 739V467C8 347 100 262 200 259Z"/></svg>
+            </g>
+            <text font-family="ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+              <tspan
+                x="52.5"
+                y="18.65625"
+                font-size="8.75"
+                font-weight="600"
+                fill="#4b5563"
+                letter-spacing="0.1em"
+              >FEATURED ON</tspan>
+              <tspan
+                x="52.5"
+                dy="14"
+                font-size="13"
+                font-weight="700"
+                fill="#111827"
+              >FoundrList</tspan>
+            </text>
+          </g>
+          <rect
+            x="0.5"
+            y="0.5"
+            width="149"
+            height="47"
+            rx="8.5"
+            ry="8.5"
+            fill="none"
+            stroke="#d1d5db"
+            stroke-width="1"
+          />
+        </g>
+      </a>
+    </svg>
+  
