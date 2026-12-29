@@ -1,0 +1,97 @@
+{
+  "checked": "2026-12-29",
+  "name": "DailyVox",
+  "store_name": "DailyVox: Voice Journal Diary",
+  "url": "https://getdailyvox.com",
+  "description": "Free voice journal for iPhone, iPad and Android. Speech is transcribed on the phone, with no account and no server. Seal an entry until a date you pick, keep one mood a day, and ask your own journal questions.",
+  "price": {
+    "amount": "0",
+    "currency": "USD",
+    "text": "Free. No in-app purchases, no subscriptions, no ads."
+  },
+  "account": "None required",
+  "category": {
+    "schema": "LifestyleApplication",
+    "sub": "Journal",
+    "text": "Journaling"
+  },
+  "first_release": "2026-03-22",
+  "platforms": {
+    "ios": {
+      "name": "iPhone and iPad",
+      "min_os": "iOS 17.0 or later",
+      "version": "1.16.0",
+      "version_released": "2026-12-16",
+      "first_release": "2026-03-22",
+      "store": "App Store",
+      "store_url": "https://apps.apple.com/app/id6760454642",
+      "privacy": "App Store privacy label: Data Not Collected"
+    },
+    "android": {
+      "name": "Android",
+      "min_os": "Android 13 or newer",
+      "version": "2.0",
+      "version_released": "2026-12-22",
+      "first_release": "2026-10-02",
+      "store": "Google Play",
+      "store_url": "https://play.google.com/store/apps/details?id=com.dailyvox.app",
+      "privacy": "Requests no internet permission; Android backup to Google Drive is disabled"
+    }
+  },
+  "license": "App code MIT on GitHub; the Twin engine is proprietary, so DailyVox is not open source.",
+  "open_source": false,
+  "repository": "https://github.com/intrepidkarthi/dailyvox",
+  "iphone_only": [
+    "On-device LLM chat with the Twin (Apple Intelligence)",
+    "Apple Health data (Body Twin)",
+    "Photo attachments",
+    "Face ID / Touch ID lock",
+    "Weekly journaling goals",
+    "iCloud sync between Apple devices"
+  ],
+  "limits": [
+    "No web, Mac or Windows app",
+    "No sync between iPhone and Android; an encrypted backup file moves a journal between phones",
+    "Android has fewer features than iPhone"
+  ],
+  "features": [
+    "Voice journaling with on-device speech recognition",
+    "Typed entries",
+    "Digital Twin that learns your patterns on the phone",
+    "Ask your Twin: answers from your own entries, citing them",
+    "Suggested mood on each entry, changed with one tap",
+    "One-tap mood check-in and a Your year mood calendar",
+    "Time capsules: seal an entry until a chosen date (hidden, not encrypted)",
+    "Privacy check: facts read from the phone in Settings",
+    "Interface in English, German, Spanish, French, Italian and Brazilian Portuguese",
+    "Export to PDF, JSON, Markdown and CSV",
+    "AES-256-GCM encrypted backups that open on either platform",
+    "Works offline",
+    "Face ID / Touch ID lock (iPhone)",
+    "Apple Health context (iPhone)",
+    "Optional iCloud sync between Apple devices (iPhone and iPad)"
+  ],
+  "organization": {
+    "name": "DailyVox",
+    "url": "https://getdailyvox.com",
+    "logo": "https://getdailyvox.com/app-icon.png",
+    "email": "hello@getdailyvox.com",
+    "founder": "Karthikeyan NG",
+    "founder_url": "https://getdailyvox.com/about",
+    "founding_date": "2026-01",
+    "location": "Bangalore, India",
+    "same_as": [
+      "https://github.com/intrepidkarthi/dailyvox",
+      "https://apps.apple.com/app/id6760454642",
+      "https://play.google.com/store/apps/details?id=com.dailyvox.app",
+      "https://x.com/getDailyVox",
+      "https://www.instagram.com/getdailyvox/",
+      "https://www.youtube.com/@dailyvoxapp",
+      "https://www.reddit.com/user/getDailyVox/",
+      "https://www.quora.com/profile/DailyVox",
+      "https://www.pinterest.com/dailyvoxa/",
+      "https://www.behance.net/dailyvoxapp",
+      "https://medium.com/@dailyvoxapp"
+    ]
+  }
+}
