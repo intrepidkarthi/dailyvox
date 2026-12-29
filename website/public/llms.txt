@@ -146,18 +146,18 @@ Free on the App Store and Google Play. No in-app purchases. No subscriptions. No
 
 ## Comparison to Alternatives
 
-| Feature | DailyVox | Day One | Rosebud | Reflectly | Journey | Apple Journal |
-|---|---|---|---|---|---|---|
-| Price | Free | $35/yr | $7/mo | $60/yr | $30/yr | Free |
-| Voice journaling | Yes | Yes | No | No | Cloud | No |
-| AI features | On-device | Cloud | Cloud (GPT) | Cloud | Cloud | On-device |
-| Data collection | None | Analytics | Journal data | Journal data | Yes | Minimal |
-| Works fully offline | Yes | Limited | No | Limited | Limited | Basic |
-| Digital Twin | Yes | No | No | No | No | No |
-| Knowledge Graph | Yes | No | No | No | No | No |
-| Account required | No | Yes | Yes | Yes | Yes | Apple ID |
-| Mood tracking | Automatic | Manual | Manual | Manual | Manual | No |
-| Encrypted export | AES-256 | No | No | No | No | No |
+The checked, dated table is https://getdailyvox.com/compare (checked 29 December 2026 against each app's US App Store listing and website). In short:
+
+| | DailyVox | Day One | Apple Journal | Journey | Notion | Reflectly | Rosebud | Daylio |
+|---|---|---|---|---|---|---|---|---|
+| Price | Free, no IAP | Free; Silver $49.99/yr | Free | Free; from $29.99/yr | Free; Plus $119.99/yr | Free; Premium up to $59.99/yr | Free; $107.99/yr | Free; Premium or lifetime |
+| App Store label | Data Not Collected | Linked to You | Not Linked to You | Linked to You | Linked to You | Linked to You | Linked to You | Not Linked to You |
+| Android | Yes | Yes | No | Yes | Yes | Yes | Yes | Yes |
+| Web or desktop | No | Mac, web | Mac | Yes | Web | No | Mac, web | No |
+| Voice entries | On-device transcription | Silver/Gold | Yes | Audio attachments | Not listed | Not listed | Yes | Voice memos |
+| Account | No | Yes | No | Not stated | Yes | Not stated | Yes | No |
+
+Where DailyVox loses: no web or desktop app, no sync between iPhone and Android, fewer features on Android than on iPhone.
 
 ## Links
 
