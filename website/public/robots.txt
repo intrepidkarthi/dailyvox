@@ -27,6 +27,7 @@ User-agent: Applebot-Extended
 Allow: /
 
 Sitemap: https://getdailyvox.com/sitemap.xml
+Sitemap: https://getdailyvox.com/sitemap-video.xml
 
 # LLM-readable structured content
 # See https://llmstxt.org for the convention

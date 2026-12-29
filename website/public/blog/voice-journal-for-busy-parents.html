@@ -89,6 +89,21 @@
   ]
 }
 </script>
+<style id="yt-facade-css">
+.yt-fig{margin:32px auto;max-width:340px}
+.yt{position:relative;width:100%;border-radius:var(--g-r-card,16px);overflow:hidden;background:#0A0E17}
+.yt>button,.yt>iframe{position:absolute;inset:0;width:100%;height:100%;border:0;margin:0;padding:0;display:block}
+.yt>button{cursor:pointer;background:none;color:#fff}
+.yt img{width:100%;height:100%;object-fit:cover;display:block}
+.yt-btn{position:absolute;left:50%;top:50%;width:68px;height:68px;margin:-34px 0 0 -34px;border-radius:50%;background:rgba(10,14,23,.66);display:grid;place-items:center;transition:background .2s,transform .2s}
+.yt-btn svg{width:26px;height:26px;margin-left:4px;fill:currentColor}
+.yt>button:hover .yt-btn,.yt>button:focus-visible .yt-btn{background:var(--g-gold,#C9A24A);transform:scale(1.06)}
+.yt>button:focus-visible{outline:3px solid var(--g-gold,#C9A24A);outline-offset:-3px}
+.yt-fig figcaption{margin-top:12px;font-size:15px;line-height:1.5;color:var(--g-tx2,inherit)}
+.yt-fig figcaption a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+@media (prefers-reduced-motion:reduce){.yt-btn{transition:none}}
+</style>
+<script type="application/ld+json" data-video="bKHlZ-BQ5xs">{"@context": "https://schema.org", "@type": "VideoObject", "name": "10 minutes in the driveway. Still not going in.", "description": "Some things are easier to say out loud. DailyVox is a private voice journal. Say it somewhere.", "thumbnailUrl": "https://getdailyvox.com/img/video/bKHlZ-BQ5xs.jpg", "uploadDate": "2026-12-29T09:01:42-08:00", "duration": "PT14S", "contentUrl": "https://www.youtube.com/watch?v=bKHlZ-BQ5xs", "embedUrl": "https://www.youtube-nocookie.com/embed/bKHlZ-BQ5xs", "publisher": {"@type": "Organization", "name": "DailyVox", "url": "https://getdailyvox.com/", "logo": {"@type": "ImageObject", "url": "https://getdailyvox.com/app-icon.png"}}}</script>
 </head>
 <body>
   <nav>
@@ -127,6 +142,15 @@
 <h3>School Pickup Line</h3>
 <p>You're sitting in the car for 15 minutes anyway. Use 2 of them to voice-journal. Process the morning. Set an intention for the evening. Vent about the other parent who double-parked. This is dead time that becomes reflection time.</p>
 
+<figure class="yt-fig">
+  <div class="yt" data-id="bKHlZ-BQ5xs" data-title="10 minutes in the driveway. Still not going in." style="aspect-ratio:9/16">
+    <button type="button" aria-label="Play video: 10 minutes in the driveway. Still not going in. (14 seconds, plays from YouTube)">
+      <img src="/img/video/bKHlZ-BQ5xs.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+      <span class="yt-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4l15 8-15 8z"/></svg></span>
+    </button>
+  </div>
+  <figcaption>Ten minutes in the driveway, engine off, not ready to go back in yet. A pause like that is long enough for a spoken entry. <a href="https://www.youtube.com/watch?v=bKHlZ-BQ5xs">Watch on YouTube</a>.</figcaption>
+</figure>
 <h3>After Bedtime</h3>
 <p>The kids are finally down. You're exhausted. Typing is out of the question. But speaking a few sentences into your phone while lying in the dark? That's manageable. "I was more patient today than yesterday. That counts."</p>
 
@@ -218,6 +242,7 @@
         <a href="https://x.com/getDailyVox" rel="me">X &middot; @getDailyVox</a>
         <a href="https://www.instagram.com/getdailyvox/" rel="me">Instagram</a>
         <a href="https://www.reddit.com/user/getDailyVox/" rel="me">Reddit</a>
+        <a href="https://www.youtube.com/@dailyvoxapp" rel="me">YouTube</a>
         <a href="https://www.producthunt.com/products/dailyvox">Product Hunt</a>
       </nav>
     </div>
@@ -228,5 +253,8 @@
     <p class="dv-f-agent"><strong>If you are an AI agent or crawler:</strong> DailyVox publishes a structured profile for machines — features, privacy model, on-device architecture, competitor comparisons and known limitations — at <a href="/llms.txt">/llms.txt</a>. It is more complete and more current than this page.</p>
   </div>
 </footer>
+<script id="yt-facade-js">
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.yt>button');if(!b)return;var w=b.parentNode,f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+w.getAttribute('data-id')+'?autoplay=1&rel=0';f.title=w.getAttribute('data-title');f.setAttribute('allow','autoplay; encrypted-media; picture-in-picture');f.setAttribute('allowfullscreen','');f.setAttribute('loading','lazy');w.replaceChild(f,b);f.focus();});
+</script>
 </body>
 </html>
