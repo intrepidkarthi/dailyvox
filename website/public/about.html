@@ -13,7 +13,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>About DailyVox — Why Your Diary Should Never Touch a Server</title>
-  <meta name="description" content="Built by a 20-year diarist whose hands gave out: a free voice journal whose Digital Twin lives on your iPhone, not a server. No accounts — and you can verify it.">
+  <meta name="description" content="Built by a 20-year diarist whose hands gave out: a free voice journal for iPhone and Android whose Digital Twin lives on your phone, not a server. No accounts — and you can verify it.">
   <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0A0E17" media="(prefers-color-scheme: dark)">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://getdailyvox.com/about">
@@ -672,7 +672,7 @@
     "@type": "SoftwareApplication",
     "name": "DailyVox",
     "alternateName": "DailyVox Diary",
-    "description": "A voice journal for iPhone where every entry becomes a star in a private constellation. 100% on-device AI, no servers, no accounts, no data collection. App code on GitHub.",
+    "description": "A free voice journal for iPhone, iPad and Android where every entry becomes a star in a private constellation. On-device AI, no servers, no accounts, no data collection. App code MIT on GitHub; the Twin engine is proprietary.",
     "applicationCategory": "LifestyleApplication",
     "applicationSubCategory": "Journal",
     "operatingSystem": "iOS 17.0 or later, Android 13 or later",
@@ -680,7 +680,7 @@
     "downloadUrl": ["https://apps.apple.com/app/id6760454642", "https://play.google.com/store/apps/details?id=com.dailyvox.app"],
     "softwareVersion": "1.16.0",
     "datePublished": "2026-03-23",
-    "dateModified": "2026-10-02",
+    "dateModified": "2026-12-29",
     "image": "https://getdailyvox.com/app-icon.png",
     "screenshot": "https://getdailyvox.com/og-image.png?v=1211",
     "offers": {
@@ -707,16 +707,15 @@
       "Lock Screen Constellation widget",
       "On-device mood detection (9 categories)",
       "AES-256-GCM encrypted backups",
-      "Face ID / Touch ID lock",
+      "Face ID / Touch ID lock (iPhone)",
       "Time capsules: seal an entry until a chosen date (hidden, not encrypted)",
       "One-tap mood check-in and a Your year mood calendar",
       "Privacy check: facts read from the phone in Settings",
-      "iCloud sync (optional, via CloudKit)",
+      "iCloud sync between Apple devices (optional, via CloudKit)",
       "Export to PDF, JSON, Markdown, CSV",
       "100% offline — no internet required",
-      "App code MIT licensed on GitHub (Twin engine closed)"
-    ],
-    "license": "https://opensource.org/licenses/MIT"
+      "App code MIT licensed on GitHub; the Twin engine is proprietary, so DailyVox is not open source"
+    ]
   }
   </script>
 
@@ -860,7 +859,7 @@
           <h2 class="sec-title">Why <em>iPhone first.</em></h2>
           <span class="sec-tag">platform</span>
         </div>
-        <p>DailyVox is on the App Store for iPhone and iPad, and on <a href="https://play.google.com/store/apps/details?id=com.dailyvox.app&amp;referrer=utm_source%3Dgetdailyvox.com%26utm_medium%3Dweb%26utm_campaign%3Dc-about">Google Play</a> for Android 13 or newer. The Android app is at version 1.5, on a version line of its own.</p>
+        <p>DailyVox is on the App Store for iPhone and iPad, and on <a href="https://play.google.com/store/apps/details?id=com.dailyvox.app&amp;referrer=utm_source%3Dgetdailyvox.com%26utm_medium%3Dweb%26utm_campaign%3Dc-about">Google Play</a> for Android 13 or newer. The Android app is at version 2.0, on a version line of its own.</p>
         <p>iPhone came first deliberately. Apple hands you the Secure Enclave, the Neural Engine and a whole on-device AI stack, and the promise of DailyVox is that your data never leaves your device. I wanted to be certain I could keep that promise before taking it anywhere else.</p>
         <p>Android turned out to be a harder version of the same problem, and a more interesting one. There is no system sentiment API and no system name recogniser, so both had to be rebuilt and then <em>measured</em> against the Apple frameworks they replace rather than assumed to be close enough. On the diary text I tested, both replacements came out ahead.</p>
         <p>The condition was never negotiable: the Android app requests no internet permission at all, and Android's automatic backup is disabled so the journal is not copied to Google Drive. Not "we choose not to call a server" — the permission is absent, so no build could send your journal anywhere even if it tried. You can check that in Android Settings › Apps › DailyVox › Permissions without trusting a word of this page.</p>

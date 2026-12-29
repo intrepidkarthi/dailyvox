@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="130" height="42" viewBox="0 0 130 42" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="badge-title badge-desc">
+  <title id="badge-title">Featured on LeanVibe.io - dailyvox</title>
+  <desc id="badge-desc">LeanVibe backlink badge for dailyvox in light theme.</desc>
+  <rect x="0.5" y="0.5" width="129" height="41" rx="8" fill="#ffffff" stroke="#e5e7eb" />
+  <svg x="14" y="12" width="18" height="18" viewBox="0 0 512 512" aria-hidden="true">
+    <path fill-opacity="1" fill-rule="evenodd" fill="#111314" d="M20.48 61.52 129.40 62.08 257.96 322.51 385.41 62.08 491.52 62.08 298.95 449.92 217.54 450.48 20.48 61.52Z"></path>
+
+  
+  <path fill-opacity="1" fill-rule="evenodd" fill="#0E84F2" d="M449.20 146.80C433.15 179.56 424.10 198.79 421.95 202.10 389.80 185.40 341.82 197.94 306.67 214.56 271.52 231.17 255.54 259.04 214.73 272.11 173.91 285.18 145.37 288.34 114.43 276.15 83.48 263.95 37.68 236.75 29.08 198.95 47.47 217.42 103.07 230.50 143.84 222.28 184.61 214.06 242.86 168.29 273.68 149.63 305.91 134.48 324.82 126.04 354.75 125.07 383.70 125.13 411.69 127.91 448.80 146.65"></path>
+  </svg>
+  <text x="40" y="18" fill="#1a1a2e" font-size="12" font-family="Arial, sans-serif" font-weight="600">Featured on</text>
+  
+  <text x="40" y="32" fill="#6b7280" font-size="11" font-family="Arial, sans-serif">LeanVibe.io</text>
+</svg>

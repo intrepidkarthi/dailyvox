@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="250" viewBox="0 0 900 250" fill="none">
+  <defs>
+    <linearGradient id="badgeBorder" x1="0" y1="0" x2="900" y2="250" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1E4E8C"/>
+      <stop offset="0.55" stop-color="#2563EB"/>
+      <stop offset="1" stop-color="#57844B"/>
+    </linearGradient>
+    <filter id="drop" x="0" y="0" width="900" height="250" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#0F172A" flood-opacity="0.14"/>
+    </filter>
+  </defs>
+
+  <g filter="url(#drop)">
+    <rect x="8" y="8" width="884" height="234" rx="117" fill="#FFFFFF"/>
+    <rect x="8" y="8" width="884" height="234" rx="117" stroke="url(#badgeBorder)" stroke-width="4"/>
+  </g>
+
+  <rect x="42" y="42" width="166" height="166" rx="83" fill="#F8FAFC" stroke="#D1D5DB" stroke-width="2"/>
+  <g transform="translate(59 59) scale(0.66)" fill="none" stroke="#4A8A3C" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M100 14 L100 30"></path>
+    <path d="M40 38 L52 50"></path>
+    <path d="M160 38 L148 50"></path>
+    <path d="M18 92 L34 92"></path>
+    <path d="M182 92 L166 92"></path>
+    <path d="M28 130 L44 124"></path>
+    <path d="M172 130 L156 124"></path>
+    <path d="M100 36 C68 36 48 60 48 88 C48 108 60 120 70 132 C76 139 76 148 76 154 L124 154 C124 148 124 139 130 132 C140 120 152 108 152 88 C152 60 132 36 100 36 Z"></path>
+    <path d="M76 162 L124 162"></path>
+    <path d="M80 170 L120 170"></path>
+    <path d="M86 178 C92 184 108 184 114 178"></path>
+    <path d="M100 60 L100 124" stroke-width="10"></path>
+    <path d="M115 76 C115 70 108 66 100 66 C92 66 85 70 85 78 C85 86 92 88 100 90 C108 92 115 96 115 104 C115 112 108 116 100 116 C92 116 85 112 85 106" stroke-width="9"></path>
+  </g>
+
+  <text x="250" y="110" fill="#64748B" font-family="Inter, Arial, sans-serif" font-size="34" font-weight="700" letter-spacing="2">FEATURED ON</text>
+  <text x="250" y="172" fill="#0F172A" font-family="Inter, Arial, sans-serif" font-size="66" font-weight="900" letter-spacing="0.4">ListYourIdea</text>
+</svg>

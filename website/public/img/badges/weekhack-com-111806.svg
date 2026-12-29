@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="250" height="54" viewBox="0 0 250 54" fill="none">
+  <rect width="250" height="54" rx="8" fill="#0a0a0a"/>
+  <rect x="0.5" y="0.5" width="249" height="53" rx="7.5" stroke="white" stroke-opacity="0.1"/>
+  <path d="M27 15 L39 21 L27 27 L15 21 Z" fill="#a5b4fc"/>
+  <path d="M15 27 L27 33 L39 27" stroke="#818cf8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M15 33 L27 39 L39 33" stroke="#6366f1" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="52" y="23" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="500" letter-spacing="0.8" fill="#a1a1a1">FEATURED ON</text>
+  <text x="52" y="41" font-family="system-ui, -apple-system, sans-serif" font-size="17" font-weight="700" fill="white">WeekHack</text>
+</svg>

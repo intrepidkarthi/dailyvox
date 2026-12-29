@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="190" height="54" viewBox="0 0 190 54" role="img" aria-label="Launched on MadeLaunch">
+  <rect x="0.5" y="0.5" width="189" height="53" rx="10" fill="#ffffff" stroke="#d1d5db"/>
+  <g transform="translate(12 11)">
+    <rect width="32" height="32" rx="6" fill="#1e3a8a"/>
+    <path d="M8 22V10L13 17L18 10V22H26" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="56" y="23" font-family="Inter, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="600" letter-spacing="0.8" fill="#6b7280">LAUNCHED ON</text>
+  <text x="56" y="41" font-family="Inter, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#111827">MadeLaunch</text>
+</svg>
