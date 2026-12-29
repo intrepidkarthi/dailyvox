@@ -58,6 +58,8 @@ Most people never write the letter because a blank page at 11pm is a lot to ask.
 
 On iPhone you also keep the recording. Hearing how you sounded a year ago, tired or laughing halfway through a sentence, carries more than handwriting does.
 
+Related reading: [New year journal prompts for 2027 you can answer out loud](/blog/new-year-journal-prompts-2027).
+
 ## Questions
 
 **What should I write in a letter to my future self?**
