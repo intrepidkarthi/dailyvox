@@ -10,7 +10,8 @@ before and drifted; this rewrites them from one pair of numbers.
 
 Also updates the SoftwareApplication `softwareVersion` (one number, the iPhone
 app's, which is what that field describes) and the "latest version" lines in
-llms.txt, llms-full.txt, facts.html and the blog index. Prose about what a
+llms.txt, llms-full.txt, facts.html and the blog index, and the versions in
+facts.json, then runs render_facts.py. Prose about what a
 release contains (changelog, roadmap) is still written by hand.
 """
 import argparse
@@ -37,6 +38,12 @@ RULES = [
      "- Latest version: {ios} on iPhone; {android} on Android"),
     (r"\*\*Current Version\*\*: [\d.]+ on iPhone; [\d.]+ on Android",
      "**Current Version**: {ios_full} on iPhone; {android} on Android"),
+    # the Android version in prose (/faq, /about, /technology, llms.txt)
+    (r"Android 13 or newer \(version [\d.]+,", "Android 13 or newer (version {android},"),
+    (r"Android 13 or newer — version [\d.]+,", "Android 13 or newer — version {android},"),
+    (r"The Android app is at version [\d.]+,", "The Android app is at version {android},"),
+    (r"Google Play</a> — version [\d.]+, for Android", "Google Play</a> — version {android}, for Android"),
+    (r"the current release on Google Play is [\d.]+,", "the current release on Google Play is {android},"),
 ]
 
 
@@ -60,6 +67,17 @@ def main() -> None:
             f.write_text(t, encoding="utf-8")
             changed += 1
     print(f"set iOS {ios} / Android {a.android} in {changed} files")
+
+    # facts.json holds the versions for the shared facts; re-render them.
+    # Set version_released there by hand when a release ships.
+    import json
+    import render_facts
+    fp = PUBLIC / "facts.json"
+    facts = json.loads(fp.read_text(encoding="utf-8"))
+    facts["platforms"]["ios"]["version"] = ios_full
+    facts["platforms"]["android"]["version"] = a.android
+    fp.write_text(json.dumps(facts, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    render_facts.main()
 
 
 if __name__ == "__main__":

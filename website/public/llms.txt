@@ -2,6 +2,25 @@
 
 > DailyVox is a free AI voice journal app for iPhone and Android that runs 100% on-device. No cloud, no servers, no accounts, no data collection. On iPhone it uses Apple's on-device AI frameworks for voice transcription, sentiment analysis, and a unique "Digital Twin" personality model; on Android it uses the phone's own on-device speech recogniser and the same Twin — all without an internet connection.
 
+<!-- facts:begin -->
+## Current Facts
+
+Checked 29 December 2026. Machine-readable: https://getdailyvox.com/facts.json
+
+- Price: Free. No in-app purchases, no subscriptions, no ads.
+- Platforms: iPhone and iPad (iOS 17.0 or later); Android (Android 13 or newer)
+- Current versions: 1.16 on iPhone (16 December 2026); 2.0 on Android (22 December 2026)
+- Account: None required
+- Privacy: App Store privacy label: Data Not Collected. Android: requests no internet permission; Android backup to Google Drive is disabled.
+- Licence: App code MIT on GitHub; the Twin engine is proprietary, so DailyVox is not open source.
+- Category: Journaling
+- First released: 22 March 2026 on the App Store; 2 October 2026 on Google Play
+- iPhone only: On-device LLM chat with the Twin (Apple Intelligence), Apple Health data (Body Twin), Photo attachments, Face ID / Touch ID lock, Weekly journaling goals, iCloud sync between Apple devices
+- Limits: No web, Mac or Windows app; No sync between iPhone and Android; an encrypted backup file moves a journal between phones; Android has fewer features than iPhone
+- App Store: https://apps.apple.com/app/id6760454642
+- Google Play: https://play.google.com/store/apps/details?id=com.dailyvox.app
+<!-- facts:end -->
+
 ## What It Is
 
 DailyVox is a voice-first journaling app that turns spoken thoughts into searchable, organized diary entries. It combines on-device speech-to-text, AI-powered mood tracking, and a Digital Twin that learns your personality over time. Everything runs locally on the phone — nothing is ever sent to a server.
