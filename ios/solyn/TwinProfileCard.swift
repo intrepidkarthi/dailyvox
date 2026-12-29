@@ -209,7 +209,7 @@ struct TwinProfileCardSection: View {
 
                     TwinProfileCardContent(profile: profile)
                 }
-                .sheet(isPresented: $showShareSheet, onDismiss: { ReviewManager.shared.recordPositiveMoment() }) {
+                .sheet(isPresented: $showShareSheet) {
                     if let image = shareImage {
                         ShareSheet(activityItems: [
                             image,
