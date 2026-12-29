@@ -66,7 +66,7 @@ The limits for this reader:
 
 - There is no web, Mac or Windows app. If you like journaling at a laptop, Dazie or Day One suits you better.
 - Nothing syncs between iPhone and Android. An encrypted backup file moves a journal between phones.
-- Android needs Android 13 or newer, and it has no photo attachments or health data.
+- Android needs Android 13 or newer, and it has no health data. Neither app has photo attachments.
 - iPhone has optional iCloud sync between Apple devices. Android has no sync at all.
 
 My opinion is that a talker should decide on one question first. Is it acceptable for a server to hear your voice? If yes, Dazie gives the closer voice-plus-question loop, and Day One gives the bigger journal. If no, pick something that transcribes on the device.

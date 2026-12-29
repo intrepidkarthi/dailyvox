@@ -52,7 +52,7 @@ DailyVox is a voice journaling app for iPhone and Android. It does not have shar
 
 On Android, DailyVox requests zero internet permissions. It cannot talk to an outside server because the operating system physically blocks it from accessing the network. Speech recognition runs on the phone itself. 
 
-On iPhone, DailyVox uses on-device speech processing frameworks. Data remains in the local app sandbox, with an option to sync to your private iCloud account. Android has no sync at all, and nothing syncs between an iPhone and an Android device. Moving a journal to a new phone requires generating an encrypted backup file and transferring it by hand. Android also lacks the AI chat, health data integration, and photo attachments available on iOS.
+On iPhone, DailyVox uses on-device speech processing frameworks. Data remains in the local app sandbox, with an option to sync to your private iCloud account. Android has no sync at all, and nothing syncs between an iPhone and an Android device. Moving a journal to a new phone requires generating an encrypted backup file and transferring it by hand. Android also has no health data, and its Ask your Twin quotes your entries rather than writing an answer.
 
 To make a shared journal work, we would need to collect user emails, build database servers, issue login tokens, and route private voice recordings through the cloud. Every server you add is a liability. Every account system is a breach waiting to happen. 
 

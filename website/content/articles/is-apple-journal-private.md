@@ -40,14 +40,14 @@ Most of what goes wrong with a diary happens to the phone, not the server.
 
 DailyVox is a voice journal for iPhone and Android with no account and no servers. You speak, it transcribes on the phone, and the entry stays there. On iPhone it uses Apple's on-device frameworks, and the App Store privacy label reads "Data Not Collected". On Android it requests no internet permission at all. It is free, and the app code is on GitHub to read.
 
-It covers the same risks with a different design. There is no company server to trust because there is no server at all. On iPhone it has its own Face ID or Touch ID lock, reminders, weekly goals, and a suggested mood on each entry that you can change with one tap.
+It covers the same risks with a different design. There is no company server to trust because there is no server at all. Both apps have their own lock (Face ID or Touch ID on iPhone; fingerprint, face or PIN on Android), reminders, weekly goals, and a suggested mood on each entry that you can change with one tap.
 
 The limits, plainly:
 
 - iCloud sync on iPhone is optional. If you turn it on, entries travel through your Apple Account, and the shared-account problem above applies.
 - There is no Mac, web or Windows app. Journal runs on Mac too, so if you write at a desk, Apple's app is the better fit.
 - It is built for talking, not long typed entries with photos and locations attached.
-- Android has no sync and fewer features than iPhone. Nothing syncs between the two.
+- Android has no sync and no health data. Nothing syncs between the two.
 
 My view is that if you type, Journal is private enough for most people, and its encryption is better than most rivals. DailyVox is for people who would rather talk, or who want the entries never to leave the phone at all.
 

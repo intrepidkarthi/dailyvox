@@ -35,7 +35,7 @@ You open the app, tap once, speak your mind, and put the phone face down. It tra
 
 Privacy matters at night. You are offloading your rawest, ugliest, or most vulnerable thoughts before sleep. DailyVox has no accounts, no analytics, and no remote servers. On iOS, the App Store label reads "Data Not Collected". On Android, the app requests no internet permission whatsoever. The data stays on your flash storage.
 
-The limitation: DailyVox is strictly a mobile app. There is no web app, no Mac version, and no Windows client. If you want to sit at a mechanical keyboard and write a three-page reflection at your desk, DailyVox will not serve you. Furthermore, the Android build does not have the on-device AI chat, health integrations, or photo attachments found on the iPhone version. It is just clean, local audio transcription.
+The limitation: DailyVox is strictly a mobile app. There is no web app, no Mac version, and no Windows client. If you want to sit at a mechanical keyboard and write a three-page reflection at your desk, DailyVox will not serve you. On Android there is no health data, and Ask your Twin quotes your entries rather than writing an answer.
 
 ### Apple Journal
 

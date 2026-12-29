@@ -35,7 +35,7 @@ You can ask it direct questions like:
 
 The app searches your voice transcripts and answers without contacting a server. On iOS, it uses Apple's built-in frameworks, and our App Store privacy label is "Data Not Collected". 
 
-The plain limitation: this feature is iPhone-only. DailyVox is also on Android (for Android 13 or newer), but the Android version requests no internet permission at all. Because of that, Android does not have the on-device AI chat, health data integration, or photo attachments. If you use Android, DailyVox transcribes your voice locally, but it will not answer questions about past entries. There is also no web or desktop version.
+The plain limitation: written answers are iPhone-only and need an iPhone with Apple Intelligence. DailyVox is also on Android (for Android 13 or newer), with no internet permission at all. There, Ask your Twin answers a set of questions from your Twin and replies to free-text questions by quoting your closest entries, without writing an answer of its own. Android has no health data either. There is also no web or desktop version.
 
 ### 2. Rosebud
 Rosebud is designed entirely around interactive journaling. It acts as an interactive coach. As you write, it asks follow-up questions and surfaces themes from your previous days and weeks. 

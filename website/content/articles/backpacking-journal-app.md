@@ -50,7 +50,7 @@ For a short trip with good coverage, any of these is fine. For long stretches of
 
 Record two minutes at the same point each day, say after you've taken your boots off. Say where you were, one thing that went wrong, one thing that was good. Don't edit. Back up when you reach wifi.
 
-DailyVox is a phone app. There is no web, Mac or Windows version, so you can't write up entries from a laptop later. Android also doesn't have the on-device AI chat, health data or photo attachments that iPhone has. If photos attached to entries matter to you, that's an iPhone-only feature, and your camera roll still holds the pictures either way.
+DailyVox is a phone app. There is no web, Mac or Windows version, so you can't write up entries from a laptop later. Neither app attaches photos to entries, so your camera roll holds the pictures. Android also has no health data, and its Ask your Twin quotes your entries rather than writing an answer.
 
 ## FAQ
 

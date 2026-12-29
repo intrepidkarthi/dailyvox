@@ -63,7 +63,7 @@ DailyVox is a voice journal for iPhone and Android. You talk, and it transcribes
 It has limits:
 
 - It does not write entries for you. You speak them. If you want a fully automatic log, use Apple Journal's suggestions or Polarsteps.
-- Android has fewer features than iPhone. No on-device AI chat, no health data, no photo attachments.
+- Android has no health data, and its Ask your Twin quotes your entries rather than writing an answer. Neither app has photo attachments.
 - Nothing syncs between iPhone and Android. iPhone has optional iCloud sync between Apple devices, and an encrypted backup file moves a journal between phones.
 - There is no web, Mac or Windows app.
 

@@ -49,12 +49,12 @@ Apple's answer is Family Sharing with each person on their own Apple Account. Yo
 
 DailyVox is a voice journal with no account and no servers. You talk, it transcribes on the phone, and the entry stays there. On iPhone it uses Apple's on-device frameworks, and the App Store privacy label reads "Data Not Collected". On Android (Google Play, Android 13 or newer) it requests no internet permission at all. It is free, and its app code is MIT licensed on GitHub.
 
-That takes servers out of the picture. It does nothing about a sibling or partner holding your unlocked handset. DailyVox has its own lock on iPhone. Turn on Face ID in its settings and it asks for Face ID, Touch ID or your passcode to open. Because it is a downloaded app, you can also hide it with iOS.
+That takes servers out of the picture. It does nothing about a sibling or partner holding your unlocked handset. DailyVox has its own app lock. On iPhone, turn it on in its settings and it asks for Face ID, Touch ID or your passcode to open. On Android it uses your fingerprint, face or device PIN. Because it is a downloaded app, you can also hide it with iOS.
 
 The limits, plainly:
 
 - iCloud sync on iPhone is optional. If your family shares one Apple Account, leave it off, or your journal can turn up on their devices.
-- Android has no sync and fewer features than iPhone (no health data or photo attachments). Nothing syncs between iPhone and Android.
+- Android has no sync and no health data. Nothing syncs between iPhone and Android.
 - There is no web, Mac or Windows app.
 
 ## FAQ

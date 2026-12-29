@@ -57,11 +57,11 @@ Talking is the easiest small ask I know. Opening an app and speaking for under a
 
 DailyVox is a free voice journal for iPhone and Android with no account and no servers. Speech is transcribed on the phone, entries stay there, and both apps can send journaling reminders.
 
-Three details support consistency without guilt. After a week away, reminders send one note on day 10 and then stop, instead of repeating forever. The streak allows one missed day a week without breaking. On iPhone there are also weekly journaling goals, and a Siri Shortcut can start a recording.
+Three details support consistency without guilt. After a week away, reminders send one note on day 10 and then stop, instead of repeating forever. The streak allows one missed day a week without breaking. Both apps have weekly journaling goals. On iPhone a Siri Shortcut can start a recording; on Android a home-screen shortcut or the Quick Settings tile does.
 
 The limits, plainly:
 
-- Android does not have the health data or photo attachments that iPhone has.
+- Android has no health data. Neither app has photo attachments.
 - Nothing syncs between iPhone and Android. An encrypted backup file moves a journal between phones.
 - There is no web, Mac or Windows app, so no desktop reminders.
 

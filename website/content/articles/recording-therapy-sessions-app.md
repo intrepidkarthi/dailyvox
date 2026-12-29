@@ -45,7 +45,7 @@ For post-session recaps that matters. What you say after therapy is often the mo
 Its limits, plainly:
 
 - It records your own voice. It is not built to record a two-person session, and I wouldn't use it for that.
-- Android has fewer features than iPhone. No on-device AI chat, no health data, no photo attachments.
+- Android has no health data, and its Ask your Twin quotes your entries rather than writing an answer. Neither app has photo attachments.
 - Nothing syncs between iPhone and Android. iPhone has optional iCloud sync across Apple devices, and moving a journal between phones takes an encrypted backup file.
 - There is no web, Mac or Windows app.
 

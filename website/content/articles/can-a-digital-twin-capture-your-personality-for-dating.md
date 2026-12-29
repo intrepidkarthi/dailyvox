@@ -53,7 +53,7 @@ On iPhone it uses Apple's on-device frameworks and the App Store privacy label r
 Its limits:
 
 - It is not a dating tool and cannot share a profile with one.
-- Android lacks the on-device AI chat, health data and photo attachments iPhone has.
+- Android has no health data, and its Ask your Twin quotes your entries rather than writing an answer.
 - Nothing syncs between iPhone and Android. An encrypted backup file moves a journal between phones.
 - There is no web, Mac or Windows app.
 

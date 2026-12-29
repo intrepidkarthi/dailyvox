@@ -61,7 +61,7 @@ DailyVox is a voice-first journal that runs entirely on-device. There are no acc
 
 Speaking is easier than typing when you are sick, exhausted, or in pain. DailyVox transcribes your voice on the phone using native speech frameworks. It also includes an on-device Digital Twin that identifies recurring emotional and symptom patterns over time without exposing your diary to the internet.
 
-Here is the honest limitation: DailyVox does not have a web or desktop dashboard. You cannot generate a complex multi-variable clinical spreadsheet. Furthermore, while the iPhone version supports Apple Health integration, photo attachments, and local AI chat, the Android version has none of those features. The Android app transcribes voice strictly through the operating system's local engine, has no internet permission, and cannot track health metrics.
+Here is the honest limitation: DailyVox does not have a web or desktop dashboard. You cannot generate a complex multi-variable clinical spreadsheet. The iPhone version reads Apple Health and can write answers with Apple's on-device model. The Android version does neither. The Android app transcribes voice strictly through the operating system's local engine, has no internet permission, and cannot track health metrics.
 
 ## How to use a health journal effectively
 

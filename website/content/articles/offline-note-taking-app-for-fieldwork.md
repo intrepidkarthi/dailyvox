@@ -52,7 +52,7 @@ It is a journal, though, and it has limits.
 
 - It is not a field-data or form tool. No structured fields, no exports to a survey platform. Use ODK or KoboCollect for that.
 - No location tagging. Note where you were in what you say.
-- No photo attachments on Android. iPhone has them.
+- No photo attachments, on either platform.
 - Android has no sync. iPhone has optional iCloud sync between Apple devices, and nothing syncs between iPhone and Android. Moving a journal between phones takes an encrypted backup file.
 - There is no web, Mac or Windows app.
 

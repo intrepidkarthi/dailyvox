@@ -30,7 +30,7 @@ There are no servers. There are no accounts. There is no data collection. The Ap
 
 Inside the app, a local Digital Twin models your emotional patterns right on the silicon. It learns how you write and feel over time. Nothing of that model ever touches a remote database. 
 
-It runs on iPhone and, since October 2026, on Android 13 or newer. I used to say Android fragmentation made local-first guarantees too hard to keep. I measured that instead of assuming it, and the engine ported. The Android app requests no internet permission at all, which you can check in your phone's settings. It does not have the iPhone's on-device chat. There is still no web version and I am not building one: web apps introduce browser storage vulnerabilities, and a browser journal needs a server. 
+It runs on iPhone and, since October 2026, on Android 13 or newer. I used to say Android fragmentation made local-first guarantees too hard to keep. I measured that instead of assuming it, and the engine ported. The Android app requests no internet permission at all, which you can check in your phone's settings. Its Ask your Twin quotes your entries rather than writing answers with an on-device model, as the iPhone can. There is still no web version and I am not building one: web apps introduce browser storage vulnerabilities, and a browser journal needs a server. 
 
 ### How Alternatives Handle Your Data
 

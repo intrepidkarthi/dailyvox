@@ -71,7 +71,7 @@ The second concern is data isolation. Heart rate, sleep stages, and uncensored t
 No software can diagnose the exact cause of your mood. An app can only show correlation, not causation. It can show you that your journal entries use more negative sentiment words on days when Apple Health logs less than five hours of sleep. The interpretation remains up to you.
 
 ### Does DailyVox for Android connect to Google Health Connect?
-No. The Android version of DailyVox has no health data integration, no AI chat, and no photo attachments. It operates strictly as an offline voice recorder that transcribes your speech using Android's local speech recognizer without internet permissions.
+No. The Android version of DailyVox reads no health data. It transcribes your speech with Android's on-device speech recognizer, holds no internet permission, and has the same Twin and Ask your Twin, which quotes your entries rather than writing an answer.
 
 ### Do I need an Apple Watch to track heart rate in these apps?
 Yes, or another wearable that writes heart rate data directly into Apple Health, such as an Oura Ring, Whoop, or Garmin watch. The journal apps do not measure your pulse; they only read what your health monitor has already stored in your device's health database.

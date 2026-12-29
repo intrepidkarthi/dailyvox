@@ -22,7 +22,8 @@ DailyVox is a free voice journal for iPhone, iPad and Android. You talk, and the
 ### What it does not do
 - No web, Mac or Windows app
 - No sync between iPhone and Android. iPhone has optional iCloud sync between Apple devices; Android has no sync. An encrypted backup file moves a journal between phones and opens on either platform
-- Android has fewer features than iPhone: no on-device LLM chat with the Twin, no health data and no photo attachments
+- Android has fewer features than iPhone: no health data, no sync, and Ask your Twin quotes your entries rather than writing an answer
+- No photo attachments on either platform
 - Sealed entries (time capsules) are hidden, not encrypted
 
 ---
@@ -63,9 +64,7 @@ Everything here is on iPhone, iPad and Android unless it says otherwise.
 
 ### iPhone only
 - Body Twin: with permission, five Apple Health signals (sleep, morning HRV, resting heart rate, steps, mindful minutes) are frozen alongside each entry, each waiting in a review-and-discard queue before the Twin sees it. Health data never goes to iCloud
-- Photo attachments (up to 5 per entry, stored on the device)
-- Face ID / Touch ID lock (Android has its own app lock: fingerprint, face or PIN)
-- Weekly journaling goals
+- Answers written by Apple's on-device model in Ask your Twin (iPhones with Apple Intelligence)
 - Dynamic Island and Live Activities; Control Centre control; Siri Shortcuts
 - Optional iCloud sync between your own Apple devices (CloudKit; encrypted by Apple, end-to-end only with Advanced Data Protection)
 
@@ -73,6 +72,8 @@ Everything here is on iPhone, iPad and Android unless it says otherwise.
 - Colour themes in Settings › Appearance (iOS 1.15 / Android 1.4): Default, Sticker, High contrast, Mist, Paper notebook and Winter, plus a seasonal Christmas theme from 1 December to 6 January
 - Home-screen widgets (Android also has a Quick Settings tile)
 - Journaling reminders
+- App lock: Face ID / Touch ID on iPhone; fingerprint, face or PIN on Android
+- Weekly journaling goals
 - Share cards (your sky as a Story, personality card), rendered on the phone and handed to the share sheet; names excluded by default
 - Export to PDF, JSON, Markdown and CSV, and an AES-256-GCM encrypted backup that opens on either platform
 
@@ -173,7 +174,7 @@ A: Recording works in any language the phone can transcribe on the device. The i
 A: Yes: PDF, JSON, Markdown and CSV, plus an AES-256-GCM encrypted backup that opens on either platform.
 
 **Q: Is there an Android version?**
-A: Yes. DailyVox for Android is on Google Play, free, for Android 13 or newer: https://play.google.com/store/apps/details?id=com.dailyvox.app. It is at version 2.0 (22 December 2026), on its own version line; the iPhone app is at 1.16. It has the time capsules, mood check-in, Your year, Privacy check, themes and six languages. It has no on-device LLM chat, no health data and no photo attachments.
+A: Yes. DailyVox for Android is on Google Play, free, for Android 13 or newer: https://play.google.com/store/apps/details?id=com.dailyvox.app. It is at version 2.0 (22 December 2026), on its own version line; the iPhone app is at 1.16. It has the time capsules, mood check-in, Your year, Privacy check, themes and six languages. It has Ask your Twin, app lock, weekly goals and reminders. It has no answers written by an on-device model and no health data, and neither app has photo attachments.
 
 **Q: Is there an Apple Watch, Mac, web or Windows app?**
 A: No. DailyVox is a phone app (iPhone, iPad and Android).

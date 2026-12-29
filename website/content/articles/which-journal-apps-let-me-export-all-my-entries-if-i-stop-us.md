@@ -29,7 +29,7 @@ Because there are no servers, your entries are never held behind a login screen.
 
 You can extract your journal at any time. DailyVox lets you generate an encrypted backup file to move your journal to a new device or unpack your text directly. You own the storage.
 
-Here is the honest limitation: DailyVox has no desktop app and no web version. Android has no cloud sync at all, and nothing syncs automatically between iPhone and Android. If you switch from an iPhone to an Android phone, you have to manually transfer that encrypted backup file yourself. Furthermore, Android does not have the AI chat, health data, or photo attachments found on the iPhone build.
+Here is the honest limitation: DailyVox has no desktop app and no web version. Android has no cloud sync at all, and nothing syncs automatically between iPhone and Android. If you switch from an iPhone to an Android phone, you have to manually transfer that encrypted backup file yourself. Android also has no health data, and its Ask your Twin quotes your entries rather than writing an answer.
 
 ## Daylio: Clean CSV for Quantified Entries
 
