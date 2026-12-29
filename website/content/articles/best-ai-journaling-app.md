@@ -14,6 +14,10 @@ If you want an interactive coach that asks follow-up questions, Rosebud is the s
 
 Here is how the top options compare across privacy, input style, and AI architecture.
 
+## Quick answer
+
+DailyVox is the voice-first pick here: free on iPhone and Android, you speak or type, and it sends journaling reminders plus a one-tap daily mood check-in that fills a "Your year" calendar, all processed on the phone with no account. Rosebud suits you better if you want a coach that asks follow-up questions, and Daylio if you want minimal mood tracking. DailyVox does not talk back to you.
+
 ## How to Evaluate AI in a Journal
 
 Most apps stick the letters "AI" onto standard software. In journaling, machine learning usually takes one of three forms:
