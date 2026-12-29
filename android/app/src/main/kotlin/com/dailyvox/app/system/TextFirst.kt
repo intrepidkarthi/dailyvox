@@ -1,6 +1,7 @@
 package com.dailyvox.app.system
 
 import android.content.Context
+import com.dailyvox.app.audio.VoiceStatus
 import com.dailyvox.app.audio.pickRecognizerLanguage
 import java.time.LocalDate
 import java.util.Locale
@@ -30,8 +31,14 @@ object TextFirst {
     enum class Reason {
         /** The microphone was refused, including "don't ask again". */
         MIC_DENIED,
-        /** No on-device recogniser on this phone (isOnDeviceRecognitionAvailable is false). */
+        /** No on-device recogniser on this phone, and nothing to install fixes it. */
         NO_RECOGNISER,
+        /** The maker's on-device speech service is installed and turned off (2.1). */
+        SERVICE_OFF,
+        /** The maker's on-device speech service is not installed (2.1). */
+        SERVICE_MISSING,
+        /** The recogniser listed its languages and the one spoken is not among them (2.1). */
+        LANGUAGE_UNSUPPORTED,
         /** The offline pack for the speaking language is not installed. */
         PACK_MISSING,
         /** Voice failed and produced no words. Lasts until a voice session produces words (2.0; was until midnight). */
@@ -45,21 +52,38 @@ object TextFirst {
      *
      * [micDenied] is a refusal the user gave, not "never asked": a fresh
      * install still leads with the mic and asks for it at the first tap.
+     *
+     * 2.1: a phone that cannot do voice at all outranks a refused microphone.
+     * Asking for the mic there was asking for a permission nothing would use.
      */
     fun decide(
         micGranted: Boolean,
         micDenied: Boolean,
-        recogniserAvailable: Boolean,
-        packMissing: Boolean,
+        voice: VoiceStatus,
         voiceFailed: Boolean,
         preferTyping: Boolean,
     ): Reason? = when {
+        voice == VoiceStatus.NO_RECOGNISER -> Reason.NO_RECOGNISER
+        voice == VoiceStatus.SERVICE_OFF -> Reason.SERVICE_OFF
+        voice == VoiceStatus.SERVICE_MISSING -> Reason.SERVICE_MISSING
         !micGranted && micDenied -> Reason.MIC_DENIED
-        !recogniserAvailable -> Reason.NO_RECOGNISER
-        packMissing -> Reason.PACK_MISSING
+        voice == VoiceStatus.LANGUAGE_UNSUPPORTED -> Reason.LANGUAGE_UNSUPPORTED
+        voice == VoiceStatus.NEEDS_DOWNLOAD -> Reason.PACK_MISSING
         voiceFailed -> Reason.VOICE_FAILED
         preferTyping -> Reason.PREFERRED
         else -> null
+    }
+
+    /**
+     * Whether Speak shows a microphone at all for [reason]. Never a broken one:
+     * with no recogniser, no service, or no pack, tapping it can only fail, so
+     * the fix takes its place. A refused mic still shows (tapping asks again),
+     * and so does a past failure (voice may work now).
+     */
+    fun offersMic(reason: Reason?): Boolean = when (reason) {
+        Reason.NO_RECOGNISER, Reason.SERVICE_OFF, Reason.SERVICE_MISSING,
+        Reason.LANGUAGE_UNSUPPORTED, Reason.PACK_MISSING -> false
+        else -> true
     }
 
     /**

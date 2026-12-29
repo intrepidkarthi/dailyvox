@@ -50,6 +50,8 @@ data class CaptureError(
     val openLanguageSettings: Boolean = false,
     /** The fix is a missing offline pack, which [SpeechCapture.downloadPack] can ask for. */
     val offerDownload: Boolean = false,
+    /** Where the settings action goes, most specific first ([RecogniserService.open]). */
+    val routes: List<FixRoute> = VoiceSupport.PACK_ROUTES,
 )
 
 /** Where a [SpeechCapture.downloadPack] request has got to. */
@@ -362,11 +364,32 @@ class SpeechCapture(private val context: Context) {
         // recovering from an error mid-recording means throwing away the words
         // that were already spoken. Once per phone locale and speaking choice,
         // not once per install (B-8): the 1.2 PROBED flag never cleared.
+        retried = false
+        cancelRetry()
         if (needsProbe(context)) {
-            probeLanguages { beginSession(mayReprobe = false) }
+            probeLanguages { beginOrRelease(mayReprobe = false) }
             return
         }
-        beginSession(mayReprobe = true)
+        beginOrRelease(mayReprobe = true)
+    }
+
+    /**
+     * A fresh entry that could not begin. The screen opened a MediaRecorder
+     * beside us, and `unrecognised` is the signal that makes it let go (a
+     * 0-second take is discarded, not filed). Without it the "no recogniser"
+     * and "could not start" paths left the microphone held and the dot lit.
+     */
+    private fun beginOrRelease(mayReprobe: Boolean) {
+        if (!beginSession(mayReprobe) && kept.isEmpty()) _unrecognised.tryEmit(Unit)
+    }
+
+    /** One silent retry per entry for a transient fault ([VoiceSupport.retryable]). */
+    @Volatile private var retried = false
+    private var retry: Runnable? = null
+
+    private fun cancelRetry() {
+        retry?.let { main.removeCallbacks(it) }
+        retry = null
     }
 
     /**
@@ -402,6 +425,12 @@ class SpeechCapture(private val context: Context) {
             installed = langs
             supported = downloadable
             language = pick(langs)
+            // A download asked for earlier has landed: on API 33 there is no
+            // callback to say so, and on 34 the phone may have fetched it later
+            // (Scheduled). The fresh answer is the only proof either way.
+            val waiting = _pack.value
+            if ((waiting is PackDownload.Requested || waiting is PackDownload.Progress || waiting is PackDownload.Scheduled) &&
+                language != null) _pack.value = PackDownload.Done
             runCatching { probe.destroy() }
             then()
         }
@@ -426,7 +455,12 @@ class SpeechCapture(private val context: Context) {
                             support.supportedOnDeviceLanguages + support.pendingOnDeviceLanguages,
                         )
                     }
-                    override fun onError(error: Int) = done(emptyList())
+                    override fun onError(error: Int) {
+                        // 14 is ERROR_CANNOT_CHECK_SUPPORT: an older service that
+                        // predates the question. "Unknown", not "missing".
+                        android.util.Log.w(TAG, "checkRecognitionSupport error=$error")
+                        done(emptyList())
+                    }
                 },
             )
         }.onFailure { done(emptyList()) }
@@ -479,18 +513,16 @@ class SpeechCapture(private val context: Context) {
             if (chosen == null && mayReprobe && kept.isEmpty()) {
                 // The cache may predate a pack installed from Android Settings.
                 // One fresh look before telling the user they have not got it.
-                probeLanguages { beginSession(mayReprobe = false) }
+                probeLanguages { beginOrRelease(mayReprobe = false) }
                 return true
             }
             if (chosen == null) {
                 language = null
                 _error.value = describe(SpeechRecognizer.ERROR_LANGUAGE_UNAVAILABLE)
                 _state.value = State.IDLE
-                // A fresh start: the screen opened a MediaRecorder beside us, and
-                // `unrecognised` is the signal that makes it let go (a 0-second
-                // take is discarded, not filed). On resume() the caller's own
-                // finish("") saves the words kept before the pause instead.
-                if (kept.isEmpty()) _unrecognised.tryEmit(Unit)
+                // beginOrRelease lets the screen's recorder go on a fresh start;
+                // on resume() the caller's own finish("") saves the words kept
+                // before the pause instead.
                 return false
             }
             if (chosen != language) language = chosen
@@ -537,6 +569,10 @@ class SpeechCapture(private val context: Context) {
                 // No speech, or no microphone: what a recogniser that was handed
                 // silence (or could not open the mic) says. See [deaf].
                 if (error in DEAF_ERRORS && continueWithoutRecogniser("error $error")) return
+                // A service that restarted, or refused for a second, gets one
+                // quiet second chance before anyone sees a card. The recorder
+                // never stopped, so the audio is continuous either way.
+                if (retryOnce(error)) return
                 // A discarded session raises ERROR_CLIENT on its way out. That
                 // is us, not the phone, and an error card for it would be a lie.
                 if (!abandoned && !pausing) _error.value = describe(error)
@@ -599,6 +635,30 @@ class SpeechCapture(private val context: Context) {
     }
 
     /**
+     * Start a new session after a transient fault, once per entry, if nothing
+     * has been heard in this segment yet (a retry then cannot drop words) and
+     * the user has not stopped, paused or discarded.
+     */
+    private fun retryOnce(error: Int): Boolean {
+        val failure = VoiceSupport.classify(error)
+        if (retried || abandoned || pausing || userStopped || deaf) return false
+        if (!VoiceSupport.retryable(failure) || _partial.value.isNotBlank()) return false
+        retried = true
+        android.util.Log.w(TAG, "retrying once after $failure (code $error)")
+        val dead = recognizer
+        recognizer = null
+        runCatching { dead?.destroy() }
+        val r = Runnable {
+            retry = null
+            if (abandoned || userStopped || pausing || deaf || _state.value == State.IDLE) return@Runnable
+            if (!beginSession(mayReprobe = false)) finish("")
+        }
+        retry = r
+        main.postDelayed(r, VoiceSupport.retryDelayMs(failure))
+        return true
+    }
+
+    /**
      * The transcript is owed after listening stops. Salvage the partial if it
      * never comes: partial results are what was actually heard, and handing back
      * a slightly rough entry beats losing it to a recogniser that went quiet.
@@ -622,6 +682,9 @@ class SpeechCapture(private val context: Context) {
             return
         }
         userStopped = true
+        // Stopped in the gap before a retry: no recogniser is listening, so
+        // there is nothing to wait for. Keep what was banked.
+        if (retry != null) { cancelRetry(); finish(""); return }
         when (_state.value) {
             State.RECORDING -> {
                 _state.value = State.PROCESSING
@@ -643,6 +706,8 @@ class SpeechCapture(private val context: Context) {
     fun pause() {
         if (_state.value != State.RECORDING) return
         if (deaf) { _state.value = State.PAUSED; return }
+        // Paused in the gap before a retry: resume() starts the next session.
+        if (retry != null) { cancelRetry(); _state.value = State.PAUSED; return }
         pausing = true
         _state.value = State.PAUSED
         recognizer?.stopListening()
@@ -654,6 +719,7 @@ class SpeechCapture(private val context: Context) {
      */
     fun cancel() {
         disarm()
+        cancelRetry()
         abandoned = true
         deaf = false
         userStopped = false
@@ -720,7 +786,7 @@ class SpeechCapture(private val context: Context) {
         _unrecognised.tryEmit(Unit)
     }
 
-    fun release() { disarm(); deaf = false; recognizer?.destroy(); recognizer = null }
+    fun release() { disarm(); cancelRetry(); deaf = false; recognizer?.destroy(); recognizer = null }
 
     companion object {
         private const val TAG = "DailyVoxSpeech"
@@ -818,16 +884,38 @@ class SpeechCapture(private val context: Context) {
      * phones that install from Play -- it stays for sideloads, and for the day
      * someone lowers minSdk back without reading this file.
      */
-    private fun noOnDeviceRecogniser(): CaptureError =
-        if (Build.VERSION.SDK_INT < 33) CaptureError(
+    private fun noOnDeviceRecogniser(): CaptureError {
+        if (Build.VERSION.SDK_INT < 33) return CaptureError(
             message = context.getString(R.string.speech_error_old_android),
             fix = context.getString(R.string.speech_error_old_android_fix),
-        ) else CaptureError(
-            message = context.getString(R.string.speech_error_no_pack),
-            fix = context.getString(R.string.speech_error_no_pack_fix),
-            openLanguageSettings = true,
-            offerDownload = true,
         )
+        // 2.1: this used to say "no offline speech pack" and offer a download.
+        // With no on-device recogniser there is nothing for a download to go
+        // into -- downloadPack fails at once -- so the card was a dead end that
+        // looked like a fix. Say which of the three it really is.
+        val facts = RecogniserService.facts(context)
+        val name = RecogniserService.label(context, facts.servicePackage)
+            ?: context.getString(R.string.speech_service_fallback_name)
+        return when (VoiceSupport.assess(facts, wanted(context))) {
+            VoiceStatus.SERVICE_OFF -> CaptureError(
+                message = context.getString(R.string.speech_error_service_off, name),
+                fix = context.getString(R.string.speech_error_service_off_fix),
+                openLanguageSettings = true,
+                routes = VoiceSupport.routes(VoiceStatus.SERVICE_OFF),
+            )
+            VoiceStatus.SERVICE_MISSING -> CaptureError(
+                message = context.getString(R.string.speech_error_service_missing),
+                fix = context.getString(R.string.speech_error_service_missing_fix),
+                openLanguageSettings = true,
+                routes = VoiceSupport.routes(VoiceStatus.SERVICE_MISSING),
+            )
+            else -> CaptureError(
+                message = context.getString(R.string.speech_error_no_recogniser),
+                fix = context.getString(R.string.speech_error_no_recogniser_fix),
+                routes = emptyList(),
+            )
+        }
+    }
 
     /**
      * The recogniser took the request and said nothing. Not a language problem,
@@ -859,54 +947,78 @@ class SpeechCapture(private val context: Context) {
     private fun recogniserUnreachable() = CaptureError(
         message = context.getString(R.string.speech_error_unreachable),
         fix = context.getString(R.string.speech_error_unreachable_fix),
+        openLanguageSettings = true,
+        routes = listOf(FixRoute.APP_DETAILS, FixRoute.VOICE_INPUT_SETTINGS),
     )
 
-    /** "Google" when the configured on-device service is Google's, for the download copy. */
-    private fun recogniserProvider(): String? = runCatching {
-        android.provider.Settings.Secure.getString(context.contentResolver, "voice_recognition_service")
-    }.getOrNull()?.takeIf { it.contains("google", ignoreCase = true) }?.let { "Google" }
+    /**
+     * "Google" when the ON-DEVICE service is Google's, for the download copy.
+     * Read from the service createOnDeviceSpeechRecognizer binds, not from
+     * Settings' voice_recognition_service: on a Galaxy the second is often
+     * Samsung's while the first is Google's, and the copy named the wrong one.
+     */
+    private fun recogniserProvider(): String? =
+        VoiceSupport.providerName(RecogniserService.configuredComponent(context)?.packageName)
 
-    private fun describe(code: Int): CaptureError = when (code) {
+    private fun describe(code: Int): CaptureError = when (val failure = VoiceSupport.classify(code)) {
         // Says which packs the recogniser DOES have, when it has any. The flat
         // "no pack for your language" was wrong often enough to be misleading:
         // the usual case is a phone with en-US installed and a locale of en-IN,
         // where the pack exists and the request was simply for the wrong tag.
         // Naming what is installed is also the only way a user can tell the two
         // situations apart from inside the app.
-        SpeechRecognizer.ERROR_LANGUAGE_UNAVAILABLE,
-        SpeechRecognizer.ERROR_LANGUAGE_NOT_SUPPORTED -> languageUnavailable(
+        SpeechFailure.LANGUAGE -> languageUnavailable(
             context = context,
             want = wanted(context).toLanguageTag(),
             installed = installed,
             supported = supported,
             provider = recogniserProvider(),
         )
-        SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS -> CaptureError(
+        SpeechFailure.PERMISSION -> CaptureError(
             message = context.getString(R.string.speech_error_permission),
             fix = context.getString(R.string.speech_error_permission_fix),
         )
-        SpeechRecognizer.ERROR_RECOGNIZER_BUSY -> CaptureError(
+        SpeechFailure.BUSY -> CaptureError(
             message = context.getString(R.string.speech_error_busy),
             fix = context.getString(R.string.speech_error_busy_fix),
         )
-        SpeechRecognizer.ERROR_NO_MATCH,
-        SpeechRecognizer.ERROR_SPEECH_TIMEOUT -> CaptureError(
+        SpeechFailure.NOTHING_HEARD -> CaptureError(
             message = context.getString(R.string.speech_error_nothing_heard),
             fix = context.getString(R.string.speech_error_nothing_heard_fix),
+        )
+        // The service process went away (11). It was filed with the network
+        // errors before 2.1 and told the user the recogniser "wanted to use the
+        // internet" -- on Galaxy and Redmi builds that kill the speech service
+        // in the background, which is not what happened and sent them to
+        // download a pack they already had.
+        SpeechFailure.SERVICE_STOPPED -> CaptureError(
+            message = context.getString(R.string.speech_error_service_stopped),
+            fix = context.getString(R.string.speech_error_service_stopped_fix),
+            openLanguageSettings = true,
+            routes = VoiceSupport.routes(failure),
+        )
+        SpeechFailure.TOO_MANY_REQUESTS -> CaptureError(
+            message = context.getString(R.string.speech_error_too_many),
+            fix = context.getString(R.string.speech_error_too_many_fix),
+        )
+        SpeechFailure.CLIENT -> CaptureError(
+            message = context.getString(R.string.speech_error_client),
+            fix = context.getString(R.string.speech_error_client_fix),
+        )
+        SpeechFailure.AUDIO -> CaptureError(
+            message = context.getString(R.string.speech_error_audio),
+            fix = context.getString(R.string.speech_error_audio_fix),
         )
         // Deliberately explicit: a NETWORK error means the platform recognizer
         // tried to go online, which is the one thing this app promises never
         // happens. Saying "check your connection" would endorse it.
-        SpeechRecognizer.ERROR_NETWORK,
-        SpeechRecognizer.ERROR_NETWORK_TIMEOUT,
-        SpeechRecognizer.ERROR_SERVER,
-        SpeechRecognizer.ERROR_SERVER_DISCONNECTED -> CaptureError(
+        SpeechFailure.WANTED_NETWORK -> CaptureError(
             message = context.getString(R.string.speech_error_network),
             fix = context.getString(R.string.speech_error_network_fix),
             openLanguageSettings = true,
             offerDownload = true,
         )
-        else -> CaptureError(
+        SpeechFailure.OTHER -> CaptureError(
             message = context.getString(R.string.speech_error_other),
             fix = context.getString(R.string.speech_error_other_fix),
         )

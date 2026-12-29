@@ -953,7 +953,7 @@
     <string name="textfirst_speak_instead_description">Enregistrer à la voix au lieu d\'écrire</string>
     <string name="textfirst_reason_mic">Le micro est désactivé pour DailyVox, alors l\'écriture passe en premier.</string>
     <string name="textfirst_fix_mic">Activer le micro</string>
-    <string name="textfirst_reason_recogniser">Ce téléphone n\'a pas de reconnaissance vocale sur l\'appareil, alors l\'écriture passe en premier.</string>
+    <string name="textfirst_reason_recogniser">Ce téléphone n\'a pas de reconnaissance vocale sur l\'appareil, et aucun téléchargement ne l\'ajoute, alors DailyVox utilise l\'écriture ici. Les entrées écrites comptent comme les entrées parlées.</string>
     <string name="textfirst_fix_recogniser">Ouvrir les réglages vocaux</string>
     <string name="textfirst_reason_pack">Le pack vocal hors ligne de ta langue n\'est pas sur ce téléphone, alors l\'écriture passe en premier.</string>
     <string name="textfirst_fix_pack">Télécharger le pack</string>
@@ -961,4 +961,27 @@
     <string name="settings_start_typing">Commencer par écrire</string>
     <string name="settings_start_typing_note">Parler s\'ouvre sur la zone de texte. Le micro reste à un geste, et les entrées écrites comptent comme celles dites à voix haute.</string>
     <!-- ===== end 1.5 ===== -->
+    <!-- ===== 2.1: voice capability and recogniser errors ===== -->
+    <string name="speech_service_fallback_name">le service vocal de ton téléphone</string>
+    <string name="speech_error_no_recogniser">Ce téléphone n\'a pas de reconnaissance vocale sur l\'appareil, alors la voix ne peut pas fonctionner ici.</string>
+    <string name="speech_error_no_recogniser_fix">C\'est le fabricant du téléphone qui en décide, et aucun téléchargement n\'y change rien. Écris plutôt ton entrée — les entrées écrites comptent exactement comme les entrées parlées. DailyVox n\'enverra jamais ta voix ailleurs pour compenser.</string>
+    <string name="speech_error_service_off">La reconnaissance vocale sur l\'appareil est désactivée sur ce téléphone (%1$s).</string>
+    <string name="speech_error_service_off_fix">Ouvre sa page d\'appli, touche Activer, puis reviens. En attendant, écris l\'entrée de ce soir.</string>
+    <string name="speech_error_service_missing">Ce téléphone attend une appli vocale pour la reconnaissance sur l\'appareil, et elle n\'est pas installée ou n\'est pas à jour.</string>
+    <string name="speech_error_service_missing_fix">Installe-la ou mets-la à jour depuis la boutique, puis reviens. DailyVox n\'a toujours aucune autorisation internet — l\'appli arrive sur ton téléphone, ta voix ne le quitte jamais.</string>
+    <string name="speech_error_service_stopped">Le service vocal de ce téléphone s\'est arrêté en cours de route.</string>
+    <string name="speech_error_service_stopped_fix">DailyVox a réessayé une fois. Tout ce qui a déjà été enregistré est gardé avec l\'entrée. Si ça se reproduit, ouvre la page du service vocal et vérifie qu\'il est activé, à jour et sans restriction de batterie.</string>
+    <string name="speech_error_too_many">Le service vocal est occupé par d\'autres demandes en ce moment.</string>
+    <string name="speech_error_too_many_fix">Attends quelques secondes et touche à nouveau. Tout ce qui a déjà été enregistré est gardé.</string>
+    <string name="speech_error_client">La session d\'enregistrement s\'est fermée avant de bien démarrer.</string>
+    <string name="speech_error_client_fix">Touche pour réessayer. Tout ce qui a déjà été enregistré est gardé.</string>
+    <string name="speech_error_audio">Le micro a cessé d\'envoyer du son en cours de route.</string>
+    <string name="speech_error_audio_fix">Ferme les autres applis qui pourraient utiliser le micro, puis réessaie.</string>
+    <string name="speech_open_service_page">Ouvrir le service vocal</string>
+    <string name="speech_get_service">Obtenir l\'appli vocale</string>
+    <string name="textfirst_reason_service_off">La reconnaissance vocale sur l\'appareil est désactivée sur ce téléphone (%1$s), alors l\'écriture passe en premier.</string>
+    <string name="textfirst_fix_service_off">L\'activer</string>
+    <string name="textfirst_reason_service_missing">L\'appli vocale de ce téléphone pour la reconnaissance sur l\'appareil manque ou n\'est pas à jour, alors l\'écriture passe en premier.</string>
+    <string name="textfirst_reason_language">Ce téléphone ne peut pas transcrire la langue %1$s sur l\'appareil, alors l\'écriture passe en premier. Tu peux choisir une autre langue dans Paramètres › Langue que tu parles.</string>
+    <!-- ===== end 2.1 ===== -->
 </resources>

@@ -104,9 +104,14 @@ object RecognizerProbe {
         "recognition available: ${SpeechRecognizer.isRecognitionAvailable(context)}",
         "on-device available: " +
             (Build.VERSION.SDK_INT >= 33 && SpeechRecognizer.isOnDeviceRecognitionAvailable(context)),
-        "recogniser service: " + (runCatching {
-            android.provider.Settings.Secure.getString(context.contentResolver, "voice_recognition_service")
-        }.getOrNull() ?: "unknown"),
+        "default voice input: " + (com.dailyvox.app.audio.RecogniserService.defaultVoiceInput(context) ?: "unknown"),
+        // What createOnDeviceSpeechRecognizer actually binds (the maker's
+        // config), which on a Galaxy is not always the voice input above.
+        "on-device service: " + (com.dailyvox.app.audio.RecogniserService.configuredComponent(context)?.flattenToShortString() ?: "none configured"),
+        "on-device service state: " + com.dailyvox.app.audio.RecogniserService.state(
+            context, com.dailyvox.app.audio.RecogniserService.configuredComponent(context)?.packageName),
+        "on-device service settings: " + (com.dailyvox.app.audio.RecogniserService.settingsActivity(context)?.flattenToShortString() ?: "none declared"),
+        "voice status: " + com.dailyvox.app.audio.RecogniserService.status(context),
     )
 
     /** Calls [done] exactly once, on the main thread, within five seconds. */
