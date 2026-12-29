@@ -667,6 +667,7 @@ GTAG = """<!-- Google tag (gtag.js) -->
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
   gtag('config', 'G-R544S4KDBQ');
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="apps.apple.com"],a[href*="play.google.com/store"]');if(a)gtag('event','store_click',{store:a.href.indexOf('apple.com')>-1?'app_store':'google_play',link_url:a.href});},true);
 </script>"""
 
 # Grille brand: Funnel Display / Funnel Sans / Reddit Mono, tokens in /brand.css
