@@ -180,7 +180,7 @@ h3{font-size:clamp(20px,2vw,24px); line-height:1.25; font-weight:700}
 .dv-f-mark{display:inline-flex; align-items:center; gap:9px; font:800 19px/1 var(--display)}
 .dv-f-mark img{border-radius:7px; display:block}
 .dv-f-col{display:flex; flex-direction:column; gap:9px}
-.dv-f-col h4{margin:0 0 4px; font:600 10.5px/1 var(--mono); letter-spacing:0; text-transform:none; color:var(--ink-mute)}
+.dv-f-col .dv-f-h{margin:0 0 4px; font:600 10.5px/1 var(--mono); letter-spacing:0; text-transform:none; color:var(--ink-mute)}
 .dv-f-col a{font-size:14px; line-height:1.45; color:var(--ink-dim)}
 .dv-f-col a:hover{color:var(--g-tx); text-decoration:underline}
 .dv-f-base{display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-top:clamp(26px,4vh,44px);

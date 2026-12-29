@@ -16,7 +16,7 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Voice diary app: a spoken diary that stays private", "description": "A voice diary lets you talk instead of type. The best ones transcribe on your phone and keep every word off the cloud. What to look for, and how DailyVox works.", "url": "https://getdailyvox.com/blog/voice-diary-app", "author": {"@type": "Organization", "name": "DailyVox"}, "publisher": {"@type": "Organization", "name": "DailyVox", "url": "https://getdailyvox.com"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is a voice diary app?", "acceptedAnswer": {"@type": "Answer", "text": "An app that lets you keep a diary by speaking instead of writing. It records your voice and usually transcribes it to text you can search and reflect on later."}}, {"@type": "Question", "name": "Is a voice diary better than a written one?", "acceptedAnswer": {"@type": "Answer", "text": "For consistency, often yes. Speaking is faster and lower-friction than typing, so people keep the habit longer. Spoken entries also tend to be more candid."}}, {"@type": "Question", "name": "Are voice diary apps private?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on where transcription happens. Apps that transcribe in the cloud send your audio to a server. Apps that transcribe on-device keep it on your phone. Check whether it works in airplane mode."}}, {"@type": "Question", "name": "Does DailyVox store my recordings in the cloud?", "acceptedAnswer": {"@type": "Answer", "text": "No. Recording, transcription, and analysis happen on your device, with no account and no server."}}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://getdailyvox.com/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://getdailyvox.com/blog"}, {"@type": "ListItem", "position": 3, "name": "Voice diary app: a spoken diary that stays private"}]}</script>
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@500;600;700&amp;family=Funnel+Sans:ital,wght@0,400;0,500;0,600;1,400&amp;family=Reddit+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link rel="preload" href="/fonts/funnel-display-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/brand.css?v=1">
   <style>
 :root{--ivory:var(--g-bg);--ink:var(--g-tx);--sage:var(--g-tx);--gold:var(--g-tx);--terra:var(--g-tx2)}
@@ -52,7 +52,7 @@ a{color:var(--g-tx2)}
   font:800 19px/1 var(--display,'Funnel Display',system-ui,sans-serif);color:var(--g-tx)}
 .dv-f-mark img{border-radius:7px;display:block}
 .dv-f-col{display:flex;flex-direction:column;gap:9px}
-.dv-f-col h4{margin:0 0 4px;font:600 10.5px/1 var(--mono,'Reddit Mono',ui-monospace,monospace);
+.dv-f-col .dv-f-h{margin:0 0 4px;font:600 10.5px/1 var(--mono,'Reddit Mono',ui-monospace,monospace);
   letter-spacing:0;text-transform:none;color:var(--ink-mute,var(--g-tx3))}
 .dv-f-col a{font-size:14px;line-height:1.45;text-decoration:none;
   color:var(--ink-dim,var(--g-tx2))}
@@ -137,11 +137,11 @@ a{color:var(--g-tx2)}
   <div class="dv-f-wrap">
     <div class="dv-f-grid">
       <div class="dv-f-brand">
-        <a href="/" class="dv-f-mark"><img src="/apple-touch-icon.png" alt="" width="28" height="28"><span>DailyVox</span></a>
+        <a href="/" class="dv-f-mark"><img src="/img/icon-108.webp" alt="" width="28" height="28"><span>DailyVox</span></a>
         <p>A personal AI that lives on your phone. Free, private by construction.</p>
       </div>
       <nav class="dv-f-col" aria-label="Product">
-        <h4>Product</h4>
+        <h2 class="dv-f-h">Product</h2>
         <a href="https://apps.apple.com/app/id6760454642?ct=b-voice-diary-app&amp;mt=8">App Store</a>
         <a href="/technology">Technology</a>
         <a href="/ai-journaling-app">AI Journaling App</a>
@@ -151,7 +151,7 @@ a{color:var(--g-tx2)}
         <a href="/faq">FAQ</a>
       </nav>
       <nav class="dv-f-col" aria-label="Project">
-        <h4>Project</h4>
+        <h2 class="dv-f-h">Project</h2>
         <a href="/roadmap">Roadmap</a>
         <a href="/research">Research</a>
         <a href="/changelog">Changelog</a>
@@ -161,7 +161,7 @@ a{color:var(--g-tx2)}
         <a href="/support">Support</a>
       </nav>
       <nav class="dv-f-col" aria-label="More">
-        <h4>More</h4>
+        <h2 class="dv-f-h">More</h2>
         <a href="/privacy">Privacy</a>
         <a href="/glossary">Glossary</a>
         <a href="/voice-journaling-statistics">Statistics</a>
@@ -170,7 +170,7 @@ a{color:var(--g-tx2)}
         <a href="mailto:hello@getdailyvox.com">Contact</a>
       </nav>
       <nav class="dv-f-col" aria-label="Social">
-        <h4>Social</h4>
+        <h2 class="dv-f-h">Social</h2>
         <a href="https://x.com/getDailyVox" rel="me">X &middot; @getDailyVox</a>
         <a href="https://www.instagram.com/getdailyvox/" rel="me">Instagram</a>
         <a href="https://www.reddit.com/user/getDailyVox/" rel="me">Reddit</a>

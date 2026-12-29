@@ -670,11 +670,9 @@ GTAG = """<!-- Google tag (gtag.js) -->
   document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="apps.apple.com"],a[href*="play.google.com/store"]');if(a)gtag('event','store_click',{store:a.href.indexOf('apple.com')>-1?'app_store':'google_play',link_url:a.href});},true);
 </script>"""
 
-# Grille brand: Funnel Display / Funnel Sans / Reddit Mono, tokens in /brand.css
-FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">'
-         '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
-         '<link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@500;600;700'
-         '&amp;family=Funnel+Sans:ital,wght@0,400;0,500;0,600;1,400&amp;family=Reddit+Mono:wght@400;500&amp;display=swap" rel="stylesheet">\n'
+# Grille brand: Funnel Display / Funnel Sans / Reddit Mono, self-hosted (@font-face and tokens in /brand.css)
+FONTS = ('<link rel="preload" href="/fonts/funnel-display-latin.woff2" as="font" type="font/woff2" crossorigin>'
+         '<link rel="preload" href="/fonts/funnel-sans-latin.woff2" as="font" type="font/woff2" crossorigin>\n'
          '  <link rel="stylesheet" href="/brand.css?v=1">')
 
 # A flat constellation: one dot per night, a few joined. No gradients, no glow.
@@ -783,7 +781,7 @@ def nav(lang, page, c):
 <header>
 <nav class="nav" aria-label="DailyVox">
   <div class="wrap nav-in">
-    <a href="{path(lang, 'home')}" class="wordmark"><img src="/apple-touch-icon.png" alt="" width="30" height="30"><span>DailyVox</span></a>
+    <a href="{path(lang, 'home')}" class="wordmark"><img src="/img/icon-108.webp" alt="" width="30" height="30"><span>DailyVox</span></a>
     <div class="nav-right">
       <a href="{path(lang, 'support')}" class="nav-link">{c['nav_support']}</a>
 {lang_switch(lang, page, c)}
@@ -802,25 +800,25 @@ def footer(lang, page, c, campaign):
   <div class="wrap">
     <div class="dv-f-grid">
       <div class="dv-f-brand">
-        <a href="{path(lang, 'home')}" class="dv-f-mark"><img src="/apple-touch-icon.png" alt="" width="28" height="28"><span>DailyVox</span></a>
+        <a href="{path(lang, 'home')}" class="dv-f-mark"><img src="/img/icon-108.webp" alt="" width="28" height="28"><span>DailyVox</span></a>
         <p>{c['foot_tag']}</p>
       </div>
       <nav class="dv-f-col" aria-label="{c['foot_app']}">
-        <h4>{c['foot_app']}</h4>
+        <h2 class="dv-f-h">{c['foot_app']}</h2>
         <a href="{ios_link(campaign)}">App Store</a>
         <a href="{play_link(lang, campaign)}">Google Play</a>
         <a href="{path(lang, 'support')}">{c['nav_support']}</a>
         <a href="mailto:hello@getdailyvox.com">hello@getdailyvox.com</a>
       </nav>
       <nav class="dv-f-col" aria-label="{c['foot_en']}">
-        <h4>{c['foot_en']}</h4>
+        <h2 class="dv-f-h">{c['foot_en']}</h2>
         <a href="/" hreflang="en">{c['foot_site']}</a>
         <a href="/privacy" hreflang="en">{c['foot_privacy']}</a>
         <a href="/blog" hreflang="en">{c['foot_blog']}</a>
         <a href="https://github.com/intrepidkarthi/dailyvox">GitHub</a>
       </nav>
       <nav class="dv-f-col" aria-label="{c['foot_langs']}">
-        <h4>{c['foot_langs']}</h4>
+        <h2 class="dv-f-h">{c['foot_langs']}</h2>
         <a href="{path('en', page)}" hreflang="en" lang="en">English</a>
 {langs}
       </nav>

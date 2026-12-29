@@ -143,8 +143,120 @@
   }
   </script>
 
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@500;600;700&amp;family=Funnel+Sans:ital,wght@0,400;0,500;0,600;1,400&amp;family=Reddit+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/brand.css?v=1">
+<link rel="preload" href="/fonts/funnel-display-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/funnel-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style id="brand-css">/* inlined copy of /brand.css (keeps first paint free of a CSS request); update both together */
+/* DailyVox brand: Grille, day and night (chosen 2026-12-11)
+   ---------------------------------------------------------------------------
+   One stylesheet, linked from every page (the homepage inlines a copy in a
+   <style id="brand-css"> block; change both together) before the page's own CSS. It holds
+   the two token sets, the three typefaces and the shared footer. Pages read
+   only the --g-* roles (their old local names are aliases of these), so the
+   whole site follows the visitor's light or dark setting.
+
+   The icon's mic grille (four slots, a gap, two slots: the hidden 42) is every
+   mark. Gold means one thing in both modes: sealed, chosen or recording.
+   No gradients, no green outside the app icon, no cream grounds.
+   Fonts: Funnel Display (headings), Funnel Sans (UI and body), Reddit Mono
+   (dates, times and durations only). All SIL Open Font License, from Google Fonts, served from /fonts. */
+
+/* The three typefaces, self-hosted from /fonts (latin and latin-ext subsets of the
+   Google Fonts files; variable weight axes). font-display:swap keeps text visible. */
+@font-face{font-family:'Funnel Display';font-style:normal;font-weight:500 700;font-display:swap;src:url(/fonts/funnel-display-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Funnel Display';font-style:normal;font-weight:500 700;font-display:swap;src:url(/fonts/funnel-display-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Funnel Sans';font-style:normal;font-weight:400 600;font-display:swap;src:url(/fonts/funnel-sans-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Funnel Sans';font-style:normal;font-weight:400 600;font-display:swap;src:url(/fonts/funnel-sans-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Funnel Sans';font-style:italic;font-weight:400;font-display:swap;src:url(/fonts/funnel-sans-italic-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Funnel Sans';font-style:italic;font-weight:400;font-display:swap;src:url(/fonts/funnel-sans-italic-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Reddit Mono';font-style:normal;font-weight:400 500;font-display:swap;src:url(/fonts/reddit-mono-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Reddit Mono';font-style:normal;font-weight:400 500;font-display:swap;src:url(/fonts/reddit-mono-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+
+:root{
+  /* day */
+  --g-bg:#FFFFFF; --g-raise:#FFFFFF; --g-sunk:#F1F3F6;
+  --g-tx:#0A0E17; --g-tx2:#3F4756; --g-tx3:#5E6676;
+  --g-line:#D8DDE5; --g-slot:#0A0E17; --g-slot-off:#D8DDE5;
+  --g-btn:#0A0E17; --g-btn-tx:#FFFFFF; --g-btn-hover:#3F4756;
+  --g-gold:#E2AE45; --g-gold-tx:#8C6411;
+  --g-dot:#8E96A3; --g-scrim:rgba(10,14,23,.42);
+  /* an inverted band (the night ground shown inside a day page) */
+  --g-inv:#0A0E17; --g-inv-tx:#FFFFFF; --g-inv-tx2:#AEB6C6; --g-inv-line:#252E42;
+
+  --g-display:"Funnel Display", ui-sans-serif, system-ui, sans-serif;
+  --g-sans:"Funnel Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --g-mono:"Reddit Mono", ui-monospace, Menlo, monospace;
+  --g-r-card:12px; --g-r-btn:10px;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --g-bg:#0A0E17; --g-raise:#131A28; --g-sunk:#192132;
+    --g-tx:#ECEFF5; --g-tx2:#AEB6C6; --g-tx3:#8A93A6;
+    --g-line:#252E42; --g-slot:#ECEFF5; --g-slot-off:#2A3449;
+    --g-btn:#E2AE45; --g-btn-tx:#16110A; --g-btn-hover:#ECEFF5;
+    --g-gold:#E2AE45; --g-gold-tx:#E2AE45;
+    --g-dot:#7E8798; --g-scrim:rgba(0,0,0,.5);
+    --g-inv:#192132; --g-inv-tx:#ECEFF5; --g-inv-tx2:#AEB6C6; --g-inv-line:#2A3449;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --g-bg:#0A0E17; --g-raise:#131A28; --g-sunk:#192132;
+  --g-tx:#ECEFF5; --g-tx2:#AEB6C6; --g-tx3:#8A93A6;
+  --g-line:#252E42; --g-slot:#ECEFF5; --g-slot-off:#2A3449;
+  --g-btn:#E2AE45; --g-btn-tx:#16110A; --g-btn-hover:#ECEFF5;
+  --g-gold:#E2AE45; --g-gold-tx:#E2AE45;
+  --g-dot:#7E8798; --g-scrim:rgba(0,0,0,.5);
+  --g-inv:#192132; --g-inv-tx:#ECEFF5; --g-inv-tx2:#AEB6C6; --g-inv-line:#2A3449;
+  color-scheme:dark;
+}
+
+html{background:var(--g-bg)}
+body{background:var(--g-bg);color:var(--g-tx);font-family:var(--g-sans);-webkit-font-smoothing:antialiased}
+::selection{background:var(--g-tx);color:var(--g-bg)}
+:focus-visible{outline:2px solid var(--g-gold-tx);outline-offset:2px}
+h1,h2,h3{font-family:var(--g-display)}
+time,.g-mono{font-family:var(--g-mono);font-variant-numeric:tabular-nums}
+
+/* grille marks: slots take the slot colour, the sealing bolt takes gold */
+.g-gr{display:block}
+.g-gr rect{fill:var(--g-slot)}
+.g-gr.off rect{fill:var(--g-slot-off)}
+.g-gr rect.o{fill:var(--g-slot-off)}
+.g-gr rect.bolt{fill:var(--g-gold)}
+
+/* a night band inside any page, in either mode (the comp's capsule band) */
+.g-night{
+  --g-bg:#0A0E17; --g-raise:#131A28; --g-sunk:#192132;
+  --g-tx:#ECEFF5; --g-tx2:#AEB6C6; --g-tx3:#8A93A6;
+  --g-line:#252E42; --g-slot:#ECEFF5; --g-slot-off:#2A3449;
+  --g-btn:#E2AE45; --g-btn-tx:#16110A; --g-btn-hover:#ECEFF5;
+  --g-gold:#E2AE45; --g-gold-tx:#E2AE45; --g-dot:#7E8798;
+  --g-inv:#192132; --g-inv-tx:#ECEFF5; --g-inv-tx2:#AEB6C6; --g-inv-line:#2A3449;
+  background:var(--g-bg); color:var(--g-tx);
+}
+
+/* ── Shared site footer (dv-f-) ──────────────────────────────────────────── */
+.dv-footer{background:var(--g-bg);border-top:1px solid var(--g-line);margin-top:0;
+  padding:clamp(38px,6vh,62px) 0 clamp(22px,3vh,32px);font-family:var(--g-sans);color:var(--g-tx)}
+.dv-f-wrap{width:min(1180px,calc(100% - 2*clamp(16px,4vw,48px)));margin-inline:auto}
+.dv-f-grid{display:grid;grid-template-columns:1.5fr repeat(4,1fr);gap:clamp(20px,3vw,40px)}
+.dv-f-brand p{margin:12px 0 0;font-size:14px;line-height:1.55;max-width:30ch;color:var(--g-tx3)}
+.dv-f-mark{display:inline-flex;align-items:center;gap:9px;text-decoration:none;
+  font:600 19px/1 var(--g-display);letter-spacing:-.02em;color:var(--g-tx)}
+.dv-f-mark img{border-radius:7px;display:block}
+.dv-f-col{display:flex;flex-direction:column;gap:9px}
+.dv-f-col .dv-f-h{margin:0 0 4px;padding:0;border:0;font:600 14px/1.2 var(--g-display);letter-spacing:-.01em;text-transform:none;color:var(--g-tx)}
+.dv-f-col a{font-size:14px;line-height:1.45;text-decoration:none;color:var(--g-tx2)}
+.dv-f-col a:hover{color:var(--g-tx);text-decoration:underline;text-underline-offset:3px}
+.dv-f-base{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  margin-top:clamp(26px,4vh,44px);padding-top:18px;border-top:1px solid var(--g-line);
+  font:400 12.5px/1.5 var(--g-mono);color:var(--g-tx3)}
+.dv-f-base a{color:inherit}
+.dv-f-agent{margin:16px 0 0;font-size:12px;line-height:1.5;max-width:92ch;color:var(--g-tx3)}
+.dv-f-agent a{color:var(--g-tx);text-decoration:underline;text-underline-offset:2px}
+@media (max-width:900px){.dv-f-grid{grid-template-columns:1fr 1fr;gap:26px}.dv-f-brand{grid-column:1 / -1}}
+@media (max-width:520px){.dv-f-grid{grid-template-columns:1fr}}
+</style>
 <script>(function(d){d.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('mo');setTimeout(function(){if(!window.__dvRun)d.classList.remove('mo')},4000)}})(document.documentElement)</script>
 <style>
 /* Home, Grille day and night, as a scroll page. Tokens and fonts: /brand.css.
@@ -504,9 +616,9 @@ main{position:relative}
 .seven{list-style:none;margin:0;padding:0;counter-reset:f}
 .seven li{padding:clamp(26px,4.5vh,44px) 0;border-top:1px solid var(--g-line);transition:opacity .5s var(--ease)}
 .seven li:last-child{border-bottom:1px solid var(--g-line)}
-.mo .seven li{opacity:.38}
+.mo .seven li{opacity:.7}
 .mo .seven li.is-shut{opacity:1}
-.seven .row{font:400 13px/1 var(--g-mono);color:var(--g-tx3)}
+.seven .row{font:400 13px/1 var(--g-mono);color:var(--g-tx2)}
 .seven h3{margin-top:10px;font:600 clamp(24px,2.6vw,34px)/1.1 var(--g-display);letter-spacing:-.025em}
 .seven p{margin-top:10px;font-size:17px;line-height:1.55;color:var(--g-tx2);max-width:54ch}
 .seven p a{color:var(--g-tx);text-underline-offset:3px}
@@ -607,7 +719,7 @@ main{position:relative}
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav g-night">
   <div class="wrap nav-in">
-    <a class="brand" href="/"><img src="/apple-touch-icon.png" alt="" width="32" height="32">DailyVox</a>
+    <a class="brand" href="/"><img src="/img/icon-108.webp" alt="" width="32" height="32">DailyVox</a>
     <nav class="nav-links" aria-label="Primary">
       <a href="#screens">How it works</a><a href="/privacy">Privacy</a>
     </nav>
@@ -1116,12 +1228,12 @@ main{position:relative}
       <p class="jread" id="jrSealed"><b>■ Sealed</b> until 11 Dec 2027</p>
       <p class="jread" id="jrNights"><b id="jCnt">0</b> nights since</p>
     </div>
-    <div class="jnotif" id="jNotif" aria-hidden="true"><img src="/apple-touch-icon.png" alt="" width="36" height="36"><div><span class="top"><span>DailyVox</span><span>now</span></span><strong>A message from you</strong><span class="rec">Recorded Fri 11 Dec 2026 · 0:42</span></div></div>
+    <div class="jnotif" id="jNotif" aria-hidden="true"><img src="/img/icon-108.webp" alt="" width="36" height="36"><div><span class="top"><span>DailyVox</span><span>now</span></span><strong>A message from you</strong><span class="rec">Recorded Fri 11 Dec 2026 · 0:42</span></div></div>
 
     <div class="jcopy">
       <div class="c c0">
         <p class="jstep"><span>01</span> Tonight</p>
-        <h1 id="hero-h"><span class="ln l1">Say it tonight.<span class="hmic" aria-hidden="true"><img src="/img/mic/mic-still.webp" alt="" width="492" height="600"><span class="mic-sh"></span></span></span> <span class="ln"><em>Open it next&nbsp;year.</em></span></h1>
+        <h1 id="hero-h"><span class="ln l1">Say it tonight.<span class="hmic" aria-hidden="true"><img src="/img/mic/mic-still-160.webp" srcset="/img/mic/mic-still-160.webp 160w, /img/mic/mic-still.webp 492w" sizes="76px" alt="" width="492" height="600"><span class="mic-sh"></span></span></span> <span class="ln"><em>Open it next&nbsp;year.</em></span></h1>
         <p class="sub">A free voice diary for iPhone and Android. On your phone, and nowhere else.</p>
         <div class="get">
           <a class="btn getbtn" id="getBtn" href="#get">Get DailyVox</a>
@@ -1441,10 +1553,8 @@ main{position:relative}
     rv.forEach(function(el){ io.observe(el); });
   } else rv.forEach(function(el){ el.classList.add('is-in'); });
 
-  /* the closing wordmark, fitted to its box by measurement */
-  var wm = $('#wordmark');
-  function fit(){ var p = wm.parentElement; wm.style.fontSize = '100px'; var n = wm.offsetWidth; if(n) wm.style.fontSize = (100 * p.clientWidth / n) + 'px'; }
-  fit(); if(d.fonts) d.fonts.ready.then(fit); addEventListener('resize', fit);
+  /* the closing wordmark is sized by CSS (.end .wm-box .wordmark, a clamp() that wins over any
+     inline size), so it is not measured here: measuring forced a layout during load */
 
   /* the hero mic catches the light now and then */
   (function(){ var m = $('#journey .hmic'); if(!m || reduce) return; var go = function(){ m.classList.remove('go'); void m.offsetWidth; m.classList.add('go'); }; setTimeout(go, 1600); setInterval(go, 6500); })();
@@ -1493,8 +1603,9 @@ main{position:relative}
     tickClock(); setInterval(tickClock, 30000);
     var W = 0, H = 0, Y = 0, X0 = 0, X1 = 0, on = false, raf = 0, energy = 0, lastX = null;
     function layout(){
-      W = sec.clientWidth; H = sec.clientHeight; svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
-      var s = sec.getBoundingClientRect(), r = wm.getBoundingClientRect();
+      W = sec.clientWidth; H = sec.clientHeight;
+      var s = sec.getBoundingClientRect(), r = wm.getBoundingClientRect();   /* read before the first write */
+      svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
       Y = r.top - s.top + r.height * .52; X0 = 0; X1 = r.right - s.left + Math.min(40, W * .03);
       var mic = sec.querySelector('.mic-x');
       if(mic){ mic.style.transform = ''; var mr = mic.getBoundingClientRect(), ny = mr.top - s.top + mr.height * .29;
@@ -1740,6 +1851,7 @@ main{position:relative}
       for(var i = 0; i < wordEls.length; i++){ var v = ticker ? op : op * clamp((front - wordF[i]) * 14); wordEls[i].style.opacity = v.toFixed(3); }
     }
     function tagAt(el, idx, o){
+      if(!(o > 0)){ el.style.opacity = 0; return; }   /* hidden: skip the glyph lookup, which forces a layout */
       try { var pt = words.getStartPositionOfChar(idx); put(el, pt.x, pt.y + (mob ? 10 : 14), o); } catch(e){ el.style.opacity = 0; }
     }
 
@@ -1959,7 +2071,6 @@ main{position:relative}
 </script>
 
 
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@700;800&amp;display=swap">
 <style>
 /* links (Grille) */
 .sf-links{background:var(--g-bg);border-top:1px solid var(--g-line);padding:clamp(40px,6vw,64px) 0 26px}
@@ -1972,7 +2083,7 @@ main{position:relative}
 .sf-brand .sf-madeline svg{flex:none;width:34px;height:34px;filter:grayscale(1)}
 .sf-brand .sf-madeline small{display:block;font:400 14px/1.4 var(--g-sans);color:var(--g-tx3);margin-top:2px}
 .sf-col{display:flex;flex-direction:column;gap:9px;align-items:flex-start}
-.sf-col h4{margin:0 0 6px;font:600 15px/1.2 var(--g-display);letter-spacing:-.01em;color:var(--g-tx)}
+.sf-col .dv-f-h{margin:0 0 6px;font:600 15px/1.2 var(--g-display);letter-spacing:-.01em;color:var(--g-tx)}
 .sf-col a{font-size:15px;line-height:1.45;text-decoration:none;color:var(--g-tx2)}
 .sf-col a:hover{color:var(--g-tx);text-decoration:underline;text-underline-offset:3px}
 .sf-col a:focus-visible,.sf-mark:focus-visible,.sf-base a:focus-visible{outline:2px solid var(--g-gold-tx);outline-offset:3px;border-radius:4px}
@@ -2045,7 +2156,7 @@ main{position:relative}
     <div class="sf-wrap">
       <div class="sf-grid">
         <div class="sf-brand">
-          <a href="/" class="sf-mark"><img src="/apple-touch-icon.png" alt="" width="30" height="30"><span>DailyVox</span></a>
+          <a href="/" class="sf-mark"><img src="/img/icon-108.webp" alt="" width="30" height="30"><span>DailyVox</span></a>
           <p>A private voice journal that lives on your phone. Free, with the app’s code on GitHub.</p>
           <p class="sf-madeline"><span>Made in Bengaluru, India<small>for people who would rather talk than type</small></span></p>
           <form class="sf-news" id="dmNewsForm" action="https://getdailyvox.com/newsletter/subscribe" method="post">
@@ -2055,7 +2166,7 @@ main{position:relative}
           </form>
         </div>
         <nav class="sf-col" aria-label="Product">
-          <h4>Product</h4>
+          <h2 class="dv-f-h">Product</h2>
           <a href="https://apps.apple.com/app/id6760454642?ct=home&amp;mt=8">App Store</a>
           <a href="https://play.google.com/store/apps/details?id=com.dailyvox.app&amp;referrer=utm_source%3Dgetdailyvox.com%26utm_medium%3Dweb%26utm_campaign%3Dhome">Google Play</a>
           <a href="/technology">Technology</a>
@@ -2066,7 +2177,7 @@ main{position:relative}
           <a href="/faq">FAQ</a>
         </nav>
         <nav class="sf-col" aria-label="Project">
-          <h4>Project</h4>
+          <h2 class="dv-f-h">Project</h2>
           <a href="/roadmap">Roadmap</a>
           <a href="/research">Research</a>
           <a href="/changelog">Changelog</a>
@@ -2077,7 +2188,7 @@ main{position:relative}
           <a href="/support">Support</a>
         </nav>
         <nav class="sf-col" aria-label="More">
-          <h4>More</h4>
+          <h2 class="dv-f-h">More</h2>
           <a href="/privacy">Privacy</a>
           <a href="/glossary">Glossary</a>
           <a href="/voice-journaling-statistics">Statistics</a>
@@ -2086,7 +2197,7 @@ main{position:relative}
           <a href="mailto:hello@getdailyvox.com">Contact</a>
         </nav>
         <nav class="sf-col" aria-label="Social">
-          <h4>Social</h4>
+          <h2 class="dv-f-h">Social</h2>
           <a href="https://x.com/getDailyVox" rel="me">X &middot; @getDailyVox</a>
           <a href="https://www.instagram.com/getdailyvox/" rel="me">Instagram</a>
           <a href="https://www.reddit.com/user/getDailyVox/" rel="me">Reddit</a>

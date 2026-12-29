@@ -1,6 +1,7 @@
 /* DailyVox brand: Grille, day and night (chosen 2026-12-11)
    ---------------------------------------------------------------------------
-   One stylesheet, linked from every page before the page's own CSS. It holds
+   One stylesheet, linked from every page (the homepage inlines a copy in a
+   <style id="brand-css"> block; change both together) before the page's own CSS. It holds
    the two token sets, the three typefaces and the shared footer. Pages read
    only the --g-* roles (their old local names are aliases of these), so the
    whole site follows the visitor's light or dark setting.
@@ -9,7 +10,18 @@
    mark. Gold means one thing in both modes: sealed, chosen or recording.
    No gradients, no green outside the app icon, no cream grounds.
    Fonts: Funnel Display (headings), Funnel Sans (UI and body), Reddit Mono
-   (dates, times and durations only). All SIL Open Font License, Google Fonts. */
+   (dates, times and durations only). All SIL Open Font License, from Google Fonts, served from /fonts. */
+
+/* The three typefaces, self-hosted from /fonts (latin and latin-ext subsets of the
+   Google Fonts files; variable weight axes). font-display:swap keeps text visible. */
+@font-face{font-family:'Funnel Display';font-style:normal;font-weight:500 700;font-display:swap;src:url(/fonts/funnel-display-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Funnel Display';font-style:normal;font-weight:500 700;font-display:swap;src:url(/fonts/funnel-display-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Funnel Sans';font-style:normal;font-weight:400 600;font-display:swap;src:url(/fonts/funnel-sans-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Funnel Sans';font-style:normal;font-weight:400 600;font-display:swap;src:url(/fonts/funnel-sans-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Funnel Sans';font-style:italic;font-weight:400;font-display:swap;src:url(/fonts/funnel-sans-italic-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Funnel Sans';font-style:italic;font-weight:400;font-display:swap;src:url(/fonts/funnel-sans-italic-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Reddit Mono';font-style:normal;font-weight:400 500;font-display:swap;src:url(/fonts/reddit-mono-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Reddit Mono';font-style:normal;font-weight:400 500;font-display:swap;src:url(/fonts/reddit-mono-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 
 :root{
   /* day */
@@ -86,7 +98,7 @@ time,.g-mono{font-family:var(--g-mono);font-variant-numeric:tabular-nums}
   font:600 19px/1 var(--g-display);letter-spacing:-.02em;color:var(--g-tx)}
 .dv-f-mark img{border-radius:7px;display:block}
 .dv-f-col{display:flex;flex-direction:column;gap:9px}
-.dv-f-col h4{margin:0 0 4px;font:600 14px/1.2 var(--g-display);letter-spacing:-.01em;text-transform:none;color:var(--g-tx)}
+.dv-f-col .dv-f-h{margin:0 0 4px;padding:0;border:0;font:600 14px/1.2 var(--g-display);letter-spacing:-.01em;text-transform:none;color:var(--g-tx)}
 .dv-f-col a{font-size:14px;line-height:1.45;text-decoration:none;color:var(--g-tx2)}
 .dv-f-col a:hover{color:var(--g-tx);text-decoration:underline;text-underline-offset:3px}
 .dv-f-base{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
@@ -94,6 +106,6 @@ time,.g-mono{font-family:var(--g-mono);font-variant-numeric:tabular-nums}
   font:400 12.5px/1.5 var(--g-mono);color:var(--g-tx3)}
 .dv-f-base a{color:inherit}
 .dv-f-agent{margin:16px 0 0;font-size:12px;line-height:1.5;max-width:92ch;color:var(--g-tx3)}
-.dv-f-agent a{color:var(--g-tx)}
+.dv-f-agent a{color:var(--g-tx);text-decoration:underline;text-underline-offset:2px}
 @media (max-width:900px){.dv-f-grid{grid-template-columns:1fr 1fr;gap:26px}.dv-f-brand{grid-column:1 / -1}}
 @media (max-width:520px){.dv-f-grid{grid-template-columns:1fr}}
