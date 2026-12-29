@@ -31,5 +31,5 @@ Sitemap: https://getdailyvox.com/sitemap-video.xml
 
 # LLM-readable structured content
 # See https://llmstxt.org for the convention
-LLMs-Txt: https://getdailyvox.com/llms.txt
-LLMs-Full-Txt: https://getdailyvox.com/llms-full.txt
+# llms.txt: https://getdailyvox.com/llms.txt
+# llms-full.txt: https://getdailyvox.com/llms-full.txt
