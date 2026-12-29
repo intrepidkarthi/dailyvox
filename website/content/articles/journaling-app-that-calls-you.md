@@ -59,6 +59,8 @@ The limits, plainly:
 
 If you want a stronger nudge without the call, tie the entry to something you already do every day, like a commute or making coffee. A recurring alarm in your phone's clock app also works, and it sends nothing anywhere.
 
+Related reading: [Dazie vs Day One for someone who prefers talking over typing](/blog/dazie-vs-day-one-for-talking).
+
 ## FAQ
 
 ### Is there an AI that calls me to journal every day?
