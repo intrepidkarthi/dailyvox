@@ -53,7 +53,7 @@ It is free, and its app code is MIT licensed on GitHub. A "Digital Twin" models 
 The limits, plainly:
 
 - It does not call you, ever. It can send a reminder, but a notification is far easier to swipe away than a ringing phone.
-- Android has fewer features than iPhone. No on-device AI chat, no health data, no photo attachments.
+- Android has no health data, and its Ask your Twin quotes your entries rather than writing an answer. Neither app has photo attachments.
 - iPhone has optional iCloud sync between Apple devices. Android has no sync, and nothing syncs between iPhone and Android. An encrypted backup file moves a journal between phones.
 - There is no web, Mac or Windows app.
 

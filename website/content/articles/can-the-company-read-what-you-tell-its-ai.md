@@ -19,7 +19,7 @@ There are three answers, and they are built very differently.
 
 ## Quick answer
 
-Dark from Eternal and Confer say they cannot read your AI conversations, and DailyVox cannot either, because nothing leaves the phone. Dark and Confer run the AI on servers and rely on encryption, so they suit you if you want a hosted chat model. DailyVox is a free voice journal with no accounts and, on Android, no internet permission. The limit: Android has no AI chat at all.
+Dark from Eternal and Confer say they cannot read your AI conversations, and DailyVox cannot either, because nothing leaves the phone. Dark and Confer run the AI on servers and rely on encryption, so they suit you if you want a hosted chat model. DailyVox is a free voice journal with no accounts and, on Android, no internet permission. The limit: on Android, Ask your Twin quotes your entries rather than writing an answer.
 
 ## Architecture one: the provider can read it
 

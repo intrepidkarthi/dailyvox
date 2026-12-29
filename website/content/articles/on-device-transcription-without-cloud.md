@@ -57,7 +57,7 @@ It is free, and the app code is on GitHub for anyone to read.
 It has limits:
 
 - It is not a call recorder. It records you, talking to yourself. For calls, use a tool built for calls, and ask first.
-- Android has fewer features than iPhone. No on-device AI chat, no health data, no photo attachments.
+- Android has no health data, and its Ask your Twin quotes your entries rather than writing an answer. Neither app has photo attachments.
 - Nothing syncs between iPhone and Android. iPhone has optional iCloud sync between Apple devices, and an encrypted backup file moves a journal between phones.
 - There is no web, Mac or Windows app.
 

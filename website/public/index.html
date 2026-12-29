@@ -131,11 +131,12 @@
       "One-tap mood check-in and a Your year mood calendar",
       "Time capsules: seal an entry until a chosen date (hidden, not encrypted)",
       "Privacy check: facts read from the phone in Settings",
+      "Weekly journaling goals and daily reminders",
       "Interface in English, German, Spanish, French, Italian and Brazilian Portuguese",
       "Export to PDF, JSON, Markdown and CSV",
       "AES-256-GCM encrypted backups that open on either platform",
       "Works offline",
-      "Face ID / Touch ID lock (iPhone)",
+      "App lock: Face ID / Touch ID or passcode on iPhone; fingerprint, face or PIN on Android",
       "Apple Health context (iPhone)",
       "Optional iCloud sync between Apple devices (iPhone and iPad)"
     ]
@@ -1342,8 +1343,8 @@ main{position:relative}
           <p>The Android app never asks for it, and an Android app without it cannot send anything anywhere. Check it in the <a href="https://github.com/intrepidkarthi/dailyvox/blob/main/android/app/src/main/AndroidManifest.xml">app’s manifest on GitHub</a>, or record an entry in airplane mode.</p>
           <code class="proof">INTERNET permission: not requested</code></li>
         <li><span class="row">row 5</span><h3>Encrypted backups. A locked app.</h3>
-          <p>The encrypted backups you make use AES-256-GCM. On iPhone you can lock the app with Face ID or Touch ID.</p>
-          <code class="proof">backup: AES-256-GCM   app lock: Face ID, Touch ID</code></li>
+          <p>The encrypted backups you make use AES-256-GCM. You can lock the app with Face ID or Touch ID on iPhone, or fingerprint, face or PIN on Android.</p>
+          <code class="proof">backup: AES-256-GCM   app lock: Face ID, Touch ID, fingerprint, PIN</code></li>
         <li><span class="row">row 6</span><h3>iCloud sync is optional, and off by default.</h3>
           <p>On iPhone you can turn on iCloud sync, and then your words, moods and check-ins travel through your own iCloud account. Plainly: <b>that copy is not end-to-end encrypted.</b> Recordings don’t sync.</p>
           <code class="proof">iCloud sync: off by default   end-to-end encrypted: <span class="g">no</span></code></li>

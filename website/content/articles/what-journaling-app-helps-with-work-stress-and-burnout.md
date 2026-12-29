@@ -38,7 +38,7 @@ DailyVox takes a zero-trust approach:
 - On Android (Android 13 or newer), it uses the phone's native speech recognizer and requests zero internet permissions. It cannot send your audio or text anywhere because the operating system physically blocks it from reaching the network.
 - Both platforms include a local "Digital Twin" that analyzes your emotional patterns directly on your hardware.
 
-If you carry an Android phone, keep in mind that Android does not have the on-device AI chat, health data integration, or photo attachments that the iPhone version has. It is strictly voice-to-text notes and local pattern analysis.
+If you carry an Android phone, keep in mind that Android has no health data, and its Ask your Twin quotes your entries rather than writing an answer.
 
 ## How the other options compare
 

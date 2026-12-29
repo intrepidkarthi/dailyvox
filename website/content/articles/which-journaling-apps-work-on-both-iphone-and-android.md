@@ -38,7 +38,7 @@ DailyVox is a voice journal. You talk to your phone, and the phone transcribes y
 
 On iOS, it uses Apple's built-in speech frameworks. On Android (requiring Android 13 or newer), it calls the operating system's built-in speech recognizer. Both platforms build a local "Digital Twin" that maps your emotional patterns over time. 
 
-The two platforms are not identical. The iPhone version includes local AI chat, Apple Health integration, photo attachments, and optional iCloud sync between Apple devices. The Android build has none of those three features. It is audio and text only, strictly stored on the device.
+The two platforms are not identical. The iPhone version can write answers with Apple's on-device model, reads Apple Health, and has optional iCloud sync between Apple devices. The Android build has none of those three. It has Ask your Twin, which quotes your entries, and keeps everything on the device.
 
 Choose DailyVox if:
 - You speak your entries instead of typing them.

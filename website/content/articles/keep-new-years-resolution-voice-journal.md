@@ -58,7 +58,7 @@ Change the plan, not the goal. If the trigger never happens, pick another. If tw
 
 ## What DailyVox does here, and what it does not
 
-DailyVox is a free voice journal for iPhone and Android with no account and no servers. Speech is transcribed on the phone and entries stay there. Both apps can seal an entry until a date you pick, send journaling reminders, and keep a one-tap daily mood check-in that fills a calendar called Your year. On iPhone there are also weekly journaling goals and a Face ID or Touch ID lock.
+DailyVox is a free voice journal for iPhone and Android with no account and no servers. Speech is transcribed on the phone and entries stay there. Both apps can seal an entry until a date you pick, send journaling reminders, and keep a one-tap daily mood check-in that fills a calendar called Your year. Both also have weekly journaling goals and an app lock (Face ID or Touch ID on iPhone; fingerprint, face or PIN on Android).
 
 The limits for this use:
 

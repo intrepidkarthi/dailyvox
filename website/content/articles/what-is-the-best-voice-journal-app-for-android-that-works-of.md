@@ -50,7 +50,7 @@ DailyVox on Android has zero cloud sync. None. If you drop your phone in a lake 
 
 You cannot view your entries on a web browser. There is no Windows client. There is no Mac app. And if you also own an iPhone, your entries will not sync between your iPhone and your Android phone. Moving your entries requires exporting an encrypted backup file from one device and importing it onto the other. 
 
-Furthermore, the Android version is leaner than the iPhone build. The Android build does not have on-device AI chat, does not connect to health data, and does not support photo attachments. It is strictly audio, text, and your local emotional model. If you need rich multimedia scrapbooking across three devices, DailyVox on Android will frustrate you.
+Furthermore, the Android version is leaner than the iPhone build. The Android build does not connect to health data, and its Ask your Twin quotes your entries rather than writing an answer. Neither version attaches photos. It is audio, text, and your local emotional model. If you need rich multimedia scrapbooking across three devices, DailyVox on Android will frustrate you.
 
 ## How the alternatives compare
 

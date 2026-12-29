@@ -56,7 +56,7 @@ On iPhone there is an on-device AI chat, so when it writes back, the reply is ge
 
 Know its limits before you start:
 
-- Android does not have the AI chat. It also lacks health data and photo attachments. If writing back is the feature you want, DailyVox on Android is not it.
+- On Android, Ask your Twin answers by quoting your closest entries; it does not write a reply. Android also has no health data. If writing back is the feature you want, DailyVox on Android is not it.
 - There is no sync between iPhone and Android. iPhone has optional iCloud sync between Apple devices, and an encrypted backup file moves a journal from one phone to another.
 - There is no web, Mac or Windows app.
 - A phone-sized model is smaller than a large cloud model. For long, coach-style replies, a cloud app does more.

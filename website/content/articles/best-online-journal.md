@@ -55,7 +55,7 @@ That makes it the opposite of an online journal, and I want to be plain about wh
 
 - There is no web app. There is no Mac or Windows app either.
 - Nothing syncs between iPhone and Android. iPhone has optional iCloud sync across Apple devices, and you move a journal between phones with an encrypted backup file.
-- Android has fewer features than iPhone. No on-device AI chat, no health data, no photo attachments.
+- Android has no health data, and its Ask your Twin quotes your entries rather than writing an answer. Neither app has photo attachments.
 - It is a voice journal. If you want to type long entries at a keyboard, a web journal will suit you better.
 
 My view is that a journal's threat model should match how personal it is. If you need to write from a shared computer, use Journey or Day One with end-to-end encryption turned on. If your phone is always with you, keeping the entries on it removes a whole category of risk.

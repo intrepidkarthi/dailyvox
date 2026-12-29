@@ -42,17 +42,16 @@
   "open_source": false,
   "repository": "https://github.com/intrepidkarthi/dailyvox",
   "iphone_only": [
-    "On-device LLM chat with the Twin (Apple Intelligence)",
+    "Twin answers written by Apple's on-device model (Apple Intelligence); on Android, Ask your Twin quotes your entries instead",
     "Apple Health data (Body Twin)",
-    "Photo attachments",
-    "Face ID / Touch ID lock",
-    "Weekly journaling goals",
-    "iCloud sync between Apple devices"
+    "iCloud sync between Apple devices",
+    "Siri and App Shortcuts, Live Activities"
   ],
   "limits": [
     "No web, Mac or Windows app",
     "No sync between iPhone and Android; an encrypted backup file moves a journal between phones",
-    "Android has fewer features than iPhone"
+    "Android has no sync and reads no health data",
+    "No photo attachments on either platform"
   ],
   "features": [
     "Voice journaling with on-device speech recognition",
@@ -63,11 +62,12 @@
     "One-tap mood check-in and a Your year mood calendar",
     "Time capsules: seal an entry until a chosen date (hidden, not encrypted)",
     "Privacy check: facts read from the phone in Settings",
+    "Weekly journaling goals and daily reminders",
     "Interface in English, German, Spanish, French, Italian and Brazilian Portuguese",
     "Export to PDF, JSON, Markdown and CSV",
     "AES-256-GCM encrypted backups that open on either platform",
     "Works offline",
-    "Face ID / Touch ID lock (iPhone)",
+    "App lock: Face ID / Touch ID or passcode on iPhone; fingerprint, face or PIN on Android",
     "Apple Health context (iPhone)",
     "Optional iCloud sync between Apple devices (iPhone and iPad)"
   ],

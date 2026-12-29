@@ -44,12 +44,12 @@ DailyVox is a voice journal. You talk, it transcribes on the phone, and the Digi
 
 My own bias is that I would rather look back at months of my own words than months of taps. That is a preference. Plenty of people do better with a five-second rating, especially when energy is low.
 
-On iPhone it also suggests a mood for each entry, marked as a suggestion, and you can change it with one tap. There are weekly journaling goals too, if keeping the habit is part of what you want.
+On iPhone and Android it also suggests a mood for each entry, marked as a suggestion, and you can change it with one tap. There are weekly journaling goals too, if keeping the habit is part of what you want.
 
 It has limits, and you should know them first.
 
 - The trend comes from your entries, so it needs entries. A week of silence is a gap in the picture, not a good week.
-- Android has fewer features than iPhone. No on-device AI chat, no health data, no photos.
+- Android has no health data, and its Ask your Twin quotes your entries rather than writing an answer. Neither app has photo attachments.
 - No web, Mac or Windows app, and no sync between iPhone and Android.
 
 ## An app is not a clinician
