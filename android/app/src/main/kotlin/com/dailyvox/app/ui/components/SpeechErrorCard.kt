@@ -20,6 +20,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.dailyvox.app.audio.CaptureError
+import com.dailyvox.app.audio.FixRoute
+import com.dailyvox.app.audio.RecogniserService
+import com.dailyvox.app.audio.VoiceSupport
 import com.dailyvox.app.audio.PackDownload
 import com.dailyvox.app.audio.SpeechCapture
 
@@ -65,14 +68,21 @@ fun SpeechErrorCard(
                     Pill(stringResource(R.string.speech_pack_download), primary = true, compact) { capture.downloadPack() }
                 err.offerDownload && pack == PackDownload.Done ->
                     Pill(stringResource(R.string.speech_pack_try_again), primary = true, compact) { capture.clearError() }
-                err.openLanguageSettings && !downloading ->
-                    Pill(stringResource(R.string.speech_pack_open_settings), primary = !err.offerDownload || pack == PackDownload.Failed, compact) {
-                        openSpeechSettings(context)
+                err.openLanguageSettings && err.routes.isNotEmpty() && !downloading ->
+                    Pill(stringResource(settingsLabel(err.routes)), primary = !err.offerDownload || pack == PackDownload.Failed, compact) {
+                        openSpeechSettings(context, err.routes)
                     }
             }
             if (!downloading) Pill(secondaryLabel, primary = false, compact, onSecondary)
         }
     }
+}
+
+/** The settings pill names where it goes: the service's page, its store listing, or speech settings. */
+internal fun settingsLabel(routes: List<FixRoute>): Int = when (routes.firstOrNull()) {
+    FixRoute.APP_DETAILS -> R.string.speech_open_service_page
+    FixRoute.STORE_LISTING -> R.string.speech_get_service
+    else -> R.string.speech_pack_open_settings
 }
 
 internal fun packLine(res: android.content.res.Resources, p: PackDownload): String? = when (p) {
@@ -101,10 +111,13 @@ private fun Pill(text: String, primary: Boolean, compact: Boolean, onClick: () -
 }
 
 /**
- * Deep-link where it exists; the general language screen is the fallback, since
- * the voice-input screen is not on every OEM.
+ * Deep-link where it exists, most specific first ([RecogniserService.open]):
+ * the on-device service's own settings, then Voice input, then its app page,
+ * then Languages. The old list stays as the last resort, since the voice-input
+ * screen is not on every OEM.
  */
-fun openSpeechSettings(context: Context) {
+fun openSpeechSettings(context: Context, routes: List<FixRoute> = VoiceSupport.PACK_ROUTES) {
+    if (RecogniserService.open(context, routes)) return
     listOf(
         "com.android.settings.VOICE_INPUT_SETTINGS",
         android.provider.Settings.ACTION_VOICE_INPUT_SETTINGS,
