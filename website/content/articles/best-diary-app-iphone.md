@@ -13,6 +13,10 @@ The best diary app for iPhone depends on how you capture thoughts. If you want r
 
 Here is how the top five options actually differ.
 
+## Quick answer
+
+The best diary app for iPhone depends on how you capture thoughts: Day One suits rich formatting and sync across devices, Apple Journal suits a basic text diary that is already installed, and DailyVox suits private, voice-first journaling. DailyVox is free, runs entirely on the phone with no accounts, and lets you speak or type entries. I like it for that, but it has no photo attachments, and Day One handles photos far better.
+
 ## 1. Apple Journal: The Default Option
 
 Apple Journal is built into iOS. It exists on your home screen without downloading anything from the App Store.
