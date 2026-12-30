@@ -76,6 +76,7 @@ fun JournalScreen(
     // SpeechCapture instead: same on-device-only recognizer as recording, and
     // the partial results let the results filter as the sentence is spoken.
     val search = remember { SpeechCapture(context) }
+    val voiceSearch = remember { com.dailyvox.app.audio.RecogniserService.status(context).micUsable }
     DisposableEffect(Unit) { onDispose { search.release() } }
     val searchState by search.state.collectAsState()
     val searchPartial by search.partial.collectAsState()
@@ -191,7 +192,9 @@ fun JournalScreen(
                 // Vector, not the 🎙 emoji this used to be. A colour emoji in a
                 // monochrome ink/cream palette reads as a rendering bug, and it
                 // is the same mistake the hand-drawn nav icons were.
-                androidx.compose.material3.Icon(
+                // No mic where voice cannot work (2.1): a search box with a
+                // button that only ever shows an error is a broken search box.
+                if (voiceSearch) androidx.compose.material3.Icon(
                     painter = androidx.compose.ui.res.painterResource(com.dailyvox.app.R.drawable.ic_nav_speak),
                     contentDescription = stringResource(R.string.journal_search_voice),
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,

@@ -953,7 +953,7 @@
     <string name="textfirst_speak_instead_description">Gravar com a voz em vez de digitar</string>
     <string name="textfirst_reason_mic">O microfone está desativado para o DailyVox, então digitar vem primeiro.</string>
     <string name="textfirst_fix_mic">Ativar o microfone</string>
-    <string name="textfirst_reason_recogniser">Este celular não tem reconhecimento de fala no aparelho, então digitar vem primeiro.</string>
+    <string name="textfirst_reason_recogniser">Este celular não tem reconhecimento de fala no aparelho, e nenhum download adiciona isso, então o DailyVox usa a digitação aqui. Entradas digitadas contam como as faladas.</string>
     <string name="textfirst_fix_recogniser">Abrir configurações de fala</string>
     <string name="textfirst_reason_pack">O pacote de fala offline do seu idioma não está neste celular, então digitar vem primeiro.</string>
     <string name="textfirst_fix_pack">Baixar o pacote</string>
@@ -961,4 +961,27 @@
     <string name="settings_start_typing">Começar digitando</string>
     <string name="settings_start_typing_note">Falar abre na caixa de texto. O microfone fica a um toque, e registros digitados contam igual aos falados.</string>
     <!-- ===== end 1.5 ===== -->
+    <!-- ===== 2.1: voice capability and recogniser errors ===== -->
+    <string name="speech_service_fallback_name">o serviço de fala do seu celular</string>
+    <string name="speech_error_no_recogniser">Este celular não inclui um reconhecedor de fala no aparelho, então a voz não funciona aqui.</string>
+    <string name="speech_error_no_recogniser_fix">Isso é definido pelo fabricante do celular, e nenhum download muda isso. Digite sua entrada — entradas digitadas contam exatamente como as faladas. O DailyVox nunca vai enviar sua voz para lugar nenhum para compensar.</string>
+    <string name="speech_error_service_off">O reconhecimento de fala no aparelho está desativado neste celular (%1$s).</string>
+    <string name="speech_error_service_off_fix">Abra a página do app, toque em Ativar e volte. Até lá, digite a entrada de hoje.</string>
+    <string name="speech_error_service_missing">Este celular espera um app de fala para o reconhecimento no aparelho, e ele não está instalado ou está desatualizado.</string>
+    <string name="speech_error_service_missing_fix">Instale ou atualize pela loja e volte. O DailyVox continua sem permissão de internet — o app chega ao seu celular, sua voz nunca sai dele.</string>
+    <string name="speech_error_service_stopped">O serviço de fala deste celular parou no meio.</string>
+    <string name="speech_error_service_stopped_fix">O DailyVox tentou de novo uma vez. Tudo o que já foi gravado fica com a entrada. Se continuar acontecendo, abra a página do serviço de fala e verifique se ele está ativado, atualizado e sem restrição de bateria.</string>
+    <string name="speech_error_too_many">O serviço de fala está ocupado com outros pedidos agora.</string>
+    <string name="speech_error_too_many_fix">Espere alguns segundos e toque de novo. Tudo o que já foi gravado é mantido.</string>
+    <string name="speech_error_client">A sessão de gravação fechou antes de começar direito.</string>
+    <string name="speech_error_client_fix">Toque para tentar de novo. Tudo o que já foi gravado é mantido.</string>
+    <string name="speech_error_audio">O microfone parou de enviar som no meio.</string>
+    <string name="speech_error_audio_fix">Feche outros apps que possam estar usando o microfone e tente de novo.</string>
+    <string name="speech_open_service_page">Abrir serviço de fala</string>
+    <string name="speech_get_service">Baixar o app de fala</string>
+    <string name="textfirst_reason_service_off">O reconhecimento de fala no aparelho está desativado neste celular (%1$s), então digitar vem primeiro.</string>
+    <string name="textfirst_fix_service_off">Ativar</string>
+    <string name="textfirst_reason_service_missing">O app de fala deste celular para reconhecimento no aparelho está faltando ou desatualizado, então digitar vem primeiro.</string>
+    <string name="textfirst_reason_language">Este celular não consegue transcrever em %1$s no aparelho, então digitar vem primeiro. Você pode escolher outro idioma em Configurações › Idioma em que você fala.</string>
+    <!-- ===== end 2.1 ===== -->
 </resources>
