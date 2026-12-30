@@ -2,6 +2,34 @@
 
 All notable changes to DailyVox are documented here.
 
+## [Android 2.1] — voice checks the phone first
+
+versionCode 13. Cut from main with #198 merged. For the Galaxy and Redmi phones
+in the Play reviews: on many of them the phone maker names no on-device speech
+service, so no download can make voice work, yet the app still offered one.
+Typing stays the default for new installs, as in 2.0.
+
+### Changed
+- **Speak checks before it shows a microphone.** It looks at the phone's
+  on-device speech recogniser, the app that provides it, and the language pack.
+  If voice can work, the mic shows as before. If it can't, the fix that applies
+  goes in its place (turn the speech service on, update or install it, download
+  the pack), or typing stands alone with a plain reason when nothing on the
+  phone can fix it.
+- **Specific error messages.** A speech service that stops partway, a busy
+  service, a session that closed early and a microphone that stopped sending
+  sound each get their own message. Error 11 now reads as the service stopping,
+  not as a network problem.
+- A short fault gets one quiet retry, and a failed start no longer leaves the
+  microphone held.
+- The mic in Journal search is hidden on a phone with no recogniser.
+- New strings in German, Spanish, French, Italian and Portuguese (Brazil),
+  unreviewed drafts.
+
+No new permissions. The manifest's `<queries>` names two Google packages
+(Speech Recognition & Synthesis, Android System Intelligence) so a disabled one
+can be told apart from a missing one.
+
 ## [Android 2.0] — typing first; voice never blocks an entry
 
 versionCode 12. A major version because it changes what Android opens with.
