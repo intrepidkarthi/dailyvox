@@ -80,7 +80,7 @@ a{color:var(--g-tx2)}
 <main>
 <div class="bc"><a href="/">Home</a> &rsaquo; <a href="/blog">Blog</a></div>
 <h1>Which Journal Apps Let You Export All Your Entries?</h1>
-<p>Day One, Daylio, and DailyVox allow full exports of your entries if you leave. Apple Journal exports PDF only, and Rosebud does not make full data extraction easy. Day One exports to JSON, plain text, and PDF. Daylio exports your entries to CSV or PDF. DailyVox gives you your raw local files and an encrypted backup file without requiring an account or a server. Apple Journal can export one entry or many at once, but only as PDF files. Rosebud keeps your conversational history inside its cloud infrastructure. If portability matters, pick an app that produces plain text, CSV, or standard JSON.</p>
+<p>Day One, Daylio, and DailyVox allow full exports of your entries if you leave. Apple Journal exports PDF only, and Rosebud does not make full data extraction easy. Day One exports to JSON, plain text, and PDF. Daylio exports your entries to CSV or PDF. DailyVox exports PDF, JSON, Markdown, CSV and an encrypted backup file, without an account or a server. Apple Journal can export one entry or many at once, but only as PDF files. Rosebud keeps your conversational history inside its cloud infrastructure. If portability matters, pick an app that produces plain text, CSV, or standard JSON.</p>
 <p>Here is how the main options handle your data when you decide to leave.</p>
 <h2>Day One: The Standard for File Exports</h2>
 <p>Day One handles data migration better than most commercial software. It has been around since 2011. The team built export paths early.</p>
@@ -89,7 +89,7 @@ a{color:var(--g-tx2)}
 <h2>DailyVox: Local Files and Encrypted Backups</h2>
 <p>DailyVox is a free voice journaling app for iPhone and Android. It does not use accounts. It does not use remote databases. Everything sits on your phone.</p>
 <p>Because there are no servers, your entries are never held behind a login screen. On iPhone, it uses Apple's native speech frameworks. On Android (Android 13 or newer), it uses the phone's native speech recognizer and requests zero internet permissions.</p>
-<p>You can extract your journal at any time. DailyVox lets you generate an encrypted backup file to move your journal to a new device or unpack your text directly. You own the storage.</p>
+<p>You can extract your journal at any time. DailyVox exports your journal as PDF, JSON, Markdown or CSV, and as an encrypted backup file that moves it to a new phone. You own the storage.</p>
 <p>Here is the honest limitation: DailyVox has no desktop app and no web version. Android has no cloud sync at all, and nothing syncs automatically between iPhone and Android. If you switch from an iPhone to an Android phone, you have to manually transfer that encrypted backup file yourself. Android also has no health data, and its Ask your Twin quotes your entries rather than writing an answer.</p>
 <h2>Daylio: Clean CSV for Quantified Entries</h2>
 <p>Daylio is built for micro-journaling and mood tracking. It relies on moods, icon-based activities, and short text notes rather than long-form writing.</p>
@@ -108,9 +108,9 @@ a{color:var(--g-tx2)}
 <p>Avoid apps that only export to PDF. A PDF is a digital printout. It is meant for paper, not code. Extracting text and photos from a 500-page PDF document is tedious and loses your metadata.</p>
 <h2>Frequently Asked Questions</h2>
 <h3>Can I export raw audio files from voice journals?</h3>
-<p>It depends on the app. Most cloud-based voice journals transcribe your voice on a server, compress or delete the audio, and only store the transcript. DailyVox keeps the audio and text local to the phone storage. Day One stores audio clips inside the export archive if you are a paying subscriber who recorded audio entries.</p>
+<p>It depends on the app. Most cloud-based voice journals transcribe your voice on a server, compress or delete the audio, and only store the transcript. DailyVox transcribes on the phone and keeps entries in the phone's storage; its exports are PDF, JSON, Markdown, CSV and an encrypted backup. Day One stores audio clips inside the export archive if you are a paying subscriber who recorded audio entries.</p>
 <h3>Is an open-source journal safer for exports?</h3>
-<p>Yes. Open-source journals use visible database schemas, usually SQLite or raw Markdown files. Even if the developer stops updating the app, the code is public under licenses like MIT, and the storage layout is documented. You can pull the database off the device without asking permission.</p>
+<p>It helps, but the export format matters more. When a journal's code is public, you can see how it stores entries and check what it does with them. DailyVox is not fully open source: its app code is MIT licensed on GitHub, but its Twin engine is proprietary. What protects you when you leave is an export in a standard format, such as JSON, Markdown or CSV, that another tool can read.</p>
 <h3>If an app has no servers, where does my export file go?</h3>
 <p>It saves directly to your device storage. On an iPhone, it exports to the Files app or your local iCloud Drive directory. On Android, it writes directly to your local file system. From there, you can move it to an external drive, send it to a computer, or keep it in cold storage.</p>
 <div class="cta"><strong>DailyVox keeps your words on your phone.</strong><br><a href="https://apps.apple.com/app/id6760454642?ct=b-which-journal-apps-let-me-export-all-m&amp;mt=8">Get it on the App Store</a> <a href="https://play.google.com/store/apps/details?id=com.dailyvox.app&amp;referrer=utm_source%3Dgetdailyvox.com%26utm_medium%3Dweb%26utm_campaign%3Db-which-journal-apps-let-me-export-all-m">Get it on Google Play</a></div>

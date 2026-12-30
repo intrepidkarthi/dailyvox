@@ -57,7 +57,7 @@ Rosebud can integrate with Apple Health to read sleep and activity. It reference
 | **Day One** | Steps / Activity | No | Cloud | Free tier / Paid subscription |
 | **Daylio** | Yes | No | Local / Cloud backup | Free tier / Paid subscription |
 | **Rosebud** | Yes | Limited | Cloud (LLMs) | Free tier / Paid subscription |
-| **Apple Journal** | Activity / Workouts | No | On-device | Free (iOS only) |
+| **Apple Journal** | Activity / Workouts | No | On-device | Free (iPhone, iPad, Mac) |
 
 ## What actually matters when connecting this data
 

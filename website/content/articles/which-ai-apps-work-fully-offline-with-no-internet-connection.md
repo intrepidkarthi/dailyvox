@@ -69,7 +69,7 @@ It does not work offline. Every prompt you submit is processed through remote la
 | App | Works in Airplane Mode? | AI / ML Type | Data Leaves Device? | Primary Platform |
 | :--- | :--- | :--- | :--- | :--- |
 | **DailyVox** | Yes | Speech-to-text, Local Pattern Modeling | No | iPhone, Android |
-| **Apple Journal** | Yes | On-device Activity Classification | No | iOS only |
+| **Apple Journal** | Yes | On-device Activity Classification | No | iPhone, iPad, Mac |
 | **Day One** | Yes (Syncs later) | Basic local indexing | Optional (Sync) | iOS, Mac, Android, Web |
 | **Daylio** | Yes | Local statistical aggregation | Optional (Backup) | iOS, Android |
 | **Rosebud** | No | Remote Large Language Models | Yes | iOS, Android, Web |

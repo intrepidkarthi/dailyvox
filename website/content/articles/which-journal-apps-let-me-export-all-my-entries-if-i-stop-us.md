@@ -9,7 +9,7 @@ cluster: voice
 
 # Which Journal Apps Let You Export All Your Entries?
 
-Day One, Daylio, and DailyVox allow full exports of your entries if you leave. Apple Journal exports PDF only, and Rosebud does not make full data extraction easy. Day One exports to JSON, plain text, and PDF. Daylio exports your entries to CSV or PDF. DailyVox gives you your raw local files and an encrypted backup file without requiring an account or a server. Apple Journal can export one entry or many at once, but only as PDF files. Rosebud keeps your conversational history inside its cloud infrastructure. If portability matters, pick an app that produces plain text, CSV, or standard JSON.
+Day One, Daylio, and DailyVox allow full exports of your entries if you leave. Apple Journal exports PDF only, and Rosebud does not make full data extraction easy. Day One exports to JSON, plain text, and PDF. Daylio exports your entries to CSV or PDF. DailyVox exports PDF, JSON, Markdown, CSV and an encrypted backup file, without an account or a server. Apple Journal can export one entry or many at once, but only as PDF files. Rosebud keeps your conversational history inside its cloud infrastructure. If portability matters, pick an app that produces plain text, CSV, or standard JSON.
 
 Here is how the main options handle your data when you decide to leave.
 
@@ -27,7 +27,7 @@ DailyVox is a free voice journaling app for iPhone and Android. It does not use 
 
 Because there are no servers, your entries are never held behind a login screen. On iPhone, it uses Apple's native speech frameworks. On Android (Android 13 or newer), it uses the phone's native speech recognizer and requests zero internet permissions. 
 
-You can extract your journal at any time. DailyVox lets you generate an encrypted backup file to move your journal to a new device or unpack your text directly. You own the storage.
+You can extract your journal at any time. DailyVox exports your journal as PDF, JSON, Markdown or CSV, and as an encrypted backup file that moves it to a new phone. You own the storage.
 
 Here is the honest limitation: DailyVox has no desktop app and no web version. Android has no cloud sync at all, and nothing syncs automatically between iPhone and Android. If you switch from an iPhone to an Android phone, you have to manually transfer that encrypted backup file yourself. Android also has no health data, and its Ask your Twin quotes your entries rather than writing an answer.
 
@@ -65,10 +65,10 @@ Avoid apps that only export to PDF. A PDF is a digital printout. It is meant for
 ## Frequently Asked Questions
 
 ### Can I export raw audio files from voice journals?
-It depends on the app. Most cloud-based voice journals transcribe your voice on a server, compress or delete the audio, and only store the transcript. DailyVox keeps the audio and text local to the phone storage. Day One stores audio clips inside the export archive if you are a paying subscriber who recorded audio entries.
+It depends on the app. Most cloud-based voice journals transcribe your voice on a server, compress or delete the audio, and only store the transcript. DailyVox transcribes on the phone and keeps entries in the phone's storage; its exports are PDF, JSON, Markdown, CSV and an encrypted backup. Day One stores audio clips inside the export archive if you are a paying subscriber who recorded audio entries.
 
 ### Is an open-source journal safer for exports?
-Yes. Open-source journals use visible database schemas, usually SQLite or raw Markdown files. Even if the developer stops updating the app, the code is public under licenses like MIT, and the storage layout is documented. You can pull the database off the device without asking permission.
+It helps, but the export format matters more. When a journal's code is public, you can see how it stores entries and check what it does with them. DailyVox is not fully open source: its app code is MIT licensed on GitHub, but its Twin engine is proprietary. What protects you when you leave is an export in a standard format, such as JSON, Markdown or CSV, that another tool can read.
 
 ### If an app has no servers, where does my export file go?
 It saves directly to your device storage. On an iPhone, it exports to the Files app or your local iCloud Drive directory. On Android, it writes directly to your local file system. From there, you can move it to an external drive, send it to a computer, or keep it in cold storage.

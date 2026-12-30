@@ -35,7 +35,7 @@ Because it runs at the operating system level, it notices what you did. It sees 
 
 It is free. It has no ads. 
 
-The downside is platform lock-in and sparse utility. It is iPhone-only. You cannot view entries on a Mac or an iPad. You cannot export your data into clean plain text or Markdown to archive elsewhere. If you switch to another phone brand later, your travel archive stays behind.
+The downside is platform lock-in and sparse utility. It runs only on Apple devices: entries sync through iCloud across iPhone, iPad and Mac, and there is no Android or web version. You cannot export your data into clean plain text or Markdown to archive elsewhere. If you switch to another phone brand later, your travel archive stays behind.
 
 ### DailyVox: Offline Voice Journaling Without the Typing
 
