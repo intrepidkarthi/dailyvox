@@ -1,7 +1,7 @@
 ---
 slug: what-is-a-good-free-alternative-to-day-one-journal
 title: "Day One Alternatives: 4 Free Apps Compared"
-meta_description: "Apple Journal has no export. Journey is cluttered with nags. DailyVox keeps voice on your phone. Four free Day One alternatives compared with real trade-offs."
+meta_description: "Apple Journal exports only PDF. Journey nags you to upgrade. DailyVox keeps voice on your phone. Four free Day One alternatives with real trade-offs."
 target_queries: ["What is a good free alternative to Day One journal?"]
 voice: karthik
 cluster: compare
@@ -20,7 +20,7 @@ Here is how the landscape actually looks.
 
 Day One is heavy. That is both its strength and its weakness. You can add photos, tags, weather data, and location pins. It works on Mac, iPad, iPhone, and Android. The free tier exists, but it locks core features like multiple journals and syncing. The premium tier costs around fifty dollars a year. That adds up.
 
-Apple Journal is the default built-in option. It is free and lives on your phone. Apple uses on-device intelligence to suggest writing prompts based on your photos, music, and workouts. It is clean and secure. But it lacks depth. You cannot export your data easily in bulk, and there is no web view or advanced tagging. 
+Apple Journal is the default built-in option. It is free and lives on your phone. Apple uses on-device intelligence to suggest writing prompts based on your photos, music, and workouts. It is clean and secure. It records and transcribes voice in English and exports entries as PDF. But there is no Android or web version, and no Markdown or JSON export. 
 
 Journey tries to be a cross-platform Day One clone. It supports web, Android, iOS, and desktop. The problem is the interface feels cluttered. The free version hits you with constant upgrade nags. 
 
@@ -58,7 +58,7 @@ Related reading: [Voice Journaling for Dyslexia: Journal Without Writing](/blog/
 No. The free tier lets you keep a single journal and write entries. However, it restricts photo attachments per entry, blocks sync between multiple devices, and hides advanced formatting tools behind the paid subscription.
 
 ### Can I export my journal data if I change apps later?
-It depends on the app. Day One allows exports in JSON, PDF, and plain text formats. Apple Journal makes bulk exporting harder. Apps like DailyVox store your files locally, giving you direct access to your raw data without lock-in.
+It depends on the app. Day One allows exports in JSON, PDF, and plain text formats. Apple Journal exports single or multiple entries as PDF files only. Apps like DailyVox store your files locally, giving you direct access to your raw data without lock-in.
 
 ### Are voice journals better than text journals?
 They serve different habits. Writing forces you to slow down and edit your thoughts as they form. Speaking captures raw emotion, cadence, and stream-of-consciousness details that you might edit out on a blank page. If you struggle to maintain a daily typing habit, speaking often removes the friction.
