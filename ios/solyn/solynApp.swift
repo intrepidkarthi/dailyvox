@@ -91,16 +91,23 @@ struct DailyVoxApp: App {
             // change because this view observes the manager.
             .environment(\.dvTheme, themeManager.palette)
             .tint(themeManager.selectedTheme.accentColor)
+            // dailyvox://seal and dailyvox://record, cold launch and warm.
+            // The router holds the link until its screen is up and unlocked.
+            .onOpenURL { url in
+                DeepLinkRouter.shared.open(url)
+            }
             .onChange(of: scenePhase) { _, newPhase in
                 switch newPhase {
                 case .background:
                     if lockManager.isEnabled {
                         lockManager.lock()
                     }
+                    ReviewManager.shared.sessionEnded()
                     // Refresh widgets when app goes to background
                     WidgetCenter.shared.reloadAllTimelines()
                     runAudioCleanup()
                 case .active:
+                    ReviewManager.shared.appBecameActive()
                     // Re-arm reminders against what has actually been spoken.
                     // The window is armed a week ahead, so coming forward is
                     // where a day that got journalled elsewhere (Siri, the
