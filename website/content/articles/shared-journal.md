@@ -1,13 +1,12 @@
 ---
 slug: shared-journal
-title: What Is a Shared Journal? Best Apps and How They Work
-meta_description: Looking for a shared journal? Here is how collaborative journaling works, the best apps for couples and friends, and why private apps differ.
+title: "Shared Digital Journals for Couples: Which Apps Work"
+meta_description: "Day One is the main app for a shared digital journal with a partner: invite by link, both post to one timeline. It is a journal, not counseling."
 target_queries: ["shared journal"]
 voice: karthik
 cluster: voice
 ---
-
-# What Is a Shared Journal? Best Apps and How They Work
+# Shared Digital Journals for Couples: Which Apps Work
 
 A shared journal is a single diary where two or more people contribute entries to the same feed. Couples use them for relationship check-ins. Parents use them to record milestones. Friends use them to stay connected across time zones.
 
