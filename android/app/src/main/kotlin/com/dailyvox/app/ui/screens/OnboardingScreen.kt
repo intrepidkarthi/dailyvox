@@ -274,7 +274,11 @@ private fun SpeakBeat(
     // 2.0: a new install opens the first entry on typing (TextFirst), with
     // voice one tap away, so a phone whose voice cannot work never meets a
     // broken first moment.
-    var typing by rememberSaveable { mutableStateOf(com.dailyvox.app.system.TextFirst.prefersTyping(context)) }
+    // 2.1: a phone with no working on-device recogniser (no service, the
+    // service off, or no pack for the language) never sees "Start speaking":
+    // the first entry is typed and the button that could only fail is gone.
+    val voiceUsable = remember { com.dailyvox.app.audio.RecogniserService.status(context).micUsable }
+    var typing by rememberSaveable { mutableStateOf(com.dailyvox.app.system.TextFirst.prefersTyping(context) || !voiceUsable) }
     var typed by rememberSaveable { mutableStateOf("") }
 
     LaunchedEffect(state) {
@@ -400,8 +404,10 @@ private fun SpeakBeat(
                 FilledAction(stringResource(R.string.onboarding_typed_save)) {
                     if (typed.isNotBlank()) onCaptured(typed.trim(), 0, null)
                 }
-                Spacer(Modifier.height(8.dp))
-                QuietAction(stringResource(R.string.onboarding_typed_back)) { typing = false }
+                if (voiceUsable) {
+                    Spacer(Modifier.height(8.dp))
+                    QuietAction(stringResource(R.string.onboarding_typed_back)) { typing = false }
+                }
             }
             // Declined on the invite beat. Offer it again, rather than a screen
             // whose only way forward is to give up on the first entry.

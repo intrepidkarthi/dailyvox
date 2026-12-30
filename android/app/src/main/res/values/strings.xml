@@ -1543,7 +1543,7 @@
     <string name="textfirst_speak_instead_description">Record by voice instead of typing</string>
     <string name="textfirst_reason_mic">The microphone is off for DailyVox, so typing comes first.</string>
     <string name="textfirst_fix_mic">Turn on the microphone</string>
-    <string name="textfirst_reason_recogniser">This phone has no on-device speech recognition, so typing comes first.</string>
+    <string name="textfirst_reason_recogniser">This phone has no on-device speech recognition, and no download adds it, so DailyVox uses typing here. Typed entries count just like spoken ones.</string>
     <string name="textfirst_fix_recogniser">Open speech settings</string>
     <string name="textfirst_reason_pack">The offline speech pack for your language isn\'t on this phone, so typing comes first.</string>
     <string name="textfirst_fix_pack">Download the pack</string>
@@ -1551,4 +1551,30 @@
     <string name="settings_start_typing">Start with typing</string>
     <string name="settings_start_typing_note">Speak opens on the typing box. The microphone stays one tap away, and typed entries count just like spoken ones.</string>
     <!-- ===== end 1.5 ===== -->
+    <!-- ===== 2.1: voice capability and recogniser errors ===== -->
+    <!-- Used in parentheses as %1$s in speech_error_service_off / textfirst_reason_service_off when the app's name cannot be read. -->
+    <string name="speech_service_fallback_name">your phone\'s speech service</string>
+    <string name="speech_error_no_recogniser">This phone doesn\'t include an on-device speech recogniser, so voice can\'t work here.</string>
+    <string name="speech_error_no_recogniser_fix">That is set by the phone\'s maker, and no download changes it. Type your entry instead — typed entries count exactly like spoken ones. DailyVox won\'t send your voice anywhere to make up for it.</string>
+    <!-- %1$s = the speech app's name as the phone shows it (e.g. Speech Recognition &amp; Synthesis), or speech_service_fallback_name. -->
+    <string name="speech_error_service_off">On-device speech is turned off on this phone (%1$s).</string>
+    <string name="speech_error_service_off_fix">Open its app page, tap Enable, then come back. Until then, type tonight\'s entry.</string>
+    <string name="speech_error_service_missing">This phone expects a speech app for on-device recognition, and it isn\'t installed or is out of date.</string>
+    <string name="speech_error_service_missing_fix">Install or update it from the store, then come back. DailyVox still has no internet permission — the app comes to your phone, your voice never leaves it.</string>
+    <string name="speech_error_service_stopped">This phone\'s speech service stopped partway through.</string>
+    <string name="speech_error_service_stopped_fix">DailyVox tried again once. Anything already recorded is kept with the entry. If it keeps happening, open the speech service\'s page and check it is enabled, up to date and not battery-restricted.</string>
+    <string name="speech_error_too_many">The speech service is busy with other requests right now.</string>
+    <string name="speech_error_too_many_fix">Wait a few seconds and tap again. Anything already recorded is kept.</string>
+    <string name="speech_error_client">The recording session closed before it could start properly.</string>
+    <string name="speech_error_client_fix">Tap to try again. Anything already recorded is kept.</string>
+    <string name="speech_error_audio">The microphone stopped sending sound partway through.</string>
+    <string name="speech_error_audio_fix">Close any other app that might be using the microphone, then try again.</string>
+    <string name="speech_open_service_page">Open speech service</string>
+    <string name="speech_get_service">Get the speech app</string>
+    <string name="textfirst_reason_service_off">On-device speech is turned off on this phone (%1$s), so typing comes first.</string>
+    <string name="textfirst_fix_service_off">Turn it on</string>
+    <string name="textfirst_reason_service_missing">This phone\'s speech app for on-device recognition is missing or out of date, so typing comes first.</string>
+    <!-- %1$s = the language's name. "Settings › Language you speak" is DailyVox's own Settings card (speak_lang_dialog_title). -->
+    <string name="textfirst_reason_language">This phone can\'t transcribe %1$s on-device, so typing comes first. You can pick another language under Settings › Language you speak.</string>
+    <!-- ===== end 2.1 ===== -->
 </resources>

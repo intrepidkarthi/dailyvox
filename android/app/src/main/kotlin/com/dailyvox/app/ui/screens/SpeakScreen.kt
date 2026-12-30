@@ -170,13 +170,10 @@ fun SpeakScreen(
         com.dailyvox.app.system.TextFirst.decide(
             micGranted = granted,
             micDenied = mic.denied,
-            recogniserAvailable = android.speech.SpeechRecognizer.isOnDeviceRecognitionAvailable(context),
-            packMissing = com.dailyvox.app.system.TextFirst.packMissing(
-                probed = !SpeechCapture.needsProbe(context),
-                installed = SpeechCapture.installedPacks(context),
-                supported = SpeechCapture.supportedPacks(context),
-                want = SpeechCapture.wanted(context),
-            ),
+            // 2.1: what this phone can do for voice, asked before the mic is
+            // shown -- recogniser present, its service on, a pack for the
+            // language spoken (VoiceSupport).
+            voice = com.dailyvox.app.audio.RecogniserService.status(context),
             voiceFailed = com.dailyvox.app.system.TextFirst.voiceFailed(context),
             preferTyping = com.dailyvox.app.system.TextFirst.prefersTyping(context),
         )
@@ -187,6 +184,17 @@ fun SpeakScreen(
         if (capture.state.value == SpeechCapture.State.IDLE && SpeechCapture.needsProbe(context) &&
             android.speech.SpeechRecognizer.isOnDeviceRecognitionAvailable(context)) {
             capture.refreshLanguages { _, _ -> voiceTick++ }
+        }
+    }
+    // A pack download that finished (or was scheduled) brings the mic back
+    // without a restart: ask the recogniser again, then re-decide.
+    val packState by capture.pack.collectAsState()
+    LaunchedEffect(packState) {
+        if (packState is com.dailyvox.app.audio.PackDownload.Done ||
+            packState is com.dailyvox.app.audio.PackDownload.Scheduled) {
+            if (SpeechCapture.needsProbe(context) && capture.state.value == SpeechCapture.State.IDLE)
+                capture.refreshLanguages { _, _ -> voiceTick++ }
+            else voiceTick++
         }
     }
     fun voiceOutcome(producedWords: Boolean) {
@@ -1279,53 +1287,78 @@ private fun TextFirstMic(
     val scheme = MaterialTheme.colorScheme
     val context = LocalContext.current
     val description = stringResource(R.string.textfirst_speak_instead_description)
+    val pack by capture.pack.collectAsState()
+    val linkInk = com.dailyvox.app.ui.theme.LocalDvPalette.current.link
+    // Never a broken mic (2.1): where voice cannot work, the fix takes its
+    // place. A scheduled pack download is the exception, because its own copy
+    // says to record anyway and the audio waits for the pack.
+    val showMic = com.dailyvox.app.system.TextFirst.offersMic(reason) ||
+        (reason == com.dailyvox.app.system.TextFirst.Reason.PACK_MISSING && pack == com.dailyvox.app.audio.PackDownload.Scheduled)
     Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.widthIn(max = 460.dp)) {
-        Row(
+        if (showMic) Row(
             Modifier
                 .clip(RoundedCornerShape(22.dp))
-                .border(1.5.dp, com.dailyvox.app.ui.theme.LocalDvPalette.current.link, RoundedCornerShape(22.dp))
+                .border(1.5.dp, linkInk, RoundedCornerShape(22.dp))
                 .clickable(onClick = onMic)
                 .semantics(mergeDescendants = true) { role = Role.Button; contentDescription = description }
                 .defaultMinSize(minHeight = 48.dp)
                 .padding(horizontal = 18.dp, vertical = 10.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            MicGlyph(com.dailyvox.app.ui.theme.LocalDvPalette.current.link, 16.dp)
+            MicGlyph(linkInk, 16.dp)
             Spacer(Modifier.width(8.dp))
             Text(stringResource(R.string.textfirst_speak_instead), fontSize = 15.sp,
-                 fontWeight = FontWeight.Bold, color = com.dailyvox.app.ui.theme.LocalDvPalette.current.link)
+                 fontWeight = FontWeight.Bold, color = linkInk)
         }
-        val (line, fix) = when (reason) {
-            com.dailyvox.app.system.TextFirst.Reason.MIC_DENIED ->
-                R.string.textfirst_reason_mic to R.string.textfirst_fix_mic
-            com.dailyvox.app.system.TextFirst.Reason.NO_RECOGNISER ->
-                R.string.textfirst_reason_recogniser to R.string.textfirst_fix_recogniser
-            com.dailyvox.app.system.TextFirst.Reason.PACK_MISSING ->
-                R.string.textfirst_reason_pack to R.string.textfirst_fix_pack
-            com.dailyvox.app.system.TextFirst.Reason.VOICE_FAILED ->
-                R.string.textfirst_reason_failed to null
-            com.dailyvox.app.system.TextFirst.Reason.PREFERRED -> null to null
+        val service = remember(reason) { com.dailyvox.app.audio.RecogniserService.label(context) }
+            ?: stringResource(R.string.speech_service_fallback_name)
+        val line: String? = when (reason) {
+            com.dailyvox.app.system.TextFirst.Reason.MIC_DENIED -> stringResource(R.string.textfirst_reason_mic)
+            com.dailyvox.app.system.TextFirst.Reason.NO_RECOGNISER -> stringResource(R.string.textfirst_reason_recogniser)
+            com.dailyvox.app.system.TextFirst.Reason.SERVICE_OFF -> stringResource(R.string.textfirst_reason_service_off, service)
+            com.dailyvox.app.system.TextFirst.Reason.SERVICE_MISSING -> stringResource(R.string.textfirst_reason_service_missing)
+            com.dailyvox.app.system.TextFirst.Reason.LANGUAGE_UNSUPPORTED -> stringResource(
+                R.string.textfirst_reason_language,
+                com.dailyvox.app.audio.LanguageTags.languageName(SpeechCapture.wanted(context).toLanguageTag()))
+            com.dailyvox.app.system.TextFirst.Reason.PACK_MISSING -> stringResource(R.string.textfirst_reason_pack)
+            com.dailyvox.app.system.TextFirst.Reason.VOICE_FAILED -> stringResource(R.string.textfirst_reason_failed)
+            com.dailyvox.app.system.TextFirst.Reason.PREFERRED -> null
+        }
+        val fix: Int? = when (reason) {
+            com.dailyvox.app.system.TextFirst.Reason.MIC_DENIED -> R.string.textfirst_fix_mic
+            com.dailyvox.app.system.TextFirst.Reason.SERVICE_OFF -> R.string.textfirst_fix_service_off
+            com.dailyvox.app.system.TextFirst.Reason.SERVICE_MISSING -> R.string.speech_get_service
+            com.dailyvox.app.system.TextFirst.Reason.PACK_MISSING -> R.string.textfirst_fix_pack
+            // No recogniser: nothing to open. The old "Open speech settings"
+            // led to a screen that cannot add one.
+            else -> null
         }
         line?.let {
             Spacer(Modifier.height(10.dp))
-            Text(stringResource(it), fontSize = 13.sp, lineHeight = 19.sp,
+            Text(it, fontSize = 13.sp, lineHeight = 19.sp,
                  color = scheme.onSurfaceVariant,
                  textAlign = androidx.compose.ui.text.style.TextAlign.Center)
         }
         fix?.let {
-            val pack by capture.pack.collectAsState()
             val packText = if (reason == com.dailyvox.app.system.TextFirst.Reason.PACK_MISSING)
                 com.dailyvox.app.ui.components.packLine(context.resources, pack) else null
             Text(
                 packText ?: stringResource(it),
                 fontSize = 14.sp, fontWeight = FontWeight.SemiBold,
-                color = if (packText != null) scheme.onSurfaceVariant else com.dailyvox.app.ui.theme.LocalDvPalette.current.link,
+                color = if (packText != null) scheme.onSurfaceVariant else linkInk,
+                textAlign = androidx.compose.ui.text.style.TextAlign.Center,
                 modifier = Modifier
                     .clip(RoundedCornerShape(16.dp))
                     .clickable(enabled = packText == null) {
                         when (reason) {
                             com.dailyvox.app.system.TextFirst.Reason.MIC_DENIED -> onFixMic()
                             com.dailyvox.app.system.TextFirst.Reason.PACK_MISSING -> capture.downloadPack()
+                            com.dailyvox.app.system.TextFirst.Reason.SERVICE_OFF ->
+                                com.dailyvox.app.ui.components.openSpeechSettings(context,
+                                    com.dailyvox.app.audio.VoiceSupport.routes(com.dailyvox.app.audio.VoiceStatus.SERVICE_OFF))
+                            com.dailyvox.app.system.TextFirst.Reason.SERVICE_MISSING ->
+                                com.dailyvox.app.ui.components.openSpeechSettings(context,
+                                    com.dailyvox.app.audio.VoiceSupport.routes(com.dailyvox.app.audio.VoiceStatus.SERVICE_MISSING))
                             else -> com.dailyvox.app.ui.components.openSpeechSettings(context)
                         }
                     }
@@ -1334,6 +1367,22 @@ private fun TextFirstMic(
                     .padding(horizontal = 14.dp)
                     .wrapContentHeight(Alignment.CenterVertically),
             )
+            // The phone would not fetch it from here: the service's own
+            // settings are where the pack can still be installed by hand.
+            if (reason == com.dailyvox.app.system.TextFirst.Reason.PACK_MISSING &&
+                pack == com.dailyvox.app.audio.PackDownload.Failed) {
+                Text(
+                    stringResource(R.string.speech_pack_open_settings),
+                    fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = linkInk,
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(16.dp))
+                        .clickable { com.dailyvox.app.ui.components.openSpeechSettings(context) }
+                        .semantics { role = Role.Button }
+                        .defaultMinSize(minHeight = 48.dp)
+                        .padding(horizontal = 14.dp)
+                        .wrapContentHeight(Alignment.CenterVertically),
+                )
+            }
         }
     }
 }

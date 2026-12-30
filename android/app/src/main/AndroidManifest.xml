@@ -39,6 +39,14 @@
         <intent>
             <action android:name="android.speech.RecognitionService" />
         </intent>
+        <!-- The two Google packages that supply on-device speech on phones
+             that are not Pixels (Speech Recognition & Synthesis on a Galaxy or
+             a Redmi; Android System Intelligence on others). Named so a
+             DISABLED one, which no intent resolves to, can still be told apart
+             from one that is not installed: the first is a switch the user can
+             flip, the second is not. Visibility only; no permission. -->
+        <package android:name="com.google.android.tts" />
+        <package android:name="com.google.android.as" />
     </queries>
 
     <!-- Auto Backup is OFF. See res/xml/data_extraction_rules.xml: the default

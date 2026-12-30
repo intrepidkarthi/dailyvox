@@ -947,7 +947,7 @@
     <string name="textfirst_speak_instead_description">Registra con la voce invece di scrivere</string>
     <string name="textfirst_reason_mic">Il microfono è disattivato per DailyVox, quindi prima viene la scrittura.</string>
     <string name="textfirst_fix_mic">Attiva il microfono</string>
-    <string name="textfirst_reason_recogniser">Questo telefono non ha il riconoscimento vocale sul dispositivo, quindi prima viene la scrittura.</string>
+    <string name="textfirst_reason_recogniser">Questo telefono non ha il riconoscimento vocale sul dispositivo e nessun download lo aggiunge, quindi qui DailyVox usa la scrittura. Le voci scritte contano come quelle parlate.</string>
     <string name="textfirst_fix_recogniser">Apri impostazioni vocali</string>
     <string name="textfirst_reason_pack">Il pacchetto vocale offline per la tua lingua non è su questo telefono, quindi prima viene la scrittura.</string>
     <string name="textfirst_fix_pack">Scarica il pacchetto</string>
@@ -955,4 +955,27 @@
     <string name="settings_start_typing">Inizia scrivendo</string>
     <string name="settings_start_typing_note">Parla si apre sulla casella di testo. Il microfono resta a un tocco, e le voci scritte contano come quelle parlate.</string>
     <!-- ===== end 1.5 ===== -->
+    <!-- ===== 2.1: voice capability and recogniser errors ===== -->
+    <string name="speech_service_fallback_name">il servizio vocale del tuo telefono</string>
+    <string name="speech_error_no_recogniser">Questo telefono non include un riconoscimento vocale sul dispositivo, quindi la voce qui non può funzionare.</string>
+    <string name="speech_error_no_recogniser_fix">Lo decide il produttore del telefono e nessun download lo cambia. Scrivi invece la tua voce: le voci scritte contano esattamente come quelle parlate. DailyVox non invierà mai la tua voce altrove per compensare.</string>
+    <string name="speech_error_service_off">Il riconoscimento vocale sul dispositivo è disattivato su questo telefono (%1$s).</string>
+    <string name="speech_error_service_off_fix">Apri la sua pagina app, tocca Attiva e torna qui. Nel frattempo, scrivi la voce di stasera.</string>
+    <string name="speech_error_service_missing">Questo telefono si aspetta un\'app vocale per il riconoscimento sul dispositivo, ma non è installata o non è aggiornata.</string>
+    <string name="speech_error_service_missing_fix">Installala o aggiornala dallo store e torna qui. DailyVox continua a non avere il permesso internet: l\'app arriva sul tuo telefono, la tua voce non lo lascia mai.</string>
+    <string name="speech_error_service_stopped">Il servizio vocale di questo telefono si è fermato a metà.</string>
+    <string name="speech_error_service_stopped_fix">DailyVox ha riprovato una volta. Tutto ciò che è già stato registrato resta con la voce. Se continua a succedere, apri la pagina del servizio vocale e controlla che sia attivo, aggiornato e senza limitazioni della batteria.</string>
+    <string name="speech_error_too_many">Il servizio vocale è occupato con altre richieste in questo momento.</string>
+    <string name="speech_error_too_many_fix">Aspetta qualche secondo e tocca di nuovo. Tutto ciò che è già stato registrato resta.</string>
+    <string name="speech_error_client">La sessione di registrazione si è chiusa prima di poter partire bene.</string>
+    <string name="speech_error_client_fix">Tocca per riprovare. Tutto ciò che è già stato registrato resta.</string>
+    <string name="speech_error_audio">Il microfono ha smesso di inviare audio a metà.</string>
+    <string name="speech_error_audio_fix">Chiudi le altre app che potrebbero usare il microfono, poi riprova.</string>
+    <string name="speech_open_service_page">Apri servizio vocale</string>
+    <string name="speech_get_service">Scarica l\'app vocale</string>
+    <string name="textfirst_reason_service_off">Il riconoscimento vocale sul dispositivo è disattivato su questo telefono (%1$s), quindi prima viene la scrittura.</string>
+    <string name="textfirst_fix_service_off">Attivalo</string>
+    <string name="textfirst_reason_service_missing">L\'app vocale di questo telefono per il riconoscimento sul dispositivo manca o non è aggiornata, quindi prima viene la scrittura.</string>
+    <string name="textfirst_reason_language">Questo telefono non può trascrivere la lingua %1$s sul dispositivo, quindi prima viene la scrittura. Puoi scegliere un\'altra lingua in Impostazioni › Lingua che parli.</string>
+    <!-- ===== end 2.1 ===== -->
 </resources>
