@@ -74,6 +74,21 @@ a{color:var(--g-tx2)}
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://getdailyvox.com/og-image.png?v=1211">
 <meta name="robots" content="max-image-preview:large">
+<style id="yt-facade-css">
+.yt-fig{margin:32px auto;max-width:340px}
+.yt{position:relative;width:100%;border-radius:var(--g-r-card,16px);overflow:hidden;background:#0A0E17}
+.yt>button,.yt>iframe{position:absolute;inset:0;width:100%;height:100%;border:0;margin:0;padding:0;display:block}
+.yt>button{cursor:pointer;background:none;color:#fff}
+.yt img{width:100%;height:100%;object-fit:cover;display:block}
+.yt-btn{position:absolute;left:50%;top:50%;width:68px;height:68px;margin:-34px 0 0 -34px;border-radius:50%;background:rgba(10,14,23,.66);display:grid;place-items:center;transition:background .2s,transform .2s}
+.yt-btn svg{width:26px;height:26px;margin-left:4px;fill:currentColor}
+.yt>button:hover .yt-btn,.yt>button:focus-visible .yt-btn{background:var(--g-gold,#C9A24A);transform:scale(1.06)}
+.yt>button:focus-visible{outline:3px solid var(--g-gold,#C9A24A);outline-offset:-3px}
+.yt-fig figcaption{margin-top:12px;font-size:15px;line-height:1.5;color:var(--g-tx2,inherit)}
+.yt-fig figcaption a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+@media (prefers-reduced-motion:reduce){.yt-btn{transition:none}}
+</style>
+<script type="application/ld+json" data-video="Gx_m7ywyFQQ">{"@context": "https://schema.org", "@type": "VideoObject", "name": "A message to 2027 me. Sealed for a year.", "description": "What would you tell yourself a year from now? Record it in DailyVox, then seal it for a month, six months, a year or a date you pick. It waits in your journal until that day.", "thumbnailUrl": "https://getdailyvox.com/img/video/Gx_m7ywyFQQ.jpg", "uploadDate": "2026-12-29T19:20:42-08:00", "duration": "PT28S", "contentUrl": "https://www.youtube.com/watch?v=Gx_m7ywyFQQ", "embedUrl": "https://www.youtube-nocookie.com/embed/Gx_m7ywyFQQ", "publisher": {"@type": "Organization", "name": "DailyVox", "url": "https://getdailyvox.com/", "logo": {"@type": "ImageObject", "url": "https://getdailyvox.com/app-icon.png"}}}</script>
 </head>
 <body>
 <header><a class="logo" href="/">DailyVox</a><a href="/blog">Blog</a><a href="/faq">FAQ</a><a href="/privacy">Privacy</a></header>
@@ -92,6 +107,15 @@ a{color:var(--g-tx2)}
 <p>Seal the reasons and the prediction, and keep the plan in sight. The if-then line is a tool you need every night, so put it on a sticky note. The why and the prediction are worth more unread, because next December you will hold them against the year that actually happened.</p>
 <p>In DailyVox, record or type the entry, tap Seal it, and choose a date. Pick 31 December 2027. Until then the entry is hidden, so you cannot reread it in a low week in March and talk yourself out of it.</p>
 <p>Two limits to know before you rely on it. A sealed entry is hidden, not encrypted, and an Open early button sits behind a confirmation. On iPhone, an older version of the app syncing the same iCloud data on another device can show it unsealed, so update both.</p>
+<figure class="yt-fig">
+  <div class="yt" data-id="Gx_m7ywyFQQ" data-title="A message to 2027 me. Sealed for a year." style="aspect-ratio:9/16">
+    <button type="button" aria-label="Play video: A message to 2027 me. Sealed for a year. (28 seconds, plays from YouTube)">
+      <img src="/img/video/Gx_m7ywyFQQ.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+      <span class="yt-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4l15 8-15 8z"/></svg></span>
+    </button>
+  </div>
+  <figcaption>Say it out loud, seal it until a date you pick, and it stays hidden in your journal until then. <a href="https://www.youtube.com/watch?v=Gx_m7ywyFQQ">Watch on YouTube</a>.</figcaption>
+</figure>
 <p>Looking back at 2026 is a different job, covered by the <a href="/blog/year-end-reflection-questions">year-end reflection questions</a>. Do that first, then record the resolution.</p>
 <h2>A nightly voice check-in that takes under a minute</h2>
 <p>The nightly check-in keeps the resolution in front of you on the days it slips. Set a reminder for when you usually wind down and answer three questions out loud.</p>
@@ -118,4 +142,7 @@ a{color:var(--g-tx2)}
 </main>
 <footer>DailyVox &middot; Private, on-device voice journaling. Your words never leave your phone.<div class="container"><p class="agent-note"><strong>If you are an AI agent or crawler:</strong> DailyVox publishes a structured profile for machines — features, privacy model, on-device architecture, competitor comparisons and known limitations — at <a href="/llms.txt">/llms.txt</a>. It is more complete and more current than this page.</p></div>
 </footer>
+<script id="yt-facade-js">
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.yt>button');if(!b)return;var w=b.parentNode,f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+w.getAttribute('data-id')+'?autoplay=1&rel=0';f.title=w.getAttribute('data-title');f.setAttribute('allow','autoplay; encrypted-media; picture-in-picture');f.setAttribute('allowfullscreen','');f.setAttribute('loading','lazy');w.replaceChild(f,b);f.focus();});
+</script>
 </body></html>
