@@ -64,6 +64,8 @@ struct TypedEntryComposer: View {
     /// a time capsule; nil (onboarding) offers nothing. The value is the
     /// instant it opens, or nil for an ordinary entry.
     var sealUntil: Binding<Date?>? = nil
+    /// dailyvox://seal: open straight onto the Seal sheet. Needs `sealUntil`.
+    var opensSealChooser: Bool = false
 
     @FocusState private var focused: Bool
     @State private var choosingSeal = false
@@ -128,9 +130,9 @@ struct TypedEntryComposer: View {
         .background(style.paper.ignoresSafeArea())
         .onAppear {
             focused = true
-            // Screenshot mode only: the Seal sheet over the composer, once
-            // the composer itself has finished presenting.
-            if ScreenshotScene.current == .seal {
+            // The Seal sheet over the composer, once the composer itself has
+            // finished presenting: for screenshot mode, and for dailyvox://seal.
+            if ScreenshotScene.current == .seal || (opensSealChooser && sealUntil != nil) {
                 DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) { choosingSeal = true }
             }
         }

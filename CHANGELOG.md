@@ -2,6 +2,30 @@
 
 All notable changes to DailyVox are documented here.
 
+## [1.17.0] (iOS) — the rating ask, and links that open Seal or Speak
+
+Build 52. Cut from main with #199 merged. No new screens and no new strings to
+translate. The store listing moves to Productivity (primary) and Lifestyle
+(secondary), with a new subtitle and keywords in English and German.
+
+### Changed
+- **When DailyVox asks for a rating.** Apple's own rating sheet, and only at
+  three moments: the 3rd saved entry, the 15th, and the first sealed entry
+  (after the "Sealed" note is closed). At most once per app version, never in
+  the first session, never while recording, and never within 10 minutes of a
+  recording, transcription or save that failed. A moment that lands at a bad
+  time waits for the next good save. There is no "Enjoying DailyVox?" question
+  first, and iOS still decides whether the sheet shows (at most three times a
+  year). The old asks after sharing are gone.
+
+### Added
+- **`dailyvox://seal`** opens Speak with the typed composer and the Seal sheet
+  up. It types rather than records, so a link never turns the microphone on.
+- **`dailyvox://record`** opens Speak. The microphone waits for a tap.
+- Both work whether the app was closed or in the background. A link waits
+  through onboarding and App Lock and acts after unlock; it is ignored while a
+  recording is running. Any other `dailyvox://` link just opens the app.
+
 ## [Android 2.0] — typing first; voice never blocks an entry
 
 versionCode 12. A major version because it changes what Android opens with.

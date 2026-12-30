@@ -58,6 +58,7 @@ struct ContentView: View {
     /// frame showed a tab bar over a full-screen recording dial.
     @State private var chromeVisible = ScreenshotScene.current != .recording
     @StateObject private var keyboard = KeyboardObserver()
+    @ObservedObject private var deepLinks = DeepLinkRouter.shared
 
     var body: some View {
         ZStack(alignment: .bottom) {
@@ -111,6 +112,15 @@ struct ContentView: View {
             withAnimation(.easeInOut(duration: 0.22)) {
                 chromeVisible = (note.object as? Bool) == false
             }
+        }
+        // Both links land on Speak. Record is done once the tab shows (the
+        // mic waits for a tap); Seal is finished by TodayView, which owns the
+        // composer and waits for the lock screen to clear. `initial` catches
+        // a link that arrived on a cold launch, before this view existed.
+        .onChange(of: deepLinks.pending, initial: true) { _, link in
+            guard let link else { return }
+            current = .speak
+            if link == .record { deepLinks.consume() }
         }
     }
 }

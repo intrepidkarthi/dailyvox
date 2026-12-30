@@ -939,7 +939,7 @@ struct DigitalTwinView: View {
                 shareYourTwinButton
             }
         }
-        .sheet(isPresented: $showTwinShareSheet, onDismiss: { ReviewManager.shared.recordPositiveMoment() }) {
+        .sheet(isPresented: $showTwinShareSheet) {
             if let image = twinShareImage {
                 ShareSheet(activityItems: [
                     image,
