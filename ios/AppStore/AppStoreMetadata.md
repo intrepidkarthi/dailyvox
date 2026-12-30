@@ -1,83 +1,96 @@
 # DailyVox - App Store Metadata
 
+Current as of 1.17.0 (build 52). metadata.json is the source; this file mirrors en-US.
+German (de-DE) and the other languages are in metadata.json.
+
 ## App Name (30 characters max)
 DailyVox: Voice Journal Diary
 
 ## Subtitle (30 characters max)
-Private On-Device Audio Diary
+Private Time Capsule & Mood
 
 ## Keyword field (100 characters max — hidden; never repeats name/subtitle words)
-offline,encrypted,mood,tracker,gratitude,transcribe,speech,memo,notes,therapy,ai,twin,digital
+audio,tracker,lock,speech,text,transcribe,future,self,letter,reflection,offline,prompt,resolution
+
+January only: "resolution". First version after January:
+audio,tracker,lock,speech,text,transcribe,future,self,letter,reflection,offline,prompt,daily,log
 
 ## Promotional Text (170 characters max)
-Speak for a minute, get something back: a reflection, a mood, a line from a week ago. All of it on your iPhone.
+Talk for a minute and your iPhone writes the entry. Transcribed on the phone, no account. Seal an entry until a date you pick and it stays hidden until then.
+
+Until about 8 January (New Year line, can be changed without a version):
+New year, sealed. Say what you want from 2027, seal it until a date you pick, and DailyVox keeps it hidden until then. Free, no account.
 
 ## Description (4000 characters max)
 
-DailyVox is a private voice journal that turns your spoken thoughts into a searchable diary with AI mood tracking — all 100% on-device. Speak your thoughts, and DailyVox transforms them into a living journal while building a digital twin that reflects your inner world.
+DailyVox is a free voice journal for iPhone and iPad. Talk for a minute and the phone writes the entry down.
+Transcription runs on the device, so there is no account and no server. The App Store privacy label reads "Data Not Collected".
+New: seal an entry until a date you pick. It stays hidden in your journal until then.
 
 YOUR VOICE, YOUR DIARY
-Record your thoughts naturally with voice. DailyVox transcribes everything on-device using Apple's speech recognition - no servers, no uploads, no compromises. Your voice literally never leaves your phone.
+Record your thoughts naturally. DailyVox transcribes on-device with Apple's speech recognition: no servers, no uploads. Your voice never leaves your phone.
 
-CAN'T TALK RIGHT NOW? (NEW)
-At work, on a train, next to someone sleeping: tap "I can't talk right now" under the record button and type your entry instead. It gets a mood, finds the people you mention, and counts toward your streak, exactly like a spoken one.
+SPEAK IN YOUR LANGUAGE
+The app comes in, and listens to, English, German, Spanish, French, Italian and Brazilian Portuguese, transcribed on your phone. Mood reading and Twin insights are richest in English and are being extended. Pick the language you speak in Settings. It can differ from the app's language, and some languages need a one-time download from Apple. Where DailyVox can't read a language well yet, it stays quiet instead of guessing.
+
+IT TALKS BACK
+Speak and get something back. In English: a short reflection on what you said, and a suggested mood you can change with one tap. In every language: a new question each day, your own words brought back a week later ("A week ago you said…"), this day in earlier years, and a weekly recap. From your third entry, early signals show when you usually speak and which words keep coming back.
+
+CAN'T TALK RIGHT NOW?
+Tap "I can't talk right now" and type instead. It counts exactly like a spoken entry.
 
 YOUR DIGITAL TWIN
-This is what makes DailyVox different. As you journal, DailyVox tracks and visualizes patterns in your life:
-
-- Personal World Map: People, places, and topics you mention — and how they connect
-- Mood Trends: See how your mood shifts across mornings, evenings, weekdays, and weekends
-- Writing Patterns: When you journal, how much you write, your streaks and consistency
-- Top Themes: The subjects that come up most in your entries, ranked by importance
+As you journal, DailyVox maps the patterns in your life:
+- Personal World Map: people, places and topics you mention, and how they connect
+- Mood Trends: how your mood shifts across mornings, evenings, weekdays and weekends
+- Writing Patterns: when you journal, how much, and how consistently
+- Top Themes: the subjects that come up most
 
 ASK YOUR TWIN
-Ask anything in your own words. On iPhones with Apple Intelligence, your Twin answers with Apple's on-device model — grounded in your entries, every answer citing the exact entries it drew from. On every other iPhone, your question searches the journal by meaning and answers with your closest entries, quoted and dated. Either way: if you haven't written about it, DailyVox says so instead of guessing. The whole conversation happens on this iPhone.
+Ask anything in your own words, in English, Spanish, French, German or Italian. On iPhones with Apple Intelligence, your Twin answers with Apple's on-device model, grounded in your entries and citing the exact entries it drew from. On every other iPhone, your question searches the journal and answers with your closest entries, quoted and dated. If you haven't talked about it, DailyVox says so instead of guessing. The whole conversation happens on this iPhone.
 
 MEMORY & YOUR DAY
-- Search by meaning: find an entry by what you meant, not the exact words — "the day I decided to leave my job." Entirely on-device.
-- Predictions say how sure they are: tentative, moderate, or strong. No prediction pretends to be an oracle.
-- Your Day, off by default: DailyVox can read the kind of photos you took and the music you reached for — on-device — and turn each into a one-line note you keep or let go. Only derived labels; your photos and audio never leave this iPhone.
+- Search by meaning (English for now): find an entry by what you meant, not the exact words.
+- Your Day, off by default: the kind of photos you took and music you played become one-line notes you keep or let go. Photos and audio never leave this iPhone.
 
 YOUR BODY, YOUR CONTEXT
-With your permission, the Body Twin reads five signals on this iPhone — sleep, morning HRV, resting heart rate, steps, and mindful minutes — and freezes a small snapshot beside each entry, tagged with whether you were at rest or in motion:
+With your permission, the Body Twin keeps a small snapshot of sleep, heart and activity from Apple Health beside each entry. Every signal waits for your review before your Twin sees it. Health data is never uploaded, never in iCloud, and can be wiped anytime in Settings > Health.
 
-- Review queue: every captured signal waits for you. Keep it or let it go — nothing reaches your Twin without your eyes on it
-- Body whisper: one calm line of context before you speak ("Slept 5h 20m. Take a breath.")
-- Health data stays on this iPhone: never uploaded, never in iCloud, wipeable anytime in Settings → Health
+SHARE YOUR SKY, NEVER YOUR WORDS
+At nights 7, 21 and 42 you can share a Story picture of your constellation. It shows how many nights you've kept, never your words, names or moods.
 
 RICH JOURNALING
-- Voice recording with real-time audio visualization
 - Audio playback with scrubbing and speed control (0.5x-2x)
-- Search and filter your entire history; writing streaks and goals
-- Mood tagging, starred entries, weekly summaries of your emotional arc
+- Search and filter your entire history; streaks and goals
+- Mood tagging, starred entries, weekly summaries
 - Export to PDF, JSON, Markdown, CSV, or plain text
+- Home and Lock Screen widgets, and your words live in the Dynamic Island while you speak
 
-LOCK SCREEN, WIDGETS & DYNAMIC ISLAND
-Home and Lock Screen widgets: today's entry, streak, mood, and one-tap recording. Watch your words appear live in the Dynamic Island while you speak.
+MAKE IT YOURS
+Six color themes in Settings > Appearance. Light, Dark, Auto, or Sunset, which follows the real sunset where you are.
 
 SECURITY & PRIVACY
 - Face ID / Touch ID app lock
 - Password-protected encrypted backups (AES-256-GCM)
-- 100% on-device AI processing
-- Optional iCloud sync (encrypted with your Apple ID)
-- No accounts required
-- No tracking, no analytics, no ads
-- No third-party servers - ever
-
-DAY, NIGHT, OR SUNSET
-Three themes. Sunset follows the real sunset where you are, so the app turns to night when your evening does.
+- Optional iCloud sync, off by default. Encrypted by Apple, and end-to-end only with Advanced Data Protection
+- No accounts, no tracking, no analytics, no ads
+- No third-party servers, ever
 
 BUILT FOR CONSISTENCY
-Daily reminders, writing prompts, and weekly goals with milestone celebrations.
+Daily reminders, weekly goals, and a streak where one rest day a week doesn't break the run.
 
-Your thoughts deserve a home. DailyVox is that home.
-
-## Keywords (100 characters max, comma-separated)
-diary,journal,voice,mood tracker,digital twin,private,speech to text,mindfulness,encrypted,anxiety
+Free. No account. Say tonight's entry.
 
 ## Category
-Primary: Health & Fitness
-Secondary: Productivity
+Primary: Productivity
+Secondary: Lifestyle
+
+## What's New (Version 1.17.0)
+
+A small update.
+
+- DailyVox asks for a rating less often, and at better moments: after your 3rd and 15th entries and your first sealed entry. Never while you're recording, and never right after something didn't work.
+- Two new links for Shortcuts or anywhere you can open a link: dailyvox://seal opens a typed entry with the Seal options ready, and dailyvox://record opens Speak. The microphone never starts on its own.
 
 ## Age Rating
 4+ (No objectionable material)

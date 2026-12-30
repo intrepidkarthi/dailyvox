@@ -1,37 +1,44 @@
 # Fastlane Deliver Configuration for DailyVox
 # Run: fastlane deliver from the project root
+# Mirrors metadata.json for 1.17.0 (en-US and de-DE). metadata.json is the source.
+# Descriptions live in metadata.json only.
 
 app_identifier "com.dailyvox.app"
 username "" # Your Apple ID
 
 # App Store Metadata
 name({
-  "en-US" => "DailyVox - AI Voice Diary"
+  "en-US" => "DailyVox: Voice Journal Diary",
+  "de-DE" => "DailyVox: Sprachtagebuch"
 })
 
 subtitle({
-  "en-US" => "Your Private Digital Twin"
+  "en-US" => "Private Time Capsule & Mood",
+  "de-DE" => "Audio-Tagebuch & Zeitkapsel"
 })
 
 keywords({
-  "en-US" => "diary,journal,voice,AI,digital twin,mood,mindfulness,private,mental health,companion,recording"
+  "en-US" => "audio,tracker,lock,speech,text,transcribe,future,self,letter,reflection,offline,prompt,resolution",
+  "de-DE" => "privat,stimmung,stimmungstagebuch,journal,sprachnotizen,sprachmemo,diktieren,vorsätze,brief,zukunft"
 })
 
 promotional_text({
-  "en-US" => "NEW: Digital Twin technology builds a private mirror of your mind. See your personality, emotions, and thought patterns evolve - all 100% on-device."
+  "en-US" => "Talk for a minute and your iPhone writes the entry. Transcribed on the phone, no account. Seal an entry until a date you pick and it stays hidden until then.",
+  "de-DE" => "Sprich eine Minute, dein iPhone schreibt den Eintrag. Transkribiert auf dem Gerät, ohne Konto. Versiegle einen Eintrag bis zu einem Datum deiner Wahl."
 })
 
 release_notes({
-  "en-US" => "Welcome to DailyVox - your private AI voice diary with Digital Twin technology.\n\n- Record diary entries with your voice\n- AI-powered insights and mood trends\n- Watch your Digital Twin evolve as it learns about you\n- Track moods, streaks, and emotional patterns\n- 8 beautiful themes\n- Face ID security\n- Lock Screen & Home Screen widgets\n- Export your journal in multiple formats\n- 100% privacy-first: everything stays on your device"
+  "en-US" => "A small update.\n\n- DailyVox asks for a rating less often, and at better moments: after your 3rd and 15th entries and your first sealed entry. Never while you're recording, and never right after something didn't work.\n- Two new links for Shortcuts or anywhere you can open a link: dailyvox://seal opens a typed entry with the Seal options ready, and dailyvox://record opens Speak. The microphone never starts on its own.",
+  "de-DE" => "Ein kleines Update.\n\n- DailyVox fragt seltener nach einer Bewertung, und nur in passenden Momenten: nach deinem 3. und 15. Eintrag und nach deinem ersten versiegelten Eintrag. Nie während einer Aufnahme und nie direkt, nachdem etwas nicht geklappt hat.\n- Zwei neue Links für Kurzbefehle oder überall, wo sich ein Link öffnen lässt: dailyvox://seal öffnet einen getippten Eintrag mit den Optionen zum Versiegeln, dailyvox://record öffnet „Sprechen“. Das Mikrofon startet nie von selbst."
 })
 
-privacy_url "https://dailyvox.app/privacy"
-support_url "https://dailyvox.app/support"
-marketing_url "https://dailyvox.app"
+privacy_url "https://getdailyvox.com/privacy"
+support_url "https://getdailyvox.com/support"
+marketing_url "https://getdailyvox.com"
 
 copyright "2026 DailyVox"
 
-primary_category "HEALTH_AND_FITNESS"
+primary_category "PRODUCTIVITY"
 secondary_category "LIFESTYLE"
 
 # Pricing
