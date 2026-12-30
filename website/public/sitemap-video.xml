@@ -26,6 +26,20 @@
     </video:video>
   </url>
   <url>
+    <loc>https://getdailyvox.com/2027</loc>
+    <video:video>
+      <video:thumbnail_loc>https://getdailyvox.com/img/video/Gx_m7ywyFQQ.jpg</video:thumbnail_loc>
+      <video:title>A message to 2027 me. Sealed for a year.</video:title>
+      <video:description>What would you tell yourself a year from now? Record it in DailyVox, then seal it for a month, six months, a year or a date you pick. It waits in your journal until that day.</video:description>
+      <video:player_loc>https://www.youtube-nocookie.com/embed/Gx_m7ywyFQQ</video:player_loc>
+      <video:duration>28</video:duration>
+      <video:publication_date>2026-12-29T19:20:42-08:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:requires_subscription>no</video:requires_subscription>
+      <video:live>no</video:live>
+    </video:video>
+  </url>
+  <url>
     <loc>https://getdailyvox.com/blog/voice-journal-for-busy-parents</loc>
     <video:video>
       <video:thumbnail_loc>https://getdailyvox.com/img/video/bKHlZ-BQ5xs.jpg</video:thumbnail_loc>
