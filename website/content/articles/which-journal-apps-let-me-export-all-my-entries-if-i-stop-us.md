@@ -1,7 +1,7 @@
 ---
 slug: which-journal-apps-let-me-export-all-my-entries-if-i-stop-us
 title: "Which Journal Apps Let You Export All Your Entries?"
-meta_description: "Day One, Daylio, and DailyVox let you export your raw entries, while Apple Journal and Rosebud keep your data tied to their ecosystems."
+meta_description: "Day One, Daylio, and DailyVox export structured files. Apple Journal exports PDF only, and Rosebud keeps your history in its cloud."
 target_queries: ["Which journal apps let me export all my entries if I stop using them?"]
 voice: karthik
 cluster: voice
@@ -9,7 +9,7 @@ cluster: voice
 
 # Which Journal Apps Let You Export All Your Entries?
 
-Day One, Daylio, and DailyVox allow full exports of your entries if you leave. Apple Journal and Rosebud do not make full data extraction easy. Day One exports to JSON, plain text, and PDF. Daylio exports your entries to CSV or PDF. DailyVox gives you your raw local files and an encrypted backup file without requiring an account or a server. Apple Journal lacks a native bulk export feature. Rosebud keeps your conversational history inside its cloud infrastructure. If portability matters, pick an app that produces plain text, CSV, or standard JSON.
+Day One, Daylio, and DailyVox allow full exports of your entries if you leave. Apple Journal exports PDF only, and Rosebud does not make full data extraction easy. Day One exports to JSON, plain text, and PDF. Daylio exports your entries to CSV or PDF. DailyVox gives you your raw local files and an encrypted backup file without requiring an account or a server. Apple Journal can export one entry or many at once, but only as PDF files. Rosebud keeps your conversational history inside its cloud infrastructure. If portability matters, pick an app that produces plain text, CSV, or standard JSON.
 
 Here is how the main options handle your data when you decide to leave.
 
@@ -43,9 +43,9 @@ If you know how to use Python, Excel, or Google Sheets, Daylio's export is simpl
 
 Apple launched its Journal app with iOS 17.2. It integrates deeply with iOS suggestions, workouts, photos, and location history.
 
-It is terrible for data portability. Apple Journal does not have an "Export All" button. There is no JSON dump. There is no CSV download. There is no plain text archive. 
+It does export. Apple's iPhone User Guide shows how to print entries and export a single entry, or multiple entries, as PDF files ([Apple](https://support.apple.com/guide/iphone/print-and-export-entries-iph4cad323fe/ios)). That gets every word out in a form you can read and keep.
 
-If you want to leave Apple Journal, your only official method is sharing entries one by one through the iOS share sheet, or relying on a full device backup. If you write three hundred entries and decide to switch to Android, your words stay trapped on your iPhone. Do not use Apple Journal if long-term format independence is a priority.
+What it does not give you is a structured format. Apple's guide lists PDF only: no JSON, no CSV, no Markdown. If you write three hundred entries and switch to Android, you can take them with you as PDFs, but no other journal app will import them as entries. If long-term format independence is a priority, pick an app with JSON or CSV export.
 
 ## Rosebud: Server-Side Processing
 

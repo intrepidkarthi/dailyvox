@@ -20,9 +20,9 @@ If you want a private diary that works immediately without signing up, here is h
 ### 1. Apple Journal
 Apple Journal is built into iOS. There is no login flow because iOS already knows who you are.
 
-It uses on-device machine learning to suggest writing prompts based on your photos, workouts, podcasts, and locations. You can lock it behind Face ID or your device passcode. Your data syncs via iCloud with end-to-end encryption if you use Apple's Advanced Data Protection.
+It uses on-device machine learning to suggest writing prompts based on your photos, workouts, podcasts, and locations. You can lock it behind Face ID or your device passcode. Your data syncs via iCloud, and Apple lists Journal data as end-to-end encrypted even without Advanced Data Protection ([Apple](https://support.apple.com/en-us/102651)).
 
-The catch is rigidity. Apple Journal is iPhone-only. It has no Mac version, no web interface, and zero export options to plain text or Markdown. If you ever leave iOS, your words stay behind.
+The catch is rigidity. Apple Journal runs on iPhone, iPad and Mac, with no Android version and no web interface. It exports entries as PDF ([Apple](https://support.apple.com/guide/iphone/print-and-export-entries-iph4cad323fe/ios)), but not as plain text or Markdown. If you ever leave Apple's devices, your words leave as PDFs.
 
 ### 2. DailyVox
 I built DailyVox because I wanted a voice journal that leaves no trace. 
@@ -62,7 +62,7 @@ Local-first apps avoid this entirely. When code runs on the metal of your phone,
 
 ## How to Choose
 
-Pick **Apple Journal** if you already own an iPhone, want automatic prompts based on your daily routine, and do not care about exporting your data to other platforms.
+Pick **Apple Journal** if you already own an iPhone, want automatic prompts based on your daily routine, and are fine with PDF as your only export.
 
 Pick **Daylio** if you want fast mood tracking without writing sentences, and you want an app that works on both iOS and Android without an account.
 

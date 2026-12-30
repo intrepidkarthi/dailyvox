@@ -37,7 +37,7 @@ Apple launched its own Journal app with iOS 17.2.
 
 If you want simple, text-based entries with location and workout suggestions, Apple Journal is a sensible default. Apple uses on-device machine learning to generate "Journaling Suggestions" based on your photos, podcasts, and locations, but the app itself protects data via device passcodes and iCloud encryption.
 
-The downside: Apple Journal lacks voice-first workflows and provides almost no analytical reflection. It tells you what you did, not how your emotional state has drifted over the last month.
+The downside: Apple Journal transcribes voice in English only and provides almost no analytical reflection. It tells you what you did, not how your emotional state has drifted over the last month.
 
 ## 3. Day One (The standard for encrypted manual entries)
 
@@ -60,10 +60,10 @@ However, Daylio will not help you work through a complicated thought. It gives y
 | Feature | DailyVox | Rosebud | Apple Journal | Day One |
 | :--- | :--- | :--- | :--- | :--- |
 | **Data Processing** | 100% On-device | Cloud servers / APIs | 100% On-device | Cloud (E2EE optional) |
-| **Input Method** | Voice-first | Text & Voice | Text & Photos | Text, Media, Audio |
+| **Input Method** | Voice-first | Text & Voice | Text, photos, audio (English transcription) | Text, Media, Audio |
 | **Offline Support** | Full (Airplane mode) | Partial / None | Full | Full |
 | **Account Required** | No | Yes | No (Apple ID) | Yes |
-| **Platforms** | iPhone, Android | Web, iOS, Android | iPhone only | iOS, Mac, Android, Web |
+| **Platforms** | iPhone, Android | Web, iOS, Android | iPhone, iPad, Mac | iOS, Mac, Android, Web |
 | **License / Pricing** | Free | Subscription | Free with iOS | Free tier / Subscription |
 
 ## How to choose
