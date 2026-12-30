@@ -26,6 +26,27 @@ enum RecordingState {
     case processing // Transcribing audio to text
 }
 
+/// Hands dailyvox://seal to the record screen once the lock screen is out of
+/// the way: the composer is a sheet, and a sheet would cover the lock.
+/// Its own modifier for the same type-checker reason as `RecordingSignals`.
+private struct DeepLinkSeal: ViewModifier {
+    let onSeal: () -> Void
+    @ObservedObject private var router = DeepLinkRouter.shared
+    @ObservedObject private var lock = AppLockManager.shared
+
+    private var ready: Bool {
+        router.pending == .seal && (!lock.isEnabled || lock.isUnlocked)
+    }
+
+    func body(content: Content) -> some View {
+        content.onChange(of: ready, initial: true) { _, ready in
+            guard ready else { return }
+            router.consume()
+            onSeal()
+        }
+    }
+}
+
 // MARK: - Today View
 
 /// Main view for recording and viewing today's diary entry.
@@ -152,6 +173,11 @@ struct TodayView: View {
     /// sheet to say until when (or to be kept unsealed).
     @State private var pendingSeal: PendingSealedRecording?
     @State private var showSealSheet = false
+    /// The composer was opened by dailyvox://seal, so it opens on the Seal sheet.
+    @State private var sealFromLink = false
+    /// A capsule was just sealed; the rating ask waits for its "Sealed" note
+    /// to be dismissed rather than landing on top of it.
+    @State private var reviewAfterNote = false
     /// 1.16 Your year calendar.
     @State private var showYourYear = ScreenshotScene.current == .yourYear
 
@@ -266,7 +292,7 @@ struct TodayView: View {
         .sheet(item: $skyShare) { share in
             ActivityView(items: [share.url, share.text])
         }
-        .sheet(isPresented: $typing) {
+        .sheet(isPresented: $typing, onDismiss: { sealFromLink = false }) {
             TypedEntryComposer(text: $typedText,
                                title: String(localized: "Today",
                                              comment: "Title of the typed-entry sheet opened from the Speak tab. One word, about 12 characters."),
@@ -276,8 +302,10 @@ struct TodayView: View {
                                style: .themed,
                                onSave: saveTypedEntry,
                                onCancel: { typing = false },
-                               sealUntil: $typedSealUntil)
+                               sealUntil: $typedSealUntil,
+                               opensSealChooser: sealFromLink)
         }
+        .modifier(DeepLinkSeal(onSeal: openSealFromLink))
         // Dismissed any way but Seal — the button, a swipe — the recording
         // is kept unsealed, exactly as Stop would have kept it.
         .sheet(isPresented: $showSealSheet, onDismiss: keepPendingSealUnsealed) {
@@ -303,7 +331,14 @@ struct TodayView: View {
                                     comment: "Speak tab: alert title when a recording could not be made or transcribed. About 20 characters."),
                isPresented: Binding(
             get: { errorMessage != nil },
-            set: { if !$0 { errorMessage = nil; errorTitle = nil } }
+            set: {
+                guard !$0 else { return }
+                errorMessage = nil; errorTitle = nil
+                if reviewAfterNote {
+                    reviewAfterNote = false
+                    ReviewManager.shared.askIfDue()
+                }
+            }
         )) {
             Button("OK", role: .cancel) { }
         } message: {
@@ -1538,6 +1573,7 @@ struct TodayView: View {
                         self.recordingState = .recording
                         HapticManager.shared.recordingStarted()
                     } catch {
+                        ReviewManager.shared.noteFailure()
                         self.errorMessage = String(localized: "Unable to start recording. Please try again.",
                                                    comment: "Speak tab: alert message under 'Recording Error' when the microphone could not start.")
                         HapticManager.shared.error()
@@ -1612,6 +1648,7 @@ struct TodayView: View {
             // the context, or the next capture would pick it up half-made.
             if entry.isInserted { viewContext.delete(entry) }
             typing = false
+            ReviewManager.shared.noteFailure()
             HapticManager.shared.error()
             // After the sheet is gone: an alert raised while it is still
             // dismissing is silently dropped.
@@ -1772,6 +1809,23 @@ struct TodayView: View {
 
     // MARK: - Time capsule (1.16)
 
+    /// dailyvox://seal: a new entry, typed, with the Seal sheet already up.
+    /// Typed because a link is not consent to switch on the microphone; the
+    /// spoken route to a capsule is the dial's Seal button, one tap away.
+    /// Nothing happens mid-recording, and an open composer is left alone.
+    private func openSealFromLink() {
+        guard recordingState == .idle, !typing, !showSealSheet else { return }
+        // Only one sheet at a time: close the small ones this screen owns.
+        moodPickerEntry = nil
+        showYourYear = false
+        skyShare = nil
+        typedSealUntil = nil
+        sealFromLink = true
+        // Long enough for a sheet being closed (here or Settings, closed by
+        // the router) to finish going, and for a cold launch to settle.
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) { typing = true }
+    }
+
     /// The dial's Seal button: stop, keep the file, and ask until when. The
     /// recording is not saved anywhere until the sheet answers, so nothing —
     /// the day's entry, the Twin, the reflection — sees it first.
@@ -1814,11 +1868,13 @@ struct TodayView: View {
     private func afterSealing(_ entry: DiaryEntry, until opensOn: Date) {
         if let id = entry.id { TimeCapsule.markPendingRelease(id) }
         HapticManager.shared.entrySaved()
+        ReviewManager.shared.recordSeal()
         WidgetCenter.shared.reloadAllTimelines()
         ReminderManager.shared.refresh(in: viewContext)
         ReminderManager.shared.rearmCapsules(in: viewContext)
         let date = LocaleFormat.date(opensOn, template: LocaleFormat.monthDayYear)
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) {
+            reviewAfterNote = true
             errorTitle = String(localized: "Sealed", comment: "Time capsule: title of the note after an entry is sealed. One word.")
             errorMessage = String(localized: "It opens on \(date). Until then it is a locked card in your Journal.",
                                   comment: "Time capsule: note after an entry is sealed. The placeholder is the date it opens, already written out for the locale.")
@@ -1834,6 +1890,7 @@ struct TodayView: View {
         } catch {
             viewContext.delete(entry)
             logger.error("Failed to save sealed entry: \(error.localizedDescription)")
+            ReviewManager.shared.noteFailure()
             HapticManager.shared.error()
             return
         }
@@ -1856,6 +1913,7 @@ struct TodayView: View {
         } catch {
             viewContext.delete(entry)
             logger.error("Failed to save sealed recording: \(error.localizedDescription)")
+            ReviewManager.shared.noteFailure()
             HapticManager.shared.error()
             return
         }
@@ -1898,6 +1956,7 @@ struct TodayView: View {
             awaitingReflection = true
         } catch {
             logger.error("Failed to save entry: \(error.localizedDescription)")
+            ReviewManager.shared.noteFailure()
             recordingState = .idle
             return
         }
@@ -1913,6 +1972,7 @@ struct TodayView: View {
                     // No words, so nothing to reflect on — never a guess.
                     awaitingReflection = false
                     logger.error("Transcription failed: \(error.localizedDescription)")
+                    ReviewManager.shared.noteFailure()
                     // Show user-friendly message for offline/transcription errors
                     let saved = String(localized: "Recording Saved",
                                        comment: "Speak tab: alert title when the recording was kept but has no transcript yet. Not an error. About 20 characters.")
