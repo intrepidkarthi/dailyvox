@@ -91,27 +91,35 @@ a{color:var(--g-tx2)}
 <p>A second verification step is the App Store privacy nutrition label. Look for "Data Not Collected." If you see identifiers linked to you, diagnostic data sent to third parties, or user content collected for product personalization, the app is not fully private.</p>
 <h2>How 5 Journal Apps Compare on Privacy</h2>
 <p>Every software architecture has tradeoffs. Here is an honest breakdown of the landscape.</p>
-<p>### 1. Apple Journal Apple added its own Journal app to iOS 17.2. It is free and built into the operating system.</p>
+<h3>1. Apple Journal</h3>
+<p>Apple added its own Journal app to iOS 17.2. It is free and built into the operating system.</p>
 <p>Apple Journal uses on-device machine learning to generate writing suggestions based on your workouts, photos, places visited, and music listening habits. The suggestion engine runs locally. When entries sync to iCloud, they use end-to-end encryption. Apple cannot read them if you have Advanced Data Protection enabled.</p>
 <p>The tradeoff: It is closed source. You must trust Apple's implementation implicitly. It is also locked to the Apple ecosystem and favors short, text-based logs over deep voice reflection.</p>
-<p>### 2. Day One Day One is the veteran of digital journaling. It is polished, feature-rich, and works across iOS, Mac, Android, and the web.</p>
+<h3>2. Day One</h3>
+<p>Day One is the veteran of digital journaling. It is polished, feature-rich, and works across iOS, Mac, Android, and the web.</p>
 <p>Day One offers end-to-end encryption for synced journals. You set an encryption key, and their servers hold only encrypted blobs.</p>
 <p>The tradeoff: It requires an account. Your encrypted data lives on Automattic's sync infrastructure. If you use their cloud sync, you rely on their key management and custom sync protocols. It is not open source.</p>
-<p>### 3. Rosebud Rosebud is an interactive journal built around conversational prompts. It acts like an AI coach, guiding you through problems and emotional blocks.</p>
+<h3>3. Rosebud</h3>
+<p>Rosebud is an interactive journal built around conversational prompts. It acts like an AI coach, guiding you through problems and emotional blocks.</p>
 <p>The tradeoff: Rosebud relies on cloud-hosted large language models to generate its responses. Your journal entries travel across the internet to be processed by remote AI providers. Rosebud maintains strict data handling policies, but by architectural necessity, it is not an offline or zero-knowledge system. If you want zero remote exposure, Rosebud does not fit that requirement.</p>
-<p>### 4. Daylio Daylio is a popular micro-journaling and mood-tracking app. It avoids long text entries in favor of icons, mood scales, and short notes.</p>
+<h3>4. Daylio</h3>
+<p>Daylio is a popular micro-journaling and mood-tracking app. It avoids long text entries in favor of icons, mood scales, and short notes.</p>
 <p>Daylio is lightweight. It does not force you to register an account to start tracking. Data stays on your device by default, with optional manual backups to Google Drive or iCloud.</p>
 <p>The tradeoff: Daylio is great for quantitative habit tracking, but poor for expressive, long-form reflection. It is closed-source and includes third-party analytics libraries inside the mobile client.</p>
-<p>### 5. DailyVox I built DailyVox because I wanted to speak my unfiltered thoughts without them hitting a third-party server. DailyVox is a voice journaling app for iPhone.</p>
+<h3>5. DailyVox</h3>
+<p>I built DailyVox because I wanted to speak my unfiltered thoughts without them hitting a third-party server. DailyVox is a voice journaling app for iPhone.</p>
 <p>DailyVox has no servers. It requires no account, email, or phone number. The App Store privacy label states "Data Not Collected."</p>
 <p>Voice transcription runs on-device using Apple's native speech frameworks. The app includes a local "Digital Twin" that analyzes your emotional patterns over time, but that model runs entirely on the iPhone's neural engine. It functions identically with Wi-Fi and cellular turned off.</p>
 <p>Here is the honest limitation: DailyVox runs on iPhone and Android phones only. There is no web app and no iPad version. If you switch from iPhone to Android next year, your entries will not follow you through an automatic sync engine. You move them yourself with an encrypted backup file.</p>
 <table><thead><tr><th>App</th><th>Account Required?</th><th>Works Fully Offline?</th><th>Open Source?</th><th>Cloud Sync Method</th></tr></thead><tbody><tr><td><strong>DailyVox</strong></td><td>No</td><td>Yes</td><td>App code only (MIT)</td><td>Apple CloudKit (Private)</td></tr><tr><td><strong>Apple Journal</strong></td><td>Apple ID</td><td>Yes</td><td>No</td><td>iCloud (E2EE)</td></tr><tr><td><strong>Day One</strong></td><td>Yes</td><td>Yes</td><td>No</td><td>Day One Sync (E2EE)</td></tr><tr><td><strong>Daylio</strong></td><td>No</td><td>Yes</td><td>No</td><td>Google Drive / iCloud</td></tr><tr><td><strong>Rosebud</strong></td><td>Yes</td><td>No</td><td>No</td><td>Remote Cloud Servers</td></tr></tbody></table>
 <p>Related reading: <a href="/blog/which-journaling-app-is-the-most-private-and-does-not-send-m">The Most Private Journaling App Without Cloud Storage</a>.</p>
 <h2>FAQ</h2>
-<p>### How can I verify that a journal app is not secretly sending data? You can inspect an app's network activity directly on iOS. Go to Settings, tap Privacy &amp; Security, scroll down to App Privacy Report, and turn it on. Use the journal app for several days. Return to the App Privacy Report to view every domain the app contacted. A zero-knowledge offline app will show no outbound network calls during audio transcription or entry saves.</p>
-<p>### Is end-to-end encryption enough for total journal privacy? End-to-end encryption protects the content of your entries from being read on a server. However, it rarely hides metadata. The server operator can still see when you journal, how often you write, your IP address, your device model, and your account email. If privacy is your primary goal, keeping data on your hardware eliminates metadata leakage entirely.</p>
-<p>### What happens to my entries if an app has no developer servers? Your data lives inside your phone's local sandbox storage. If you lose your phone and have no system backups, that data disappears. With apps like DailyVox, you can back up your database using Apple's encrypted iCloud backups or manual file exports. You maintain complete custody of the files instead of delegating custody to a SaaS company.</p>
+<h3>How can I verify that a journal app is not secretly sending data?</h3>
+<p>You can inspect an app's network activity directly on iOS. Go to Settings, tap Privacy &amp; Security, scroll down to App Privacy Report, and turn it on. Use the journal app for several days. Return to the App Privacy Report to view every domain the app contacted. A zero-knowledge offline app will show no outbound network calls during audio transcription or entry saves.</p>
+<h3>Is end-to-end encryption enough for total journal privacy?</h3>
+<p>End-to-end encryption protects the content of your entries from being read on a server. However, it rarely hides metadata. The server operator can still see when you journal, how often you write, your IP address, your device model, and your account email. If privacy is your primary goal, keeping data on your hardware eliminates metadata leakage entirely.</p>
+<h3>What happens to my entries if an app has no developer servers?</h3>
+<p>Your data lives inside your phone's local sandbox storage. If you lose your phone and have no system backups, that data disappears. With apps like DailyVox, you can back up your database using Apple's encrypted iCloud backups or manual file exports. You maintain complete custody of the files instead of delegating custody to a SaaS company.</p>
 <div class="cta"><strong>DailyVox keeps your words on your phone.</strong><br><a href="https://apps.apple.com/app/id6760454642?ct=b-private-journal-app&amp;mt=8">Get it on the App Store</a> <a href="https://play.google.com/store/apps/details?id=com.dailyvox.app&amp;referrer=utm_source%3Dgetdailyvox.com%26utm_medium%3Dweb%26utm_campaign%3Db-private-journal-app">Get it on Google Play</a></div>
 <div class="related"><a href="/blog/best-ai-journaling-app">Best AI Journaling App: What Actually Works</a><a href="/blog/best-diary-app-iphone">Best Diary App for iPhone: 5 Options Compared</a><a href="/blog/best-free-journal-app">The Best Journaling App: The 5 Worth Using</a><a href="/blog/best-travel-journal-app">Best Travel Journal App: 5 Options That Work</a></div>
 </main>
