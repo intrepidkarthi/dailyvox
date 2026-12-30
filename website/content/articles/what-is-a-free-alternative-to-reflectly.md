@@ -72,7 +72,7 @@ It helps you untangle problems by prompting you in real time. For people who get
 | App | Cost | Best For | Offline? | Platform |
 | :--- | :--- | :--- | :--- | :--- |
 | **DailyVox** | Free | Voice reflection and private mood patterns | Yes | iPhone, Android |
-| **Apple Journal** | Free | Simple text tied to photos and workouts | Yes | iOS only |
+| **Apple Journal** | Free | Simple text tied to photos and workouts | Yes | iPhone, iPad, Mac |
 | **Daylio** | Free tier | 10-second icon tracking without writing | Yes | iOS, Android |
 | **Day One** | Free tier | Structured writing on a single device | Yes | Cross-platform |
 | **Reflectly** | Paid sub | Basic prompts and mood checks | Partial | iOS, Android |

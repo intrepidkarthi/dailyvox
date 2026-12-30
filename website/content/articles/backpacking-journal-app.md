@@ -38,7 +38,7 @@ Backups are the part to plan. Android has no sync. iPhone has optional iCloud sy
 
 Day One is the polished choice if you want a rich, text-first journal with a long track record. If you write by typing and like a mature product, it's a strong pick. Check how its sync and offline behavior fit your trip before you leave.
 
-Apple Journal is built into newer iPhones and is easy to start with. It's iPhone only, so it won't help if your travel partner is on Android or you switch phones.
+Apple Journal is built into newer iPhones and is easy to start with. It runs on iPhone, iPad and Mac, with no Android version, so it won't help if your travel partner is on Android or you switch to an Android phone.
 
 Rosebud leans on guided prompts and AI conversation, so it suits you if you want a journal that asks you questions. That style generally relies on a connection, so I'd test it with no signal before relying on it.
 

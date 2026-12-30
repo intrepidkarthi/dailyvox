@@ -64,7 +64,7 @@ For offline use, Day One allows you to write entries without a connection. But i
 
 ### Apple Journal
 
-Apple Journal is irrelevant if you are on Android. It is an iOS exclusive. It has strong on-device heuristics for suggestions, but it cannot help you on a Pixel, Galaxy, or Motorola phone.
+Apple Journal is irrelevant if you are on Android. It runs only on Apple devices (iPhone, iPad and Mac). It has strong on-device heuristics for suggestions, but it cannot help you on a Pixel, Galaxy, or Motorola phone.
 
 ### Rosebud
 
