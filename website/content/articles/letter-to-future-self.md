@@ -60,6 +60,8 @@ On iPhone you also keep the recording. Hearing how you sounded a year ago, tired
 
 Related reading: [New year journal prompts for 2027 you can answer out loud](/blog/new-year-journal-prompts-2027).
 
+Related reading: [How to send a voice message to your future self](/blog/voice-message-to-future-self).
+
 ## Questions
 
 **What should I write in a letter to my future self?**
