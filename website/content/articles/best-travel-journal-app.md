@@ -81,3 +81,7 @@ Use voice. Speaking takes a fraction of the time required to type on a virtual k
 Pick apps that let you export raw files or run on public standards. Day One allows JSON and PDF exports. DailyVox's app code is public on GitHub, and entries live on your device. Avoid platforms that trap your entries inside closed systems without an export button.
 
 Related reading: [Backpacking Journal App That Works Offline](/blog/backpacking-journal-app).
+
+## Quick answer
+
+Day One is the best travel journal app if you want photo grids, maps and location history, and Apple Journal is the free pick on iPhone because it builds prompts from the photos and places in your day. DailyVox fits when you are too tired to type: speak for two minutes in airplane mode and the entry is transcribed on the phone, on iPhone or Android. Its limit is that neither app attaches photos.
