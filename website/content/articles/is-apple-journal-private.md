@@ -51,6 +51,8 @@ The limits, plainly:
 
 My view is that if you type, Journal is private enough for most people, and its encryption is better than most rivals. DailyVox is for people who would rather talk, or who want the entries never to leave the phone at all.
 
+Related reading: [Can Apple Journal transcribe audio?](/blog/can-apple-journal-transcribe-audio).
+
 ## FAQ
 
 ### Can Apple read my Journal entries?
