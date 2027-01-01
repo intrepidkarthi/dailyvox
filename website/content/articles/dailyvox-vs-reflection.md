@@ -20,6 +20,10 @@ Reflection and DailyVox both put AI in a journal, then diverge. Reflection is a 
 | Platforms | iPhone, Android | iOS, Android, Mac, Web |
 | AI | On-device Digital Twin | Cloud AI coach, guided programs |
 
+## Quick answer
+
+DailyVox is a voice-first journal with journaling reminders, weekly goals and a one-tap daily mood check-in, which suits a packed schedule: speak an entry or type it, with no account to manage. Reflection is the better pick if you want guided programs and an AI coach across iPhone, Android, Mac and Web, though it runs in the cloud behind an account. DailyVox has no web or desktop app, and nothing syncs between iPhone and Android.
+
 ## Where Reflection wins
 
 If you want structure, Reflection offers more breadth: a hundred-plus expert-led journaling programs, an AI coach that responds, and your journal synced on every device. That runs in the cloud and behind an account, and the full version is a paid plan.
