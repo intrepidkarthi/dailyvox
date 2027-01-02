@@ -91,3 +91,5 @@ Speaking at a normal, quiet volume does not disrupt sleep readiness. The physiol
 Related reading: [What Journaling App Helps With Work Stress and Burnout?](/blog/what-journaling-app-helps-with-work-stress-and-burnout).
 
 Related reading: [Journal Apps That Connect Mood, Sleep, and Heart Rate](/blog/is-there-a-journal-app-that-connects-my-mood-with-my-sleep-a).
+
+Related reading: [Audio dream journal: how to record your dreams by talking](/blog/audio-dream-journal).
